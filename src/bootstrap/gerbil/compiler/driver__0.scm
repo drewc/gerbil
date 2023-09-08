@@ -521,12 +521,12 @@
                            (_gerbil-rpath64866_
                             (if (file-exists? _libgerbil.so64862_)
                                 (string-append
-                                 '"-Wl,-rpath="
+				 (cond-expand (darwin "-Wl,-rpath,") (else "-Wl,-rpath="))
                                  _gerbil-libdir64794_
                                  '":"
                                  _gambit-libdir64790_)
                                 (string-append
-                                 '"-Wl,-rpath="
+				 (cond-expand (darwin "-Wl,-rpath,") (else "-Wl,-rpath="))
                                  _gambit-libdir64790_)))
                            (_builtin-modules64870_
                             (map (lambda (_mod64868_)

@@ -65,6 +65,13 @@ prefix="/opt/gerbil"
 readonly cflags_opt="-foptimize-sibling-calls"
 readonly ldflags_rpath="-Wl,-rpath"
 
+if [ $(uname) = "Darwin" ];
+then
+    readonly rpath_sep=","
+else
+    readonly rpath_sep="="
+fi
+
 gambit_march="native"
 gambit_tag="${default_gambit_tag}"
 gambit_config="${default_gambit_config}"
@@ -194,11 +201,10 @@ if [ -z "${CFLAGS}" ]; then
 else
     CFLAGS="${CFLAGS} ${cflags_opt}"
 fi
-
 if [ -z "${LDFLAGS}" ]; then
-    LDFLAGS="${ldflags_rpath}=${gerbil_prefix}/lib"
+    LDFLAGS="${ldflags_rpath}$rpath_sep${gerbil_prefix}/lib"
 else
-    LDFLAGS="${LDFLAGS} ${ldflags_rpath}=${gerbil_prefix}/lib"
+    LDFLAGS="${LDFLAGS} ${ldflags_rpath}$rpath_sep${gerbil_prefix}/lib"
 fi
 
 git submodule init || die

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Working with Actor Ensembles | Gerbil Scheme</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="preload" href="/gerbil/assets/css/0.styles.d220ca87.css" as="style"><link rel="preload" href="/gerbil/assets/js/app.b87f709e.js" as="script"><link rel="preload" href="/gerbil/assets/js/2.49c3c7a9.js" as="script"><link rel="preload" href="/gerbil/assets/js/90.7f5ec41a.js" as="script"><link rel="prefetch" href="/gerbil/assets/js/10.eda2953e.js"><link rel="prefetch" href="/gerbil/assets/js/11.c2c54508.js"><link rel="prefetch" href="/gerbil/assets/js/12.c3552989.js"><link rel="prefetch" href="/gerbil/assets/js/13.f7a147c0.js"><link rel="prefetch" href="/gerbil/assets/js/14.0ac7f35f.js"><link rel="prefetch" href="/gerbil/assets/js/15.f18d7243.js"><link rel="prefetch" href="/gerbil/assets/js/16.a159c4c0.js"><link rel="prefetch" href="/gerbil/assets/js/17.c4d99772.js"><link rel="prefetch" href="/gerbil/assets/js/18.64a81472.js"><link rel="prefetch" href="/gerbil/assets/js/19.dc3a603c.js"><link rel="prefetch" href="/gerbil/assets/js/20.4fbb60a5.js"><link rel="prefetch" href="/gerbil/assets/js/21.279098d2.js"><link rel="prefetch" href="/gerbil/assets/js/22.95d3eb4f.js"><link rel="prefetch" href="/gerbil/assets/js/23.6e8e9987.js"><link rel="prefetch" href="/gerbil/assets/js/24.e7473781.js"><link rel="prefetch" href="/gerbil/assets/js/25.bd9fcb77.js"><link rel="prefetch" href="/gerbil/assets/js/26.49fdfa24.js"><link rel="prefetch" href="/gerbil/assets/js/27.f5a2d5f2.js"><link rel="prefetch" href="/gerbil/assets/js/28.b9541435.js"><link rel="prefetch" href="/gerbil/assets/js/29.6c02f16d.js"><link rel="prefetch" href="/gerbil/assets/js/3.a062a7a2.js"><link rel="prefetch" href="/gerbil/assets/js/30.af13a5b6.js"><link rel="prefetch" href="/gerbil/assets/js/31.46437d7c.js"><link rel="prefetch" href="/gerbil/assets/js/32.cfbb96d8.js"><link rel="prefetch" href="/gerbil/assets/js/33.724a468e.js"><link rel="prefetch" href="/gerbil/assets/js/34.2cb4b318.js"><link rel="prefetch" href="/gerbil/assets/js/35.82654949.js"><link rel="prefetch" href="/gerbil/assets/js/36.51b2d388.js"><link rel="prefetch" href="/gerbil/assets/js/37.154e5efe.js"><link rel="prefetch" href="/gerbil/assets/js/38.429142e5.js"><link rel="prefetch" href="/gerbil/assets/js/39.4f989688.js"><link rel="prefetch" href="/gerbil/assets/js/4.2a3280e3.js"><link rel="prefetch" href="/gerbil/assets/js/40.b6f730dd.js"><link rel="prefetch" href="/gerbil/assets/js/41.9585ef46.js"><link rel="prefetch" href="/gerbil/assets/js/42.3073a000.js"><link rel="prefetch" href="/gerbil/assets/js/43.db98924d.js"><link rel="prefetch" href="/gerbil/assets/js/44.270a15fc.js"><link rel="prefetch" href="/gerbil/assets/js/45.bcdae37a.js"><link rel="prefetch" href="/gerbil/assets/js/46.2b0a3ea3.js"><link rel="prefetch" href="/gerbil/assets/js/47.183222f8.js"><link rel="prefetch" href="/gerbil/assets/js/48.aad26d51.js"><link rel="prefetch" href="/gerbil/assets/js/49.327cfe79.js"><link rel="prefetch" href="/gerbil/assets/js/5.0205c9c9.js"><link rel="prefetch" href="/gerbil/assets/js/50.3319d48d.js"><link rel="prefetch" href="/gerbil/assets/js/51.6d18a216.js"><link rel="prefetch" href="/gerbil/assets/js/52.7c30309e.js"><link rel="prefetch" href="/gerbil/assets/js/53.5ee4df3d.js"><link rel="prefetch" href="/gerbil/assets/js/54.de56b4f5.js"><link rel="prefetch" href="/gerbil/assets/js/55.48242ba4.js"><link rel="prefetch" href="/gerbil/assets/js/56.bef46214.js"><link rel="prefetch" href="/gerbil/assets/js/57.e109d663.js"><link rel="prefetch" href="/gerbil/assets/js/58.072f6055.js"><link rel="prefetch" href="/gerbil/assets/js/59.a855801d.js"><link rel="prefetch" href="/gerbil/assets/js/6.90283f14.js"><link rel="prefetch" href="/gerbil/assets/js/60.5e3e9faf.js"><link rel="prefetch" href="/gerbil/assets/js/61.d4541484.js"><link rel="prefetch" href="/gerbil/assets/js/62.61d13ef3.js"><link rel="prefetch" href="/gerbil/assets/js/63.290f1c5a.js"><link rel="prefetch" href="/gerbil/assets/js/64.56bc89d3.js"><link rel="prefetch" href="/gerbil/assets/js/65.c06534a4.js"><link rel="prefetch" href="/gerbil/assets/js/66.910e7bef.js"><link rel="prefetch" href="/gerbil/assets/js/67.d8623ef9.js"><link rel="prefetch" href="/gerbil/assets/js/68.234e5149.js"><link rel="prefetch" href="/gerbil/assets/js/69.b5a1a297.js"><link rel="prefetch" href="/gerbil/assets/js/7.775644cd.js"><link rel="prefetch" href="/gerbil/assets/js/70.9ef878ad.js"><link rel="prefetch" href="/gerbil/assets/js/71.904eb19c.js"><link rel="prefetch" href="/gerbil/assets/js/72.5e61222d.js"><link rel="prefetch" href="/gerbil/assets/js/73.388c2845.js"><link rel="prefetch" href="/gerbil/assets/js/74.25a2349b.js"><link rel="prefetch" href="/gerbil/assets/js/75.e46d4639.js"><link rel="prefetch" href="/gerbil/assets/js/76.eaed50a2.js"><link rel="prefetch" href="/gerbil/assets/js/77.ea80eeef.js"><link rel="prefetch" href="/gerbil/assets/js/78.3448cf9c.js"><link rel="prefetch" href="/gerbil/assets/js/79.844cb94c.js"><link rel="prefetch" href="/gerbil/assets/js/8.2fa73310.js"><link rel="prefetch" href="/gerbil/assets/js/80.0a3364d9.js"><link rel="prefetch" href="/gerbil/assets/js/81.8fb4bef9.js"><link rel="prefetch" href="/gerbil/assets/js/82.9bc73ec0.js"><link rel="prefetch" href="/gerbil/assets/js/83.cd0e799b.js"><link rel="prefetch" href="/gerbil/assets/js/84.b73c3911.js"><link rel="prefetch" href="/gerbil/assets/js/85.3dcc7fb7.js"><link rel="prefetch" href="/gerbil/assets/js/86.d0103165.js"><link rel="prefetch" href="/gerbil/assets/js/87.c247ce39.js"><link rel="prefetch" href="/gerbil/assets/js/88.0265ebbc.js"><link rel="prefetch" href="/gerbil/assets/js/89.d8b13cb7.js"><link rel="prefetch" href="/gerbil/assets/js/9.e2839a60.js"><link rel="prefetch" href="/gerbil/assets/js/91.9a3a2bdb.js"><link rel="prefetch" href="/gerbil/assets/js/92.38ed9649.js"><link rel="prefetch" href="/gerbil/assets/js/93.60f6c1c1.js"><link rel="prefetch" href="/gerbil/assets/js/94.5df5307b.js"><link rel="prefetch" href="/gerbil/assets/js/95.9804b74e.js">
+    <link rel="stylesheet" href="/gerbil/assets/css/0.styles.d220ca87.css">
+  </head>
+  <body>
+    <div id="app" data-server-rendered="true"><div class="theme-container"><header class="navbar"><div class="sidebar-button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" viewBox="0 0 448 512" class="icon"><path fill="currentColor" d="M436 124H12c-6.627 0-12-5.373-12-12V80c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12z"></path></svg></div> <a href="/gerbil/" class="home-link router-link-active"><!----> <span class="site-name">Gerbil Scheme</span></a> <div class="links"><div class="search-box"><input aria-label="Search" autocomplete="off" spellcheck="false" value=""> <!----></div> <nav class="nav-links can-hide"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link router-link-active">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav></div></header> <div class="sidebar-mask"></div> <aside class="sidebar"><nav class="nav-links"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link router-link-active">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav>  <ul class="sidebar-links"><li><section class="sidebar-group depth-0"><p class="sidebar-heading open"><span>Tutorials</span> <!----></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/gerbil/tutorials/" class="sidebar-link">Gerbil Tutorials</a></li><li><a href="/gerbil/tutorials/languages.html" class="sidebar-link">Custom Languages in Gerbil</a></li><li><a href="/gerbil/tutorials/kvstore.html" class="sidebar-link">A Key-Value Store Server</a></li><li><a href="/gerbil/tutorials/proxy.html" class="sidebar-link">Proxies: Network Programming in Gerbil</a></li><li><a href="/gerbil/tutorials/httpd.html" class="sidebar-link">Web programming with the Gerbil http server</a></li><li><a href="/gerbil/tutorials/ensemble.html" class="active sidebar-link">Working with Actor Ensembles</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#ensemble-basics" class="sidebar-link">Ensemble Basics</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#the-gxensemble-management-tool" class="sidebar-link">The gxensemble Management Tool</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#generating-the-ensemble-cookie" class="sidebar-link">Generating the ensemble cookie</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#generating-and-administrative-key-pair" class="sidebar-link">Generating and administrative key pair</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#authorizing-capabilities" class="sidebar-link">Authorizing capabilities</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#retracting-capabilities" class="sidebar-link">Retracting capabilities</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#starting-the-ensemble" class="sidebar-link">Starting the ensemble</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#running-an-ensemble-server" class="sidebar-link">Running an ensemble server</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#loading-code" class="sidebar-link">Loading code</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#evaluating-code" class="sidebar-link">Evaluating code</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#getting-a-repl" class="sidebar-link">Getting a repl</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#ping-a-server-or-an-actor" class="sidebar-link">Ping a server or an actor</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#general-management-commands" class="sidebar-link">General Management Commands</a></li></ul></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#a-working-example-httpd-with-dynamic-handler-registration" class="sidebar-link">A Working example: httpd with dynamic handler registration</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#working-with-binary-executables" class="sidebar-link">Working with binary executables</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#shutting-down" class="sidebar-link">Shutting down</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/ensemble.html#administrative-privileges" class="sidebar-link">Administrative Privileges</a></li></ul></li></ul></section></li></ul> </aside> <main class="page"> <div class="theme-default-content content__default"><h1 id="working-with-actor-ensembles"><a href="#working-with-actor-ensembles" aria-hidden="true" class="header-anchor">#</a> Working with Actor Ensembles</h1> <h2 id="ensemble-basics"><a href="#ensemble-basics" aria-hidden="true" class="header-anchor">#</a> Ensemble Basics</h2> <p>The concept of the ensemble denotes the totality of actors running on
+a server substrate, perhaps in the Internet at large, and sharing a
+secret <em>cookie</em> that allows them to communicate with each other.</p> <p>Each server has a <em>server identifier</em>, which is a symbol, that
+uniquely names the server within the ensemble.  Each ensemble has a
+<em>registry</em> server, which plays a role similar to DNS resolvers in the
+Internet.  It allows servers to find each other by using the server
+identifier, and implicit connect as needed without requiring the
+programmer or the operator to explicitly connect to each other.</p> <p>By default, each server binds and listens to a UNIX domain socket
+<code>/tmp/ensemble/&lt;server-identifier&gt;</code>. Obviously you can specify
+additional addresses, including Internet addresses where the server
+should listen. If your ensemble spans multiple hosts, you should
+specify the tcp addresses where your servers listen explicitly. If you
+plan to expose your servers to the wider Internet, it is strongly
+recommended to use TLS, which will be available soon for the v0.18
+release.</p> <h2 id="the-gxensemble-management-tool"><a href="#the-gxensemble-management-tool" aria-hidden="true" class="header-anchor">#</a> The gxensemble Management Tool</h2> <p>Gerbil comes with a powerful tool for managing actor ensembles: <code>gerbil ensemble</code>
+or just <code>gxensemble</code>.</p> <p>Here are the commands it supports:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble help
+gxensemble: the Gerbil Actor Ensemble Manager
+
+Usage: gxensemble  &lt;command&gt; command-arg ...
+
+Commands:
+ run                              run a server in the ensemble
+ registry                         runs the ensemble registry
+ load                             loads code in a running server
+ eval                             evals code in a running server
+ repl                             provides a repl for a running server
+ ping                             pings a server or actor in the server
+ shutdown                         shuts down an actor, server, or the entire ensemble including the registry
+ list-servers                     lists known servers
+ list-actors                      list actors registered in a server
+ list-connections                 list a server's connection
+ lookup                           looks up a server by id or role
+ authorize                        authorize capabilities for a server
+ retract                          retract all capabilities granted to a server
+ cookie                           generate a new ensemble cookie
+ admin                            generate a new ensemble administrator key pair
+ help                             display help; help &lt;command&gt; for command help
+</code></pre></div><h3 id="generating-the-ensemble-cookie"><a href="#generating-the-ensemble-cookie" aria-hidden="true" class="header-anchor">#</a> Generating the ensemble cookie</h3> <p>Before starting an ensemble, we must generate a cookie for our servers
+to authenticate each other. The cookie is placed in <code>$GERBIL_PATH/ensemble/cookie</code>;
+if you are running an ensemble spanning multiple hosts, you should copy the cookie
+to the relevant hosts.  Note that the tool will not overwrite an existing ensemble
+cookie.</p> <p>Here is the usage:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble help cookie
+Usage: gxensemble cookie [command-option ...]
+       generate a new ensemble cookie
+
+Command Options:
+ -f --force                       force the action
+</code></pre></div><h3 id="generating-and-administrative-key-pair"><a href="#generating-and-administrative-key-pair" aria-hidden="true" class="header-anchor">#</a> Generating and administrative key pair</h3> <p>If you want to limit administrative actions only to administrators,
+you can generate an administraticve key pair with <code>gxensemble admin</code>.
+See <a href="#administrative-privileges">Administrative Privileges</a> below.</p> <p>Here is the usage:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble help admin
+Usage: gxensemble admin [command-option ...]
+       generate a new ensemble administrator key pair
+
+Command Options:
+ -f --force                       force the action
+</code></pre></div><h3 id="authorizing-capabilities"><a href="#authorizing-capabilities" aria-hidden="true" class="header-anchor">#</a> Authorizing capabilities</h3> <p>This is an administrative action, that confers capabilities to an
+authorized server within the context of another server.
+See <a href="#administrative-privileges">Administrative Privileges</a> below.</p> <p>Here is the usage:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble help authorize
+Usage: gxensemble authorize [command-option ...] &lt;server-id&gt; &lt;authorized-server-id&gt; [&lt;capabilities&gt;]
+       authorize capabilities for a server
+
+Command Options:
+  --registry &lt;registry&gt;           additional registry addresses; by default the registry is reachable at unix /tmp/ensemble/registry [default: #f]
+
+Arguments:
+ server-id                        the server id
+ authorized-server-id             the server to authorize capabilities for
+ capabilities                     the server capabilities to authorize [default: (admin)]
+</code></pre></div><h3 id="retracting-capabilities"><a href="#retracting-capabilities" aria-hidden="true" class="header-anchor">#</a> Retracting capabilities</h3> <p>This is an administrative action, that retracts capabilities from a
+previously authorized server.</p> <p>Here is the usage:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble help retract
+Usage: gxensemble retract [command-option ...] &lt;server-id&gt; &lt;authorized-server-id&gt;
+       retract all capabilities granted to a server
+
+Command Options:
+  --registry &lt;registry&gt;           additional registry addresses; by default the registry is reachable at unix /tmp/ensemble/registry [default: #f]
+
+Arguments:
+ server-id                        the server id
+ authorized-server-id             the server to authorize capabilities for
+</code></pre></div><h3 id="starting-the-ensemble"><a href="#starting-the-ensemble" aria-hidden="true" class="header-anchor">#</a> Starting the ensemble</h3> <p>The first order of business when starting an actor ensemble, is to run a registry.
+We can do this with the <code>gxensemble registry</code> command:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble help registry
+Usage: gxensemble registry [command-option ...]
+       runs the ensemble registry
+
+Command Options:
+  --log &lt;logging&gt;                 specifies the log level to run with [default: INFO]
+  --log-file &lt;logging-file&gt;       specifies a log file instead of logging to stderr; if it is - then the log will be written into the ensemble server directory log [default: #f]
+ -l --listen &lt;listen&gt;             additional addresses to listen to; by default the server listens at unix /tmp/ensemble/&lt;server-id&gt; [default: ()]
+ -a --announce &lt;announce&gt;         public addresses to announce to the registry; by default these are the listen addresses [default: #f]
+</code></pre></div><h3 id="running-an-ensemble-server"><a href="#running-an-ensemble-server" aria-hidden="true" class="header-anchor">#</a> Running an ensemble server</h3> <p>We can do this with the <code>gxensemble run</code> command; it takes a module id
+as an argument, loads it and executes the <code>main</code> entry point with the
+arguments passed in the command line.</p> <p>Here is the usage of the tool:</p> <div class="language- extra-class"><pre class="language-text"><code>Usage: gxensemble run [command-option ...] &lt;server-id&gt; &lt;module-id&gt; &lt;main-args&gt; ...
+       run a server in the ensemble
+
+Command Options:
+  --log &lt;logging&gt;                 specifies the log level to run with [default: INFO]
+  --log-file &lt;logging-file&gt;       specifies a log file instead of logging to stderr; if it is - then the log will be written into the ensemble server director log [default: #f]
+ -l --listen &lt;listen&gt;             additional addresses to listen to; by default the server listens at unix /tmp/ensemble/&lt;server-id&gt; [default: ()]
+ -a --announce &lt;announce&gt;         public addresses to announce to the registry; by default these are the listen addresses [default: #f]
+  --registry &lt;registry&gt;           additional registry addresses; by default the registry is reachable at unix /tmp/ensemble/registry [default: #f]
+  --roles &lt;roles&gt;                 server role(s); a list of symbols [default: ()]
+
+Arguments:
+ server-id                        the server id
+ module-id                        the module id
+ main-args                        arguments for the module's main procedure
+</code></pre></div><h3 id="loading-code"><a href="#loading-code" aria-hidden="true" class="header-anchor">#</a> Loading code</h3> <p>You can dynamically load code in any ensemble server using the
+<code>gxensemble load</code> command.  This command will ship the object file
+(and it is dependencies, unless forced by the user) to the remote
+server and load them.</p> <p>Here is the usage:</p> <div class="language- extra-class"><pre class="language-text"><code>Usage: gxensemble load [command-option ...] &lt;server-id&gt; &lt;module-id&gt;
+       loads code in a running server
+
+Command Options:
+ -f --force                       force the action
+  --library                       loads the code as library module; the library must be in the servers load path
+  --registry &lt;registry&gt;           additional registry addresses; by default the registry is reachable at unix /tmp/ensemble/registry [default: #f]
+  --library-prefix &lt;library-prefix&gt;  list of package prefixes to consider as library modules installed in the server [default: (gerbil scheme std)]
+
+Arguments:
+ server-id                        the server id
+ module-id                        the module id
+</code></pre></div><h3 id="evaluating-code"><a href="#evaluating-code" aria-hidden="true" class="header-anchor">#</a> Evaluating code</h3> <p>You can evaluate an expression in a server using the <code>gxensemble eval</code> command.
+Note that the evaluator is the raw gambit evaluator, with no gerbil expansion.</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble help eval
+Usage: gxensemble eval [command-option ...] &lt;server-id&gt; &lt;expr&gt;
+       evals code in a running server
+
+Command Options:
+  --registry &lt;registry&gt;           additional registry addresses; by default the registry is reachable at unix /tmp/ensemble/registry [default: #f]
+
+Arguments:
+ server-id                        the server id
+ expr                             the expression to eval
+</code></pre></div><h3 id="getting-a-repl"><a href="#getting-a-repl" aria-hidden="true" class="header-anchor">#</a> Getting a repl</h3> <p>The next step up from <code>eval</code> is to get a repl on the running server; you can do this with the <code>gxensemble repl</code> command.</p> <p>Note that the repl does <em>local expansion</em> and <em>remote evaluation</em>; that means you can use the full gamut of gerbil code</p> <p>Here is the usage of the command:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble help repl
+Usage: gxensemble repl [command-option ...] &lt;server-id&gt;
+       provides a repl for a running server
+
+Command Options:
+  --registry &lt;registry&gt;           additional registry addresses; by default the registry is reachable at unix /tmp/ensemble/registry [default: #f]
+  --library-prefix &lt;library-prefix&gt;  list of package prefixes to consider as library modules installed in the server [default: (gerbil scheme std)]
+
+Arguments:
+ server-id                        the server id
+</code></pre></div><p>The repl suppors a few control commands:</p> <div class="language- extra-class"><pre class="language-text"><code>Control commands:
+  ,(import module-id)    -- import a module locally for expansion
+  ,(load module-id)      -- load the code and dependencies for a module
+  ,(load -f module-id)   -- forcibly load a module ignoring dependencies
+  ,(load -l module-id)   -- load a library module
+  ,(defined? id)         -- checks if an identifier is defined at the server
+  ,(thread-state)        -- display the thread state for the primordial thread group
+  ,(thread-state -g)     -- display the thread state for all thread groups recursively
+  ,(thread-state sn)     -- display the thread state for a thread or group identified by its serial number
+  ,(thread-backtrace sn) -- display a backtrace for a thread identified by its serial number
+  ,(shutdown)            -- shut down the server and exit the repl
+  ,q ,quit               -- quit the repl
+  ,h ,help               -- display this help message
+</code></pre></div><h3 id="ping-a-server-or-an-actor"><a href="#ping-a-server-or-an-actor" aria-hidden="true" class="header-anchor">#</a> Ping a server or an actor</h3> <p>You can ping a server or an actor for liveness using the <code>gxensemble ping</code> command:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble help ping
+Usage: gxensemble ping [command-option ...] &lt;server-id&gt; [&lt;actor-id&gt;]
+       pings a server or actor in the server
+
+Command Options:
+  --registry &lt;registry&gt;           additional registry addresses; by default the registry is reachable at unix /tmp/ensemble/registry [default: #f]
+
+Arguments:
+ server-id                        the server id
+ actor-id                         the actor's registered name [default: #f]
+</code></pre></div><h3 id="general-management-commands"><a href="#general-management-commands" aria-hidden="true" class="header-anchor">#</a> General Management Commands</h3> <p>The following commands are useful for general management tasks:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble help list-servers
+Usage: gxensemble list-servers [command-option ...]
+       lists known servers
+
+Command Options:
+  --registry &lt;registry&gt;           additional registry addresses; by default the registry is reachable at unix /tmp/ensemble/registry [default: #f]
+
+$ gxensemble help list-actors
+Usage: gxensemble list-actors [command-option ...] &lt;server-id&gt;
+       list actors registered in a server
+
+Command Options:
+  --registry &lt;registry&gt;           additional registry addresses; by default the registry is reachable at unix /tmp/ensemble/registry [default: #f]
+
+Arguments:
+ server-id                        the server id
+
+$ gxensemble help list-connections
+Usage: gxensemble list-connections [command-option ...] &lt;server-id&gt;
+       list a server's connection
+
+Command Options:
+  --registry &lt;registry&gt;           additional registry addresses; by default the registry is reachable at unix /tmp/ensemble/registry [default: #f]
+
+Arguments:
+ server-id                        the server id
+
+$ gxensemble help lookup
+Usage: gxensemble lookup [command-option ...] &lt;server-or-role&gt;
+       looks up a server by id or role
+
+Command Options:
+  --registry &lt;registry&gt;           additional registry addresses; by default the registry is reachable at unix /tmp/ensemble/registry [default: #f]
+  --role                          lookup by role
+
+Arguments:
+ server-or-role                   the server or role to lookup
+
+$ gxensemble help shutdown
+Usage: gxensemble shutdown [command-option ...] [&lt;server-id&gt;] [&lt;actor-id&gt;]
+       shuts down an actor, server, or the entire ensemble including the registry
+
+Command Options:
+ -f --force                       force the action
+  --registry &lt;registry&gt;           additional registry addresses; by default the registry is reachable at unix /tmp/ensemble/registry [default: #f]
+
+Arguments:
+ server-id                        the server id [default: #f]
+ actor-id                         the actor's registered name [default: #f]
+</code></pre></div><h2 id="a-working-example-httpd-with-dynamic-handler-registration"><a href="#a-working-example-httpd-with-dynamic-handler-registration" aria-hidden="true" class="header-anchor">#</a> A Working example: httpd with dynamic handler registration</h2> <p>We can make all this concrete with a working example: an httpd server
+ensemble, that supports dynamic handler registration.</p> <p>The source code for the tutorial is available in the gerbil source distribution, in
+<a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/ensemble" target="_blank" rel="noopener noreferrer">src/tutorial/ensemble<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>.
+You can build it using the <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/ensemble/build.ss" target="_blank" rel="noopener noreferrer">build script<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>.</p> <p>Firt let's look at the server implementation in <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/ensemble/server.ss" target="_blank" rel="noopener noreferrer">src/tutorial/ensemble/server.ss<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token keyword">import</span> :gerbil/gambit/threads
+        :std/net/httpd
+        :std/io<span class="token punctuation">)</span>
+<span class="token punctuation">(</span><span class="token keyword">export</span> run!<span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">run!</span> port<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token keyword">let*</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">addr</span> <span class="token punctuation">(</span><span class="token builtin">cons</span> inaddr-any4 port<span class="token punctuation">)</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">httpd</span> <span class="token punctuation">(</span><span class="token function">start-http-server!</span> addr<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token function">thread-join!</span> httpd<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div><p>This is a very thin server, that gets started with the <code>run!</code> method
+of the module; it takes a port, starts an httpd server and waits for
+it to shutdown.  Notice that the server is initialized with the
+default mux, and it is initially empty; there are no handlers, so
+everything will 404.</p> <p>We also have a server wrapper for running the server as a service with <code>gxensemble run</code>.
+This is the code for the wrapper (see <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/ensemble/httpd-svc.ss" target="_blank" rel="noopener noreferrer">src/tutorial/ensemble/httpd-svc.ss<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>):</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token keyword">import</span> ./server<span class="token punctuation">)</span>
+<span class="token punctuation">(</span><span class="token keyword">export</span> main<span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">main</span> <span class="token punctuation">(</span><span class="token function">port</span> <span class="token string">&quot;8080&quot;</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">run!</span> <span class="token punctuation">(</span><span class="token builtin">string-&gt;number</span> port<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div><p>With all this, let's start an ensemble with two httpds, named <code>httpd1</code> and <code>httpd2</code>:</p> <div class="language- extra-class"><pre class="language-text"><code># generate a cookie for our ensemble, if on does not already exist
+$ gxensemble cookie
+
+# start the registry
+$ gxensemble registry
+...
+
+# start the servers
+$ gxensemble run --roles &quot;(httpd)&quot; httpd1 :tutorial/ensemble/httpd-svc 8080
+...
+
+$ gxensemble run --roles &quot;(httpd)&quot; httpd2 :tutorial/ensemble/httpd-svc 8081
+...
+</code></pre></div><p>Now let's look at our servers:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble lookup --role httpd
+(httpd1 (unix: &quot;dellicious&quot; &quot;/tmp/ensemble/httpd1&quot;))
+(httpd2 (unix: &quot;dellicious&quot; &quot;/tmp/ensemble/httpd2&quot;))
+</code></pre></div><p>We can also ping them for liveness:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble ping httpd1
+OK
+$ gxensemble ping httpd2
+OK
+</code></pre></div><p>Now if we do a request at them we will see that there are no handlers:</p> <div class="language- extra-class"><pre class="language-text"><code>$ curl -I http://localhost:8080/
+HTTP/1.1 404 Not Found
+Date: Tue Aug 15 06:34:30 2023
+Content-Length: 0
+
+$ curl -I http://localhost:8081/
+HTTP/1.1 404 Not Found
+Date: Tue Aug 15 06:34:43 2023
+Content-Length: 0
+</code></pre></div><p>At the next step, we can load some code that implements handlers for our httpds;
+the code with the handlers lives in <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/ensemble/handler.ss" target="_blank" rel="noopener noreferrer">src/tutorial/ensemble/handler.ss<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token keyword">import</span> :std/net/httpd<span class="token punctuation">)</span>
+<span class="token punctuation">(</span><span class="token keyword">export</span> <span class="token boolean">#t</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> greeting
+  <span class="token string">&quot;hello there!\n&quot;</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">set-greeting!</span> what<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token keyword">set!</span> greeting what<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">write-simple-handler</span> req res<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">http-response-write</span> res <span class="token number">200</span> <span class="token punctuation">'</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token string">&quot;Content-Type&quot;</span> . <span class="token string">&quot;text/plain&quot;</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+                       greeting<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">write-chunked-handler</span> req res<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">http-response-begin</span> res <span class="token number">200</span> <span class="token punctuation">'</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token string">&quot;Content-Type&quot;</span> . <span class="token string">&quot;text/plain&quot;</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">http-response-chunk</span> res <span class="token string">&quot;hello &quot;</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">http-response-chunk</span> res <span class="token string">&quot;there!\n&quot;</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">http-response-end</span> res<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">root-handler</span> req res<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">http-response-write</span> res <span class="token number">200</span> <span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token string">&quot;the world is not flat but round!\n&quot;</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">http-register-handler</span> <span class="token punctuation">(</span><span class="token function">current-http-server</span><span class="token punctuation">)</span> <span class="token string">&quot;/&quot;</span> root-handler<span class="token punctuation">)</span>
+</code></pre></div><p>This code registers a root handler, and provides two more handlers
+that are not initially registerd anywhere.</p> <p>Here is how we can load the code:</p> <div class="language- extra-class"><pre class="language-text"><code># load with -f as there is no need to load any library dependencies
+$ gxensemble load -f httpd1 :tutorial/ensemble/handler
+... loading code object file /home/vyzo/.gerbil/lib/tutorial/ensemble/handler__0.o3
+ca3f193373a296d7bdb9101e7d4b9f1d450676aec6c49f05202a3dbcc5d766e2
+
+$ gxensemble load -f httpd2 :tutorial/ensemble/handler
+... loading code object file /home/vyzo/.gerbil/lib/tutorial/ensemble/handler__0.o3
+ca3f193373a296d7bdb9101e7d4b9f1d450676aec6c49f05202a3dbcc5d766e2
+</code></pre></div><p>and we can verify that the two servers now have a root handler:</p> <div class="language- extra-class"><pre class="language-text"><code>$ curl http://localhost:8080/
+the world is not flat but round!
+
+$ curl http://localhost:8081/
+the world is not flat but round!
+</code></pre></div><p>Finally, we can use the repl to install another handler from the module we just loaded:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble repl httpd1
+httpd1&gt; ,(import :tutorial/ensemble/handler)
+httpd1&gt; ,(import :std/net/httpd)
+httpd1&gt; (set-greeting! &quot;hello, i am httpd1\n&quot;)
+httpd1&gt; (http-register-handler (current-http-server) &quot;/greeting&quot; write-simple-handler)
+httpd1&gt; ,q
+$ curl http://localhost:8080/greeting
+hello, i am httpd1
+</code></pre></div><h2 id="working-with-binary-executables"><a href="#working-with-binary-executables" aria-hidden="true" class="header-anchor">#</a> Working with binary executables</h2> <p>So far we have demonstrated ensembles with <em>dynamic</em> executable modules; in
+practice however, you are most likely to ship a binary executable to your
+server. Of course this is not a problem; all you have to do is run your
+server's entry point using <code>call-with-ensemble-server</code>; this is what
+<code>gxensemble run</code> does after all.  The only difference is that you will
+have to parse CLI options on your own, probably using <a href="/gerbil/reference/getopt.html">getopt</a>.</p> <p>Note that some care should be taken to ensure necessary bindings are
+available in the server and not eliminated by the tree shaker from
+full program optimization.  As such, it is <em>strongly</em> recommended that
+you do not use full program optimization for executable binaries
+compiled for servers; otherwise it is very much likely that some
+essential bindings will be missing, causing your server to crash when
+trying to load code.</p> <p>Here is an example binary executable running our httpd; the code is at <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/ensemble/httpd-exe.ss" target="_blank" rel="noopener noreferrer">src/tutorial/ensemble/httpd-exe.ss<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token keyword">import</span> :std/actor
+        ./server<span class="token punctuation">)</span>
+<span class="token punctuation">(</span><span class="token keyword">export</span> main<span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">main</span> server-id <span class="token punctuation">(</span><span class="token function">port</span> <span class="token string">&quot;8080&quot;</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">port</span> <span class="token punctuation">(</span><span class="token builtin">string-&gt;number</span> port<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">(</span><span class="token function">server-id</span> <span class="token punctuation">(</span><span class="token builtin">string-&gt;symbol</span> server-id<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+     <span class="token punctuation">(</span><span class="token function">call-with-ensemble-server</span>
+      server-id <span class="token punctuation">(</span><span class="token function">cut</span> run! port<span class="token punctuation">)</span>
+      roles: <span class="token punctuation">'</span><span class="token punctuation">(</span>httpd<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div><p>And here it running and getting managed with <code>gxensemble</code>:</p> <div class="language- extra-class"><pre class="language-text"><code>$ httpd-exe httpd3 8082
+...
+
+$ gxensemble lookup --role httpd
+(httpd1 (unix: &quot;dellicious&quot; &quot;/tmp/ensemble/httpd1&quot;))
+(httpd2 (unix: &quot;dellicious&quot; &quot;/tmp/ensemble/httpd2&quot;))
+(httpd3 (unix: &quot;dellicious&quot; &quot;/tmp/ensemble/httpd3&quot;))
+
+$ gxensemble repl httpd3
+httpd3&gt; ,(load :tutorial/ensemble/handler)    ; load the code in the remote server
+httpd3&gt; ,(import :tutorial/ensemble/handler)  ; import for local expansion
+httpd3&gt; (set-greeting! &quot;hello, i am httpd3 and i am a binary executable\n&quot;)
+httpd3&gt; ,(import :std/net/httpd)              ; import for local expansion
+httpd3&gt; (http-register-handler (current-http-server) &quot;/greeting&quot; write-simple-handler)
+httpd3&gt; ,q
+
+$ curl http://localhost:8082/greeting
+hello, i am httpd3 and i am a binary executable
+</code></pre></div><h2 id="shutting-down"><a href="#shutting-down" aria-hidden="true" class="header-anchor">#</a> Shutting down</h2> <p>At this point, we are done with this tutorial, and we can shutdown our ensemble:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble shutdown -f
+... shutting down httpd1
+... shutting down httpd2
+... shutting down httpd3
+... shutting down registry
+</code></pre></div><h2 id="administrative-privileges"><a href="#administrative-privileges" aria-hidden="true" class="header-anchor">#</a> Administrative Privileges</h2> <p>You may have noticed that the <code>gxensemble</code> tool has some powerful and
+potentially destructive capabilities. In general, this is fine for
+development or when your ensemble is limited to a single host, but as
+your system grows and spans more hosts and involves more people, it
+might be prudent to limit administrative capabilities to authorized
+administrators.</p> <p>The actor system in Gerbil allows you to (optionally) use a Ed25519
+key pair that limits administrative actions (shutdown, code loading
+and evaluation, etc) only to entities that can prove that they have
+access to the private key material.</p> <p>This is integrated with the <code>gxensemble</code> tool:</p> <ul><li>You can generate an administrative key pair with the <code>gxensemble admin</code> command. The command will ask for a passphrase to encrypt
+the private key, and will leave the key pair in
+<code>$GERBIL_PATH/ensemble/admin.{pub,priv}</code>.</li> <li>Subsequently, when attempting a senstive action that requires
+administrative privileges the tool will ask you to enter the
+passphrase in order to unlock and use the private key to elevate
+privileges in the servers involved.</li></ul> <p>Furthermore, using the administrative key pair, you can confer
+capabilities to servers, within the the context of another server.
+For example, you can confer the <code>shutdown</code> capability to another
+server within the context of server.</p> <p>For example, to allow actors in <code>my-authorized-server</code> to shutdown
+<code>my-server</code>, you can issue the following command with administrative
+privileges:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble authorize my-server my-authorized-server &quot;(shutdown)&quot;
+</code></pre></div><p>You can retract capabilities from a server with the <code>retract</code> command
+of the <code>gxensemble</code> tool:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble retract my-server my-authorized-server
+</code></pre></div><div class="warning custom-block"><p>In order to effectively and securely confer capabilities to other
+servers by name, it is strongly recommended that you use TLS.</p> <p>Otherwise anyone in the ensemble can claim your authorized server's id
+and acquire capabilities that are not intended.</p></div></div> <footer class="page-edit"><div class="edit-link"><a href="https://github.com/vyzo/gerbil/edit/master/doc/tutorials/ensemble.md" target="_blank" rel="noopener noreferrer">Help us improve this page!</a> <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></div> <!----></footer> <div class="page-nav"><p class="inner"><span class="prev">
+      ←
+      <a href="/gerbil/tutorials/httpd.html" class="prev">Web programming with the Gerbil http server</a></span> <!----></p></div> </main></div><div class="global-ui"></div></div>
+    <script src="/gerbil/assets/js/app.b87f709e.js" defer></script><script src="/gerbil/assets/js/2.49c3c7a9.js" defer></script><script src="/gerbil/assets/js/90.7f5ec41a.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Runtime Symbol Bindings | Gerbil Scheme</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="preload" href="/gerbil/assets/css/0.styles.d220ca87.css" as="style"><link rel="preload" href="/gerbil/assets/js/app.b87f709e.js" as="script"><link rel="preload" href="/gerbil/assets/js/2.49c3c7a9.js" as="script"><link rel="preload" href="/gerbil/assets/js/32.cfbb96d8.js" as="script"><link rel="prefetch" href="/gerbil/assets/js/10.eda2953e.js"><link rel="prefetch" href="/gerbil/assets/js/11.c2c54508.js"><link rel="prefetch" href="/gerbil/assets/js/12.c3552989.js"><link rel="prefetch" href="/gerbil/assets/js/13.f7a147c0.js"><link rel="prefetch" href="/gerbil/assets/js/14.0ac7f35f.js"><link rel="prefetch" href="/gerbil/assets/js/15.f18d7243.js"><link rel="prefetch" href="/gerbil/assets/js/16.a159c4c0.js"><link rel="prefetch" href="/gerbil/assets/js/17.c4d99772.js"><link rel="prefetch" href="/gerbil/assets/js/18.64a81472.js"><link rel="prefetch" href="/gerbil/assets/js/19.dc3a603c.js"><link rel="prefetch" href="/gerbil/assets/js/20.4fbb60a5.js"><link rel="prefetch" href="/gerbil/assets/js/21.279098d2.js"><link rel="prefetch" href="/gerbil/assets/js/22.95d3eb4f.js"><link rel="prefetch" href="/gerbil/assets/js/23.6e8e9987.js"><link rel="prefetch" href="/gerbil/assets/js/24.e7473781.js"><link rel="prefetch" href="/gerbil/assets/js/25.bd9fcb77.js"><link rel="prefetch" href="/gerbil/assets/js/26.49fdfa24.js"><link rel="prefetch" href="/gerbil/assets/js/27.f5a2d5f2.js"><link rel="prefetch" href="/gerbil/assets/js/28.b9541435.js"><link rel="prefetch" href="/gerbil/assets/js/29.6c02f16d.js"><link rel="prefetch" href="/gerbil/assets/js/3.a062a7a2.js"><link rel="prefetch" href="/gerbil/assets/js/30.af13a5b6.js"><link rel="prefetch" href="/gerbil/assets/js/31.46437d7c.js"><link rel="prefetch" href="/gerbil/assets/js/33.724a468e.js"><link rel="prefetch" href="/gerbil/assets/js/34.2cb4b318.js"><link rel="prefetch" href="/gerbil/assets/js/35.82654949.js"><link rel="prefetch" href="/gerbil/assets/js/36.51b2d388.js"><link rel="prefetch" href="/gerbil/assets/js/37.154e5efe.js"><link rel="prefetch" href="/gerbil/assets/js/38.429142e5.js"><link rel="prefetch" href="/gerbil/assets/js/39.4f989688.js"><link rel="prefetch" href="/gerbil/assets/js/4.2a3280e3.js"><link rel="prefetch" href="/gerbil/assets/js/40.b6f730dd.js"><link rel="prefetch" href="/gerbil/assets/js/41.9585ef46.js"><link rel="prefetch" href="/gerbil/assets/js/42.3073a000.js"><link rel="prefetch" href="/gerbil/assets/js/43.db98924d.js"><link rel="prefetch" href="/gerbil/assets/js/44.270a15fc.js"><link rel="prefetch" href="/gerbil/assets/js/45.bcdae37a.js"><link rel="prefetch" href="/gerbil/assets/js/46.2b0a3ea3.js"><link rel="prefetch" href="/gerbil/assets/js/47.183222f8.js"><link rel="prefetch" href="/gerbil/assets/js/48.aad26d51.js"><link rel="prefetch" href="/gerbil/assets/js/49.327cfe79.js"><link rel="prefetch" href="/gerbil/assets/js/5.0205c9c9.js"><link rel="prefetch" href="/gerbil/assets/js/50.3319d48d.js"><link rel="prefetch" href="/gerbil/assets/js/51.6d18a216.js"><link rel="prefetch" href="/gerbil/assets/js/52.7c30309e.js"><link rel="prefetch" href="/gerbil/assets/js/53.5ee4df3d.js"><link rel="prefetch" href="/gerbil/assets/js/54.de56b4f5.js"><link rel="prefetch" href="/gerbil/assets/js/55.48242ba4.js"><link rel="prefetch" href="/gerbil/assets/js/56.bef46214.js"><link rel="prefetch" href="/gerbil/assets/js/57.e109d663.js"><link rel="prefetch" href="/gerbil/assets/js/58.072f6055.js"><link rel="prefetch" href="/gerbil/assets/js/59.a855801d.js"><link rel="prefetch" href="/gerbil/assets/js/6.90283f14.js"><link rel="prefetch" href="/gerbil/assets/js/60.5e3e9faf.js"><link rel="prefetch" href="/gerbil/assets/js/61.d4541484.js"><link rel="prefetch" href="/gerbil/assets/js/62.61d13ef3.js"><link rel="prefetch" href="/gerbil/assets/js/63.290f1c5a.js"><link rel="prefetch" href="/gerbil/assets/js/64.56bc89d3.js"><link rel="prefetch" href="/gerbil/assets/js/65.c06534a4.js"><link rel="prefetch" href="/gerbil/assets/js/66.910e7bef.js"><link rel="prefetch" href="/gerbil/assets/js/67.d8623ef9.js"><link rel="prefetch" href="/gerbil/assets/js/68.234e5149.js"><link rel="prefetch" href="/gerbil/assets/js/69.b5a1a297.js"><link rel="prefetch" href="/gerbil/assets/js/7.775644cd.js"><link rel="prefetch" href="/gerbil/assets/js/70.9ef878ad.js"><link rel="prefetch" href="/gerbil/assets/js/71.904eb19c.js"><link rel="prefetch" href="/gerbil/assets/js/72.5e61222d.js"><link rel="prefetch" href="/gerbil/assets/js/73.388c2845.js"><link rel="prefetch" href="/gerbil/assets/js/74.25a2349b.js"><link rel="prefetch" href="/gerbil/assets/js/75.e46d4639.js"><link rel="prefetch" href="/gerbil/assets/js/76.eaed50a2.js"><link rel="prefetch" href="/gerbil/assets/js/77.ea80eeef.js"><link rel="prefetch" href="/gerbil/assets/js/78.3448cf9c.js"><link rel="prefetch" href="/gerbil/assets/js/79.844cb94c.js"><link rel="prefetch" href="/gerbil/assets/js/8.2fa73310.js"><link rel="prefetch" href="/gerbil/assets/js/80.0a3364d9.js"><link rel="prefetch" href="/gerbil/assets/js/81.8fb4bef9.js"><link rel="prefetch" href="/gerbil/assets/js/82.9bc73ec0.js"><link rel="prefetch" href="/gerbil/assets/js/83.cd0e799b.js"><link rel="prefetch" href="/gerbil/assets/js/84.b73c3911.js"><link rel="prefetch" href="/gerbil/assets/js/85.3dcc7fb7.js"><link rel="prefetch" href="/gerbil/assets/js/86.d0103165.js"><link rel="prefetch" href="/gerbil/assets/js/87.c247ce39.js"><link rel="prefetch" href="/gerbil/assets/js/88.0265ebbc.js"><link rel="prefetch" href="/gerbil/assets/js/89.d8b13cb7.js"><link rel="prefetch" href="/gerbil/assets/js/9.e2839a60.js"><link rel="prefetch" href="/gerbil/assets/js/90.7f5ec41a.js"><link rel="prefetch" href="/gerbil/assets/js/91.9a3a2bdb.js"><link rel="prefetch" href="/gerbil/assets/js/92.38ed9649.js"><link rel="prefetch" href="/gerbil/assets/js/93.60f6c1c1.js"><link rel="prefetch" href="/gerbil/assets/js/94.5df5307b.js"><link rel="prefetch" href="/gerbil/assets/js/95.9804b74e.js">
+    <link rel="stylesheet" href="/gerbil/assets/css/0.styles.d220ca87.css">
+  </head>
+  <body>
+    <div id="app" data-server-rendered="true"><div class="theme-container"><header class="navbar"><div class="sidebar-button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" viewBox="0 0 448 512" class="icon"><path fill="currentColor" d="M436 124H12c-6.627 0-12-5.373-12-12V80c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12z"></path></svg></div> <a href="/gerbil/" class="home-link router-link-active"><!----> <span class="site-name">Gerbil Scheme</span></a> <div class="links"><div class="search-box"><input aria-label="Search" autocomplete="off" spellcheck="false" value=""> <!----></div> <nav class="nav-links can-hide"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link router-link-active">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav></div></header> <div class="sidebar-mask"></div> <aside class="sidebar"><nav class="nav-links"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link router-link-active">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav>  <ul class="sidebar-links"><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading open"><span>Gerbil Prelude</span> <span class="arrow down"></span></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/gerbil/reference/gerbil/prelude/" class="sidebar-link">The Core Prelude</a></li><li><a href="/gerbil/reference/gerbil/prelude/core-expander-syntax.html" class="sidebar-link">Core Expander Syntax</a></li><li><a href="/gerbil/reference/gerbil/prelude/macros.html" class="sidebar-link">Prelude Macros</a></li><li><a href="/gerbil/reference/gerbil/prelude/runtime-bindings.html" class="active sidebar-link">Runtime Symbol Bindings</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/prelude/runtime-bindings.html#runtime-symbol-bindings" class="sidebar-link">Runtime Symbol Bindings</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/prelude/runtime-bindings.html#runtime-phi-0-bindings" class="sidebar-link">Runtime [phi=0] Bindings</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/prelude/runtime-bindings.html#syntax-phi-1-bindings" class="sidebar-link">Syntax [phi=1] Bindings</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/prelude/runtime-bindings.html#more-gambit-symbols" class="sidebar-link">More Gambit Symbols</a></li></ul></li></ul></li></ul></section></li><li><a href="/gerbil/reference/" class="sidebar-link">&lt; Back to Reference</a></li></ul> </aside> <main class="page"> <div class="theme-default-content content__default"><h2 id="runtime-symbol-bindings"><a href="#runtime-symbol-bindings" aria-hidden="true" class="header-anchor">#</a> Runtime Symbol Bindings</h2> <p>The runtime bindings exported by the prelude are all externs collected in nested modules,
+which allows for easy reuse in custom languages.</p> <h3 id="runtime-phi-0-bindings"><a href="#runtime-phi-0-bindings" aria-hidden="true" class="header-anchor">#</a> Runtime [phi=0] Bindings</h3> <p>This includes the <code>&lt;runtime&gt;</code> prelude module, which is composed by the <code>&lt;r5rs-runtime&gt;</code> and
+<code>&lt;host-runtime&gt;</code> modules.</p> <h4 id="r5rs-runtime"><a href="#r5rs-runtime" aria-hidden="true" class="header-anchor">#</a> &lt;r5rs-runtime&gt;</h4> <p>Defines the following symbols as externs:</p> <div class="language- extra-class"><pre class="language-text"><code>    ;; 6.1 equivalence
+    eq? eqv? equal?
+    ;; 6.2 numbers
+    number? complex? real? rational? integer?
+    exact? inexact?
+    = &lt; &gt; &lt;= &gt;=
+    zero? positive? negative? odd? even?
+    max min
+    + * - /
+    abs quotient remainder modulo gcd lcm
+    floor ceiling truncate round
+    numerator denominator rationalize
+    exp log sin cos tan asin acos atan
+    sqrt expt
+    make-rectangular make-polar real-part imag-part magnitude angle
+    exact-&gt;inexact inexact-&gt;exact
+    number-&gt;string string-&gt;number
+    ;; 6.3 other data types
+    ;;  6.3.1 bool
+    not boolean?
+    ;;  6.3.2 pairs
+    pair? cons car cdr set-car! set-cdr!
+    caar cadr cdar cddr
+    caaar cadar caadr caddr
+    cdaar cddar cdadr cdddr
+    caaaar caadar caaadr caaddr
+    cadaar caddar cadadr cadddr
+    cdaaar cdadar cdaadr cdaddr
+    cddaar cdddar cddadr cddddr
+    null? list? list length append reverse list-tail list-ref
+    memq memv member
+    assq assv assoc
+    ;;  6.3.3 symbols
+    symbol? symbol-&gt;string string-&gt;symbol
+    ;;  6.3.4 characters
+    char? char=? char&lt;? char&gt;? char&lt;=? char&gt;=?
+    char-ci=? char-ci&lt;? char-ci&gt;? char-ci&lt;=? char-ci&gt;=?
+    char-alphabetic? char-numeric? char-whitespace?
+    char-upper-case? char-lower-case?
+    char-&gt;integer integer-&gt;char
+    char-upcase char-downcase
+    ;;  6.3.5 strings
+    string? make-string string
+    string-length string-ref string-set!
+    string=? string-ci=?
+    string&lt;? string&gt;? string&lt;=? string&gt;=?
+    string-ci&lt;? string-ci&gt;? string-ci&lt;=? string-ci&gt;=?
+    substring string-append
+    string-&gt;list list-&gt;string
+    string-copy string-fill!
+    ;;  6.3.6 vectors
+    vector? make-vector vector
+    vector-length vector-ref vector-set!
+    vector-&gt;list list-&gt;vector
+    vector-fill!
+    ;; 6.4 control
+    procedure? apply
+    map for-each
+    force
+    call-with-current-continuation
+    call-with-values values
+    dynamic-wind
+    ;; 6.5 eval
+    eval interaction-environment scheme-report-environment
+    ;; 6.6 i/o
+    call-with-input-file call-with-output-file
+    input-port? output-port?
+    current-input-port current-output-port
+    with-input-from-file with-output-to-file
+    open-input-file open-output-file
+    close-input-port close-output-port
+    read read-char peek-char
+    eof-object? char-ready?
+    write display newline write-char
+    load
+</code></pre></div><h4 id="host-runtime"><a href="#host-runtime" aria-hidden="true" class="header-anchor">#</a> &lt;host-runtime&gt;</h4> <p>Defines the following symbols as externs:</p> <div class="language- extra-class"><pre class="language-text"><code>    immediate?
+    finite? infinite? nan?
+    1+ 1- fx+ fx1+ fx- fx1- fx* fx/
+    fixnum? nonnegative-fixnum?
+    fxzero? fxpositive? fxnegative? fxodd? fxeven?
+    fixnum-&gt;char char-&gt;fixnum fixnum-&gt;flonum
+    fxmax fxmin fxabs fxnot fxand fxior fxxor fxand fxmodulo
+    fxbit-set? fxarithmetic-shift fxshift
+    fx&lt; fx&lt;= fx= fx&gt;= fx&gt;
+    flonum?
+    fl+ fl- fl* fl/ fl&lt; fl&lt;= fl= fl&gt;= fl&gt;
+    flzero? flpositive? flnegative?
+    flnan? flinfinite? flfinite? flinteger?
+    flmax flmin
+    box? box unbox set-box!
+    make-list cons*
+    foldl foldr andmap ormap filter filter-map iota last last-pair
+    memf assgetq find
+    remove1 remq remv remf
+    pgetq pgetv pget
+    subvector subvector-&gt;list subvector-fill!
+    vector-map vector-copy vector-append
+    true true? false void void? eof-object identity
+    dssl-object? dssl-key-object? dssl-rest-object? dssl-optional-object?
+    values-count values-&gt;list
+    make-hash-table make-hash-table-eq make-hash-table-eqv
+    hash-table?
+    hash-&gt;list hash-&gt;plist
+    list-&gt;hash-table list-&gt;hash-table-eq list-&gt;hash-table-eqv
+    plist-&gt;hash-table plist-&gt;hash-table-eq plist-&gt;hash-table-eqv
+    hash-length hash-ref hash-get hash-put! hash-remove! hash-update! hash-key?
+    hash-find hash-for-each hash-map hash-fold
+    hash-keys hash-values
+    hash-copy hash-copy!
+    hash-merge hash-merge!
+    uninterned-symbol? interned-symbol? string-&gt;uninterned-symbol
+    gensym make-symbol make-uninterned-symbol symbol-hash
+    keyword? uninterned-keyword? interned-keyword? keyword-hash
+    string-&gt;bytes bytes-&gt;string
+    string-&gt;keyword keyword-&gt;string make-uninterned-keyword
+    symbol-&gt;keyword keyword-&gt;symbol
+    substring-fill! substring-move! string-shrink!
+    string-concatenate
+    string-map string-index string-rindex
+    string-split string-join string-empty?
+    ;; MOP
+    type-descriptor?
+    struct-type?
+    class-type?
+    make-struct-type
+    make-struct-predicate
+    make-struct-field-accessor
+    make-struct-field-mutator
+    struct-field-ref
+    struct-field-set!
+    direct-field-ref
+    direct-field-set!
+    make-class-type
+    make-class-predicate
+    make-class-slot-accessor
+    make-class-slot-mutator
+    class-slot-ref
+    class-slot-set!
+    direct-slot-ref
+    direct-slot-set!
+    object? object-type
+    struct-instance? class-instance?
+    direct-struct-instance? direct-class-instance?
+    make-object
+    struct-copy
+    struct-&gt;list class-&gt;list
+    make-struct-instance make-direct-struct-instance
+    make-class-instance make-direct-class-instance
+    direct-struct-instance-init!
+    direct-class-instance-init!
+    direct-constructor-init!
+    slot-ref slot-set!
+    call-method
+    bind-method!
+    method-ref direct-method-ref bound-method-ref
+    find-method
+    next-method call-next-method
+    struct-subtype? class-subtype?
+    ;; generics
+    make-generic generic? generic-id
+    generic-add-method!
+    generic-dispatch
+    ;; control
+    current-error-port
+    make-promise promise?
+    make-parameter call-with-parameters
+    call-with-escape
+    with-unwind-protect
+    current-exception-handler with-exception-handler
+    with-catch
+    error raise raise-type-error
+    exception? error-object? type-error?
+    exception::t error::t
+    error? error-trace error-message error-irritants
+    ;; OS
+    exit getenv setenv
+    current-directory create-directory create-directory*
+    delete-file copy-file rename-file
+    delete-directory directory-files
+    file-exists? file-newer? file-type
+    path-expand path-normalize
+    path-extension path-strip-extension
+    path-directory path-strip-directory
+    path-strip-trailing-directory-separator
+    ;; reader
+    AST::t AST? AST-e AST-source make-AST
+    read-syntax read-syntax-from-file
+    source-location? source-location-path? source-location-path
+    ;; required by the module reader to support #lang
+    datum-parsing-exception? datum-parsing-exception-filepos
+    read-line read-all
+    ;; string and vector moves
+    vector-concatenate subvector-move! vector-shrink!
+    string-concatenate substring-move! string-shrink!
+    ;; string I/O
+    write-substring
+    open-input-string open-output-string get-output-string
+    call-with-input-string with-input-from-string
+    call-with-output-string with-output-to-string
+    ;; bytes
+    u8vector? u8vector
+    make-u8vector u8vector-length u8vector-ref u8vector-set!
+    u8vector-&gt;list list-&gt;u8vector
+    u8vector-fill! u8vector-shrink!
+    u8vector-copy u8vector-append
+    subu8vector subu8vector-fill! subu8vector-move!
+    u8vector-concatenate
+    object-&gt;u8vector u8vector-&gt;object
+    ;; bytes I/O
+    write-subu8vector
+    open-input-u8vector open-output-u8vector get-output-u8vector
+    call-with-input-u8vector with-input-from-u8vector
+    call-with-output-u8vector with-output-to-u8vector
+    ;; generic I/O
+    displayln display*
+    ;;flush-output-port
+    ;; etc...
+    ;; Module loading
+    load-module
+    ;; keyword argument dispatch
+    keyword-dispatch
+    ;; gerbil specifics
+    gerbil-version-string gerbil-system-version-string
+    ;; system type information
+    gerbil-system system-type
+</code></pre></div><p>Also defines the following aliases:</p> <div class="language- extra-class"><pre class="language-text"><code>  (define-alias transcript-on void)
+  (define-alias transcript-off void)
+  (define-alias car-set! set-car!)
+  (define-alias cdr-set! set-cdr!)
+  (define-alias box-set! set-box!)
+  (define-alias call/cc         call-with-current-continuation)
+  (define-alias call/esc        call-with-escape)
+  (define-alias call/values     call-with-values)
+  (define-alias call/parameters call-with-parameters)
+
+</code></pre></div><h3 id="syntax-phi-1-bindings"><a href="#syntax-phi-1-bindings" aria-hidden="true" class="header-anchor">#</a> Syntax [phi=1] Bindings</h3> <p>The bindings include <code>&lt;runtime&gt;</code> and <code>&lt;expander-runtime&gt;</code>, which contains symbols
+defined by the expander.</p> <h4 id="expander-runtime"><a href="#expander-runtime" aria-hidden="true" class="header-anchor">#</a> &lt;expander-runtime&gt;</h4> <p>Defines the following symbols as extern:</p> <div class="language- extra-class"><pre class="language-text"><code>    ;; syntax and friends
+    raise-syntax-error syntax-error?
+    identifier? identifier-list? free-identifier=? bound-identifier=?
+    datum-&gt;syntax syntax-&gt;datum syntax-e syntax-&gt;list
+    genident gentemps
+    stx-identifier
+    stx-boolean? stx-keyword? stx-char? stx-number? stx-fixnum? stx-string?
+    stx-null? stx-pair? stx-pair/null? stx-list?
+    stx-box? stx-vector? stx-datum?
+    stx-eq? stx-eqv? stx-equal? stx-false?
+    stx-e stx-source stx-wrap-source
+    stx-car stx-cdr stx-length
+    stx-for-each stx-map stx-foldl stx-foldr stx-reverse
+    stx-last stx-last-pair stx-list-tail stx-list-ref
+    stx-andmap stx-ormap
+    stx-plist? stx-getq
+    macro-expand-syntax
+    macro-expand-syntax-case
+    syntax-pattern? syntax-local-pattern?
+    make-syntax-pattern syntax-pattern-id syntax-pattern-depth
+    syntax-check-splice-targets
+    syntax-split-splice
+    underscore? ellipsis?
+    check-duplicate-identifiers
+    ;; core expander -- user api
+    current-expander-context
+    current-expander-marks
+    current-expander-path
+    current-expander-phi
+    current-module-reader-path
+    current-module-reader-args
+    local-context? top-context? module-context? prelude-context?
+    expander-context-id  module-context-ns
+    make-local-context
+    eval-syntax core-expand core-expand-head core-expand-expression+1
+    import-module eval-module
+    core-library-module-path? core-resolve-library-module-path
+    core-resolve-module-path
+    core-quote-syntax
+    core-identifier=? core-identifier-key
+    core-apply-expander
+    syntax-local-introduce syntax-local-rewrap syntax-local-unwrap
+    syntax-local-e syntax-local-value
+    resolve-identifier core-resolve-identifier
+    binding? binding-id
+    runtime-binding? top-binding? module-binding? extern-binding?
+    syntax-binding? syntax-binding-e
+    alias-binding? alias-binding-e
+    import-binding? import-binding-e
+    expander? expander-binding? expander-e expander-binding-e
+    feature-expander?
+    user-expander? make-user-expander
+    user-expander-context user-expander-phi
+    import-expander? make-import-expander
+    export-expander? make-export-expander
+    module-import? make-module-import
+    module-import-source module-import-name module-import-phi
+    module-import-weak?
+    module-export? make-module-export
+    module-export-context module-export-key module-export-phi
+    module-export-name module-export-weak?
+    import-set? import-set-source import-set-phi import-set-imports
+    export-set? export-set-source export-set-phi export-set-exports
+    core-resolve-module-export
+    core-module-export-&gt;import
+    core-expand-import-source
+    core-expand-export-source
+
+</code></pre></div><h3 id="more-gambit-symbols"><a href="#more-gambit-symbols" aria-hidden="true" class="header-anchor">#</a> More Gambit Symbols</h3> <p>There are more symbols provided by the Gambit runtime, which you may find useful
+in systems programming. These are not defined in the core prelude by default to
+avoid bloat. Instead, they are defined in the <code>:gerbil/gambit</code> module and
+its submodules in the <code>gerbil/gambit</code> package.</p> <p>So in order to have the full Gerbil on Gambit symbols available, in addition to
+the core prelude, you need to import the extended symbols with</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token keyword">import</span> :gerbil/gambit<span class="token punctuation">)</span>
+</code></pre></div><p>The package module aggregates and re-exports the following modules.</p> <h4 id="gerbil-gambit-bits"><a href="#gerbil-gambit-bits" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/bits</h4> <p>Symbols related to bit manipulation.</p> <div class="language- extra-class"><pre class="language-text"><code>  arithmetic-shift
+  bitwise-merge bitwise-and bitwise-ior bitwise-xor bitwise-not
+  bit-count integer-length bit-set? any-bits-set? all-bits-set?
+  first-set-bit
+  extract-bit-field test-bit-field? clear-bit-field
+  replace-bit-field copy-bit-field
+</code></pre></div><h4 id="gerbil-gambit-bytes"><a href="#gerbil-gambit-bytes" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/bytes</h4> <p>Aliases u8vector to bytes names, <code>@bytes</code> macro.</p> <div class="language- extra-class"><pre class="language-text"><code>  @bytes
+  bytes?
+  make-bytes
+  bytes
+  bytes-length
+  bytes-ref
+  bytes-set!
+  bytes-&gt;list
+  list-&gt;bytes
+  bytes-fill!
+  subbytes-fill!
+  bytes-concatenate
+  bytes-copy
+  bytes-append
+  subbytes
+  bytes-move!
+  bytes-shrink!
+  object-&gt;bytes
+  bytes-&gt;object
+  open-input-bytes
+  open-output-bytes
+  get-output-bytes
+  call-with-input-bytes
+  with-input-from-bytes
+  call-with-output-bytes
+  with-output-to-bytes
+  read-byte
+  write-byte
+  read-subbytes
+  write-subbytes
+  write-bytes
+  read-bytes
+</code></pre></div><h4 id="gerbil-gambit-continuations"><a href="#gerbil-gambit-continuations" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/continuations</h4> <p>Symbols related to continuation management.</p> <div class="language- extra-class"><pre class="language-text"><code>  continuation? continuation-capture continuation-graft continuation-return
+  display-exception-in-context display-procedure-environment
+  display-continuation-environment
+  display-continuation-dynamic-environment
+  display-continuation-backtrace
+
+</code></pre></div><h4 id="gerbil-gambit-exceptions"><a href="#gerbil-gambit-exceptions" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/exceptions</h4> <p>Symbols related to gambit exceptions.</p> <div class="language- extra-class"><pre class="language-text"><code>  display-exception
+
+  primordial-exception-handler
+  err-code-&gt;string
+
+  fixnum-overflow-exception?
+  fixnum-overflow-exception-procedure
+  fixnum-overflow-exception-arguments
+
+  initialized-thread-exception?
+  initialized-thread-exception-procedure
+  initialized-thread-exception-arguments
+  uninitialized-thread-exception?
+  uninitialized-thread-exception-procedure
+  uninitialized-thread-exception-arguments
+  inactive-thread-exception?
+  inactive-thread-exception-procedure
+  inactive-thread-exception-arguments
+
+  unterminated-process-exception?
+  unterminated-process-exception-procedure
+  unterminated-process-exception-arguments
+
+  nonempty-input-port-character-buffer-exception?
+  nonempty-input-port-character-buffer-exception-arguments
+  nonempty-input-port-character-buffer-exception-procedure
+
+  unbound-serial-number-exception?
+  unbound-serial-number-exception-procedure
+  unbound-serial-number-exception-arguments
+  unbound-table-key-exception?
+  unbound-table-key-exception-procedure
+  unbound-table-key-exception-arguments
+
+  mailbox-receive-timeout-exception?
+  mailbox-receive-timeout-exception-procedure
+  mailbox-receive-timeout-exception-arguments
+  heap-overflow-exception?
+  stack-overflow-exception?
+  os-exception?
+  os-exception-procedure
+  os-exception-arguments
+  os-exception-code
+  os-exception-message
+  no-such-file-or-directory-exception?
+  no-such-file-or-directory-exception-procedure
+  no-such-file-or-directory-exception-arguments
+  unbound-os-environment-variable-exception?
+  unbound-os-environment-variable-exception-procedure
+  unbound-os-environment-variable-exception-arguments
+  scheduler-exception?
+  scheduler-exception-reason
+  deadlock-exception?
+  abandoned-mutex-exception?
+  join-timeout-exception?
+  join-timeout-exception-procedure
+  join-timeout-exception-arguments
+  started-thread-exception?
+  started-thread-exception-procedure
+  started-thread-exception-arguments
+  terminated-thread-exception?
+  terminated-thread-exception-procedure
+  terminated-thread-exception-arguments
+  uncaught-exception?
+  uncaught-exception-procedure
+  uncaught-exception-arguments
+  uncaught-exception-reason
+  cfun-conversion-exception?
+  cfun-conversion-exception-procedure
+  cfun-conversion-exception-arguments
+  cfun-conversion-exception-code
+  cfun-conversion-exception-message
+  sfun-conversion-exception?
+  sfun-conversion-exception-procedure
+  sfun-conversion-exception-arguments
+  sfun-conversion-exception-code
+  sfun-conversion-exception-message
+  multiple-c-return-exception?
+  datum-parsing-exception?
+  datum-parsing-exception-kind
+  datum-parsing-exception-parameters
+  datum-parsing-exception-readenv
+  expression-parsing-exception?
+  expression-parsing-exception-kind
+  expression-parsing-exception-parameters
+  expression-parsing-exception-source
+  unbound-global-exception?
+  unbound-global-exception-variable
+  unbound-global-exception-code
+  unbound-global-exception-rte
+  type-exception?
+  type-exception-procedure
+  type-exception-arguments
+  type-exception-arg-num
+  type-exception-type-id
+  range-exception?
+  range-exception-procedure
+  range-exception-arguments
+  range-exception-arg-num
+  divide-by-zero-exception?
+  divide-by-zero-exception-procedure
+  divide-by-zero-exception-arguments
+  improper-length-list-exception?
+  improper-length-list-exception-procedure
+  improper-length-list-exception-arguments
+  improper-length-list-exception-arg-num
+  wrong-number-of-arguments-exception?
+  wrong-number-of-arguments-exception-procedure
+  wrong-number-of-arguments-exception-arguments
+  number-of-arguments-limit-exception?
+  number-of-arguments-limit-exception-procedure
+  number-of-arguments-limit-exception-arguments
+  nonprocedure-operator-exception?
+  nonprocedure-operator-exception-operator
+  nonprocedure-operator-exception-arguments
+  nonprocedure-operator-exception-code
+  nonprocedure-operator-exception-rte
+  unknown-keyword-argument-exception?
+  unknown-keyword-argument-exception-procedure
+  unknown-keyword-argument-exception-arguments
+  keyword-expected-exception?
+  keyword-expected-exception-procedure
+  keyword-expected-exception-arguments
+  error-exception?
+  error-exception-message
+  error-exception-parameters
+
+  invalid-hash-number-exception?
+  invalid-hash-number-exception-procedure
+  invalid-hash-number-exception-arguments
+</code></pre></div><h4 id="gerbil-gambit-fixnum"><a href="#gerbil-gambit-fixnum" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/fixnum</h4> <p>Symbols related to fixnum arithmetic.</p> <div class="language- extra-class"><pre class="language-text"><code>  fxarithmetic-shift-left fxarithmetic-shift-right
+  fxbit-count fxfirst-set-bit fxif fxlength
+  fxquotient fxremainder
+  fxwrap* fxwrap+ fxwrap-
+  fxwrapabs fxwraparithmetic-shift fxwraparithmetic-shift-left
+  fxwraplogical-shift-right fxwrapquotient
+</code></pre></div><h4 id="gerbil-gambit-flonum"><a href="#gerbil-gambit-flonum" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/flonum</h4> <p>Symbols related to flonum arithmetic.</p> <div class="language- extra-class"><pre class="language-text"><code>  flabs flacos flasin flatan flatan flceiling flcos fldenominator
+  fleven? flexp flexpt flfloor fllog flround flsin flsqrt fltan fltruncate
+  flnumerator fldenominator
+</code></pre></div><h4 id="gerbil-gambit-foreign"><a href="#gerbil-gambit-foreign" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/foreign</h4> <p>Symbols related to foreign objects.</p> <div class="language- extra-class"><pre class="language-text"><code>  foreign? foreign-tags foreign-address
+  foreign-release! foreign-released?
+</code></pre></div><h4 id="gerbil-gambit-hash"><a href="#gerbil-gambit-hash" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/hash</h4> <p>Symbols related to hash-tables and hashing.</p> <div class="language- extra-class"><pre class="language-text"><code>  object-&gt;serial-number
+  serial-number-&gt;object
+  string=?-hash
+  string-ci=?-hash
+  eq?-hash
+  eqv?-hash
+  equal?-hash
+  make-table
+  table?
+  table-length
+  table-ref
+  table-set!
+  table-search
+  table-for-each
+  table-&gt;list
+  list-&gt;table
+  table-copy
+  table-merge!
+  table-merge
+</code></pre></div><h4 id="gerbil-gambit-hvectors"><a href="#gerbil-gambit-hvectors" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/hvectors</h4> <p>Symbols related to homogeneous numeric vectors.</p> <div class="language- extra-class"><pre class="language-text"><code>  s8vector?
+  make-s8vector
+  s8vector
+  s8vector-length
+  s8vector-ref
+  s8vector-set!
+  s8vector-&gt;list
+  list-&gt;s8vector
+  s8vector-fill!
+  subs8vector-fill!
+  s8vector-concatenate
+  s8vector-copy
+  s8vector-append
+  subs8vector
+  subs8vector-move!
+  s8vector-shrink!
+  u8vector?
+  make-u8vector
+  u8vector
+  u8vector-length
+  u8vector-ref
+  u8vector-set!
+  u8vector-&gt;list
+  list-&gt;u8vector
+  u8vector-fill!
+  subu8vector-fill!
+  u8vector-concatenate
+  u8vector-copy
+  u8vector-append
+  subu8vector
+  subu8vector-move!
+  u8vector-shrink!
+  s16vector?
+  make-s16vector
+  s16vector
+  s16vector-length
+  s16vector-ref
+  s16vector-set!
+  s16vector-&gt;list
+  list-&gt;s16vector
+  s16vector-fill!
+  subs16vector-fill!
+  s16vector-concatenate
+  s16vector-copy
+  s16vector-append
+  subs16vector
+  subs16vector-move!
+  s16vector-shrink!
+  u16vector?
+  make-u16vector
+  u16vector
+  u16vector-length
+  u16vector-ref
+  u16vector-set!
+  u16vector-&gt;list
+  list-&gt;u16vector
+  u16vector-fill!
+  subu16vector-fill!
+  u16vector-concatenate
+  u16vector-copy
+  u16vector-append
+  subu16vector
+  subu16vector-move!
+  u16vector-shrink!
+  s32vector?
+  make-s32vector
+  s32vector
+  s32vector-length
+  s32vector-ref
+  s32vector-set!
+  s32vector-&gt;list
+  list-&gt;s32vector
+  s32vector-fill!
+  subs32vector-fill!
+  s32vector-concatenate
+  s32vector-copy
+  s32vector-append
+  subs32vector
+  subs32vector-move!
+  s32vector-shrink!
+  u32vector?
+  make-u32vector
+  u32vector
+  u32vector-length
+  u32vector-ref
+  u32vector-set!
+  u32vector-&gt;list
+  list-&gt;u32vector
+  u32vector-fill!
+  subu32vector-fill!
+  u32vector-concatenate
+  u32vector-copy
+  u32vector-append
+  subu32vector
+  subu32vector-move!
+  u32vector-shrink!
+  s64vector?
+  make-s64vector
+  s64vector
+  s64vector-length
+  s64vector-ref
+  s64vector-set!
+  s64vector-&gt;list
+  list-&gt;s64vector
+  s64vector-fill!
+  subs64vector-fill!
+  s64vector-concatenate
+  s64vector-copy
+  s64vector-append
+  subs64vector
+  subs64vector-move!
+  s64vector-shrink!
+  u64vector?
+  make-u64vector
+  u64vector
+  u64vector-length
+  u64vector-ref
+  u64vector-set!
+  u64vector-&gt;list
+  list-&gt;u64vector
+  u64vector-fill!
+  subu64vector-fill!
+  u64vector-concatenate
+  u64vector-copy
+  u64vector-append
+  subu64vector
+  subu64vector-move!
+  u64vector-shrink!
+  f32vector?
+  make-f32vector
+  f32vector
+  f32vector-length
+  f32vector-ref
+  f32vector-set!
+  f32vector-&gt;list
+  list-&gt;f32vector
+  f32vector-fill!
+  subf32vector-fill!
+  f32vector-concatenate
+  f32vector-copy
+  f32vector-append
+  subf32vector
+  subf32vector-move!
+  f32vector-shrink!
+  f64vector?
+  make-f64vector
+  f64vector
+  f64vector-length
+  f64vector-ref
+  f64vector-set!
+  f64vector-&gt;list
+  list-&gt;f64vector
+  f64vector-fill!
+  subf64vector-fill!
+  f64vector-concatenate
+  f64vector-copy
+  f64vector-append
+  subf64vector
+  subf64vector-move!
+  f64vector-shrink!
+
+</code></pre></div><h4 id="gerbil-gambit-misc"><a href="#gerbil-gambit-misc" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/misc</h4> <p>Miscellaneous symbols.</p> <div class="language- extra-class"><pre class="language-text"><code>  pretty-print pp
+  integer-sqrt integer-nth-root
+  touch
+  current-user-interrupt-handler defer-user-interrupts
+  make-will
+  will?
+  will-testator
+  will-execute!
+</code></pre></div><h4 id="gerbil-gambit-os"><a href="#gerbil-gambit-os" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/os</h4> <p>OS-related symbols, including time.</p> <div class="language- extra-class"><pre class="language-text"><code>  create-fifo
+  create-link
+  create-symbolic-link
+  shell-command
+  command-line
+  current-time
+  time?
+  time-&gt;seconds
+  timeout-&gt;time
+  seconds-&gt;time
+  process-times
+  cpu-time
+  real-time
+  time
+  file-info
+  file-info?
+  file-info-type
+  file-info-device
+  file-info-inode
+  file-info-mode
+  file-info-number-of-links
+  file-info-owner
+  file-info-group
+  file-info-size
+  file-info-last-access-time
+  file-info-last-modification-time
+  file-info-last-change-time
+  file-info-attributes
+  file-info-creation-time
+  file-device
+  file-inode
+  file-mode
+  file-number-of-links
+  file-owner
+  file-group
+  file-size
+  file-last-access-time
+  file-last-modification-time
+  file-last-change-time
+  file-attributes
+  file-creation-time
+  group-info
+  group-info?
+  group-info-name
+  group-info-gid
+  group-info-members
+  user-name
+  user-info
+  user-info?
+  user-info-name
+  user-info-uid
+  user-info-gid
+  user-info-home
+  user-info-shell
+  host-name
+  host-info
+  host-info?
+  host-info-name
+  host-info-aliases
+  host-info-addresses
+  address-infos
+  address-info?
+  address-info-family
+  address-info-socket-type
+  address-info-protocol
+  address-info-socket-info
+  service-info
+  service-info?
+  service-info-name
+  service-info-aliases
+  service-info-port-number
+  service-info-protocol
+  protocol-info
+  protocol-info?
+  protocol-info-name
+  protocol-info-aliases
+  protocol-info-number
+  network-info
+  network-info?
+  network-info-name
+  network-info-aliases
+  network-info-number
+
+  tcp-client-peer-socket-info
+  tcp-client-self-socket-info
+  tcp-server-socket-info
+  socket-info?
+  socket-info-address socket-info-family socket-info-port-number
+
+  tty?
+  tty-history tty-history-set! tty-history-max-length-set!
+  tty-text-attributes-set! tty-mode-reset tty-mode-set!
+  tty-type-set!
+
+</code></pre></div><h4 id="gerbil-gambit-ports"><a href="#gerbil-gambit-ports" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/ports</h4> <p>Symbols related to i/o ports, with a couple of Gerbil specific primitives.</p> <div class="language- extra-class"><pre class="language-text"><code>  ;; Gerbil specific
+  write-string read-string write-u8vector read-u8vector
+
+  ;; Gambit primitives
+  port? close-port force-output
+
+  input-port-timeout-set!
+  output-port-timeout-set!
+  input-port-line
+  input-port-column
+  output-port-line
+  output-port-column
+
+  output-port-width
+  read-all
+  read-line
+  read-substring
+  write-substring
+  input-port-readtable
+  output-port-readtable
+  input-port-readtable-set!
+  output-port-readtable-set!
+
+  read-u8
+  write-u8
+  read-subu8vector
+  write-subu8vector
+  open-file
+  input-port-byte-position
+  output-port-byte-position
+  open-tcp-client
+  open-tcp-server
+  tcp-service-register!
+  tcp-service-unregister!
+
+  ;; v4.8+
+  make-tls-context
+
+  socket-info?
+  socket-info-family
+  socket-info-port-number
+  socket-info-address
+  tcp-client-peer-socket-info
+  tcp-client-self-socket-info
+  tcp-server-socket-info
+
+  open-directory
+
+  open-vector
+  open-input-vector
+  open-output-vector
+  call-with-input-vector
+  call-with-output-vector
+  with-input-from-vector
+  with-output-to-vector
+  open-vector-pipe
+  get-output-vector
+
+  open-string
+  open-input-string
+  open-output-string
+  call-with-input-string
+  call-with-output-string
+  with-input-from-string
+  with-output-to-string
+  open-string-pipe
+  get-output-string
+  object-&gt;string
+
+  print
+  println
+
+  open-u8vector open-input-u8vector open-output-u8vector
+  call-with-input-u8vector with-input-from-u8vector
+  call-with-output-u8vector with-output-to-u8vector
+  open-u8vector-pipe
+  get-output-u8vector
+  object-&gt;u8vector
+
+  open-process open-input-process open-output-process
+  call-with-input-process call-with-output-process
+  with-input-from-process with-output-to-process
+  process-pid process-status
+
+  with-input-from-port with-output-to-port
+  input-port-char-position output-port-char-position
+  open-event-queue
+  open-dummy
+  port-settings-set!
+  input-port-bytes-buffered
+  input-port-characters-buffered
+  repl-input-port repl-output-port console-port
+
+</code></pre></div><h4 id="gerbil-gambit-random"><a href="#gerbil-gambit-random" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/random</h4> <p>Symbols related to pseudorandom number generation and initialization of default-random-source.</p> <div class="language- extra-class"><pre class="language-text"><code>  default-random-source
+  random-integer random-real random-u8vector random-f64vector
+  make-random-source random-source?
+  random-source-state-ref random-source-state-set!
+  random-source-randomize! random-source-pseudo-randomize!
+  random-source-make-integers random-source-make-reals
+  random-source-make-u8vectors random-source-make-f64vectors
+
+  ;; aliases
+  random-bytes random-source-make-bytes
+</code></pre></div><h4 id="gerbil-gambit-readtables"><a href="#gerbil-gambit-readtables" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/readtables</h4> <p>Readtable-related symbols.</p> <div class="language- extra-class"><pre class="language-text"><code>  current-readtable
+  readtable?
+  readtable-case-conversion?
+  readtable-case-conversion?-set
+  readtable-keywords-allowed?
+  readtable-keywords-allowed?-set
+  readtable-sharing-allowed?
+  readtable-sharing-allowed?-set
+  readtable-eval-allowed?
+  readtable-eval-allowed?-set
+  readtable-write-cdr-read-macros?
+  readtable-write-cdr-read-macros?-set
+  readtable-write-extended-read-macros?
+  readtable-write-extended-read-macros?-set
+  readtable-max-write-level
+  readtable-max-write-level-set
+  readtable-max-write-length
+  readtable-max-write-length-set
+  readtable-max-unescaped-char
+  readtable-max-unescaped-char-set
+
+</code></pre></div><h4 id="gerbil-gambit-system"><a href="#gerbil-gambit-system" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/system</h4> <p>Symbols related to the Gambit system.</p> <div class="language- extra-class"><pre class="language-text"><code>  system-version system-version-string system-type system-type-string
+  configure-command-string system-stamp
+  gc-report-set!
+</code></pre></div><h4 id="gerbil-gambit-threads"><a href="#gerbil-gambit-threads" aria-hidden="true" class="header-anchor">#</a> :gerbil/gambit/threads</h4> <p>Symbols related to thread programming; spawn and with-lock primitives.</p> <div class="language- extra-class"><pre class="language-text"><code>;; Gerbil thread primitives
+  spawn spawn/name spawn/group spawn-actor spawn-thread
+  thread-local-ref thread-local-get thread-local-set! thread-local-clear!
+  thread-local-table
+  with-lock
+  current-thread-group
+
+;; Gambit primitives
+  current-thread
+  thread?
+  make-thread
+  make-root-thread
+  thread-name
+  thread-specific
+  thread-specific-set!
+  thread-base-priority
+  thread-base-priority-set!
+  thread-priority-boost
+  thread-priority-boost-set!
+  thread-quantum
+  thread-quantum-set!
+  thread-start!
+  thread-yield!
+  thread-sleep!
+  thread-terminate!
+  thread-join!
+  thread-send
+  thread-receive
+  thread-mailbox-next
+  thread-mailbox-rewind
+  thread-mailbox-extract-and-rewind
+  mutex?
+  make-mutex
+  mutex-name
+  mutex-specific
+  mutex-specific-set!
+  mutex-state
+  mutex-lock!
+  mutex-unlock!
+  condition-variable?
+  make-condition-variable
+  condition-variable-name
+  condition-variable-specific
+  condition-variable-specific-set!
+  condition-variable-signal!
+  condition-variable-broadcast!
+
+  make-thread-group thread-group? thread-group-name
+  thread-group-parent thread-group-resume! thread-group-suspend!
+  thread-group-terminate! thread-group-&gt;thread-group-list
+  thread-group-&gt;thread-group-vector thread-group-&gt;thread-list
+  thread-group-&gt;thread-vector
+  thread-state thread-state-uninitialized? thread-state-initialized?
+  thread-state-running? thread-state-running-processor
+  thread-state-waiting? thread-state-waiting-for thread-state-waiting-timeout
+  thread-state-normally-terminated?
+  thread-state-normally-terminated-result
+  thread-state-abnormally-terminated?
+  thread-state-abnormally-terminated-reason
+  top thread-interrupt! thread-suspend! thread-resume!
+  thread-thread-group thread-init!
+
+  processor? current-processor processor-id
+
+</code></pre></div></div> <footer class="page-edit"><div class="edit-link"><a href="https://github.com/vyzo/gerbil/edit/master/doc/reference/gerbil/prelude/runtime-bindings.md" target="_blank" rel="noopener noreferrer">Help us improve this page!</a> <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></div> <!----></footer> <div class="page-nav"><p class="inner"><span class="prev">
+      ←
+      <a href="/gerbil/reference/gerbil/prelude/macros.html" class="prev">Prelude Macros</a></span> <span class="next"><a href="/gerbil/reference/" class="router-link-active">&lt; Back to Reference</a>→
+    </span></p></div> </main></div><div class="global-ui"></div></div>
+    <script src="/gerbil/assets/js/app.b87f709e.js" defer></script><script src="/gerbil/assets/js/2.49c3c7a9.js" defer></script><script src="/gerbil/assets/js/32.cfbb96d8.js" defer></script>
+  </body>
+</html>

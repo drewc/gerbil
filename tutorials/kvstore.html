@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>A Key-Value Store Server | Gerbil Scheme</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="preload" href="/gerbil/assets/css/0.styles.d220ca87.css" as="style"><link rel="preload" href="/gerbil/assets/js/app.b87f709e.js" as="script"><link rel="preload" href="/gerbil/assets/js/2.49c3c7a9.js" as="script"><link rel="preload" href="/gerbil/assets/js/92.38ed9649.js" as="script"><link rel="prefetch" href="/gerbil/assets/js/10.eda2953e.js"><link rel="prefetch" href="/gerbil/assets/js/11.c2c54508.js"><link rel="prefetch" href="/gerbil/assets/js/12.c3552989.js"><link rel="prefetch" href="/gerbil/assets/js/13.f7a147c0.js"><link rel="prefetch" href="/gerbil/assets/js/14.0ac7f35f.js"><link rel="prefetch" href="/gerbil/assets/js/15.f18d7243.js"><link rel="prefetch" href="/gerbil/assets/js/16.a159c4c0.js"><link rel="prefetch" href="/gerbil/assets/js/17.c4d99772.js"><link rel="prefetch" href="/gerbil/assets/js/18.64a81472.js"><link rel="prefetch" href="/gerbil/assets/js/19.dc3a603c.js"><link rel="prefetch" href="/gerbil/assets/js/20.4fbb60a5.js"><link rel="prefetch" href="/gerbil/assets/js/21.279098d2.js"><link rel="prefetch" href="/gerbil/assets/js/22.95d3eb4f.js"><link rel="prefetch" href="/gerbil/assets/js/23.6e8e9987.js"><link rel="prefetch" href="/gerbil/assets/js/24.e7473781.js"><link rel="prefetch" href="/gerbil/assets/js/25.bd9fcb77.js"><link rel="prefetch" href="/gerbil/assets/js/26.49fdfa24.js"><link rel="prefetch" href="/gerbil/assets/js/27.f5a2d5f2.js"><link rel="prefetch" href="/gerbil/assets/js/28.b9541435.js"><link rel="prefetch" href="/gerbil/assets/js/29.6c02f16d.js"><link rel="prefetch" href="/gerbil/assets/js/3.a062a7a2.js"><link rel="prefetch" href="/gerbil/assets/js/30.af13a5b6.js"><link rel="prefetch" href="/gerbil/assets/js/31.46437d7c.js"><link rel="prefetch" href="/gerbil/assets/js/32.cfbb96d8.js"><link rel="prefetch" href="/gerbil/assets/js/33.724a468e.js"><link rel="prefetch" href="/gerbil/assets/js/34.2cb4b318.js"><link rel="prefetch" href="/gerbil/assets/js/35.82654949.js"><link rel="prefetch" href="/gerbil/assets/js/36.51b2d388.js"><link rel="prefetch" href="/gerbil/assets/js/37.154e5efe.js"><link rel="prefetch" href="/gerbil/assets/js/38.429142e5.js"><link rel="prefetch" href="/gerbil/assets/js/39.4f989688.js"><link rel="prefetch" href="/gerbil/assets/js/4.2a3280e3.js"><link rel="prefetch" href="/gerbil/assets/js/40.b6f730dd.js"><link rel="prefetch" href="/gerbil/assets/js/41.9585ef46.js"><link rel="prefetch" href="/gerbil/assets/js/42.3073a000.js"><link rel="prefetch" href="/gerbil/assets/js/43.db98924d.js"><link rel="prefetch" href="/gerbil/assets/js/44.270a15fc.js"><link rel="prefetch" href="/gerbil/assets/js/45.bcdae37a.js"><link rel="prefetch" href="/gerbil/assets/js/46.2b0a3ea3.js"><link rel="prefetch" href="/gerbil/assets/js/47.183222f8.js"><link rel="prefetch" href="/gerbil/assets/js/48.aad26d51.js"><link rel="prefetch" href="/gerbil/assets/js/49.327cfe79.js"><link rel="prefetch" href="/gerbil/assets/js/5.0205c9c9.js"><link rel="prefetch" href="/gerbil/assets/js/50.3319d48d.js"><link rel="prefetch" href="/gerbil/assets/js/51.6d18a216.js"><link rel="prefetch" href="/gerbil/assets/js/52.7c30309e.js"><link rel="prefetch" href="/gerbil/assets/js/53.5ee4df3d.js"><link rel="prefetch" href="/gerbil/assets/js/54.de56b4f5.js"><link rel="prefetch" href="/gerbil/assets/js/55.48242ba4.js"><link rel="prefetch" href="/gerbil/assets/js/56.bef46214.js"><link rel="prefetch" href="/gerbil/assets/js/57.e109d663.js"><link rel="prefetch" href="/gerbil/assets/js/58.072f6055.js"><link rel="prefetch" href="/gerbil/assets/js/59.a855801d.js"><link rel="prefetch" href="/gerbil/assets/js/6.90283f14.js"><link rel="prefetch" href="/gerbil/assets/js/60.5e3e9faf.js"><link rel="prefetch" href="/gerbil/assets/js/61.d4541484.js"><link rel="prefetch" href="/gerbil/assets/js/62.61d13ef3.js"><link rel="prefetch" href="/gerbil/assets/js/63.290f1c5a.js"><link rel="prefetch" href="/gerbil/assets/js/64.56bc89d3.js"><link rel="prefetch" href="/gerbil/assets/js/65.c06534a4.js"><link rel="prefetch" href="/gerbil/assets/js/66.910e7bef.js"><link rel="prefetch" href="/gerbil/assets/js/67.d8623ef9.js"><link rel="prefetch" href="/gerbil/assets/js/68.234e5149.js"><link rel="prefetch" href="/gerbil/assets/js/69.b5a1a297.js"><link rel="prefetch" href="/gerbil/assets/js/7.775644cd.js"><link rel="prefetch" href="/gerbil/assets/js/70.9ef878ad.js"><link rel="prefetch" href="/gerbil/assets/js/71.904eb19c.js"><link rel="prefetch" href="/gerbil/assets/js/72.5e61222d.js"><link rel="prefetch" href="/gerbil/assets/js/73.388c2845.js"><link rel="prefetch" href="/gerbil/assets/js/74.25a2349b.js"><link rel="prefetch" href="/gerbil/assets/js/75.e46d4639.js"><link rel="prefetch" href="/gerbil/assets/js/76.eaed50a2.js"><link rel="prefetch" href="/gerbil/assets/js/77.ea80eeef.js"><link rel="prefetch" href="/gerbil/assets/js/78.3448cf9c.js"><link rel="prefetch" href="/gerbil/assets/js/79.844cb94c.js"><link rel="prefetch" href="/gerbil/assets/js/8.2fa73310.js"><link rel="prefetch" href="/gerbil/assets/js/80.0a3364d9.js"><link rel="prefetch" href="/gerbil/assets/js/81.8fb4bef9.js"><link rel="prefetch" href="/gerbil/assets/js/82.9bc73ec0.js"><link rel="prefetch" href="/gerbil/assets/js/83.cd0e799b.js"><link rel="prefetch" href="/gerbil/assets/js/84.b73c3911.js"><link rel="prefetch" href="/gerbil/assets/js/85.3dcc7fb7.js"><link rel="prefetch" href="/gerbil/assets/js/86.d0103165.js"><link rel="prefetch" href="/gerbil/assets/js/87.c247ce39.js"><link rel="prefetch" href="/gerbil/assets/js/88.0265ebbc.js"><link rel="prefetch" href="/gerbil/assets/js/89.d8b13cb7.js"><link rel="prefetch" href="/gerbil/assets/js/9.e2839a60.js"><link rel="prefetch" href="/gerbil/assets/js/90.7f5ec41a.js"><link rel="prefetch" href="/gerbil/assets/js/91.9a3a2bdb.js"><link rel="prefetch" href="/gerbil/assets/js/93.60f6c1c1.js"><link rel="prefetch" href="/gerbil/assets/js/94.5df5307b.js"><link rel="prefetch" href="/gerbil/assets/js/95.9804b74e.js">
+    <link rel="stylesheet" href="/gerbil/assets/css/0.styles.d220ca87.css">
+  </head>
+  <body>
+    <div id="app" data-server-rendered="true"><div class="theme-container"><header class="navbar"><div class="sidebar-button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" viewBox="0 0 448 512" class="icon"><path fill="currentColor" d="M436 124H12c-6.627 0-12-5.373-12-12V80c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12z"></path></svg></div> <a href="/gerbil/" class="home-link router-link-active"><!----> <span class="site-name">Gerbil Scheme</span></a> <div class="links"><div class="search-box"><input aria-label="Search" autocomplete="off" spellcheck="false" value=""> <!----></div> <nav class="nav-links can-hide"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link router-link-active">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav></div></header> <div class="sidebar-mask"></div> <aside class="sidebar"><nav class="nav-links"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link router-link-active">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav>  <ul class="sidebar-links"><li><section class="sidebar-group depth-0"><p class="sidebar-heading open"><span>Tutorials</span> <!----></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/gerbil/tutorials/" class="sidebar-link">Gerbil Tutorials</a></li><li><a href="/gerbil/tutorials/languages.html" class="sidebar-link">Custom Languages in Gerbil</a></li><li><a href="/gerbil/tutorials/kvstore.html" class="active sidebar-link">A Key-Value Store Server</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/tutorials/kvstore.html#preliminaries" class="sidebar-link">Preliminaries</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/kvstore.html#the-kvstore-protocol" class="sidebar-link">The kvstore protocol</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/kvstore.html#the-server-implementation" class="sidebar-link">The server implementation</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/kvstore.html#the-ensemble-service" class="sidebar-link">The ensemble service</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/kvstore.html#the-command-line-client" class="sidebar-link">The command-line client</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/kvstore.html#example-interaction" class="sidebar-link">Example interaction</a></li></ul></li><li><a href="/gerbil/tutorials/proxy.html" class="sidebar-link">Proxies: Network Programming in Gerbil</a></li><li><a href="/gerbil/tutorials/httpd.html" class="sidebar-link">Web programming with the Gerbil http server</a></li><li><a href="/gerbil/tutorials/ensemble.html" class="sidebar-link">Working with Actor Ensembles</a></li></ul></section></li></ul> </aside> <main class="page"> <div class="theme-default-content content__default"><h1 id="a-key-value-store-server"><a href="#a-key-value-store-server" aria-hidden="true" class="header-anchor">#</a> A Key-Value Store Server</h1> <p>In this tutorial we develop a key-value store daemon that uses LMDB to
+store compressed binary objects associated with user keys. The daemon
+is part of the actor ensemble and can be used by any program through a
+programmatic API or through the command line.</p> <h2 id="preliminaries"><a href="#preliminaries" aria-hidden="true" class="header-anchor">#</a> Preliminaries</h2> <p>This tutorial requires <a href="https://en.wikipedia.org/wiki/Lightning_Memory-Mapped_Database" target="_blank" rel="noopener noreferrer">LMDB<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>.
+You need to first install it, and then build the LMDB bindings in stdlib, as they are
+not built by default. You can do this during installation by running <code>configure</code> with
+the <code>--enable-lmdb</code> option.</p> <p>The source code for the tutorial is available at <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/kvstore" target="_blank" rel="noopener noreferrer">src/tutorial/kvstore<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>.
+You can build the kvstore tutorial code using the <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/kvstore/build.ss" target="_blank" rel="noopener noreferrer">build script<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a> so that you can use the programs.</p> <h2 id="the-kvstore-protocol"><a href="#the-kvstore-protocol" aria-hidden="true" class="header-anchor">#</a> The kvstore protocol</h2> <p>The protocol for communicating with the kvstore server is defined in
+<a href="https://github.com/vyzo/gerbil/blob/master/src/tutorial/kvstore/proto.ss" target="_blank" rel="noopener noreferrer">proto.ss<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">defmessage</span> !get <span class="token punctuation">(</span><span class="token function">key</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">(</span><span class="token function">defmessage</span> !put <span class="token punctuation">(</span><span class="token function">key</span> val<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">(</span><span class="token function">defmessage</span> !remove <span class="token punctuation">(</span><span class="token function">key</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">defcall-actor</span> <span class="token punctuation">(</span><span class="token function">kvstore-put!</span> key val <span class="token punctuation">(</span><span class="token function">server-id</span> <span class="token symbol">'kvstore</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">-&gt;&gt;</span> <span class="token punctuation">(</span><span class="token function">kvstore-handle</span> server-id<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token function">!put</span> key val<span class="token punctuation">)</span><span class="token punctuation">)</span>
+  error: <span class="token string">&quot;error putting key&quot;</span> key<span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">defcall-actor</span> <span class="token punctuation">(</span><span class="token function">kvstore-get</span> key <span class="token punctuation">(</span><span class="token function">server-id</span> <span class="token symbol">'kvstore</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">-&gt;&gt;</span> <span class="token punctuation">(</span><span class="token function">kvstore-handle</span> server-id<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token function">!get</span> key<span class="token punctuation">)</span><span class="token punctuation">)</span>
+  error: <span class="token string">&quot;error retrieving key&quot;</span> key<span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">defcall-actor</span> <span class="token punctuation">(</span><span class="token function">kvstore-remove!</span> key <span class="token punctuation">(</span><span class="token function">server-id</span> <span class="token symbol">'kvstore</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">-&gt;&gt;</span> <span class="token punctuation">(</span><span class="token function">kvstore-handle</span> server-id<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token function">!remove</span> key<span class="token punctuation">)</span><span class="token punctuation">)</span>
+  error: <span class="token string">&quot;error removing key&quot;</span> key<span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">kvstore-put-object!</span> key val <span class="token punctuation">(</span><span class="token function">server-id</span> <span class="token symbol">'kvstore</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">kvstore-put!</span> key <span class="token punctuation">(</span><span class="token function">object-&gt;u8vector</span> val<span class="token punctuation">)</span> server-id<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">kvstore-get-object</span> key <span class="token punctuation">(</span><span class="token function">server-id</span> <span class="token symbol">'kvstore</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">u8vector-&gt;object</span> <span class="token punctuation">(</span><span class="token function">kvstore-get</span> key server-id<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">kvstore-handle</span> <span class="token punctuation">(</span><span class="token function">server-id</span> <span class="token symbol">'kvstore</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">make-handle</span> <span class="token punctuation">(</span><span class="token function">current-actor-server</span><span class="token punctuation">)</span>
+               <span class="token punctuation">(</span><span class="token function">reference</span> server-id <span class="token symbol">'kvstore</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">; 'kvstore here is the actor id</span>
+</code></pre></div><p>The module defines 3 messages which are all request messages, to which
+the server responds with a result.</p> <p>The module also defines appropriate procedures for programmatically
+interacting with the server.  The <code>kvstorec</code> command line program uses
+these to implement its functionality.</p> <h2 id="the-server-implementation"><a href="#the-server-implementation" aria-hidden="true" class="header-anchor">#</a> The server implementation</h2> <p>The server is implemented in <a href="https://github.com/vyzo/gerbil/blob/master/src/tutorial/kvstore/server.ss" target="_blank" rel="noopener noreferrer">server.ss<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>.
+Here is the code:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">deflogger</span> kvstore<span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">run</span> env<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">def</span> db <span class="token punctuation">(</span><span class="token function">lmdb-open-db</span> env <span class="token string">&quot;kvstore&quot;</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">get</span> key<span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token function">txn</span> <span class="token punctuation">(</span><span class="token function">lmdb-txn-begin</span> env<span class="token punctuation">)</span><span class="token punctuation">)</span>
+      <span class="token punctuation">(</span><span class="token function">try</span>
+       <span class="token punctuation">(</span><span class="token keyword">let*</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">bytes</span> <span class="token punctuation">(</span><span class="token function">lmdb-get</span> txn db key<span class="token punctuation">)</span><span class="token punctuation">)</span>
+              <span class="token punctuation">(</span><span class="token function">val</span> <span class="token punctuation">(</span><span class="token keyword">if</span> bytes
+                     <span class="token punctuation">(</span><span class="token function">uncompress</span> bytes<span class="token punctuation">)</span>
+                     <span class="token boolean">#f</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">lmdb-txn-commit</span> txn<span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">!ok</span> val<span class="token punctuation">)</span><span class="token punctuation">)</span>
+       <span class="token punctuation">(</span><span class="token function">catch</span> <span class="token punctuation">(</span><span class="token function">e</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">lmdb-txn-abort</span> txn<span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">warnf</span> <span class="token string">&quot;error getting ~a: ~a&quot;</span> key e<span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">!error</span> <span class="token punctuation">(</span><span class="token function">error-message</span> e<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">put!</span> key bytes<span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token function">u8vector?</span> bytes<span class="token punctuation">)</span>
+      <span class="token punctuation">(</span><span class="token keyword">let*</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">bytes</span> <span class="token punctuation">(</span><span class="token function">compress</span> bytes<span class="token punctuation">)</span><span class="token punctuation">)</span>
+             <span class="token punctuation">(</span><span class="token function">txn</span> <span class="token punctuation">(</span><span class="token function">lmdb-txn-begin</span> env<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">(</span><span class="token function">try</span>
+         <span class="token punctuation">(</span><span class="token function">lmdb-put</span> txn db key bytes<span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">lmdb-txn-commit</span> txn<span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">!ok</span> <span class="token punctuation">(</span><span class="token function">u8vector-length</span> bytes<span class="token punctuation">)</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">catch</span> <span class="token punctuation">(</span><span class="token function">e</span><span class="token punctuation">)</span>
+           <span class="token punctuation">(</span><span class="token function">lmdb-txn-abort</span> txn<span class="token punctuation">)</span>
+           <span class="token punctuation">(</span><span class="token function">warnf</span> <span class="token string">&quot;error putting ~a: ~a&quot;</span> key e<span class="token punctuation">)</span>
+           <span class="token punctuation">(</span><span class="token function">!error</span> <span class="token punctuation">(</span><span class="token function">error-message</span> e<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+      <span class="token punctuation">(</span><span class="token function">!error</span> <span class="token string">&quot;bad value; expected u8vector&quot;</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">remove!</span> key<span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token function">txn</span> <span class="token punctuation">(</span><span class="token function">lmdb-txn-begin</span> env<span class="token punctuation">)</span><span class="token punctuation">)</span>
+      <span class="token punctuation">(</span><span class="token function">try</span>
+       <span class="token punctuation">(</span><span class="token function">lmdb-del</span> txn db key<span class="token punctuation">)</span>
+       <span class="token punctuation">(</span><span class="token function">lmdb-txn-commit</span> txn<span class="token punctuation">)</span>
+       <span class="token punctuation">(</span><span class="token function">!ok</span> <span class="token punctuation">(</span><span class="token function">void</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+       <span class="token punctuation">(</span><span class="token function">catch</span> <span class="token punctuation">(</span><span class="token function">e</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">lmdb-txn-abort</span> txn<span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">warnf</span> <span class="token string">&quot;error removing ~a: ~a&quot;</span> key e<span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token builtin">raise</span> e<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">register-actor!</span> <span class="token symbol">'kvstore</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">let/cc</span> exit
+    <span class="token punctuation">(</span><span class="token function">while</span> <span class="token boolean">#t</span>
+      <span class="token punctuation">(</span><span class="token function">&lt;-</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">!get</span> key<span class="token punctuation">)</span>
+           <span class="token punctuation">(</span><span class="token function">--&gt;</span> <span class="token punctuation">(</span><span class="token function">get</span> key<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+          <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">!put</span> key val<span class="token punctuation">)</span>
+           <span class="token punctuation">(</span><span class="token function">--&gt;</span> <span class="token punctuation">(</span><span class="token function">put!</span> key val<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+          <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">!remove</span> key<span class="token punctuation">)</span>
+           <span class="token punctuation">(</span><span class="token function">--&gt;</span> <span class="token punctuation">(</span><span class="token function">remove!</span> key<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+          ,<span class="token punctuation">(</span><span class="token function">@ping</span><span class="token punctuation">)</span>
+          ,<span class="token punctuation">(</span><span class="token function">@shutdown</span>
+            <span class="token punctuation">(</span><span class="token function">infof</span> <span class="token string">&quot;kvstore shutting down&quot;</span><span class="token punctuation">)</span>
+            <span class="token punctuation">(</span><span class="token function">exit</span> <span class="token symbol">'shutdown</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+          ,<span class="token punctuation">(</span><span class="token function">@unexpected</span> warnf<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div><p>The server is implemented as an actor, part of the ensemble; see the
+<a href="/gerbil/reference/actor.html">actor</a> package documentation for details.</p> <p>The server's entry point is <code>run</code>, which runs in a loop processing
+protocol messages.  For each protocol message, there is an internal
+procedure which handles the request and provides the result. The loop
+also supports the standard actor management reaction rules, so that it
+can be managed with the <code>gxensemble</code> tool.</p> <h2 id="the-ensemble-service"><a href="#the-ensemble-service" aria-hidden="true" class="header-anchor">#</a> The ensemble service</h2> <p>The entry point for the server is invoked by the service front end in
+<a href="https://github.com/vyzo/gerbil/blob/master/src/tutorial/kvstore/kvstore-svc.ss" target="_blank" rel="noopener noreferrer">kvstore-svc.ss<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">main</span> <span class="token punctuation">(</span><span class="token function">path</span> <span class="token boolean">#f</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token keyword">let*</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">path</span>
+          <span class="token punctuation">(</span><span class="token keyword">if</span> path
+            <span class="token punctuation">(</span><span class="token function">path-expand</span> path<span class="token punctuation">)</span>
+            <span class="token punctuation">(</span><span class="token function">path-expand</span>
+             <span class="token punctuation">(</span><span class="token function">path-expand</span> <span class="token string">&quot;kvstore.db&quot;</span>
+                          <span class="token punctuation">(</span><span class="token function">ensemble-server-path</span> <span class="token punctuation">(</span><span class="token function">actor-server-identifier</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">env</span> <span class="token punctuation">(</span><span class="token function">lmdb-open</span> path<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token function">thread-join!</span> <span class="token punctuation">(</span><span class="token function">spawn/name</span> <span class="token symbol">'kvstore</span> run env<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div><p>The service is normally invoked with <code>gxensemble run</code> as we will se below.</p> <h2 id="the-command-line-client"><a href="#the-command-line-client" aria-hidden="true" class="header-anchor">#</a> The command-line client</h2> <p>A command line client for interacting with the kvstore server is provided in <a href="https://github.com/vyzo/gerbil/blob/master/src/tutorial/kvstore/kvstorec.ss" target="_blank" rel="noopener noreferrer">kvstorec.ss<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>.
+Here is the code:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">main</span> . args<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">def</span> server-option
+    <span class="token punctuation">(</span><span class="token function">option</span> <span class="token symbol">'server</span> <span class="token boolean">#f</span> <span class="token string">&quot;--server&quot;</span>
+      help: <span class="token string">&quot;the kvstore server-id&quot;</span>
+      value: string-&gt;symbol
+      default: <span class="token symbol">'kvstore</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> output-option
+    <span class="token punctuation">(</span><span class="token function">option</span> <span class="token symbol">'output</span> <span class="token string">&quot;-o&quot;</span> <span class="token string">&quot;--output&quot;</span>
+      help: <span class="token string">&quot;where to output the result; - for stdout, otherwise a file path&quot;</span>
+      default: <span class="token string">&quot;-&quot;</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> input-option
+    <span class="token punctuation">(</span><span class="token function">option</span> <span class="token symbol">'input</span> <span class="token string">&quot;-i&quot;</span> <span class="token string">&quot;--input&quot;</span>
+      help: <span class="token string">&quot;where to read input from; - for stdin, otherwise a file path&quot;</span>
+      default: <span class="token string">&quot;-&quot;</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> key-argument
+    <span class="token punctuation">(</span><span class="token function">argument</span> <span class="token symbol">'key</span> help: <span class="token string">&quot;object key&quot;</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> get-cmd
+    <span class="token punctuation">(</span><span class="token function">command</span> <span class="token symbol">'get</span>
+      help: <span class="token string">&quot;get data from the store&quot;</span>
+      server-option
+      output-option
+      key-argument<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> get-object-cmd
+    <span class="token punctuation">(</span><span class="token function">command</span> <span class="token symbol">'get-object</span>
+      help: <span class="token string">&quot;get a serialized object fromt he store&quot;</span>
+      server-option
+      output-option
+      key-argument<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> put-cmd
+    <span class="token punctuation">(</span><span class="token function">command</span> <span class="token symbol">'put</span>
+      help: <span class="token string">&quot;put data to the store&quot;</span>
+      server-option
+      input-option
+      key-argument<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> put-object-cmd
+    <span class="token punctuation">(</span><span class="token function">command</span> <span class="token symbol">'put-object</span>
+      help: <span class="token string">&quot;put a serialized object to the store&quot;</span>
+      server-option
+      input-option
+      key-argument<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> remove-cmd
+    <span class="token punctuation">(</span><span class="token function">command</span> <span class="token symbol">'remove</span> help: <span class="token string">&quot;remove a key from the store&quot;</span>
+      server-option
+      key-argument<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> help-cmd
+    <span class="token punctuation">(</span><span class="token function">command</span> <span class="token symbol">'help</span> help: <span class="token string">&quot;display help&quot;</span>
+             <span class="token punctuation">(</span><span class="token function">optional-argument</span> <span class="token symbol">'command</span> value: string-&gt;symbol<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> gopt
+    <span class="token punctuation">(</span><span class="token function">getopt</span> get-cmd
+            get-object-cmd
+            put-cmd
+            put-object-cmd
+            remove-cmd
+            help-cmd<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">try</span>
+   <span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token builtin">values</span> cmd opt<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token function">getopt-parse</span> gopt args<span class="token punctuation">)</span><span class="token punctuation">)</span>
+     <span class="token punctuation">(</span><span class="token function">start-actor-server!</span><span class="token punctuation">)</span>
+     <span class="token punctuation">(</span><span class="token function">let-hash</span> opt
+       <span class="token punctuation">(</span><span class="token keyword">case</span> cmd
+         <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">get</span><span class="token punctuation">)</span>
+          <span class="token punctuation">(</span><span class="token function">write-output</span> <span class="token punctuation">(</span><span class="token function">kvstore-get</span> .key .server<span class="token punctuation">)</span> .output<span class="token punctuation">)</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">get-object</span><span class="token punctuation">)</span>
+          <span class="token punctuation">(</span><span class="token function">write-object</span> <span class="token punctuation">(</span><span class="token function">kvstore-get-object</span> .key .server<span class="token punctuation">)</span> .output<span class="token punctuation">)</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">put</span><span class="token punctuation">)</span>
+          <span class="token punctuation">(</span><span class="token function">kvstore-put!</span> .key <span class="token punctuation">(</span><span class="token function">read-input</span> .input<span class="token punctuation">)</span> .server<span class="token punctuation">)</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">put-object</span><span class="token punctuation">)</span>
+          <span class="token punctuation">(</span><span class="token function">kvstore-put-object!</span> .key <span class="token punctuation">(</span><span class="token function">read-object</span> .input<span class="token punctuation">)</span> .server<span class="token punctuation">)</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">remove</span><span class="token punctuation">)</span>
+          <span class="token punctuation">(</span><span class="token function">kvstore-remove!</span> .key .server<span class="token punctuation">)</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">help</span><span class="token punctuation">)</span>
+          <span class="token punctuation">(</span><span class="token function">getopt-display-help-topic</span> gopt .?command <span class="token string">&quot;kvstorec&quot;</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+   <span class="token punctuation">(</span><span class="token function">catch</span> <span class="token punctuation">(</span><span class="token function">getopt-error?</span> exn<span class="token punctuation">)</span>
+     <span class="token punctuation">(</span><span class="token function">getopt-display-help</span> exn <span class="token string">&quot;kvstorec&quot;</span> <span class="token punctuation">(</span><span class="token builtin">current-error-port</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+     <span class="token punctuation">(</span><span class="token function">exit</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+   <span class="token punctuation">(</span><span class="token function">catch</span> <span class="token punctuation">(</span><span class="token function">exn</span><span class="token punctuation">)</span>
+     <span class="token punctuation">(</span><span class="token function">display-exception</span> exn <span class="token punctuation">(</span><span class="token builtin">current-error-port</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+     <span class="token punctuation">(</span><span class="token function">exit</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">write-output</span> val output<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token keyword">when</span> <span class="token punctuation">(</span><span class="token function">u8vector?</span> val<span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token builtin">equal?</span> output <span class="token string">&quot;-&quot;</span><span class="token punctuation">)</span>
+      <span class="token punctuation">(</span><span class="token function">write-subu8vector</span> val <span class="token number">0</span> <span class="token punctuation">(</span><span class="token function">u8vector-length</span> val<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token builtin">current-output-port</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+      <span class="token punctuation">(</span><span class="token function">call-with-output-file</span> output
+        <span class="token punctuation">(</span><span class="token function">cut</span> write-subu8vector val <span class="token number">0</span> <span class="token punctuation">(</span><span class="token function">u8vector-length</span> val<span class="token punctuation">)</span> &lt;&gt;<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">write-object</span> val output<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token builtin">equal?</span> output <span class="token string">&quot;-&quot;</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token function">write</span> val<span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token function">call-with-output-file</span> output
+      <span class="token punctuation">(</span><span class="token function">cut</span> write val &lt;&gt;<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">read-input</span> input<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token builtin">equal?</span> input <span class="token string">&quot;-&quot;</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token function">read-all-as-u8vector</span> <span class="token punctuation">(</span><span class="token builtin">current-input-port</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token function">read-file-u8vector</span> input<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">read-object</span> input<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token builtin">equal?</span> input <span class="token string">&quot;-&quot;</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token function">read</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token function">call-with-input-file</span> input read<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div><p>The client uses <a href="/gerbil/reference/getopt.html">getopt</a> to parse the command line arguments,
+and interacts with the kvstore server using the methods defined in <a href="https://github.com/vyzo/gerbil/blob/master/src/tutorial/kvstore/proto.ss" target="_blank" rel="noopener noreferrer">proto.ss<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>.</p> <h2 id="example-interaction"><a href="#example-interaction" aria-hidden="true" class="header-anchor">#</a> Example interaction</h2> <p>Here we use <code>gxensemble</code> to run our service; see the
+<a href="/gerbil/tutorials/ensemble.html">ensemble</a> tutorial for more information about working
+with actor ensembles.</p> <p>First let's ensure our ensemble has a cookie and start the actor ensemble:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble cookie
+$ gxensemble registry
+...
+</code></pre></div><p>And then let's run our kvstore server:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble run --roles &quot;(kvstore)&quot; kvstore :tutorial/kvstore/kvstore-svc
+...
+</code></pre></div><p>At this point we are ready to interact with the server using the <code>kvstorec</code> cli tool:</p> <div class="language- extra-class"><pre class="language-text"><code># a file to put to the server
+$ cat &gt; /tmp/foo.json
+{
+ &quot;head&quot;: &quot;I am a walrus~&quot;,
+ &quot;body&quot;: {
+   &quot;value&quot;: &quot;and this is my body&quot;
+ }
+}
+$ kvstorec put --input /tmp/foo.json foo.json
+
+# let's retrieve it
+$ kvstorec get foo.json
+{
+ &quot;head&quot;: &quot;I am a walrus~&quot;,
+ &quot;body&quot;: {
+   &quot;value&quot;: &quot;and this is my body&quot;
+ }
+}
+
+# let's put a serialized object:
+$ kvstorec put-object my-alist
+((a . 1) (b . 2) (c . 3))
+^D
+
+# and let's retrieve it
+$ kvstorec get-object my-alist
+((a . 1) (b . 2) (c . 3))
+
+# or we can see the binary representation:
+$ kvstorec get my-alist | base64
+ZGQBYQBRZGQBYgFSZGQBYwFTcg==
+
+</code></pre></div><p>And that's it! You can continue interacting with the kvstore or just
+shutdown your ensemble:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxensemble shutdown -f
+... shutting down kvstore
+... shutting down registry
+</code></pre></div></div> <footer class="page-edit"><div class="edit-link"><a href="https://github.com/vyzo/gerbil/edit/master/doc/tutorials/kvstore.md" target="_blank" rel="noopener noreferrer">Help us improve this page!</a> <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></div> <!----></footer> <div class="page-nav"><p class="inner"><span class="prev">
+      ←
+      <a href="/gerbil/tutorials/languages.html" class="prev">Custom Languages in Gerbil</a></span> <span class="next"><a href="/gerbil/tutorials/proxy.html">Proxies: Network Programming in Gerbil</a>→
+    </span></p></div> </main></div><div class="global-ui"></div></div>
+    <script src="/gerbil/assets/js/app.b87f709e.js" defer></script><script src="/gerbil/assets/js/2.49c3c7a9.js" defer></script><script src="/gerbil/assets/js/92.38ed9649.js" defer></script>
+  </body>
+</html>

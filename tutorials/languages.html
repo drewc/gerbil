@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Custom Languages in Gerbil | Gerbil Scheme</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="preload" href="/gerbil/assets/css/0.styles.d220ca87.css" as="style"><link rel="preload" href="/gerbil/assets/js/app.b87f709e.js" as="script"><link rel="preload" href="/gerbil/assets/js/2.49c3c7a9.js" as="script"><link rel="preload" href="/gerbil/assets/js/93.60f6c1c1.js" as="script"><link rel="prefetch" href="/gerbil/assets/js/10.eda2953e.js"><link rel="prefetch" href="/gerbil/assets/js/11.c2c54508.js"><link rel="prefetch" href="/gerbil/assets/js/12.c3552989.js"><link rel="prefetch" href="/gerbil/assets/js/13.f7a147c0.js"><link rel="prefetch" href="/gerbil/assets/js/14.0ac7f35f.js"><link rel="prefetch" href="/gerbil/assets/js/15.f18d7243.js"><link rel="prefetch" href="/gerbil/assets/js/16.a159c4c0.js"><link rel="prefetch" href="/gerbil/assets/js/17.c4d99772.js"><link rel="prefetch" href="/gerbil/assets/js/18.64a81472.js"><link rel="prefetch" href="/gerbil/assets/js/19.dc3a603c.js"><link rel="prefetch" href="/gerbil/assets/js/20.4fbb60a5.js"><link rel="prefetch" href="/gerbil/assets/js/21.279098d2.js"><link rel="prefetch" href="/gerbil/assets/js/22.95d3eb4f.js"><link rel="prefetch" href="/gerbil/assets/js/23.6e8e9987.js"><link rel="prefetch" href="/gerbil/assets/js/24.e7473781.js"><link rel="prefetch" href="/gerbil/assets/js/25.bd9fcb77.js"><link rel="prefetch" href="/gerbil/assets/js/26.49fdfa24.js"><link rel="prefetch" href="/gerbil/assets/js/27.f5a2d5f2.js"><link rel="prefetch" href="/gerbil/assets/js/28.b9541435.js"><link rel="prefetch" href="/gerbil/assets/js/29.6c02f16d.js"><link rel="prefetch" href="/gerbil/assets/js/3.a062a7a2.js"><link rel="prefetch" href="/gerbil/assets/js/30.af13a5b6.js"><link rel="prefetch" href="/gerbil/assets/js/31.46437d7c.js"><link rel="prefetch" href="/gerbil/assets/js/32.cfbb96d8.js"><link rel="prefetch" href="/gerbil/assets/js/33.724a468e.js"><link rel="prefetch" href="/gerbil/assets/js/34.2cb4b318.js"><link rel="prefetch" href="/gerbil/assets/js/35.82654949.js"><link rel="prefetch" href="/gerbil/assets/js/36.51b2d388.js"><link rel="prefetch" href="/gerbil/assets/js/37.154e5efe.js"><link rel="prefetch" href="/gerbil/assets/js/38.429142e5.js"><link rel="prefetch" href="/gerbil/assets/js/39.4f989688.js"><link rel="prefetch" href="/gerbil/assets/js/4.2a3280e3.js"><link rel="prefetch" href="/gerbil/assets/js/40.b6f730dd.js"><link rel="prefetch" href="/gerbil/assets/js/41.9585ef46.js"><link rel="prefetch" href="/gerbil/assets/js/42.3073a000.js"><link rel="prefetch" href="/gerbil/assets/js/43.db98924d.js"><link rel="prefetch" href="/gerbil/assets/js/44.270a15fc.js"><link rel="prefetch" href="/gerbil/assets/js/45.bcdae37a.js"><link rel="prefetch" href="/gerbil/assets/js/46.2b0a3ea3.js"><link rel="prefetch" href="/gerbil/assets/js/47.183222f8.js"><link rel="prefetch" href="/gerbil/assets/js/48.aad26d51.js"><link rel="prefetch" href="/gerbil/assets/js/49.327cfe79.js"><link rel="prefetch" href="/gerbil/assets/js/5.0205c9c9.js"><link rel="prefetch" href="/gerbil/assets/js/50.3319d48d.js"><link rel="prefetch" href="/gerbil/assets/js/51.6d18a216.js"><link rel="prefetch" href="/gerbil/assets/js/52.7c30309e.js"><link rel="prefetch" href="/gerbil/assets/js/53.5ee4df3d.js"><link rel="prefetch" href="/gerbil/assets/js/54.de56b4f5.js"><link rel="prefetch" href="/gerbil/assets/js/55.48242ba4.js"><link rel="prefetch" href="/gerbil/assets/js/56.bef46214.js"><link rel="prefetch" href="/gerbil/assets/js/57.e109d663.js"><link rel="prefetch" href="/gerbil/assets/js/58.072f6055.js"><link rel="prefetch" href="/gerbil/assets/js/59.a855801d.js"><link rel="prefetch" href="/gerbil/assets/js/6.90283f14.js"><link rel="prefetch" href="/gerbil/assets/js/60.5e3e9faf.js"><link rel="prefetch" href="/gerbil/assets/js/61.d4541484.js"><link rel="prefetch" href="/gerbil/assets/js/62.61d13ef3.js"><link rel="prefetch" href="/gerbil/assets/js/63.290f1c5a.js"><link rel="prefetch" href="/gerbil/assets/js/64.56bc89d3.js"><link rel="prefetch" href="/gerbil/assets/js/65.c06534a4.js"><link rel="prefetch" href="/gerbil/assets/js/66.910e7bef.js"><link rel="prefetch" href="/gerbil/assets/js/67.d8623ef9.js"><link rel="prefetch" href="/gerbil/assets/js/68.234e5149.js"><link rel="prefetch" href="/gerbil/assets/js/69.b5a1a297.js"><link rel="prefetch" href="/gerbil/assets/js/7.775644cd.js"><link rel="prefetch" href="/gerbil/assets/js/70.9ef878ad.js"><link rel="prefetch" href="/gerbil/assets/js/71.904eb19c.js"><link rel="prefetch" href="/gerbil/assets/js/72.5e61222d.js"><link rel="prefetch" href="/gerbil/assets/js/73.388c2845.js"><link rel="prefetch" href="/gerbil/assets/js/74.25a2349b.js"><link rel="prefetch" href="/gerbil/assets/js/75.e46d4639.js"><link rel="prefetch" href="/gerbil/assets/js/76.eaed50a2.js"><link rel="prefetch" href="/gerbil/assets/js/77.ea80eeef.js"><link rel="prefetch" href="/gerbil/assets/js/78.3448cf9c.js"><link rel="prefetch" href="/gerbil/assets/js/79.844cb94c.js"><link rel="prefetch" href="/gerbil/assets/js/8.2fa73310.js"><link rel="prefetch" href="/gerbil/assets/js/80.0a3364d9.js"><link rel="prefetch" href="/gerbil/assets/js/81.8fb4bef9.js"><link rel="prefetch" href="/gerbil/assets/js/82.9bc73ec0.js"><link rel="prefetch" href="/gerbil/assets/js/83.cd0e799b.js"><link rel="prefetch" href="/gerbil/assets/js/84.b73c3911.js"><link rel="prefetch" href="/gerbil/assets/js/85.3dcc7fb7.js"><link rel="prefetch" href="/gerbil/assets/js/86.d0103165.js"><link rel="prefetch" href="/gerbil/assets/js/87.c247ce39.js"><link rel="prefetch" href="/gerbil/assets/js/88.0265ebbc.js"><link rel="prefetch" href="/gerbil/assets/js/89.d8b13cb7.js"><link rel="prefetch" href="/gerbil/assets/js/9.e2839a60.js"><link rel="prefetch" href="/gerbil/assets/js/90.7f5ec41a.js"><link rel="prefetch" href="/gerbil/assets/js/91.9a3a2bdb.js"><link rel="prefetch" href="/gerbil/assets/js/92.38ed9649.js"><link rel="prefetch" href="/gerbil/assets/js/94.5df5307b.js"><link rel="prefetch" href="/gerbil/assets/js/95.9804b74e.js">
+    <link rel="stylesheet" href="/gerbil/assets/css/0.styles.d220ca87.css">
+  </head>
+  <body>
+    <div id="app" data-server-rendered="true"><div class="theme-container"><header class="navbar"><div class="sidebar-button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" viewBox="0 0 448 512" class="icon"><path fill="currentColor" d="M436 124H12c-6.627 0-12-5.373-12-12V80c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12z"></path></svg></div> <a href="/gerbil/" class="home-link router-link-active"><!----> <span class="site-name">Gerbil Scheme</span></a> <div class="links"><div class="search-box"><input aria-label="Search" autocomplete="off" spellcheck="false" value=""> <!----></div> <nav class="nav-links can-hide"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link router-link-active">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav></div></header> <div class="sidebar-mask"></div> <aside class="sidebar"><nav class="nav-links"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link router-link-active">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav>  <ul class="sidebar-links"><li><section class="sidebar-group depth-0"><p class="sidebar-heading open"><span>Tutorials</span> <!----></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/gerbil/tutorials/" class="sidebar-link">Gerbil Tutorials</a></li><li><a href="/gerbil/tutorials/languages.html" class="active sidebar-link">Custom Languages in Gerbil</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/tutorials/languages.html#preliminaries" class="sidebar-link">Preliminaries</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/languages.html#custom-languages-in-the-repl" class="sidebar-link">Custom Languages in the REPL</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/languages.html#custom-module-expansion" class="sidebar-link">Custom Module Expansion</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/tutorials/languages.html#custom-references-and-procedure-application" class="sidebar-link">Custom References and Procedure Application</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/languages.html#custom-body-expansion" class="sidebar-link">Custom Body Expansion</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/languages.html#custom-readers" class="sidebar-link">Custom Readers</a></li></ul></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/languages.html#arbitrary-surface-syntax" class="sidebar-link">Arbitrary Surface Syntax</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/tutorials/languages.html#some-scuby-code" class="sidebar-link">Some Scuby Code</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/languages.html#the-grammar" class="sidebar-link">The Grammar</a></li><li class="sidebar-sub-header"><a href="/gerbil/tutorials/languages.html#the-scuby-prelude" class="sidebar-link">The Scuby Prelude</a></li></ul></li></ul></li><li><a href="/gerbil/tutorials/kvstore.html" class="sidebar-link">A Key-Value Store Server</a></li><li><a href="/gerbil/tutorials/proxy.html" class="sidebar-link">Proxies: Network Programming in Gerbil</a></li><li><a href="/gerbil/tutorials/httpd.html" class="sidebar-link">Web programming with the Gerbil http server</a></li><li><a href="/gerbil/tutorials/ensemble.html" class="sidebar-link">Working with Actor Ensembles</a></li></ul></section></li></ul> </aside> <main class="page"> <div class="theme-default-content content__default"><h1 id="custom-languages-in-gerbil"><a href="#custom-languages-in-gerbil" aria-hidden="true" class="header-anchor">#</a> Custom Languages in Gerbil</h1> <p>Here we explore language extensibility in Gerbil by defining custom preludes.</p> <h2 id="preliminaries"><a href="#preliminaries" aria-hidden="true" class="header-anchor">#</a> Preliminaries</h2> <p>The source code for all the examples is available at <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/lang" target="_blank" rel="noopener noreferrer">src/tutorial/lang<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>.
+You can build the tutorial code using the <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/lang/build.ss" target="_blank" rel="noopener noreferrer">build script<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>.</p> <h2 id="custom-languages-in-the-repl"><a href="#custom-languages-in-the-repl" aria-hidden="true" class="header-anchor">#</a> Custom Languages in the REPL</h2> <p>Before we go into the examples, it should be noted that if your
+language uses an s-expression syntax, you can also use its prelude for
+custom initial bindings in the repl by starting <code>gxi</code> with the
+<code>--lang</code> option. Simply set it to the module path of your custom
+language, and your repl will obtain initial bindings by importing the
+custom prelude.</p> <p>For instance, to use our dot-app language in the repl:</p> <div class="language-bash extra-class"><pre class="language-bash"><code>$ gxi --lang :tutorial/lang/dot-app
+<span class="token operator">&gt;</span> _
+</code></pre></div><h2 id="custom-module-expansion"><a href="#custom-module-expansion" aria-hidden="true" class="header-anchor">#</a> Custom Module Expansion</h2> <h3 id="custom-references-and-procedure-application"><a href="#custom-references-and-procedure-application" aria-hidden="true" class="header-anchor">#</a> Custom References and Procedure Application</h3> <p>The first example is the <code>dot-app</code> language, which illustrates reference and application
+indirection through custom expanders.</p> <p>More specifically, we write a language where dots in identifiers are significant and are
+considered method calls, similar to how ruby treats dots.</p> <p>We want to be able to write</p> <div class="language- extra-class"><pre class="language-text"><code>(a.some-method arg ...)
+</code></pre></div><p>and instead of invoking the procedure <code>a.some-method</code>, we want to invoke the method
+<code>some-method</code> on the object <code>a</code>.</p> <p>Similarly for references, we want to be able to write</p> <div class="language- extra-class"><pre class="language-text"><code>a.some-method
+</code></pre></div><p>and obtain a reference to the bound method <code>some-method</code> of object <code>a</code> instead of
+the procedure <code>a.some-method</code>.</p> <p>For chained dotted references we want to invoke the dotted parts as methods:</p> <div class="language- extra-class"><pre class="language-text"><code>(a.b.c arg ...) =&gt; {{b a} c arg ...}
+</code></pre></div><p>The <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/lang/dot-app.ss" target="_blank" rel="noopener noreferrer">dot-app<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a> prelude accomplishes this by redefining
+the <code>%%app</code> and <code>%%ref</code> expander hooks:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">defsyntax</span> <span class="token punctuation">(</span><span class="token function">my-%%app</span> stx<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token keyword">syntax-case</span> stx <span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">_</span> rator . rands<span class="token punctuation">)</span>
+     <span class="token punctuation">(</span><span class="token function">dotted-identifier?</span> #<span class="token symbol">'rator</span><span class="token punctuation">)</span>
+     <span class="token punctuation">(</span><span class="token function">with</span> <span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token function">hd</span> . chain<span class="token punctuation">]</span> <span class="token punctuation">(</span><span class="token function">split-dotted-identifier</span> #<span class="token symbol">'rator</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+       <span class="token punctuation">(</span><span class="token keyword">let</span> lp <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">rest</span> chain<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token function">obj</span> <span class="token punctuation">(</span><span class="token function">datum-&gt;syntax</span> #<span class="token symbol">'rator</span> hd<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">match</span> rest
+           <span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token function">method</span><span class="token punctuation">]</span>
+            <span class="token punctuation">(</span><span class="token function">with-syntax</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">obj</span> obj<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token function">method</span> method<span class="token punctuation">)</span><span class="token punctuation">)</span>
+              #<span class="token symbol">'{method</span> obj . rands}<span class="token punctuation">)</span><span class="token punctuation">)</span>
+           <span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token function">method</span> . rest<span class="token punctuation">]</span>
+            <span class="token punctuation">(</span><span class="token function">with-syntax</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">obj</span> obj<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token function">method</span> method<span class="token punctuation">)</span><span class="token punctuation">)</span>
+              <span class="token punctuation">(</span><span class="token function">lp</span> rest #<span class="token symbol">'{method</span> obj}<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">_</span> rator . rands<span class="token punctuation">)</span>
+     <span class="token comment">;; default -- up the chain to core %%app</span>
+     #<span class="token punctuation">'</span><span class="token punctuation">(</span>%%app rator . rands<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">defsyntax</span> <span class="token punctuation">(</span><span class="token function">my-%%ref</span> stx<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token keyword">syntax-case</span> stx <span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">_</span> id<span class="token punctuation">)</span>
+     <span class="token punctuation">(</span><span class="token function">dotted-identifier?</span> #<span class="token symbol">'id</span><span class="token punctuation">)</span>
+     <span class="token punctuation">(</span><span class="token function">with</span> <span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token function">hd</span> . chain<span class="token punctuation">]</span> <span class="token punctuation">(</span><span class="token function">split-dotted-identifier</span> #<span class="token symbol">'id</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+       <span class="token punctuation">(</span><span class="token keyword">let</span> lp <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">rest</span> chain<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token function">obj</span> <span class="token punctuation">(</span><span class="token function">datum-&gt;syntax</span> #<span class="token symbol">'id</span> hd<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token function">match</span> rest
+           <span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token function">method</span><span class="token punctuation">]</span>
+            <span class="token punctuation">(</span><span class="token function">with-syntax</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">obj</span> obj<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token function">method</span> method<span class="token punctuation">)</span><span class="token punctuation">)</span>
+              #<span class="token punctuation">'</span><span class="token punctuation">(</span>lambda args <span class="token punctuation">(</span><span class="token builtin">apply</span> call-method obj <span class="token symbol">'method</span> args<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+           <span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token function">method</span> . rest<span class="token punctuation">]</span>
+            <span class="token punctuation">(</span><span class="token function">with-syntax</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">obj</span> obj<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token function">method</span> method<span class="token punctuation">)</span><span class="token punctuation">)</span>
+              <span class="token punctuation">(</span><span class="token function">lp</span> rest #<span class="token symbol">'{method</span> obj}<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">_</span> id<span class="token punctuation">)</span>
+     <span class="token comment">;; default -- up the chain to core %%ref</span>
+     #<span class="token punctuation">'</span><span class="token punctuation">(</span>%%ref id<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div><p>The two macros are defined with different names in local scope, to avoid shadowing
+the root <code>%%app</code> and <code>%%ref</code> and causing an expansion loop.
+The module exports them renamed, together with all the exports of the core prelude
+to define a language that is just like core Gerbil but with special semantics for
+the dot in identifiers:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token keyword">import</span> :gerbil/core<span class="token punctuation">)</span> <span class="token comment">;; so that we can re-export, prelude imports are weak</span>
+<span class="token punctuation">(</span><span class="token keyword">export</span> <span class="token punctuation">(</span><span class="token function">import:</span> :gerbil/core<span class="token punctuation">)</span>
+        <span class="token punctuation">(</span><span class="token function">rename:</span> my-%%app %%app<span class="token punctuation">)</span>
+        <span class="token punctuation">(</span><span class="token function">rename:</span> my-%%ref %%ref<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+</code></pre></div><p>The macros also need a couple of helper functions, defined for syntax:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">begin-syntax</span>
+  <span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">dotted-identifier?</span> stx<span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token builtin">and</span> <span class="token punctuation">(</span><span class="token function">identifier?</span> stx<span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token function">str</span> <span class="token punctuation">(</span><span class="token builtin">symbol-&gt;string</span> <span class="token punctuation">(</span><span class="token function">stx-e</span> stx<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+           <span class="token punctuation">(</span><span class="token function">string-index</span> str <span class="token char">#\.</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">split-dotted-identifier</span> stx<span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token builtin">map</span> string-&gt;symbol <span class="token punctuation">(</span><span class="token function">string-split</span> <span class="token punctuation">(</span><span class="token builtin">symbol-&gt;string</span> <span class="token punctuation">(</span><span class="token function">stx-e</span> stx<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token char">#\.</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div><h4 id="example"><a href="#example" aria-hidden="true" class="header-anchor">#</a> Example</h4> <p>For a contrived example, consider the code in <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/lang/example/my-app.ss" target="_blank" rel="noopener noreferrer">example/my-app.ss<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code>$ cat example/my-app.ss
+prelude: :tutorial/lang/dot-app
+
+<span class="token punctuation">(</span><span class="token keyword">export</span> <span class="token boolean">#t</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">defstruct</span> A <span class="token punctuation">(</span><span class="token function">x</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">(</span><span class="token function">defmethod</span> {add-x A}
+  <span class="token punctuation">(</span><span class="token keyword">lambda</span> <span class="token punctuation">(</span><span class="token lambda-parameter">self y</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token function">with</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">A</span> x<span class="token punctuation">)</span> self<span class="token punctuation">)</span>
+      <span class="token punctuation">(</span><span class="token operator">+</span> x y<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token comment">;; use the dotted %%app from dot-app prelude</span>
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">add-x</span> a y<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">a.add-x</span> y<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">a-add-x</span> a<span class="token punctuation">)</span>
+  a.add-x<span class="token punctuation">)</span>
+
+</code></pre></div><p>We can see the result in the interpreter:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxi
+&gt; (import &quot;example/my-app&quot;)
+&gt; (def a (make-A 1))
+&gt; (add-x a 1)
+2
+&gt; (def a.add-x (a-add-x a)) ; here the dot is a normal identifier
+&gt; a.add-x
+#&lt;procedure #5 a.add-x&gt;
+&gt; (a.add-x 1)
+2
+</code></pre></div><h3 id="custom-body-expansion"><a href="#custom-body-expansion" aria-hidden="true" class="header-anchor">#</a> Custom Body Expansion</h3> <p>The second example is the <code>auto-export</code> language, which illustrates the very basics
+of custom module body expansion.</p> <p>The premise is very simple: we want a language that automatically exports all bindings,
+similar to how Schemes without modules work.
+The <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/lang/auto-export.ss" target="_blank" rel="noopener noreferrer">auto-export<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a> prelude accomplishes this by
+redefining the <code>%%begin-module</code> expander:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token keyword">import</span> :gerbil/core<span class="token punctuation">)</span> <span class="token comment">;; so that we can re-export</span>
+<span class="token punctuation">(</span><span class="token keyword">export</span> <span class="token punctuation">(</span><span class="token function">import:</span> :gerbil/core<span class="token punctuation">)</span>
+        <span class="token punctuation">(</span><span class="token function">rename:</span> my-%%begin-module %%begin-module<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">defrules</span> my-%%begin-module <span class="token punctuation">(</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">_</span> . body<span class="token punctuation">)</span>
+   <span class="token punctuation">(</span><span class="token function">%%begin-module</span> <span class="token punctuation">(</span><span class="token keyword">export</span> <span class="token boolean">#t</span><span class="token punctuation">)</span> . body<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div><p>The macro is actually trivial and doesn't do any processing of the body; all it
+does is plaster an <code>(export #t)</code> and expand up the chain through the root <code>%%begin-module</code>.</p> <h4 id="example-2"><a href="#example-2" aria-hidden="true" class="header-anchor">#</a> Example</h4> <p>The <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/lang/example/my-auto-export.ss" target="_blank" rel="noopener noreferrer">example<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a> is a module
+with a single definition <code>greet</code> and no export directive in sight:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code>$ cat example/my-auto-export.ss
+prelude: :tutorial/lang/auto-export
+
+<span class="token comment">;; everything is automagically exported, so no export directive needed</span>
+<span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">greet</span> x<span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token function">displayln</span> <span class="token string">&quot;hello &quot;</span> x<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+</code></pre></div><p>We can verify that <code>greet</code> is indeed exported in the interpreter:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxi
+&gt; (import &quot;example/my-auto-export&quot;)
+&gt; (greet &quot;world&quot;)
+hello world
+</code></pre></div><h3 id="custom-readers"><a href="#custom-readers" aria-hidden="true" class="header-anchor">#</a> Custom Readers</h3> <p>The next example is the <code>sexp</code> language, which illustrates the mechanics of custom module
+readers and <code>#lang</code> preludes.</p> <p>The <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/lang/sexp.ss" target="_blank" rel="noopener noreferrer">sexp<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a> prelude is a minimal module with a custom
+reader:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token keyword">import</span> :gerbil/core<span class="token punctuation">)</span> <span class="token comment">;; so that we can re-export</span>
+<span class="token punctuation">(</span><span class="token keyword">export</span> <span class="token punctuation">(</span><span class="token function">import:</span> :gerbil/core<span class="token punctuation">)</span>
+        <span class="token punctuation">(</span><span class="token function">phi:</span> <span class="token number">+1</span> read-module-body<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">begin-syntax</span>
+  <span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">read-module-body</span> port<span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token keyword">let</span> lp <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">body</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+      <span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token function">next</span> <span class="token punctuation">(</span><span class="token function">read-syntax</span> port<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">(</span><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token builtin">eof-object?</span> next<span class="token punctuation">)</span>
+          <span class="token punctuation">(</span><span class="token builtin">reverse</span> body<span class="token punctuation">)</span>
+          <span class="token punctuation">(</span><span class="token function">lp</span> <span class="token punctuation">(</span><span class="token builtin">cons</span> next body<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div><p>The reader itself is quite uninteresting: it uses the builtin <code>read-syntax</code> primitive
+to read s-expressions, so this language is identical to Gerbil core. However, it can be
+used as a <code>#lang</code> prelude, in contrast to the gerbil core prelude.</p> <p>The <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/lang/example/my-sexp.ss" target="_blank" rel="noopener noreferrer">example<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a> demonstrates just that:</p> <div class="language- extra-class"><pre class="language-text"><code>$ cat example/my-sexp.ss
+#lang :tutorial/lang/sexp
+(export #t)
+
+(def (greet x)
+  (displayln &quot;hello &quot; x))
+
+$ gxi
+&gt; (import &quot;example/my-sexp&quot;)
+&gt; (greet &quot;world&quot;)
+hello world
+</code></pre></div><h2 id="arbitrary-surface-syntax"><a href="#arbitrary-surface-syntax" aria-hidden="true" class="header-anchor">#</a> Arbitrary Surface Syntax</h2> <p>We have so far illustrated the basics of custom module expansion and have built up
+our machinery up to the <code>#lang</code> form for custom language preludes.
+Here, we put this machinery to use with a language that has an adhoc surface syntax.</p> <p>Let's call our language <code>scuby</code>, because it takes the ruby approach in delineating basic
+blocks using <code>end</code> tokens. The language itself is a toy, but it's complex enough
+to benefit from a proper parser and a lexer.</p> <p>Gerbil provides extensive facilities for parsing and lexing in the standard
+library, as part of the <a href="https://github.com/vyzo/gerbil/tree/master/src/std/parser" target="_blank" rel="noopener noreferrer">:std/parser<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a> package.
+The package provides facilities for lexing and parsing while accurately tracking source
+location, macros for parser and lexer generation, and a custom language prelude for
+writing language grammars in declarative fashion (i was quite fond of silex and lalr).</p> <h3 id="some-scuby-code"><a href="#some-scuby-code" aria-hidden="true" class="header-anchor">#</a> Some Scuby Code</h3> <p>So let's look at our yet-to-be designed language, and write some code in it.
+We want to keep things simple and minimal, so we have one <code>def</code> form for
+function definitions and variables, while we have exactly one special form
+with <code>if</code>. Our datums can be booleans, null, integers, and strings.</p> <p>There is some scuby code in the <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/lang/example/my-scuby.ss" target="_blank" rel="noopener noreferrer">example module<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>.</p> <p>For instance, here is a function that computes the nth Fibonacci number:</p> <div class="language- extra-class"><pre class="language-text"><code>def (fibo n)
+  def (fibo-r x y k)
+    if (&lt; k n)
+      (fibo-r (+ x y) x (1+ k))
+    else x
+    end
+  end
+  (fibo-r 1 0 1)
+end
+</code></pre></div><p>And here are closures with the classic stateful counter:</p> <div class="language- extra-class"><pre class="language-text"><code>def (make-counter x)
+  def (counter)
+    def next = x
+    (set! x (1+ x))
+    next
+  end
+  counter
+end
+</code></pre></div><h3 id="the-grammar"><a href="#the-grammar" aria-hidden="true" class="header-anchor">#</a> The Grammar</h3> <p>So let's take a look at the <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/lang/scuby-grammar.ss" target="_blank" rel="noopener noreferrer">grammar<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>.</p> <p>First, let's take a look at the parser specification. The syntax is declarative,
+with mutually recursive rules and productions.
+Each rule can have multiple productions,
+which take the form of a pattern and an optional action.</p> <h4 id="the-parser-specification-grammar"><a href="#the-parser-specification-grammar" aria-hidden="true" class="header-anchor">#</a> The Parser Specification Grammar</h4> <p>So the general form of a parser specification can be given in a declarative
+form of EBNF notation:</p> <div class="language- extra-class"><pre class="language-text"><code>Parser        &lt;- Rule*
+Rule          &lt;- Production AltProduction*
+Production    &lt;- Pattern Action
+              |  Pattern
+AltProduction &lt;- '|' Production
+
+Action     &lt;- '=&gt;' ActionExpr
+ActionExpr &lt;- '!'                     ; cut (rule scoped)
+
+Pattern &lt;- SimplePattern '+'          ; one or more
+        |  SimplePattern '*'          ; zero or more
+        |  SimplePattern '?'          ; zero or one
+        |  SimplePattern
+SimplePattern &lt;- '(' Ident Ident ')'  ; rule match with variable binding
+              |  Ident                ; rule match
+              |  Quote                ; token value eq? 'symbolic-value'
+              |  String               ; token value equal? &quot;string-value&quot;
+              |  EOF
+
+EOF    &lt;- '$$'                        ; the end of input token
+Ident  &lt;- %                           ; identifier (lexer token)
+Quote  &lt;- %                           ; symbolic equality (token)
+String &lt;- %                           ; string equality (token)
+</code></pre></div><p>Incidentally, this is a valid but incomplete (it is has a reference to SExpression)
+parser specification for the parser specification language.
+This parser would recognize the language but doesn't produce an AST.</p> <h4 id="the-scuby-parser"><a href="#the-scuby-parser" aria-hidden="true" class="header-anchor">#</a> The Scuby Parser</h4> <p>Here is the high level logic for our scuby parser:</p> <div class="language- extra-class"><pre class="language-text"><code>Program &lt;- (Form $1)* EOF
+           =&gt; ['begin $1 ...]
+
+Form &lt;- Defn
+     |  Expr
+
+Defn &lt;- DEF (VarIdent $1) '=' (Expr $2)
+        =&gt; ['def $1 $2]
+     |  DEF '(' (VarIdent $1) (VarIdent $2)* ')' (Defn $3)* (Expr $4)+ END
+        =&gt; ['def [$1 $2 ...] $3 ... $4 ...]
+     |  DEF
+        ;; hard cut to provide better error locality
+        =&gt; (raise-parse-error 'parse-scuby &quot;malformed definition&quot; @@)
+
+VarIdent &lt;- Reserved
+            =&gt; (raise-parse-error 'parse-scuby &quot;illegal variable identifier: reserved keyword&quot; @@)
+         |  (Ident $1)
+            =&gt; $1  ; wrap identifier to track source location
+
+Expr &lt;- BeginExpr
+     |  IfExpr
+     |  AppExpr
+     |  RefExpr
+     |  DatumExpr
+
+BeginExpr &lt;- BEGIN (Expr $1)+ END
+             =&gt; ['begin $1 ...]
+
+IfExpr &lt;- IF (Expr $1) (Expr $2) ELSE (Expr $3) END
+          =&gt; ['if $1 $2 $3]
+       |  IF (Expr $1) (Expr $2) END
+          =&gt; ['if $1 $2]
+
+AppExpr &lt;- '(' (Expr $1) (Expr $2)* ')'
+           =&gt; [$1 $2 ...]
+
+RefExpr &lt;- Reserved
+           =&gt; !
+        |  (Ident $1)
+           =&gt; $1  ; wrap identifier to track source location
+
+Reserved &lt;- DEF
+         |  BEGIN
+         |  IF
+         |  ELSE
+         |  END
+
+DatumExpr &lt;- Int
+          |  String
+          |  TRUE
+          |  FALSE
+          |  NULL
+</code></pre></div><h4 id="the-scuby-lexer"><a href="#the-scuby-lexer" aria-hidden="true" class="header-anchor">#</a> The Scuby Lexer</h4> <p>The lexer specification language is almost identical to silex, which should be obvious by
+example.
+The basic form is</p> <div class="language- extra-class"><pre class="language-text"><code>Lexer &lt;- Rule*
+Rule &lt;- Regex '-&gt;' Production
+Production &lt;- '$'                 ; ignored token
+           |  '$$'                ; eof token
+           |  '{' Identifier '}'  ; macro definition
+           |  (Ident Sexpression) ; token production
+</code></pre></div><p>And here is our lexer specification:</p> <div class="language- extra-class"><pre class="language-text"><code>[\ \t\n]+                       -&gt; $                             ; whitespace
+\;[^\n]*\n                      -&gt; $                             ; comments
+true                            -&gt; (TRUE #t)                     ; #t
+false                           -&gt; (FALSE #f)                    ; #f
+null                            -&gt; (NULL '())                    ; '()
+[(]                             -&gt; (LPAREN '|(|)                 ; LPAREN token
+[)]                             -&gt; (RPAREN '|)|)                 ; RPAREN token
+[-]?[0-9]+                      -&gt; (Int (string-&gt;number @@))     ; integers
+[-+*/=?&lt;&gt;~!@$%^&amp;:_a-zA-Z0-9]+   -&gt; (Ident (string-&gt;symbol @@))   ; identifiers
+&quot;([^&quot;]|\\&quot;)*&quot;                   -&gt; (String (string-e @@ @loc))   ; strings
+
+</code></pre></div><h3 id="the-scuby-prelude"><a href="#the-scuby-prelude" aria-hidden="true" class="header-anchor">#</a> The Scuby Prelude</h3> <p>The <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/lang/scuby.ss" target="_blank" rel="noopener noreferrer">scuby<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a> prelude defines a custom module reader
+which parses scuby syntax and
+produces an AST. The reader is straightforward:</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token keyword">import</span> :gerbil/core
+        <span class="token punctuation">(</span><span class="token function">phi:</span> <span class="token number">+1</span>
+              :std/sugar
+              :std/parser/base
+              :tutorial/lang/scuby-grammar<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">begin-syntax</span>
+  <span class="token comment">;; the module reader: uses the parser defined in scuby-grammar to parse the module</span>
+  <span class="token punctuation">(</span><span class="token function">def</span> <span class="token punctuation">(</span><span class="token function">read-module-body</span> port<span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token function">try</span>
+     <span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token punctuation">(</span><span class="token function">progn</span> <span class="token punctuation">(</span><span class="token function">parse-scuby</span> port<span class="token punctuation">)</span><span class="token punctuation">)</span>
+       <span class="token punctuation">(</span><span class="token keyword">case</span> <span class="token punctuation">(</span><span class="token function">token-t</span> progn<span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">Program</span><span class="token punctuation">)</span>                     <span class="token comment">; we parsed a program</span>
+          <span class="token punctuation">[</span><span class="token punctuation">(</span><span class="token function">token-e</span> progn<span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">$$</span><span class="token punctuation">)</span>                          <span class="token comment">; the empty program</span>
+          <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+         <span class="token punctuation">(</span><span class="token keyword">else</span>                          <span class="token comment">; that really shouldn't happen with our grammar</span>
+          <span class="token punctuation">(</span><span class="token function">raise-syntax-error</span> <span class="token boolean">#f</span> <span class="token string">&quot;Bad syntax; unexpected token&quot;</span> <span class="token punctuation">(</span><span class="token function">token-&gt;syntax</span> progn<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+     <span class="token punctuation">(</span><span class="token function">catch</span> <span class="token punctuation">(</span><span class="token function">parse-error?</span> exn<span class="token punctuation">)</span>
+       <span class="token punctuation">(</span><span class="token builtin">apply</span> raise-syntax-error <span class="token boolean">#f</span>
+              <span class="token punctuation">(</span><span class="token builtin">string-append</span> <span class="token string">&quot;Bad syntax; &quot;</span> <span class="token punctuation">(</span><span class="token function">error-message</span> exn<span class="token punctuation">)</span><span class="token punctuation">)</span>
+              <span class="token punctuation">(</span><span class="token builtin">map</span> token-&gt;syntax <span class="token punctuation">(</span><span class="token function">error-irritants</span> exn<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div><h4 id="example-3"><a href="#example-3" aria-hidden="true" class="header-anchor">#</a> Example</h4> <p>And putting it all together, we can import our small corpus of <a href="https://github.com/vyzo/gerbil/tree/master/src/tutorial/lang/example/my-scuby.ss" target="_blank" rel="noopener noreferrer">scuby code<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxi
+&gt; (import &quot;example/my-scuby&quot;)
+&gt; (import :std/iter)
+&gt; (for (x (in-iota 10 1)) (displayln (fibo x)))
+1
+1
+2
+3
+5
+8
+13
+21
+34
+55
+&gt; (def my-counter (make-counter 1))
+&gt; (for (x (in-iota 10)) (displayln (my-counter)))
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</code></pre></div></div> <footer class="page-edit"><div class="edit-link"><a href="https://github.com/vyzo/gerbil/edit/master/doc/tutorials/languages.md" target="_blank" rel="noopener noreferrer">Help us improve this page!</a> <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></div> <!----></footer> <div class="page-nav"><p class="inner"><span class="prev">
+      ←
+      <a href="/gerbil/tutorials/" class="prev router-link-active">Gerbil Tutorials</a></span> <span class="next"><a href="/gerbil/tutorials/kvstore.html">A Key-Value Store Server</a>→
+    </span></p></div> </main></div><div class="global-ui"></div></div>
+    <script src="/gerbil/assets/js/app.b87f709e.js" defer></script><script src="/gerbil/assets/js/2.49c3c7a9.js" defer></script><script src="/gerbil/assets/js/93.60f6c1c1.js" defer></script>
+  </body>
+</html>

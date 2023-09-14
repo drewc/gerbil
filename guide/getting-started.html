@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Getting Started with Gerbil Development | Gerbil Scheme</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="preload" href="/gerbil/assets/css/0.styles.d220ca87.css" as="style"><link rel="preload" href="/gerbil/assets/js/app.b87f709e.js" as="script"><link rel="preload" href="/gerbil/assets/js/2.49c3c7a9.js" as="script"><link rel="preload" href="/gerbil/assets/js/11.c2c54508.js" as="script"><link rel="prefetch" href="/gerbil/assets/js/10.eda2953e.js"><link rel="prefetch" href="/gerbil/assets/js/12.c3552989.js"><link rel="prefetch" href="/gerbil/assets/js/13.f7a147c0.js"><link rel="prefetch" href="/gerbil/assets/js/14.0ac7f35f.js"><link rel="prefetch" href="/gerbil/assets/js/15.f18d7243.js"><link rel="prefetch" href="/gerbil/assets/js/16.a159c4c0.js"><link rel="prefetch" href="/gerbil/assets/js/17.c4d99772.js"><link rel="prefetch" href="/gerbil/assets/js/18.64a81472.js"><link rel="prefetch" href="/gerbil/assets/js/19.dc3a603c.js"><link rel="prefetch" href="/gerbil/assets/js/20.4fbb60a5.js"><link rel="prefetch" href="/gerbil/assets/js/21.279098d2.js"><link rel="prefetch" href="/gerbil/assets/js/22.95d3eb4f.js"><link rel="prefetch" href="/gerbil/assets/js/23.6e8e9987.js"><link rel="prefetch" href="/gerbil/assets/js/24.e7473781.js"><link rel="prefetch" href="/gerbil/assets/js/25.bd9fcb77.js"><link rel="prefetch" href="/gerbil/assets/js/26.49fdfa24.js"><link rel="prefetch" href="/gerbil/assets/js/27.f5a2d5f2.js"><link rel="prefetch" href="/gerbil/assets/js/28.b9541435.js"><link rel="prefetch" href="/gerbil/assets/js/29.6c02f16d.js"><link rel="prefetch" href="/gerbil/assets/js/3.a062a7a2.js"><link rel="prefetch" href="/gerbil/assets/js/30.af13a5b6.js"><link rel="prefetch" href="/gerbil/assets/js/31.46437d7c.js"><link rel="prefetch" href="/gerbil/assets/js/32.cfbb96d8.js"><link rel="prefetch" href="/gerbil/assets/js/33.724a468e.js"><link rel="prefetch" href="/gerbil/assets/js/34.2cb4b318.js"><link rel="prefetch" href="/gerbil/assets/js/35.82654949.js"><link rel="prefetch" href="/gerbil/assets/js/36.51b2d388.js"><link rel="prefetch" href="/gerbil/assets/js/37.154e5efe.js"><link rel="prefetch" href="/gerbil/assets/js/38.429142e5.js"><link rel="prefetch" href="/gerbil/assets/js/39.4f989688.js"><link rel="prefetch" href="/gerbil/assets/js/4.2a3280e3.js"><link rel="prefetch" href="/gerbil/assets/js/40.b6f730dd.js"><link rel="prefetch" href="/gerbil/assets/js/41.9585ef46.js"><link rel="prefetch" href="/gerbil/assets/js/42.3073a000.js"><link rel="prefetch" href="/gerbil/assets/js/43.db98924d.js"><link rel="prefetch" href="/gerbil/assets/js/44.270a15fc.js"><link rel="prefetch" href="/gerbil/assets/js/45.bcdae37a.js"><link rel="prefetch" href="/gerbil/assets/js/46.2b0a3ea3.js"><link rel="prefetch" href="/gerbil/assets/js/47.183222f8.js"><link rel="prefetch" href="/gerbil/assets/js/48.aad26d51.js"><link rel="prefetch" href="/gerbil/assets/js/49.327cfe79.js"><link rel="prefetch" href="/gerbil/assets/js/5.0205c9c9.js"><link rel="prefetch" href="/gerbil/assets/js/50.3319d48d.js"><link rel="prefetch" href="/gerbil/assets/js/51.6d18a216.js"><link rel="prefetch" href="/gerbil/assets/js/52.7c30309e.js"><link rel="prefetch" href="/gerbil/assets/js/53.5ee4df3d.js"><link rel="prefetch" href="/gerbil/assets/js/54.de56b4f5.js"><link rel="prefetch" href="/gerbil/assets/js/55.48242ba4.js"><link rel="prefetch" href="/gerbil/assets/js/56.bef46214.js"><link rel="prefetch" href="/gerbil/assets/js/57.e109d663.js"><link rel="prefetch" href="/gerbil/assets/js/58.072f6055.js"><link rel="prefetch" href="/gerbil/assets/js/59.a855801d.js"><link rel="prefetch" href="/gerbil/assets/js/6.90283f14.js"><link rel="prefetch" href="/gerbil/assets/js/60.5e3e9faf.js"><link rel="prefetch" href="/gerbil/assets/js/61.d4541484.js"><link rel="prefetch" href="/gerbil/assets/js/62.61d13ef3.js"><link rel="prefetch" href="/gerbil/assets/js/63.290f1c5a.js"><link rel="prefetch" href="/gerbil/assets/js/64.56bc89d3.js"><link rel="prefetch" href="/gerbil/assets/js/65.c06534a4.js"><link rel="prefetch" href="/gerbil/assets/js/66.910e7bef.js"><link rel="prefetch" href="/gerbil/assets/js/67.d8623ef9.js"><link rel="prefetch" href="/gerbil/assets/js/68.234e5149.js"><link rel="prefetch" href="/gerbil/assets/js/69.b5a1a297.js"><link rel="prefetch" href="/gerbil/assets/js/7.775644cd.js"><link rel="prefetch" href="/gerbil/assets/js/70.9ef878ad.js"><link rel="prefetch" href="/gerbil/assets/js/71.904eb19c.js"><link rel="prefetch" href="/gerbil/assets/js/72.5e61222d.js"><link rel="prefetch" href="/gerbil/assets/js/73.388c2845.js"><link rel="prefetch" href="/gerbil/assets/js/74.25a2349b.js"><link rel="prefetch" href="/gerbil/assets/js/75.e46d4639.js"><link rel="prefetch" href="/gerbil/assets/js/76.eaed50a2.js"><link rel="prefetch" href="/gerbil/assets/js/77.ea80eeef.js"><link rel="prefetch" href="/gerbil/assets/js/78.3448cf9c.js"><link rel="prefetch" href="/gerbil/assets/js/79.844cb94c.js"><link rel="prefetch" href="/gerbil/assets/js/8.2fa73310.js"><link rel="prefetch" href="/gerbil/assets/js/80.0a3364d9.js"><link rel="prefetch" href="/gerbil/assets/js/81.8fb4bef9.js"><link rel="prefetch" href="/gerbil/assets/js/82.9bc73ec0.js"><link rel="prefetch" href="/gerbil/assets/js/83.cd0e799b.js"><link rel="prefetch" href="/gerbil/assets/js/84.b73c3911.js"><link rel="prefetch" href="/gerbil/assets/js/85.3dcc7fb7.js"><link rel="prefetch" href="/gerbil/assets/js/86.d0103165.js"><link rel="prefetch" href="/gerbil/assets/js/87.c247ce39.js"><link rel="prefetch" href="/gerbil/assets/js/88.0265ebbc.js"><link rel="prefetch" href="/gerbil/assets/js/89.d8b13cb7.js"><link rel="prefetch" href="/gerbil/assets/js/9.e2839a60.js"><link rel="prefetch" href="/gerbil/assets/js/90.7f5ec41a.js"><link rel="prefetch" href="/gerbil/assets/js/91.9a3a2bdb.js"><link rel="prefetch" href="/gerbil/assets/js/92.38ed9649.js"><link rel="prefetch" href="/gerbil/assets/js/93.60f6c1c1.js"><link rel="prefetch" href="/gerbil/assets/js/94.5df5307b.js"><link rel="prefetch" href="/gerbil/assets/js/95.9804b74e.js">
+    <link rel="stylesheet" href="/gerbil/assets/css/0.styles.d220ca87.css">
+  </head>
+  <body>
+    <div id="app" data-server-rendered="true"><div class="theme-container"><header class="navbar"><div class="sidebar-button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" viewBox="0 0 448 512" class="icon"><path fill="currentColor" d="M436 124H12c-6.627 0-12-5.373-12-12V80c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12z"></path></svg></div> <a href="/gerbil/" class="home-link router-link-active"><!----> <span class="site-name">Gerbil Scheme</span></a> <div class="links"><div class="search-box"><input aria-label="Search" autocomplete="off" spellcheck="false" value=""> <!----></div> <nav class="nav-links can-hide"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link router-link-active">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav></div></header> <div class="sidebar-mask"></div> <aside class="sidebar"><nav class="nav-links"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link router-link-active">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav>  <ul class="sidebar-links"><li><section class="sidebar-group depth-0"><p class="sidebar-heading open"><span>Guide</span> <!----></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/gerbil/guide/" class="sidebar-link">Installation</a></li><li><a href="/gerbil/guide/intro.html" class="sidebar-link">An Introduction to Gerbil</a></li><li><a href="/gerbil/guide/getting-started.html" class="active sidebar-link">Getting Started with Gerbil Development</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/guide/getting-started.html#install-gerbil" class="sidebar-link">Install Gerbil</a></li><li class="sidebar-sub-header"><a href="/gerbil/guide/getting-started.html#configure-your-shell" class="sidebar-link">Configure your Shell</a></li><li class="sidebar-sub-header"><a href="/gerbil/guide/getting-started.html#write-some-code" class="sidebar-link">Write some code</a></li></ul></li><li><a href="/gerbil/guide/emacs.html" class="sidebar-link">Gerbil Development with Emacs</a></li><li><a href="/gerbil/guide/shell.html" class="sidebar-link">The Interactive Gerbil Shell</a></li><li><a href="/gerbil/guide/env-vars.html" class="sidebar-link">Environment Variables</a></li><li><a href="/gerbil/guide/package-manager.html" class="sidebar-link">The Gerbil Package Manager</a></li><li><a href="/gerbil/guide/ffi.html" class="sidebar-link">Getting Started with FFI</a></li><li><a href="/gerbil/guide/build.html" class="sidebar-link">The Standard Library Build Tool</a></li><li><a href="/gerbil/guide/docker.html" class="sidebar-link">Gerbil in Docker</a></li><li><a href="/gerbil/guide/nix.html" class="sidebar-link">Using Gerbil with Nix</a></li><li><a href="/gerbil/guide/r7rs.html" class="sidebar-link">R7RS support in Gerbil</a></li><li><a href="/gerbil/guide/srfi.html" class="sidebar-link">SRFI support in Gerbil</a></li><li><a href="/gerbil/guide/macos.html" class="sidebar-link">Macos Specific Items</a></li></ul></section></li></ul> </aside> <main class="page"> <div class="theme-default-content content__default"><h1 id="getting-started-with-gerbil-development"><a href="#getting-started-with-gerbil-development" aria-hidden="true" class="header-anchor">#</a> Getting Started with Gerbil Development</h1> <p>This is a quick start guide to setting up your Gerbil development environment, starting from scratch.</p> <h2 id="install-gerbil"><a href="#install-gerbil" aria-hidden="true" class="header-anchor">#</a> Install Gerbil</h2> <div class="tip custom-block"><p class="custom-block-title">Note</p> <p>Older versions of Gerbil, prior to the v0.18 release cycle, required
+you to configure and install Gambit separately. This is no longer the
+case, as Gambit has been integrated as a git submodule.</p> <p>Also note that there is no longer a need to set your GERBIL_HOME
+variable; in fact you should not set this unless you have special
+requirements.</p></div> <ul><li><p>Clone the repo from <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer">github<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></p></li> <li><p>Install dependencies</p></li></ul> <p>The default configuration has some dependencies you may need to install: sqlite, zlib, and libcrypto/openssl
+You can install them in ubuntu with:</p> <div class="language-shell extra-class"><pre class="language-shell"><code>$ <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> libssl-dev zlib1g-dev libsqlite3-dev
+</code></pre></div><ul><li>Configure Gerbil</li></ul> <p>I usually configure Gerbil for devlopment with the following incantation:</p> <div class="language-shell extra-class"><pre class="language-shell"><code>./configure --prefix<span class="token operator">=</span>/usr/local/gerbil --enable-shared
+</code></pre></div><p>This will install Gerbil in <code>/usr/local/gerbil</code>; you should add
+<code>/usr/local/gerbil/bin</code> to your path.</p> <p>Note that this configuration enables share libraries: all gerbil
+programs will use shared libraries for <code>libgambit</code> and <code>libgerbil</code>
+linkage, resulting in significantly smaller executables.</p> <p>If you are on Linux or BSD, I also recommend using <code>--enable-poll</code>,
+which will use the more scalable <code>poll</code>-based i/o scheduler (instead
+of the default <code>select</code>-based one).</p> <div class="warning custom-block"><p class="custom-block-title">Note</p> <p>Do not use <code>--enable-poll</code> if you are on MacOS, as console polling is broken.</p></div> <p>If you intend to build static executables for servers, then you should
+remove <code>--enable-shared</code> to configure the system to use static
+<code>libgerbil.a</code> and <code>libgambit.a</code> libraries.</p> <p>Also note, that it is <em>strongly</em> recommended to use <code>gcc</code> as your
+compiler, as LLVM-based compilers compile gerbil code very slowly
+(some times 10x slower than gcc) and also produce slower binary code.</p> <p>You can configure the use of a specific compiler by
+configuring with the <code>CC=compiler</code> variable and setting the
+<code>GERBIL_GCC</code> environment variable to point to your preferred compiler.</p> <p>If you are having problems with your system's ar, you can also set the
+<code>GERBIL_AR</code> environment variable to point to a specific <code>ar</code> that works.</p> <p>Finally, Gerbil consults the <code>GERBIL_BUILD_CORES</code> environment variable
+to determine whether to build its code in parallel, e.g.
+<code>export GERBIL_BUILD_CORES=4</code> to build using 4 cores.</p> <p>If you want to enable standard library modules that are not built by
+default, you can do so by configuring with <code>./configure ... --enable-&lt;feature&gt; ...</code>.
+You can see what the default features are
+and aren't by using <code>./configure --help</code>: it will offer you options
+that modify the defaults by enabling features that aren't enabled by
+default, or disabling features that are enabled by default.</p> <h2 id="configure-your-shell"><a href="#configure-your-shell" aria-hidden="true" class="header-anchor">#</a> Configure your Shell</h2> <p>To complete your installation, you have to configure your shell to find Gerbil,
+by editing e.g. your <code>$HOME/.profile</code>, <code>$HOME/.bashrc</code> or <code>$HOME/.zshenv</code>.</p> <p>Whether you install Gerbil to some directory or not,
+be sure to add your <code>$GERBIL_INSTALL_PREFIX/bin</code> to your <code>PATH</code>
+so your shell and other programs can find <code>gxi</code> and <code>gxc</code>;
+alternatively, you could symlink the installed gerbil binaries
+into a directory already in your <code>$PATH</code>.</p> <p>In addition, you should add your personal gerbil path's bin (by default
+<code>~/.gerbil</code> but overridable with the <code>GERBIL_PATH</code> environment
+variable) into your path.</p> <p>I (vyzo) have the following in my <code>.bashrc</code>:</p> <div class="language- extra-class"><pre class="language-text"><code>add_path() {
+    if [[ ! &quot;$PATH&quot; =~ $1 ]]; then
+        export PATH=&quot;$PATH:$1&quot;
+    fi
+}
+
+GERBIL_INSTAL_PREFIX=/usr/local/gerbil # no need to export this
+add_path $GERBIL_INSTALL_PREFIX/bin
+add_path $HOME/.gerbil/bin
+</code></pre></div><h2 id="write-some-code"><a href="#write-some-code" aria-hidden="true" class="header-anchor">#</a> Write some code</h2> <p>You can get started right away and write a script, but let's do a simple
+compiled library module and an executable as it is more relevant for real
+world development.</p> <p>First create your workspace -- I recommend you use a top package for your libs
+so that you don't have namespace conflicts.
+So let's make our project using <code>myproject</code> as the package.
+You should of course pick something more
+representative for your top package namespace, like your github user id.</p> <p>So, let's make a simple library module:</p> <div class="language- extra-class"><pre class="language-text"><code>$ mkdir -p myproject
+$ cd myproject
+
+# Create a gerbil.pkg file for our project
+$ cat &gt; gerbil.pkg &lt;&lt;EOF
+(package: myproject)
+EOF
+
+$ cat &gt; mylib.ss &lt;&lt;EOF
+(export #t) ; export all symbols
+(def (hello who)
+ (displayln &quot;hello, &quot; who))
+EOF
+</code></pre></div><p>Now let's compile it. By default, gxc will place compiler artefacts in <code>~/.gerbil/lib</code>.
+You can change this by exporting the <code>GERBIL_PATH</code> variable.
+You may also explicitly use the <code>-d</code> option, but then you'll have to add
+your libdir to <code>GERBIL_LOADPATH</code>.</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxc -O mylib.ss
+</code></pre></div><p>You now have a compiled module, which you can use in the interpreter:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxi
+&gt; (import :myproject/mylib)
+&gt; (hello &quot;world&quot;)
+hello, world
+</code></pre></div><p>Next let's make an executable:</p> <div class="language- extra-class"><pre class="language-text"><code>$ cat &gt; mybin.ss &lt;&lt;EOF
+(import ./mylib)
+(export main)
+(def (main who)
+ (hello who))
+EOF
+</code></pre></div><p>and let's compile it and run it:</p> <div class="language- extra-class"><pre class="language-text"><code>$ gxc -O -exe -o mybin mybin.ss
+$ ./mybin world
+hello world
+</code></pre></div><p>Finally, let's create a build script to automate our build:</p> <div class="language- extra-class"><pre class="language-text"><code>$ cat &gt; build.ss &lt;&lt;EOF
+#!/usr/bin/env gxi
+(import :std/build-script)
+(defbuild-script '(&quot;mylib&quot; (exe: &quot;mybin&quot;)))
+EOF
+$ chmod +x build.ss
+</code></pre></div><p>And you can now build by invoking the build script.</p> <p>Note that by default your program will be compiled with separate
+module compilation semantics and link to <code>libgerbil</code>.  If you are
+willing to wait a bit for your proggram to compile, you can specify
+<code>-full-program-optimization</code> or use the <code>optimized-exe:</code> build spec
+for your executable in the build script.  This will instruct the
+compiler to perform full program optimization. When the system is
+configured without <code>--enable-shared</code> this results in significantly
+smaller binaries with better execution performance.</p></div> <footer class="page-edit"><div class="edit-link"><a href="https://github.com/vyzo/gerbil/edit/master/doc/guide/getting-started.md" target="_blank" rel="noopener noreferrer">Help us improve this page!</a> <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></div> <!----></footer> <div class="page-nav"><p class="inner"><span class="prev">
+      ←
+      <a href="/gerbil/guide/intro.html" class="prev">An Introduction to Gerbil</a></span> <span class="next"><a href="/gerbil/guide/emacs.html">Gerbil Development with Emacs</a>→
+    </span></p></div> </main></div><div class="global-ui"></div></div>
+    <script src="/gerbil/assets/js/app.b87f709e.js" defer></script><script src="/gerbil/assets/js/2.49c3c7a9.js" defer></script><script src="/gerbil/assets/js/11.c2c54508.js" defer></script>
+  </body>
+</html>

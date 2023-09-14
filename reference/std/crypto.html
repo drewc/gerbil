@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Cryptography | Gerbil Scheme</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="preload" href="/gerbil/assets/css/0.styles.d220ca87.css" as="style"><link rel="preload" href="/gerbil/assets/js/app.b87f709e.js" as="script"><link rel="preload" href="/gerbil/assets/js/2.49c3c7a9.js" as="script"><link rel="preload" href="/gerbil/assets/js/55.48242ba4.js" as="script"><link rel="prefetch" href="/gerbil/assets/js/10.eda2953e.js"><link rel="prefetch" href="/gerbil/assets/js/11.c2c54508.js"><link rel="prefetch" href="/gerbil/assets/js/12.c3552989.js"><link rel="prefetch" href="/gerbil/assets/js/13.f7a147c0.js"><link rel="prefetch" href="/gerbil/assets/js/14.0ac7f35f.js"><link rel="prefetch" href="/gerbil/assets/js/15.f18d7243.js"><link rel="prefetch" href="/gerbil/assets/js/16.a159c4c0.js"><link rel="prefetch" href="/gerbil/assets/js/17.c4d99772.js"><link rel="prefetch" href="/gerbil/assets/js/18.64a81472.js"><link rel="prefetch" href="/gerbil/assets/js/19.dc3a603c.js"><link rel="prefetch" href="/gerbil/assets/js/20.4fbb60a5.js"><link rel="prefetch" href="/gerbil/assets/js/21.279098d2.js"><link rel="prefetch" href="/gerbil/assets/js/22.95d3eb4f.js"><link rel="prefetch" href="/gerbil/assets/js/23.6e8e9987.js"><link rel="prefetch" href="/gerbil/assets/js/24.e7473781.js"><link rel="prefetch" href="/gerbil/assets/js/25.bd9fcb77.js"><link rel="prefetch" href="/gerbil/assets/js/26.49fdfa24.js"><link rel="prefetch" href="/gerbil/assets/js/27.f5a2d5f2.js"><link rel="prefetch" href="/gerbil/assets/js/28.b9541435.js"><link rel="prefetch" href="/gerbil/assets/js/29.6c02f16d.js"><link rel="prefetch" href="/gerbil/assets/js/3.a062a7a2.js"><link rel="prefetch" href="/gerbil/assets/js/30.af13a5b6.js"><link rel="prefetch" href="/gerbil/assets/js/31.46437d7c.js"><link rel="prefetch" href="/gerbil/assets/js/32.cfbb96d8.js"><link rel="prefetch" href="/gerbil/assets/js/33.724a468e.js"><link rel="prefetch" href="/gerbil/assets/js/34.2cb4b318.js"><link rel="prefetch" href="/gerbil/assets/js/35.82654949.js"><link rel="prefetch" href="/gerbil/assets/js/36.51b2d388.js"><link rel="prefetch" href="/gerbil/assets/js/37.154e5efe.js"><link rel="prefetch" href="/gerbil/assets/js/38.429142e5.js"><link rel="prefetch" href="/gerbil/assets/js/39.4f989688.js"><link rel="prefetch" href="/gerbil/assets/js/4.2a3280e3.js"><link rel="prefetch" href="/gerbil/assets/js/40.b6f730dd.js"><link rel="prefetch" href="/gerbil/assets/js/41.9585ef46.js"><link rel="prefetch" href="/gerbil/assets/js/42.3073a000.js"><link rel="prefetch" href="/gerbil/assets/js/43.db98924d.js"><link rel="prefetch" href="/gerbil/assets/js/44.270a15fc.js"><link rel="prefetch" href="/gerbil/assets/js/45.bcdae37a.js"><link rel="prefetch" href="/gerbil/assets/js/46.2b0a3ea3.js"><link rel="prefetch" href="/gerbil/assets/js/47.183222f8.js"><link rel="prefetch" href="/gerbil/assets/js/48.aad26d51.js"><link rel="prefetch" href="/gerbil/assets/js/49.327cfe79.js"><link rel="prefetch" href="/gerbil/assets/js/5.0205c9c9.js"><link rel="prefetch" href="/gerbil/assets/js/50.3319d48d.js"><link rel="prefetch" href="/gerbil/assets/js/51.6d18a216.js"><link rel="prefetch" href="/gerbil/assets/js/52.7c30309e.js"><link rel="prefetch" href="/gerbil/assets/js/53.5ee4df3d.js"><link rel="prefetch" href="/gerbil/assets/js/54.de56b4f5.js"><link rel="prefetch" href="/gerbil/assets/js/56.bef46214.js"><link rel="prefetch" href="/gerbil/assets/js/57.e109d663.js"><link rel="prefetch" href="/gerbil/assets/js/58.072f6055.js"><link rel="prefetch" href="/gerbil/assets/js/59.a855801d.js"><link rel="prefetch" href="/gerbil/assets/js/6.90283f14.js"><link rel="prefetch" href="/gerbil/assets/js/60.5e3e9faf.js"><link rel="prefetch" href="/gerbil/assets/js/61.d4541484.js"><link rel="prefetch" href="/gerbil/assets/js/62.61d13ef3.js"><link rel="prefetch" href="/gerbil/assets/js/63.290f1c5a.js"><link rel="prefetch" href="/gerbil/assets/js/64.56bc89d3.js"><link rel="prefetch" href="/gerbil/assets/js/65.c06534a4.js"><link rel="prefetch" href="/gerbil/assets/js/66.910e7bef.js"><link rel="prefetch" href="/gerbil/assets/js/67.d8623ef9.js"><link rel="prefetch" href="/gerbil/assets/js/68.234e5149.js"><link rel="prefetch" href="/gerbil/assets/js/69.b5a1a297.js"><link rel="prefetch" href="/gerbil/assets/js/7.775644cd.js"><link rel="prefetch" href="/gerbil/assets/js/70.9ef878ad.js"><link rel="prefetch" href="/gerbil/assets/js/71.904eb19c.js"><link rel="prefetch" href="/gerbil/assets/js/72.5e61222d.js"><link rel="prefetch" href="/gerbil/assets/js/73.388c2845.js"><link rel="prefetch" href="/gerbil/assets/js/74.25a2349b.js"><link rel="prefetch" href="/gerbil/assets/js/75.e46d4639.js"><link rel="prefetch" href="/gerbil/assets/js/76.eaed50a2.js"><link rel="prefetch" href="/gerbil/assets/js/77.ea80eeef.js"><link rel="prefetch" href="/gerbil/assets/js/78.3448cf9c.js"><link rel="prefetch" href="/gerbil/assets/js/79.844cb94c.js"><link rel="prefetch" href="/gerbil/assets/js/8.2fa73310.js"><link rel="prefetch" href="/gerbil/assets/js/80.0a3364d9.js"><link rel="prefetch" href="/gerbil/assets/js/81.8fb4bef9.js"><link rel="prefetch" href="/gerbil/assets/js/82.9bc73ec0.js"><link rel="prefetch" href="/gerbil/assets/js/83.cd0e799b.js"><link rel="prefetch" href="/gerbil/assets/js/84.b73c3911.js"><link rel="prefetch" href="/gerbil/assets/js/85.3dcc7fb7.js"><link rel="prefetch" href="/gerbil/assets/js/86.d0103165.js"><link rel="prefetch" href="/gerbil/assets/js/87.c247ce39.js"><link rel="prefetch" href="/gerbil/assets/js/88.0265ebbc.js"><link rel="prefetch" href="/gerbil/assets/js/89.d8b13cb7.js"><link rel="prefetch" href="/gerbil/assets/js/9.e2839a60.js"><link rel="prefetch" href="/gerbil/assets/js/90.7f5ec41a.js"><link rel="prefetch" href="/gerbil/assets/js/91.9a3a2bdb.js"><link rel="prefetch" href="/gerbil/assets/js/92.38ed9649.js"><link rel="prefetch" href="/gerbil/assets/js/93.60f6c1c1.js"><link rel="prefetch" href="/gerbil/assets/js/94.5df5307b.js"><link rel="prefetch" href="/gerbil/assets/js/95.9804b74e.js">
+    <link rel="stylesheet" href="/gerbil/assets/css/0.styles.d220ca87.css">
+  </head>
+  <body>
+    <div id="app" data-server-rendered="true"><div class="theme-container"><header class="navbar"><div class="sidebar-button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" viewBox="0 0 448 512" class="icon"><path fill="currentColor" d="M436 124H12c-6.627 0-12-5.373-12-12V80c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12z"></path></svg></div> <a href="/gerbil/" class="home-link router-link-active"><!----> <span class="site-name">Gerbil Scheme</span></a> <div class="links"><div class="search-box"><input aria-label="Search" autocomplete="off" spellcheck="false" value=""> <!----></div> <nav class="nav-links can-hide"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link router-link-active">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav></div></header> <div class="sidebar-mask"></div> <aside class="sidebar"><nav class="nav-links"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link router-link-active">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav>  <ul class="sidebar-links"><li><section class="sidebar-group depth-0"><p class="sidebar-heading open"><span>Standard Library</span> <!----></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/gerbil/reference/std/sugar.html" class="sidebar-link">Common Syntactic Sugar</a></li><li><section class="sidebar-group collapsable is-sub-group depth-1"><a href="/gerbil/reference/std/misc/list" class="sidebar-heading clickable"><span>Lists</span> <span class="arrow right"></span></a> <!----></section></li><li><a href="/gerbil/reference/std/assert.html" class="sidebar-link">Assertions</a></li><li><a href="/gerbil/reference/std/errors.html" class="sidebar-link">Exception Base Classes</a></li><li><a href="/gerbil/reference/std/format.html" class="sidebar-link">Formatting</a></li><li><a href="/gerbil/reference/std/logger.html" class="sidebar-link">Logging</a></li><li><a href="/gerbil/reference/std/sort.html" class="sidebar-link">Sorting</a></li><li><a href="/gerbil/reference/std/regexp.html" class="sidebar-link">Regular Expressions</a></li><li><a href="/gerbil/reference/std/generic.html" class="sidebar-link">Generics</a></li><li><a href="/gerbil/reference/std/interface.html" class="sidebar-link">Interfaces</a></li><li><a href="/gerbil/reference/std/stdio.html" class="sidebar-link">Standard IO Interfaces</a></li><li><a href="/gerbil/reference/std/ref.html" class="sidebar-link">Generic Accessors and Mutators</a></li><li><a href="/gerbil/reference/std/iterators.html" class="sidebar-link">Iterators</a></li><li><a href="/gerbil/reference/std/coroutine.html" class="sidebar-link">Coroutines</a></li><li><a href="/gerbil/reference/std/events.html" class="sidebar-link">Events</a></li><li><a href="/gerbil/reference/std/actor.html" class="sidebar-link">Actors</a></li><li><a href="/gerbil/reference/std/requests.html" class="sidebar-link">HTTP requests</a></li><li><a href="/gerbil/reference/std/httpd.html" class="sidebar-link">The Embedded HTTP Server</a></li><li><a href="/gerbil/reference/std/web.html" class="sidebar-link">Web Serving with FastCGI</a></li><li><a href="/gerbil/reference/std/db.html" class="sidebar-link">SQL Databases</a></li><li><a href="/gerbil/reference/std/kvstore.html" class="sidebar-link">Key-Value Stores</a></li><li><a href="/gerbil/reference/std/sockets.html" class="sidebar-link">Network Programming with Sockets</a></li><li><a href="/gerbil/reference/std/net.html" class="sidebar-link">Network related Libraries</a></li><li><a href="/gerbil/reference/std/protobuf.html" class="sidebar-link">Protocol Buffers</a></li><li><a href="/gerbil/reference/std/os.html" class="sidebar-link">Operating System Interface</a></li><li><a href="/gerbil/reference/std/crypto.html" class="active sidebar-link">Cryptography</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#digests" class="sidebar-link">Digests</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#make-digest" class="sidebar-link">make-digest</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#digest" class="sidebar-link">digest?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#digest-update" class="sidebar-link">digest-update!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#digest-update-2" class="sidebar-link">digest-update*</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#digest-final" class="sidebar-link">digest-final!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#digest-size" class="sidebar-link">digest-size</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#digest-name" class="sidebar-link">digest-name</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#digest-copy" class="sidebar-link">digest-copy</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#md5" class="sidebar-link">md5</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#sha1" class="sidebar-link">sha1</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#sha224" class="sidebar-link">sha224</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#sha256" class="sidebar-link">sha256</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#sha384" class="sidebar-link">sha384</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#whirlpool" class="sidebar-link">whirlpool</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#ripemd160" class="sidebar-link">ripemd160</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#digest-objects" class="sidebar-link">Digest Objects</a></li></ul></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#ciphers" class="sidebar-link">Ciphers</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#cipher" class="sidebar-link">cipher</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#make-cipher" class="sidebar-link">make-cipher</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#cipher-2" class="sidebar-link">cipher?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#cipher-type" class="sidebar-link">cipher-type</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#cipher-ctx" class="sidebar-link">cipher-ctx</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#cipher-context" class="sidebar-link">cipher-context</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#cipher-name" class="sidebar-link">cipher-name</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#cipher-block-size" class="sidebar-link">cipher-block-size</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#cipher-key-length" class="sidebar-link">cipher-key-length</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#cipher-iv-length" class="sidebar-link">cipher-iv-length</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#cipher-copy" class="sidebar-link">cipher-copy</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#cipher-objects" class="sidebar-link">Cipher Objects</a></li></ul></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#encryption-and-decryption" class="sidebar-link">Encryption and Decryption</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#encrypt" class="sidebar-link">encrypt</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#encrypt-u8vector" class="sidebar-link">encrypt-u8vector</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#encrypt-u8vector-2" class="sidebar-link">encrypt-u8vector!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#encrypt-init" class="sidebar-link">encrypt-init!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#encrypt-update" class="sidebar-link">encrypt-update!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#encrypt-final" class="sidebar-link">encrypt-final!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#decrypt" class="sidebar-link">decrypt</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#decrypt-u8vector" class="sidebar-link">decrypt-u8vector</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#decrypt-u8vector-2" class="sidebar-link">decrypt-u8vector!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#decrypt-init" class="sidebar-link">decrypt-init!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#decrypt-update" class="sidebar-link">decrypt-update!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#decrypt-final" class="sidebar-link">decrypt-final!</a></li></ul></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#hmac" class="sidebar-link">HMAC</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#hmac-2" class="sidebar-link">hmac</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#hmac-3" class="sidebar-link">hmac?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#make-hmac" class="sidebar-link">make-hmac</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#hmac-init" class="sidebar-link">hmac-init!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#hmac-update" class="sidebar-link">hmac-update!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#hmac-final" class="sidebar-link">hmac-final!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#hmac-digest" class="sidebar-link">hmac-digest</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#hmac-md5" class="sidebar-link">hmac-md5</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#hmac-sha1" class="sidebar-link">hmac-sha1</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#hmac-sha256" class="sidebar-link">hmac-sha256</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#hmac-sha384" class="sidebar-link">hmac-sha384</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#hmac-sha512" class="sidebar-link">hmac-sha512</a></li></ul></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#dh-key-exchange" class="sidebar-link">DH Key Exchange</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#dh-generate-key" class="sidebar-link">DH-generate-key</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#dh-get-2048-256" class="sidebar-link">DH-get-2048-256</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#dh-get-2048-224" class="sidebar-link">DH-get-2048-224</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#dh-get-1024-160" class="sidebar-link">DH-get-1024-160</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#dh-compute-key" class="sidebar-link">DH-compute-key</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#dh-pub-key" class="sidebar-link">DH-pub-key</a></li></ul></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#etc" class="sidebar-link">etc</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#libcrypto-error" class="sidebar-link">libcrypto-error?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#random-bytes" class="sidebar-link">random-bytes</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#random-bytes-2" class="sidebar-link">random-bytes!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#bytes-bn" class="sidebar-link">bytes-&gt;BN</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/crypto.html#bn-bytes" class="sidebar-link">BN-&gt;bytes</a></li></ul></li></ul></li><li><a href="/gerbil/reference/std/text.html" class="sidebar-link">Text Encoding and Decoding</a></li><li><a href="/gerbil/reference/std/xml.html" class="sidebar-link">XML</a></li><li><a href="/gerbil/reference/std/parser.html" class="sidebar-link">Language Parsers</a></li><li><a href="/gerbil/reference/std/misc/" class="sidebar-link">Miscellaneous</a></li><li><a href="/gerbil/reference/std/lazy.html" class="sidebar-link">Primitives for Lazy Evaluation</a></li><li><a href="/gerbil/reference/std/amb.html" class="sidebar-link">Primitives for Ambiguous Non-Deterministic Computation</a></li><li><a href="/gerbil/reference/std/getopt.html" class="sidebar-link">Command Line Argument Parsing</a></li></ul></section></li><li><a href="/gerbil/reference/" class="sidebar-link">&lt; Back to Reference</a></li></ul> </aside> <main class="page"> <div class="theme-default-content content__default"><h1 id="cryptography"><a href="#cryptography" aria-hidden="true" class="header-anchor">#</a> Cryptography</h1> <p>Cryptography based on libcrypto.</p> <div class="tip custom-block"><p class="custom-block-title">usage</p> <p>(import :std/crypto)</p></div> <h2 id="digests"><a href="#digests" aria-hidden="true" class="header-anchor">#</a> Digests</h2> <h3 id="make-digest"><a href="#make-digest" aria-hidden="true" class="header-anchor">#</a> make-digest</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(make-digest ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="digest"><a href="#digest" aria-hidden="true" class="header-anchor">#</a> digest?</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(digest? ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="digest-update"><a href="#digest-update" aria-hidden="true" class="header-anchor">#</a> digest-update!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(digest-update! ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="digest-update-2"><a href="#digest-update-2" aria-hidden="true" class="header-anchor">#</a> digest-update*</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(digest-update* ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="digest-final"><a href="#digest-final" aria-hidden="true" class="header-anchor">#</a> digest-final!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(digest-final! ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="digest-size"><a href="#digest-size" aria-hidden="true" class="header-anchor">#</a> digest-size</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(digest-size ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="digest-name"><a href="#digest-name" aria-hidden="true" class="header-anchor">#</a> digest-name</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(digest-name ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="digest-copy"><a href="#digest-copy" aria-hidden="true" class="header-anchor">#</a> digest-copy</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(digest-copy ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="md5"><a href="#md5" aria-hidden="true" class="header-anchor">#</a> md5</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(md5 ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="sha1"><a href="#sha1" aria-hidden="true" class="header-anchor">#</a> sha1</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(sha1 ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="sha224"><a href="#sha224" aria-hidden="true" class="header-anchor">#</a> sha224</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(sha224 ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="sha256"><a href="#sha256" aria-hidden="true" class="header-anchor">#</a> sha256</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(sha256 ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="sha384"><a href="#sha384" aria-hidden="true" class="header-anchor">#</a> sha384</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(sha384 ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="whirlpool"><a href="#whirlpool" aria-hidden="true" class="header-anchor">#</a> whirlpool</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(whirlpool ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="ripemd160"><a href="#ripemd160" aria-hidden="true" class="header-anchor">#</a> ripemd160</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(ripemd160 ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="digest-objects"><a href="#digest-objects" aria-hidden="true" class="header-anchor">#</a> Digest Objects</h3> <div class="language- extra-class"><pre class="language-text"><code>digest::whirlpool
+make-whirlpool-digest
+whirlpool-digest?
+
+digest::ripemd160
+make-ripemd160-digest
+ripemd160-digest?
+
+digest::sha512
+make-sha512-digest
+sha512-digest?
+sha512
+
+digest::sha384
+make-sha384-digest
+sha384-digest?
+
+digest::sha256
+make-sha256-digest
+sha256-digest?
+
+digest::sha224
+make-sha224-digest
+sha224-digest?
+
+digest::sha1
+make-sha1-digest
+sha1-digest?
+
+digest::md5
+make-md5-digest
+md5-digest?
+
+</code></pre></div><h2 id="ciphers"><a href="#ciphers" aria-hidden="true" class="header-anchor">#</a> Ciphers</h2> <h3 id="cipher"><a href="#cipher" aria-hidden="true" class="header-anchor">#</a> cipher</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(cipher ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="make-cipher"><a href="#make-cipher" aria-hidden="true" class="header-anchor">#</a> make-cipher</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(make-cipher ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="cipher-2"><a href="#cipher-2" aria-hidden="true" class="header-anchor">#</a> cipher?</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(cipher? ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="cipher-type"><a href="#cipher-type" aria-hidden="true" class="header-anchor">#</a> cipher-type</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(cipher-type ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="cipher-ctx"><a href="#cipher-ctx" aria-hidden="true" class="header-anchor">#</a> cipher-ctx</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(cipher-ctx ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="cipher-context"><a href="#cipher-context" aria-hidden="true" class="header-anchor">#</a> cipher-context</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(cipher-context ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="cipher-name"><a href="#cipher-name" aria-hidden="true" class="header-anchor">#</a> cipher-name</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(cipher-name ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="cipher-block-size"><a href="#cipher-block-size" aria-hidden="true" class="header-anchor">#</a> cipher-block-size</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(cipher-block-size ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="cipher-key-length"><a href="#cipher-key-length" aria-hidden="true" class="header-anchor">#</a> cipher-key-length</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(cipher-key-length ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="cipher-iv-length"><a href="#cipher-iv-length" aria-hidden="true" class="header-anchor">#</a> cipher-iv-length</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(cipher-iv-length ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="cipher-copy"><a href="#cipher-copy" aria-hidden="true" class="header-anchor">#</a> cipher-copy</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(cipher-copy ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="cipher-objects"><a href="#cipher-objects" aria-hidden="true" class="header-anchor">#</a> Cipher Objects</h3> <div class="language- extra-class"><pre class="language-text"><code>cipher::rc4
+make-rc4-cipher
+rc4-cipher?
+
+cipher::bf-ofb
+make-bf-ofb-cipher
+bf-ofb-cipher?
+cipher::bf-cfb
+make-bf-cfb-cipher
+bf-cfb-cipher?
+cipher::bf-cbc
+make-bf-cbc-cipher
+bf-cbc-cipher?
+cipher::bf-ecb
+make-bf-ecb-cipher
+bf-ecb-cipher?
+
+cipher::cast5-ofb
+make-cast5-ofb-cipher
+cast5-ofb-cipher?
+cipher::cast5-cfb
+make-cast5-cfb-cipher
+cast5-cfb-cipher?
+cipher::cast5-cbc
+make-cast5-cbc-cipher
+cast5-cbc-cipher?
+cipher::cast5-ecb
+make-cast5-ecb-cipher
+cast5-ecb-cipher?
+
+cipher::camellia-256-ofb
+make-camellia-256-ofb-cipher
+camellia-256-ofb-cipher?
+cipher::camellia-256-cfb
+make-camellia-256-cfb-cipher
+camellia-256-cfb-cipher?
+cipher::camellia-256-cbc
+make-camellia-256-cbc-cipher
+camellia-256-cbc-cipher?
+cipher::camellia-256-ecb
+make-camellia-256-ecb-cipher
+camellia-256-ecb-cipher?
+cipher::camellia-192-ofb
+make-camellia-192-ofb-cipher
+camellia-192-ofb-cipher?
+cipher::camellia-192-cfb
+make-camellia-192-cfb-cipher
+camellia-192-cfb-cipher?
+cipher::camellia-192-cbc
+make-camellia-192-cbc-cipher
+camellia-192-cbc-cipher?
+cipher::camellia-192-ecb
+make-camellia-192-ecb-cipher
+camellia-192-ecb-cipher?
+cipher::camellia-128-ofb
+make-camellia-128-ofb-cipher
+camellia-128-ofb-cipher?
+cipher::camellia-128-cfb
+make-camellia-128-cfb-cipher
+camellia-128-cfb-cipher?
+cipher::camellia-128-cbc
+make-camellia-128-cbc-cipher
+camellia-128-cbc-cipher?
+cipher::camellia-128-ecb
+make-camellia-128-ecb-cipher
+camellia-128-ecb-cipher?
+
+cipher::aes-256-xts
+make-aes-256-xts-cipher
+aes-256-xts-cipher?
+cipher::aes-256-gcm
+make-aes-256-gcm-cipher
+aes-256-gcm-cipher?
+cipher::aes-256-ccm
+make-aes-256-ccm-cipher
+aes-256-ccm-cipher?
+cipher::aes-256-ctr
+make-aes-256-ctr-cipher
+aes-256-ctr-cipher?
+cipher::aes-256-ofb
+make-aes-256-ofb-cipher
+aes-256-ofb-cipher?
+cipher::aes-256-cfb
+make-aes-256-cfb-cipher
+aes-256-cfb-cipher?
+cipher::aes-256-cbc
+make-aes-256-cbc-cipher
+aes-256-cbc-cipher?
+cipher::aes-256-ecb
+make-aes-256-ecb-cipher
+aes-256-ecb-cipher?
+cipher::aes-192-gcm
+make-aes-192-gcm-cipher
+aes-192-gcm-cipher?
+cipher::aes-192-ccm
+make-aes-192-ccm-cipher
+aes-192-ccm-cipher?
+cipher::aes-192-ctr
+make-aes-192-ctr-cipher
+aes-192-ctr-cipher?
+cipher::aes-192-ofb
+make-aes-192-ofb-cipher
+aes-192-ofb-cipher?
+cipher::aes-192-cfb
+make-aes-192-cfb-cipher
+aes-192-cfb-cipher?
+cipher::aes-192-cbc
+make-aes-192-cbc-cipher
+aes-192-cbc-cipher?
+cipher::aes-192-ecb
+make-aes-192-ecb-cipher
+aes-192-ecb-cipher?
+cipher::aes-128-xts
+make-aes-128-xts-cipher
+aes-128-xts-cipher?
+cipher::aes-128-gcm
+make-aes-128-gcm-cipher
+aes-128-gcm-cipher?
+cipher::aes-128-ccm
+make-aes-128-ccm-cipher
+aes-128-ccm-cipher?
+cipher::aes-128-ctr
+make-aes-128-ctr-cipher
+aes-128-ctr-cipher?
+cipher::aes-128-ofb
+make-aes-128-ofb-cipher
+aes-128-ofb-cipher?
+cipher::aes-128-cfb
+make-aes-128-cfb-cipher
+aes-128-cfb-cipher?
+cipher::aes-128-cbc
+make-aes-128-cbc-cipher
+aes-128-cbc-cipher?
+cipher::aes-128-ecb
+make-aes-128-ecb-cipher
+aes-128-ecb-cipher?
+</code></pre></div><h2 id="encryption-and-decryption"><a href="#encryption-and-decryption" aria-hidden="true" class="header-anchor">#</a> Encryption and Decryption</h2> <h3 id="encrypt"><a href="#encrypt" aria-hidden="true" class="header-anchor">#</a> encrypt</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(encrypt ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="encrypt-u8vector"><a href="#encrypt-u8vector" aria-hidden="true" class="header-anchor">#</a> encrypt-u8vector</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(encrypt-u8vector ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="encrypt-u8vector-2"><a href="#encrypt-u8vector-2" aria-hidden="true" class="header-anchor">#</a> encrypt-u8vector!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(encrypt-u8vector! ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="encrypt-init"><a href="#encrypt-init" aria-hidden="true" class="header-anchor">#</a> encrypt-init!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(encrypt-init! ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="encrypt-update"><a href="#encrypt-update" aria-hidden="true" class="header-anchor">#</a> encrypt-update!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(encrypt-update! ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="encrypt-final"><a href="#encrypt-final" aria-hidden="true" class="header-anchor">#</a> encrypt-final!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(encrypt-final! ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="decrypt"><a href="#decrypt" aria-hidden="true" class="header-anchor">#</a> decrypt</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(decrypt ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="decrypt-u8vector"><a href="#decrypt-u8vector" aria-hidden="true" class="header-anchor">#</a> decrypt-u8vector</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(decrypt-u8vector ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="decrypt-u8vector-2"><a href="#decrypt-u8vector-2" aria-hidden="true" class="header-anchor">#</a> decrypt-u8vector!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(decrypt-u8vector! ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="decrypt-init"><a href="#decrypt-init" aria-hidden="true" class="header-anchor">#</a> decrypt-init!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(decrypt-init! ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="decrypt-update"><a href="#decrypt-update" aria-hidden="true" class="header-anchor">#</a> decrypt-update!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(decrypt-update! ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="decrypt-final"><a href="#decrypt-final" aria-hidden="true" class="header-anchor">#</a> decrypt-final!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(decrypt-final! ...)
+</code></pre></div></div> <p>Please document me!</p> <h2 id="hmac"><a href="#hmac" aria-hidden="true" class="header-anchor">#</a> HMAC</h2> <h3 id="hmac-2"><a href="#hmac-2" aria-hidden="true" class="header-anchor">#</a> hmac</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(hmac ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="hmac-3"><a href="#hmac-3" aria-hidden="true" class="header-anchor">#</a> hmac?</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(hmac? ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="make-hmac"><a href="#make-hmac" aria-hidden="true" class="header-anchor">#</a> make-hmac</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(make-hmac ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="hmac-init"><a href="#hmac-init" aria-hidden="true" class="header-anchor">#</a> hmac-init!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(hmac-init! ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="hmac-update"><a href="#hmac-update" aria-hidden="true" class="header-anchor">#</a> hmac-update!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(hmac-update! ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="hmac-final"><a href="#hmac-final" aria-hidden="true" class="header-anchor">#</a> hmac-final!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(hmac-final! ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="hmac-digest"><a href="#hmac-digest" aria-hidden="true" class="header-anchor">#</a> hmac-digest</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(hmac-digest ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="hmac-md5"><a href="#hmac-md5" aria-hidden="true" class="header-anchor">#</a> hmac-md5</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(hmac-md5 ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="hmac-sha1"><a href="#hmac-sha1" aria-hidden="true" class="header-anchor">#</a> hmac-sha1</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(hmac-sha1 ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="hmac-sha256"><a href="#hmac-sha256" aria-hidden="true" class="header-anchor">#</a> hmac-sha256</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(hmac-sha256 ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="hmac-sha384"><a href="#hmac-sha384" aria-hidden="true" class="header-anchor">#</a> hmac-sha384</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(hmac-sha384 ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="hmac-sha512"><a href="#hmac-sha512" aria-hidden="true" class="header-anchor">#</a> hmac-sha512</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(hmac-sha512 ...)
+</code></pre></div></div> <p>Please document me!</p> <h2 id="dh-key-exchange"><a href="#dh-key-exchange" aria-hidden="true" class="header-anchor">#</a> DH Key Exchange</h2> <h3 id="dh-generate-key"><a href="#dh-generate-key" aria-hidden="true" class="header-anchor">#</a> DH-generate-key</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(DH-generate-key ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="dh-get-2048-256"><a href="#dh-get-2048-256" aria-hidden="true" class="header-anchor">#</a> DH-get-2048-256</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(DH-get-2048-256 ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="dh-get-2048-224"><a href="#dh-get-2048-224" aria-hidden="true" class="header-anchor">#</a> DH-get-2048-224</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(DH-get-2048-224 ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="dh-get-1024-160"><a href="#dh-get-1024-160" aria-hidden="true" class="header-anchor">#</a> DH-get-1024-160</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(DH-get-1024-160 ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="dh-compute-key"><a href="#dh-compute-key" aria-hidden="true" class="header-anchor">#</a> DH-compute-key</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(DH-compute-key ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="dh-pub-key"><a href="#dh-pub-key" aria-hidden="true" class="header-anchor">#</a> DH-pub-key</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(DH-pub-key ...)
+</code></pre></div></div> <p>Please document me!</p> <h2 id="etc"><a href="#etc" aria-hidden="true" class="header-anchor">#</a> etc</h2> <h3 id="libcrypto-error"><a href="#libcrypto-error" aria-hidden="true" class="header-anchor">#</a> libcrypto-error?</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(libcrypto-error? ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="random-bytes"><a href="#random-bytes" aria-hidden="true" class="header-anchor">#</a> random-bytes</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(random-bytes ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="random-bytes-2"><a href="#random-bytes-2" aria-hidden="true" class="header-anchor">#</a> random-bytes!</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(random-bytes! ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="bytes-bn"><a href="#bytes-bn" aria-hidden="true" class="header-anchor">#</a> bytes-&gt;BN</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(bytes-&gt;BN ...)
+</code></pre></div></div> <p>Please document me!</p> <h3 id="bn-bytes"><a href="#bn-bytes" aria-hidden="true" class="header-anchor">#</a> BN-&gt;bytes</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(BN-&gt;bytes ...)
+</code></pre></div></div> <p>Please document me!</p></div> <footer class="page-edit"><div class="edit-link"><a href="https://github.com/vyzo/gerbil/edit/master/doc/reference/std/crypto.md" target="_blank" rel="noopener noreferrer">Help us improve this page!</a> <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></div> <!----></footer> <div class="page-nav"><p class="inner"><span class="prev">
+      ←
+      <a href="/gerbil/reference/std/os.html" class="prev">Operating System Interface</a></span> <span class="next"><a href="/gerbil/reference/std/text.html">Text Encoding and Decoding</a>→
+    </span></p></div> </main></div><div class="global-ui"></div></div>
+    <script src="/gerbil/assets/js/app.b87f709e.js" defer></script><script src="/gerbil/assets/js/2.49c3c7a9.js" defer></script><script src="/gerbil/assets/js/55.48242ba4.js" defer></script>
+  </body>
+</html>

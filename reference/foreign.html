@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Utilities for FFI Programming | Gerbil Scheme</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="preload" href="/gerbil/assets/css/0.styles.d220ca87.css" as="style"><link rel="preload" href="/gerbil/assets/js/app.b87f709e.js" as="script"><link rel="preload" href="/gerbil/assets/js/2.49c3c7a9.js" as="script"><link rel="preload" href="/gerbil/assets/js/23.6e8e9987.js" as="script"><link rel="prefetch" href="/gerbil/assets/js/10.eda2953e.js"><link rel="prefetch" href="/gerbil/assets/js/11.c2c54508.js"><link rel="prefetch" href="/gerbil/assets/js/12.c3552989.js"><link rel="prefetch" href="/gerbil/assets/js/13.f7a147c0.js"><link rel="prefetch" href="/gerbil/assets/js/14.0ac7f35f.js"><link rel="prefetch" href="/gerbil/assets/js/15.f18d7243.js"><link rel="prefetch" href="/gerbil/assets/js/16.a159c4c0.js"><link rel="prefetch" href="/gerbil/assets/js/17.c4d99772.js"><link rel="prefetch" href="/gerbil/assets/js/18.64a81472.js"><link rel="prefetch" href="/gerbil/assets/js/19.dc3a603c.js"><link rel="prefetch" href="/gerbil/assets/js/20.4fbb60a5.js"><link rel="prefetch" href="/gerbil/assets/js/21.279098d2.js"><link rel="prefetch" href="/gerbil/assets/js/22.95d3eb4f.js"><link rel="prefetch" href="/gerbil/assets/js/24.e7473781.js"><link rel="prefetch" href="/gerbil/assets/js/25.bd9fcb77.js"><link rel="prefetch" href="/gerbil/assets/js/26.49fdfa24.js"><link rel="prefetch" href="/gerbil/assets/js/27.f5a2d5f2.js"><link rel="prefetch" href="/gerbil/assets/js/28.b9541435.js"><link rel="prefetch" href="/gerbil/assets/js/29.6c02f16d.js"><link rel="prefetch" href="/gerbil/assets/js/3.a062a7a2.js"><link rel="prefetch" href="/gerbil/assets/js/30.af13a5b6.js"><link rel="prefetch" href="/gerbil/assets/js/31.46437d7c.js"><link rel="prefetch" href="/gerbil/assets/js/32.cfbb96d8.js"><link rel="prefetch" href="/gerbil/assets/js/33.724a468e.js"><link rel="prefetch" href="/gerbil/assets/js/34.2cb4b318.js"><link rel="prefetch" href="/gerbil/assets/js/35.82654949.js"><link rel="prefetch" href="/gerbil/assets/js/36.51b2d388.js"><link rel="prefetch" href="/gerbil/assets/js/37.154e5efe.js"><link rel="prefetch" href="/gerbil/assets/js/38.429142e5.js"><link rel="prefetch" href="/gerbil/assets/js/39.4f989688.js"><link rel="prefetch" href="/gerbil/assets/js/4.2a3280e3.js"><link rel="prefetch" href="/gerbil/assets/js/40.b6f730dd.js"><link rel="prefetch" href="/gerbil/assets/js/41.9585ef46.js"><link rel="prefetch" href="/gerbil/assets/js/42.3073a000.js"><link rel="prefetch" href="/gerbil/assets/js/43.db98924d.js"><link rel="prefetch" href="/gerbil/assets/js/44.270a15fc.js"><link rel="prefetch" href="/gerbil/assets/js/45.bcdae37a.js"><link rel="prefetch" href="/gerbil/assets/js/46.2b0a3ea3.js"><link rel="prefetch" href="/gerbil/assets/js/47.183222f8.js"><link rel="prefetch" href="/gerbil/assets/js/48.aad26d51.js"><link rel="prefetch" href="/gerbil/assets/js/49.327cfe79.js"><link rel="prefetch" href="/gerbil/assets/js/5.0205c9c9.js"><link rel="prefetch" href="/gerbil/assets/js/50.3319d48d.js"><link rel="prefetch" href="/gerbil/assets/js/51.6d18a216.js"><link rel="prefetch" href="/gerbil/assets/js/52.7c30309e.js"><link rel="prefetch" href="/gerbil/assets/js/53.5ee4df3d.js"><link rel="prefetch" href="/gerbil/assets/js/54.de56b4f5.js"><link rel="prefetch" href="/gerbil/assets/js/55.48242ba4.js"><link rel="prefetch" href="/gerbil/assets/js/56.bef46214.js"><link rel="prefetch" href="/gerbil/assets/js/57.e109d663.js"><link rel="prefetch" href="/gerbil/assets/js/58.072f6055.js"><link rel="prefetch" href="/gerbil/assets/js/59.a855801d.js"><link rel="prefetch" href="/gerbil/assets/js/6.90283f14.js"><link rel="prefetch" href="/gerbil/assets/js/60.5e3e9faf.js"><link rel="prefetch" href="/gerbil/assets/js/61.d4541484.js"><link rel="prefetch" href="/gerbil/assets/js/62.61d13ef3.js"><link rel="prefetch" href="/gerbil/assets/js/63.290f1c5a.js"><link rel="prefetch" href="/gerbil/assets/js/64.56bc89d3.js"><link rel="prefetch" href="/gerbil/assets/js/65.c06534a4.js"><link rel="prefetch" href="/gerbil/assets/js/66.910e7bef.js"><link rel="prefetch" href="/gerbil/assets/js/67.d8623ef9.js"><link rel="prefetch" href="/gerbil/assets/js/68.234e5149.js"><link rel="prefetch" href="/gerbil/assets/js/69.b5a1a297.js"><link rel="prefetch" href="/gerbil/assets/js/7.775644cd.js"><link rel="prefetch" href="/gerbil/assets/js/70.9ef878ad.js"><link rel="prefetch" href="/gerbil/assets/js/71.904eb19c.js"><link rel="prefetch" href="/gerbil/assets/js/72.5e61222d.js"><link rel="prefetch" href="/gerbil/assets/js/73.388c2845.js"><link rel="prefetch" href="/gerbil/assets/js/74.25a2349b.js"><link rel="prefetch" href="/gerbil/assets/js/75.e46d4639.js"><link rel="prefetch" href="/gerbil/assets/js/76.eaed50a2.js"><link rel="prefetch" href="/gerbil/assets/js/77.ea80eeef.js"><link rel="prefetch" href="/gerbil/assets/js/78.3448cf9c.js"><link rel="prefetch" href="/gerbil/assets/js/79.844cb94c.js"><link rel="prefetch" href="/gerbil/assets/js/8.2fa73310.js"><link rel="prefetch" href="/gerbil/assets/js/80.0a3364d9.js"><link rel="prefetch" href="/gerbil/assets/js/81.8fb4bef9.js"><link rel="prefetch" href="/gerbil/assets/js/82.9bc73ec0.js"><link rel="prefetch" href="/gerbil/assets/js/83.cd0e799b.js"><link rel="prefetch" href="/gerbil/assets/js/84.b73c3911.js"><link rel="prefetch" href="/gerbil/assets/js/85.3dcc7fb7.js"><link rel="prefetch" href="/gerbil/assets/js/86.d0103165.js"><link rel="prefetch" href="/gerbil/assets/js/87.c247ce39.js"><link rel="prefetch" href="/gerbil/assets/js/88.0265ebbc.js"><link rel="prefetch" href="/gerbil/assets/js/89.d8b13cb7.js"><link rel="prefetch" href="/gerbil/assets/js/9.e2839a60.js"><link rel="prefetch" href="/gerbil/assets/js/90.7f5ec41a.js"><link rel="prefetch" href="/gerbil/assets/js/91.9a3a2bdb.js"><link rel="prefetch" href="/gerbil/assets/js/92.38ed9649.js"><link rel="prefetch" href="/gerbil/assets/js/93.60f6c1c1.js"><link rel="prefetch" href="/gerbil/assets/js/94.5df5307b.js"><link rel="prefetch" href="/gerbil/assets/js/95.9804b74e.js">
+    <link rel="stylesheet" href="/gerbil/assets/css/0.styles.d220ca87.css">
+  </head>
+  <body>
+    <div id="app" data-server-rendered="true"><div class="theme-container"><header class="navbar"><div class="sidebar-button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" viewBox="0 0 448 512" class="icon"><path fill="currentColor" d="M436 124H12c-6.627 0-12-5.373-12-12V80c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12z"></path></svg></div> <a href="/gerbil/" class="home-link router-link-active"><!----> <span class="site-name">Gerbil Scheme</span></a> <div class="links"><div class="search-box"><input aria-label="Search" autocomplete="off" spellcheck="false" value=""> <!----></div> <nav class="nav-links can-hide"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link router-link-active">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav></div></header> <div class="sidebar-mask"></div> <aside class="sidebar"><nav class="nav-links"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link router-link-active">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav>  <ul class="sidebar-links"><li><section class="sidebar-group depth-0"><p class="sidebar-heading open"><span>Gerbil Reference</span> <!----></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/gerbil/reference/" class="sidebar-link">Introduction</a></li><li><a href="/gerbil/reference/gerbil/prelude/" class="sidebar-link">The Core Prelude</a></li><li><a href="/gerbil/reference/gerbil/runtime/" class="sidebar-link">Runtime Builtins</a></li><li><a href="/gerbil/reference/gerbil/expander/" class="sidebar-link">Expander Runtime</a></li><li><a href="/gerbil/reference/std/" class="sidebar-link">The Standard Library</a></li><li><a href="/gerbil/reference/stxparam.html" class="sidebar-link">Syntax Parameters</a></li><li><a href="/gerbil/reference/stxutil.html" class="sidebar-link">Syntax Utilities</a></li><li><a href="/gerbil/reference/foreign.html" class="active sidebar-link">Utilities for FFI Programming</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/foreign.html#begin-ffi" class="sidebar-link">begin-ffi</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/foreign.html#prelude-macros" class="sidebar-link">Prelude Macros</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/foreign.html#prelude-declarations" class="sidebar-link">Prelude Declarations</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/foreign.html#prelude-definitions" class="sidebar-link">Prelude Definitions</a></li></ul></li></ul></li><li><a href="/gerbil/reference/srfi.html" class="sidebar-link">SRFIs</a></li><li><a href="/gerbil/reference/test.html" class="sidebar-link">Testing</a></li><li><a href="/gerbil/reference/debug.html" class="sidebar-link">Debugging</a></li><li><a href="/gerbil/reference/make.html" class="sidebar-link">Build Tool</a></li><li><a href="/gerbil/reference/profiler.html" class="sidebar-link">The Gerbil Profiler</a></li><li><a href="/gerbil/reference/bootstrap.html" class="sidebar-link">Updating Bootstrap</a></li></ul></section></li></ul> </aside> <main class="page"> <div class="theme-default-content content__default"><h1 id="utilities-for-ffi-programming"><a href="#utilities-for-ffi-programming" aria-hidden="true" class="header-anchor">#</a> Utilities for FFI Programming</h1> <div class="tip custom-block"><p class="custom-block-title">usage</p> <p>(import :std/foreign)</p></div> <h2 id="begin-ffi"><a href="#begin-ffi" aria-hidden="true" class="header-anchor">#</a> begin-ffi</h2> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(begin-ffi (id ...) body ...)
+
+; expands to
+(extern id ...)
+(begin-foreign
+  (namespace (&lt;module-namespace&gt; id ...))
+  prelude-macros ...
+  prelude-decls ...
+  body ...
+  prelude-defs ...)
+</code></pre></div></div> <h3 id="prelude-macros"><a href="#prelude-macros" aria-hidden="true" class="header-anchor">#</a> Prelude Macros</h3> <p>The following prelude macros are made available within the body:</p> <div class="language- extra-class"><pre class="language-text"><code>(define-c-lambda id args ret [name/code])
+(define-const id)
+(define-const* id)
+(define-guard guard defn)
+(define-with-errno id ffi-id args)
+(define-c-struct struct-name members release-function compatible-tags as-typedef)
+</code></pre></div><h4 id="define-c-struct"><a href="#define-c-struct" aria-hidden="true" class="header-anchor">#</a> define-c-struct</h4> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">define-c-struct</span> struct-name <span class="token punctuation">[</span><span class="token function">members</span> <span class="token punctuation">[</span><span class="token function">release-function</span> <span class="token punctuation">[</span><span class="token function">compatible-tags</span> <span class="token punctuation">[</span><span class="token function">as-typedef</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+&lt;struct-name&gt;:
+  c-struct-tag: symbol     <span class="token comment">; Where symbol-&gt;string is the C structure tag</span>
+  c-typedef-alias: symbol  <span class="token comment">; Where symbol-&gt;string is the C typedef alias (with as-typedef = #t)</span>
+
+&lt;members&gt;:
+  <span class="token punctuation">(</span> <span class="token punctuation">(</span><span class="token function">member-name</span> . sheme-notation-type<span class="token punctuation">)</span> ... <span class="token punctuation">)</span>  <span class="token comment">; Any or all members need not be specified.</span>
+
+&lt;release-function&gt;:
+  <span class="token boolean">#f</span>  <span class="token comment">; The default, in which case &quot;ffi_free&quot; or, if string members are present,</span>
+      <span class="token comment">; &quot;&lt;struct-name&gt;_ffi_free&quot; will be configured as cleanup function called by the gc.</span>
+  c-function-name: string  <span class="token comment">; The name of a custom C function handling cleanup.</span>
+
+&lt;compatible-tags&gt;:
+  <span class="token punctuation">(</span><span class="token function">c_type</span> ...<span class="token punctuation">)</span>  <span class="token comment">; Additional C type declarations, where symbol-&gt;string is a C type</span>
+                <span class="token comment">; compatible with the type defined by this struct.</span>
+
+as-typedef: boolean  <span class="token comment">; Default is #f. Set to #t when struct-name describes a typedef alias.</span>
+                     <span class="token comment">; This is the case for defining an anonymous struct via a typedef.</span>
+</code></pre></div><p>The <code>define-c-struct</code> macro works to create the necessary Scheme foreign types, accessors,
+and utility procedures useful for interfacing with C structs. It is operable on standard
+structs, their compatible typedef alias', as well as typedef'd anonymous structs.</p> <p>In the case of interfacing with stand-alone and typedef aliased structs, <code>struct-name</code>
+should be a symbol matching that of the C structure tag. Additionally, in the case of a
+typedef aliased struct, if the struct tag and typedef alias are differently named, the
+alias type (along with any other compatible type) may be specified in <code>compatible-tags</code>.
+This will ease the Scheme side foreign-object type checking and allow, for example, the
+generated accessors to operate on these compatible types.</p> <blockquote><p>Note that the use of 'tag' here in <em>'struct tag'</em> and <em>'compatible-tags'</em> are a
+clash of two completely different concepts. With <em>'struct tag'</em>, tag refers to the name
+given to the struct in C. A tag in the context of <em>'compatible-tags'</em>, are part of Gambit's
+solution of specifying compatible C types when working with its C-Interface mechanism.
+Without specifying compatible tags, the Scheme side of things has no way of knowing types
+defined by the struct and typedef are essentially the same.</p> <p>See Section <a href="https://www.iro.umontreal.ca/~gambit/doc/gambit.html#mapping-of-types" target="_blank" rel="noopener noreferrer">19.1 The Mapping of Types between C and Scheme<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a>,
+paragraph 5: &quot;The optional tags field of foreign type specifications...&quot; for more details.</p></blockquote> <p>In the case of interfacing with a typedef'd anonymous struct, <code>struct-name</code> should be a
+symbol matching that of the C typedef alias, and additionally, <code>as-typedef</code> should be set
+to <code>#t</code>. This interfacing method may also be used with typedef aliased structs which are
+tagged (non-anonymous), where a Scheme side foreign struct type is not needed.</p> <p><code>members</code> may be ommited, in which case one treats the struct as opaque. Furthermore, all
+members need not be specified when not needed.</p> <p>Note that when <code>release-function</code> is not provided, a default cleanup function will be
+configured. When there are no string members, the default cleanup function is &quot;ffi_free&quot;
+(defined in Prelude Definitions). When string members are present, a cleanup function is
+provided by the macro which includes release of string members.</p> <div class="tip custom-block"><p class="custom-block-title">Example</p> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token keyword">import</span> :std/foreign<span class="token punctuation">)</span>
+<span class="token punctuation">(</span><span class="token keyword">export</span> <span class="token boolean">#t</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">begin-ffi</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">struct</span> stand_alone i a<span class="token punctuation">)</span>
+            <span class="token punctuation">(</span><span class="token function">struct</span> point x y<span class="token punctuation">)</span>
+            <span class="token punctuation">(</span><span class="token function">struct</span> anonymous msg<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+  <span class="token punctuation">(</span><span class="token function">c-declare</span> #&lt;&lt;c-declare-end
+
+// standard struct
+struct stand_alone {
+  int i<span class="token comment">;</span>
+  char* a<span class="token comment">;</span>
+}
+
+// typedef struct with tag <span class="token symbol">'point</span><span class="token symbol">',</span> alias <span class="token symbol">'coords</span><span class="token punctuation">'</span>
+typedef struct point {
+  int x<span class="token comment">;</span>
+  int y<span class="token comment">;</span>
+} coords<span class="token comment">;</span>
+
+// typedef anonymous struct
+typedef struct {
+  int k<span class="token comment">;</span>
+  char* msg<span class="token comment">;</span>
+} anonymous<span class="token comment">;</span>
+
+// a special cleanup function
+___SCMOBJ some_special_cleanup <span class="token punctuation">(</span><span class="token function">void</span> *ptr<span class="token punctuation">)</span> {
+  free <span class="token punctuation">(</span><span class="token function">ptr</span><span class="token punctuation">)</span><span class="token comment">;</span>
+  // Other special stuff ...
+  return ___FIX <span class="token punctuation">(</span><span class="token function">___NO_ERR</span><span class="token punctuation">)</span><span class="token comment">;</span>
+}
+
+c-declare-end
+  <span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token function">define-c-struct</span> stand_alone      <span class="token comment">; `struct-name` matches C struct tag.</span>
+  <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">i</span> . int<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token function">a</span> . char-string<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment">; Declare accessors for both members.</span>
+
+<span class="token punctuation">(</span><span class="token function">define-c-struct</span> point   <span class="token comment">; `struct-name` matches C struct tag.</span>
+  <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">x</span> . int<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token function">y</span> . int<span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment">; Declare accessors for both members.</span>
+  <span class="token boolean">#f</span> <span class="token punctuation">(</span><span class="token function">coords</span><span class="token punctuation">)</span><span class="token punctuation">)</span>           <span class="token comment">; Specify 'coords' as a compatible C type.</span>
+
+<span class="token punctuation">(</span><span class="token function">define-c-struct</span> anonymous  <span class="token comment">; `struct-name` matches typedef alias.</span>
+  <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">msg</span> . char-string<span class="token punctuation">)</span><span class="token punctuation">)</span>     <span class="token comment">; Only care about the 'msg' member.</span>
+  <span class="token string">&quot;some_special_cleanup&quot;</span>    <span class="token comment">; Specify some special release-function.</span>
+  <span class="token boolean">#f</span> <span class="token boolean">#t</span><span class="token punctuation">)</span>                    <span class="token comment">; Set `as-typedef` to `#t` for anonymous struct.</span>
+
+<span class="token comment">; Alternatively, where one only needs to deal with coords:</span>
+<span class="token punctuation">(</span><span class="token function">define-c-struct</span> coords
+  <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">x</span> . int<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token function">y</span> . int<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token boolean">#f</span> <span class="token boolean">#f</span> <span class="token boolean">#t</span><span class="token punctuation">)</span>
+</code></pre></div></div> <h3 id="prelude-declarations"><a href="#prelude-declarations" aria-hidden="true" class="header-anchor">#</a> Prelude Declarations</h3> <p>The following declarations are included before the body:</p> <div class="language- extra-class"><pre class="language-text"><code>#include &lt;stdlib.h&gt;
+#define U8_DATA(u8vector) ...
+#define U8_LEN(u8vector) ...
+static ___SCMOBJ ffi_free (void *ptr);
+</code></pre></div><h3 id="prelude-definitions"><a href="#prelude-definitions" aria-hidden="true" class="header-anchor">#</a> Prelude Definitions</h3> <p>The following definitions are included after the body:</p> <div class="language- extra-class"><pre class="language-text"><code>#ifndef ___HAVE_FFI_FREE
+#define ___HAVE_FFI_FREE
+___SCMOBJ ffi_free (void *ptr) { ... }
+#endif
+</code></pre></div></div> <footer class="page-edit"><div class="edit-link"><a href="https://github.com/vyzo/gerbil/edit/master/doc/reference/foreign.md" target="_blank" rel="noopener noreferrer">Help us improve this page!</a> <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></div> <!----></footer> <div class="page-nav"><p class="inner"><span class="prev">
+      ←
+      <a href="/gerbil/reference/stxutil.html" class="prev">Syntax Utilities</a></span> <span class="next"><a href="/gerbil/reference/srfi.html">SRFIs</a>→
+    </span></p></div> </main></div><div class="global-ui"></div></div>
+    <script src="/gerbil/assets/js/app.b87f709e.js" defer></script><script src="/gerbil/assets/js/2.49c3c7a9.js" defer></script><script src="/gerbil/assets/js/23.6e8e9987.js" defer></script>
+  </body>
+</html>

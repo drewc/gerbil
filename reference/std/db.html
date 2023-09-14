@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>SQL Databases | Gerbil Scheme</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="preload" href="/gerbil/assets/css/0.styles.d220ca87.css" as="style"><link rel="preload" href="/gerbil/assets/js/app.b87f709e.js" as="script"><link rel="preload" href="/gerbil/assets/js/2.49c3c7a9.js" as="script"><link rel="preload" href="/gerbil/assets/js/56.bef46214.js" as="script"><link rel="prefetch" href="/gerbil/assets/js/10.eda2953e.js"><link rel="prefetch" href="/gerbil/assets/js/11.c2c54508.js"><link rel="prefetch" href="/gerbil/assets/js/12.c3552989.js"><link rel="prefetch" href="/gerbil/assets/js/13.f7a147c0.js"><link rel="prefetch" href="/gerbil/assets/js/14.0ac7f35f.js"><link rel="prefetch" href="/gerbil/assets/js/15.f18d7243.js"><link rel="prefetch" href="/gerbil/assets/js/16.a159c4c0.js"><link rel="prefetch" href="/gerbil/assets/js/17.c4d99772.js"><link rel="prefetch" href="/gerbil/assets/js/18.64a81472.js"><link rel="prefetch" href="/gerbil/assets/js/19.dc3a603c.js"><link rel="prefetch" href="/gerbil/assets/js/20.4fbb60a5.js"><link rel="prefetch" href="/gerbil/assets/js/21.279098d2.js"><link rel="prefetch" href="/gerbil/assets/js/22.95d3eb4f.js"><link rel="prefetch" href="/gerbil/assets/js/23.6e8e9987.js"><link rel="prefetch" href="/gerbil/assets/js/24.e7473781.js"><link rel="prefetch" href="/gerbil/assets/js/25.bd9fcb77.js"><link rel="prefetch" href="/gerbil/assets/js/26.49fdfa24.js"><link rel="prefetch" href="/gerbil/assets/js/27.f5a2d5f2.js"><link rel="prefetch" href="/gerbil/assets/js/28.b9541435.js"><link rel="prefetch" href="/gerbil/assets/js/29.6c02f16d.js"><link rel="prefetch" href="/gerbil/assets/js/3.a062a7a2.js"><link rel="prefetch" href="/gerbil/assets/js/30.af13a5b6.js"><link rel="prefetch" href="/gerbil/assets/js/31.46437d7c.js"><link rel="prefetch" href="/gerbil/assets/js/32.cfbb96d8.js"><link rel="prefetch" href="/gerbil/assets/js/33.724a468e.js"><link rel="prefetch" href="/gerbil/assets/js/34.2cb4b318.js"><link rel="prefetch" href="/gerbil/assets/js/35.82654949.js"><link rel="prefetch" href="/gerbil/assets/js/36.51b2d388.js"><link rel="prefetch" href="/gerbil/assets/js/37.154e5efe.js"><link rel="prefetch" href="/gerbil/assets/js/38.429142e5.js"><link rel="prefetch" href="/gerbil/assets/js/39.4f989688.js"><link rel="prefetch" href="/gerbil/assets/js/4.2a3280e3.js"><link rel="prefetch" href="/gerbil/assets/js/40.b6f730dd.js"><link rel="prefetch" href="/gerbil/assets/js/41.9585ef46.js"><link rel="prefetch" href="/gerbil/assets/js/42.3073a000.js"><link rel="prefetch" href="/gerbil/assets/js/43.db98924d.js"><link rel="prefetch" href="/gerbil/assets/js/44.270a15fc.js"><link rel="prefetch" href="/gerbil/assets/js/45.bcdae37a.js"><link rel="prefetch" href="/gerbil/assets/js/46.2b0a3ea3.js"><link rel="prefetch" href="/gerbil/assets/js/47.183222f8.js"><link rel="prefetch" href="/gerbil/assets/js/48.aad26d51.js"><link rel="prefetch" href="/gerbil/assets/js/49.327cfe79.js"><link rel="prefetch" href="/gerbil/assets/js/5.0205c9c9.js"><link rel="prefetch" href="/gerbil/assets/js/50.3319d48d.js"><link rel="prefetch" href="/gerbil/assets/js/51.6d18a216.js"><link rel="prefetch" href="/gerbil/assets/js/52.7c30309e.js"><link rel="prefetch" href="/gerbil/assets/js/53.5ee4df3d.js"><link rel="prefetch" href="/gerbil/assets/js/54.de56b4f5.js"><link rel="prefetch" href="/gerbil/assets/js/55.48242ba4.js"><link rel="prefetch" href="/gerbil/assets/js/57.e109d663.js"><link rel="prefetch" href="/gerbil/assets/js/58.072f6055.js"><link rel="prefetch" href="/gerbil/assets/js/59.a855801d.js"><link rel="prefetch" href="/gerbil/assets/js/6.90283f14.js"><link rel="prefetch" href="/gerbil/assets/js/60.5e3e9faf.js"><link rel="prefetch" href="/gerbil/assets/js/61.d4541484.js"><link rel="prefetch" href="/gerbil/assets/js/62.61d13ef3.js"><link rel="prefetch" href="/gerbil/assets/js/63.290f1c5a.js"><link rel="prefetch" href="/gerbil/assets/js/64.56bc89d3.js"><link rel="prefetch" href="/gerbil/assets/js/65.c06534a4.js"><link rel="prefetch" href="/gerbil/assets/js/66.910e7bef.js"><link rel="prefetch" href="/gerbil/assets/js/67.d8623ef9.js"><link rel="prefetch" href="/gerbil/assets/js/68.234e5149.js"><link rel="prefetch" href="/gerbil/assets/js/69.b5a1a297.js"><link rel="prefetch" href="/gerbil/assets/js/7.775644cd.js"><link rel="prefetch" href="/gerbil/assets/js/70.9ef878ad.js"><link rel="prefetch" href="/gerbil/assets/js/71.904eb19c.js"><link rel="prefetch" href="/gerbil/assets/js/72.5e61222d.js"><link rel="prefetch" href="/gerbil/assets/js/73.388c2845.js"><link rel="prefetch" href="/gerbil/assets/js/74.25a2349b.js"><link rel="prefetch" href="/gerbil/assets/js/75.e46d4639.js"><link rel="prefetch" href="/gerbil/assets/js/76.eaed50a2.js"><link rel="prefetch" href="/gerbil/assets/js/77.ea80eeef.js"><link rel="prefetch" href="/gerbil/assets/js/78.3448cf9c.js"><link rel="prefetch" href="/gerbil/assets/js/79.844cb94c.js"><link rel="prefetch" href="/gerbil/assets/js/8.2fa73310.js"><link rel="prefetch" href="/gerbil/assets/js/80.0a3364d9.js"><link rel="prefetch" href="/gerbil/assets/js/81.8fb4bef9.js"><link rel="prefetch" href="/gerbil/assets/js/82.9bc73ec0.js"><link rel="prefetch" href="/gerbil/assets/js/83.cd0e799b.js"><link rel="prefetch" href="/gerbil/assets/js/84.b73c3911.js"><link rel="prefetch" href="/gerbil/assets/js/85.3dcc7fb7.js"><link rel="prefetch" href="/gerbil/assets/js/86.d0103165.js"><link rel="prefetch" href="/gerbil/assets/js/87.c247ce39.js"><link rel="prefetch" href="/gerbil/assets/js/88.0265ebbc.js"><link rel="prefetch" href="/gerbil/assets/js/89.d8b13cb7.js"><link rel="prefetch" href="/gerbil/assets/js/9.e2839a60.js"><link rel="prefetch" href="/gerbil/assets/js/90.7f5ec41a.js"><link rel="prefetch" href="/gerbil/assets/js/91.9a3a2bdb.js"><link rel="prefetch" href="/gerbil/assets/js/92.38ed9649.js"><link rel="prefetch" href="/gerbil/assets/js/93.60f6c1c1.js"><link rel="prefetch" href="/gerbil/assets/js/94.5df5307b.js"><link rel="prefetch" href="/gerbil/assets/js/95.9804b74e.js">
+    <link rel="stylesheet" href="/gerbil/assets/css/0.styles.d220ca87.css">
+  </head>
+  <body>
+    <div id="app" data-server-rendered="true"><div class="theme-container"><header class="navbar"><div class="sidebar-button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" viewBox="0 0 448 512" class="icon"><path fill="currentColor" d="M436 124H12c-6.627 0-12-5.373-12-12V80c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12z"></path></svg></div> <a href="/gerbil/" class="home-link router-link-active"><!----> <span class="site-name">Gerbil Scheme</span></a> <div class="links"><div class="search-box"><input aria-label="Search" autocomplete="off" spellcheck="false" value=""> <!----></div> <nav class="nav-links can-hide"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link router-link-active">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav></div></header> <div class="sidebar-mask"></div> <aside class="sidebar"><nav class="nav-links"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link router-link-active">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav>  <ul class="sidebar-links"><li><section class="sidebar-group depth-0"><p class="sidebar-heading open"><span>Standard Library</span> <!----></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/gerbil/reference/std/sugar.html" class="sidebar-link">Common Syntactic Sugar</a></li><li><section class="sidebar-group collapsable is-sub-group depth-1"><a href="/gerbil/reference/std/misc/list" class="sidebar-heading clickable"><span>Lists</span> <span class="arrow right"></span></a> <!----></section></li><li><a href="/gerbil/reference/std/assert.html" class="sidebar-link">Assertions</a></li><li><a href="/gerbil/reference/std/errors.html" class="sidebar-link">Exception Base Classes</a></li><li><a href="/gerbil/reference/std/format.html" class="sidebar-link">Formatting</a></li><li><a href="/gerbil/reference/std/logger.html" class="sidebar-link">Logging</a></li><li><a href="/gerbil/reference/std/sort.html" class="sidebar-link">Sorting</a></li><li><a href="/gerbil/reference/std/regexp.html" class="sidebar-link">Regular Expressions</a></li><li><a href="/gerbil/reference/std/generic.html" class="sidebar-link">Generics</a></li><li><a href="/gerbil/reference/std/interface.html" class="sidebar-link">Interfaces</a></li><li><a href="/gerbil/reference/std/stdio.html" class="sidebar-link">Standard IO Interfaces</a></li><li><a href="/gerbil/reference/std/ref.html" class="sidebar-link">Generic Accessors and Mutators</a></li><li><a href="/gerbil/reference/std/iterators.html" class="sidebar-link">Iterators</a></li><li><a href="/gerbil/reference/std/coroutine.html" class="sidebar-link">Coroutines</a></li><li><a href="/gerbil/reference/std/events.html" class="sidebar-link">Events</a></li><li><a href="/gerbil/reference/std/actor.html" class="sidebar-link">Actors</a></li><li><a href="/gerbil/reference/std/requests.html" class="sidebar-link">HTTP requests</a></li><li><a href="/gerbil/reference/std/httpd.html" class="sidebar-link">The Embedded HTTP Server</a></li><li><a href="/gerbil/reference/std/web.html" class="sidebar-link">Web Serving with FastCGI</a></li><li><a href="/gerbil/reference/std/db.html" class="active sidebar-link">SQL Databases</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#overview" class="sidebar-link">Overview</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#generic-database-interface" class="sidebar-link">Generic Database Interface</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-connect" class="sidebar-link">sql-connect</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#connection" class="sidebar-link">connection?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-eval" class="sidebar-link">sql-eval</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-eval-query" class="sidebar-link">sql-eval-query</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-prepare" class="sidebar-link">sql-prepare</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#statement" class="sidebar-link">statement?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-columns" class="sidebar-link">sql-columns</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-exec" class="sidebar-link">sql-exec</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-query" class="sidebar-link">sql-query</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#in-sql-query" class="sidebar-link">in-sql-query</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-bind" class="sidebar-link">sql-bind</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-clear" class="sidebar-link">sql-clear</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-reset" class="sidebar-link">sql-reset</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-reset-clear" class="sidebar-link">sql-reset/clear</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-finalize" class="sidebar-link">sql-finalize</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-txn-begin" class="sidebar-link">sql-txn-begin</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-txn-commit" class="sidebar-link">sql-txn-commit</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-txn-abort" class="sidebar-link">sql-txn-abort</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-error" class="sidebar-link">sql-error?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sql-close" class="sidebar-link">sql-close</a></li></ul></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sqlite-driver" class="sidebar-link">SQLite driver</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#sqlite-open" class="sidebar-link">sqlite-open</a></li></ul></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#postgresql-driver" class="sidebar-link">PostgreSQL driver</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#postgresql-connect" class="sidebar-link">postgresql-connect</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#defcatalog-postgresql-gerbil-postgresql-mapping" class="sidebar-link">defcatalog, Postgresql-&gt;Gerbil-&gt;Postgresql mapping</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#defcatalog-default" class="sidebar-link">defcatalog-default</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#default-catalog" class="sidebar-link">default-catalog</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#current-catalog" class="sidebar-link">current-catalog</a></li></ul></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#mysql-driver" class="sidebar-link">MySQL driver</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#mysql-connect" class="sidebar-link">mysql-connect</a></li></ul></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#connection-pools" class="sidebar-link">Connection Pools</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#make-conpool" class="sidebar-link">make-conpool</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#conpool" class="sidebar-link">conpool?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#conpool-get" class="sidebar-link">conpool-get</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#conpool-put" class="sidebar-link">conpool-put</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#conpool-release" class="sidebar-link">conpool-release</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/std/db.html#conpool-close" class="sidebar-link">conpool-close</a></li></ul></li></ul></li><li><a href="/gerbil/reference/std/kvstore.html" class="sidebar-link">Key-Value Stores</a></li><li><a href="/gerbil/reference/std/sockets.html" class="sidebar-link">Network Programming with Sockets</a></li><li><a href="/gerbil/reference/std/net.html" class="sidebar-link">Network related Libraries</a></li><li><a href="/gerbil/reference/std/protobuf.html" class="sidebar-link">Protocol Buffers</a></li><li><a href="/gerbil/reference/std/os.html" class="sidebar-link">Operating System Interface</a></li><li><a href="/gerbil/reference/std/crypto.html" class="sidebar-link">Cryptography</a></li><li><a href="/gerbil/reference/std/text.html" class="sidebar-link">Text Encoding and Decoding</a></li><li><a href="/gerbil/reference/std/xml.html" class="sidebar-link">XML</a></li><li><a href="/gerbil/reference/std/parser.html" class="sidebar-link">Language Parsers</a></li><li><a href="/gerbil/reference/std/misc/" class="sidebar-link">Miscellaneous</a></li><li><a href="/gerbil/reference/std/lazy.html" class="sidebar-link">Primitives for Lazy Evaluation</a></li><li><a href="/gerbil/reference/std/amb.html" class="sidebar-link">Primitives for Ambiguous Non-Deterministic Computation</a></li><li><a href="/gerbil/reference/std/getopt.html" class="sidebar-link">Command Line Argument Parsing</a></li></ul></section></li><li><a href="/gerbil/reference/" class="sidebar-link">&lt; Back to Reference</a></li></ul> </aside> <main class="page"> <div class="theme-default-content content__default"><h1 id="sql-databases"><a href="#sql-databases" aria-hidden="true" class="header-anchor">#</a> SQL Databases</h1> <h2 id="overview"><a href="#overview" aria-hidden="true" class="header-anchor">#</a> Overview</h2> <p><a id="orga921273"></a></p> <h2 id="generic-database-interface"><a href="#generic-database-interface" aria-hidden="true" class="header-anchor">#</a> Generic Database Interface</h2> <pre><code>(import :std/db/dbi)
+</code></pre> <p><a id="orgc142ed3"></a></p> <h3 id="sql-connect"><a href="#sql-connect" aria-hidden="true" class="header-anchor">#</a> <code>sql-connect</code></h3> <p>First things first we must connect to a database. Though the actual function to
+connect differs between databases, <code>sql-connect</code> also makes a <code>will</code> so that the
+connection is automagically closed using <a href="#sqlClose"><code>sql-close</code></a> when garbage collected.</p> <pre><code>(import :std/db/postgresql)
+(def db (sql-connect postgresql-connect host: &quot;localhost&quot; user: &quot;foo&quot; passwd: &quot;bar&quot;))
+;; =&gt; #&lt;postgresql-connection #36&gt;
+</code></pre> <p><a id="org1572080"></a></p> <h3 id="connection"><a href="#connection" aria-hidden="true" class="header-anchor">#</a> <code>connection?</code></h3> <p>This predicate asks if the thing passed is in fact a connection.</p> <pre><code>(connection? db) ;; =&gt; #t
+(connection? car) ;; =&gt; #f
+</code></pre> <p><a id="sqlEval"></a></p> <h3 id="sql-eval"><a href="#sql-eval" aria-hidden="true" class="header-anchor">#</a> <code>sql-eval</code></h3> <p>Often when interacting with the <strong>DB</strong> we do not actually need a result.
+<code>sql-eval</code> returns <em>unspecified</em> when run. In fact, three letters out of four,
+(C)reate, (U)pdate and (D)elete, often need nothing at all.</p> <pre><code>(sql-eval db &quot;CREATE TEMPORARY TABLE foo (bar text)&quot;) ;; =&gt; #!void
+(sql-eval db &quot;INSERT INTO foo VALUES ('huh?')&quot;) ;; =&gt; #!void
+(sql-eval db &quot;UPDATE foo SET bar = 'bar' WHERE bar = 'huh?'&quot;) ;; =&gt; #!void
+(sql-eval db &quot;DELETE FROM foo WHERE bar = 'bar'&quot;) ;; =&gt; #!void
+</code></pre> <p>It can take arguments.</p> <pre><code>(sql-eval db &quot;INSERT INTO foo VALUES ($1)&quot; &quot;yay!&quot;) ;; =&gt; #!void
+</code></pre> <p><a id="sqlEvalQuery"></a></p> <h3 id="sql-eval-query"><a href="#sql-eval-query" aria-hidden="true" class="header-anchor">#</a> <code>sql-eval-query</code></h3> <p>The <strong>R</strong> in <strong>CRUD</strong> is likely what is most often used.</p> <pre><code>(sql-eval-query db &quot;SELECT * from foo&quot;) ;; =&gt;  (&quot;yay!&quot;)
+</code></pre> <p>Of course <code>SELECT</code> is not the only query that returns things. It can take
+arguments as well.</p> <pre><code>(sql-eval-query
+ db &quot;INSERT INTO foo
+VALUES ('huh?') returning foo.*&quot;) ;; =&gt; (&quot;huh?&quot;)
+(sql-eval-query
+ db &quot;INSERT INTO foo
+VALUES ('huh?, again?') returning foo.*&quot;) ;; =&gt; (&quot;huh?, again?&quot;)
+
+
+(sql-eval-query db &quot;WITH q AS (
+ UPDATE foo SET bar = 'bar'
+ WHERE bar != 'huh?' returning true)
+  SELECT count(*) FROM q&quot;) ;; =&gt; (2)
+
+
+(sql-eval-query db &quot;DELETE FROM foo returning foo.*&quot;)
+;; =&gt; (&quot;huh?&quot; &quot;bar&quot; &quot;bar&quot;)
+</code></pre> <p><a id="sqlPrepare"></a></p> <h3 id="sql-prepare"><a href="#sql-prepare" aria-hidden="true" class="header-anchor">#</a> <code>sql-prepare</code></h3> <p>Often an evaluation of a query is not enough.</p> <ul><li><p>There’s the simple matter of column names as we only return a list of
+results.</p></li> <li><p>We may want to pass arguments.</p></li></ul> <p>For that purpose there’s a prepared statement. They are <code>willed to run</code> <a href="#sqlFinalize"><code>sql-finalize</code></a> before taking out the trash.</p> <pre><code>(def istmt (sql-prepare db &quot;INSERT INTO foo VALUES ('bar') RETURNING foo.*;&quot;))
+
+(def bind-istmt (sql-prepare db &quot;INSERT INTO foo VALUES ($1) returning 'hahaha' AS baz&quot;))
+
+(def stmt (sql-prepare db &quot;SELECT foo AS bat FROM foo&quot;))
+(def bind-stmt (sql-prepare db &quot;SELECT true AS funnyColumn, * FROM foo WHERE bar = $1&quot;))
+</code></pre> <p><a id="org7432ad3"></a></p> <h3 id="statement"><a href="#statement" aria-hidden="true" class="header-anchor">#</a> <code>statement?</code></h3> <p>Is this an <strong>SQL Statement</strong>?</p> <pre><code>(statement? istmt) ;; =&gt; #t
+(statement? 'foobar) ;; =? #f
+</code></pre> <p><a id="orgacd84d5"></a></p> <h3 id="sql-columns"><a href="#sql-columns" aria-hidden="true" class="header-anchor">#</a> <code>sql-columns</code></h3> <p>We’ve got some predicative-ly confirmed prepared statements. <code>sql-columns</code> gives
+us the column names.</p> <pre><code>(map sql-columns [ istmt bind-istmt stmt bind-stmt ])
+;; =&gt; ((&quot;bar&quot;) (&quot;baz&quot;) (&quot;bat&quot;) (&quot;funnycolumn&quot; &quot;bar&quot;))
+</code></pre> <p><a id="sqlExec"></a></p> <h3 id="sql-exec"><a href="#sql-exec" aria-hidden="true" class="header-anchor">#</a> <code>sql-exec</code></h3> <p>Like the name says this function executes a prepared statement from
+<a href="#sqlPrepare"><code>sql-prepare</code></a>. Like <a href="#sqlEval"><code>sql-eval</code></a>, which in fact uses this after it prepares a
+statement for you, it returns a useless value.</p> <pre><code>(sql-exec istmt)
+</code></pre> <p>A statement can be executed many times.</p> <pre><code>[ (sql-exec istmt) (sql-exec istmt) ] ;; =&gt;  (#!void #!void)
+
+(sql-eval-query db &quot;SELECT * FROM foo&quot;)
+(&quot;bar&quot; &quot;bar&quot; &quot;bar&quot;)
+</code></pre> <p>Unlike <a href="#sqlEval"><code>sql-eval</code></a>, <code>sql-exec</code> does not take arguments.</p> <pre><code>(sql-exec bind-istmt &quot;yay!&quot;)
+; Evaluation aborted on Wrong number of arguments passed to procedure
+; (std/db/dbi#sql-exec '#&lt;postgresql-statement #77&gt; &quot;yay!&quot;)
+</code></pre> <p>Not only that, calling it with a statement that requires arguments is an error
+as well.</p> <pre><code>(sql-exec bind-istmt)
+; Evaluation aborted on postgresql-exec!: [sql-error] bind message supplies 0
+; parameters, but prepared statement &quot;stmt539&quot; requires 1 --- irritants: (S .
+; ERROR) (V . ERROR) (C . 08P01) (M . bind message supplies 0 parameters, but
+; prepared statement &quot;stmt539&quot; requires 1) (F . postgres.c) (L . 1665) (R .
+; exec_bind_message)
+</code></pre> <p>That’s because arguments need to be bound with <a href="#sqlBind"><code>sql-bind</code></a>.</p> <p><a id="sqlQuery"></a></p> <h3 id="sql-query"><a href="#sql-query" aria-hidden="true" class="header-anchor">#</a> <code>sql-query</code></h3> <p>Similar to <a href="#sqlEvalQuery"><code>sql-eval-query</code></a> <code>sql-query</code> returns the results of the
+<a href="#sqlPrepare"><code>sql-prepare</code></a>’d statement in list form.</p> <pre><code>(sql-query stmt) =&gt; (&quot;(bar)&quot; &quot;(bar)&quot; &quot;(bar)&quot;)
+</code></pre> <p>Like <a href="#sqlExec"><code>sql-exec</code></a> it does not take arguments because they need to be bound with
+<a href="#sqlBind"><code>sql-bind</code></a>.</p> <p><a id="orgbc3f89d"></a></p> <h3 id="in-sql-query"><a href="#in-sql-query" aria-hidden="true" class="header-anchor">#</a> <code>in-sql-query</code></h3> <p>For more advanced uses <code>in-sql-query</code> takes a statement and returns an <a href="/gerbil/reference/std/iterators.html">iterator.</a></p> <pre><code>(import :std/iter)
+
+(for ((r (in-sql-query stmt)))
+  (displayln r))
+;(bar)
+;(bar)
+;(bar)
+;; =&gt; #!void
+</code></pre> <p>Being able to take rows from the DB one at a time has some advantages,
+especially with <a href="#sqlReset">reset</a>, or even <a href="#sqlResetClear">reset/clear</a>.</p> <p><a id="sqlBind"></a></p> <h3 id="sql-bind"><a href="#sql-bind" aria-hidden="true" class="header-anchor">#</a> <code>sql-bind</code></h3> <p>For <a href="#sqlPrepare"><code>sql-prepare</code></a>’d statements that take arguments <code>sql-bind</code> sets them to the
+value before we run the statement.</p> <pre><code>(sql-bind bind-istmt &quot;yay!&quot;) ;; =&gt; #!void
+(sql-bind bind-stmt &quot;yay!&quot;) ;; =&gt; #!void
+</code></pre> <p>It does not run it, just sets up the specified environment.</p> <pre><code>(sql-query stmt) ;; =&gt; (&quot;(bar)&quot; &quot;(bar)&quot; &quot;(bar)&quot;)
+</code></pre> <p>To run it we of course use <a href="#sqlExec"><code>sql-exec</code></a> or <a href="#sqlQuery"><code>sql-query</code></a>.</p> <pre><code>(sql-exec bind-istmt) ;; =&gt; #!void
+(sql-query bind-stmt) ;; =&gt;  (#(#t &quot;yay!&quot;))
+</code></pre> <p>A bound statement can run many times.</p> <pre><code>(sql-exec bind-istmt) ;; =&gt; #!void
+
+(sql-query bind-stmt) ;; =&gt; (#(#t &quot;yay!&quot;) #(#t &quot;yay!&quot;))
+</code></pre> <p>A statement can be rebound.</p> <pre><code>(sql-bind bind-istmt &quot;huh?&quot;) ;; =&gt; (&quot;hahaha&quot;)
+(sql-query bind-istmt) ;; =&gt; #!void
+(sql-query stmt)
+;; =&gt; (&quot;(bar)&quot; &quot;(bar)&quot; &quot;(bar)&quot; &quot;(yay!)&quot; &quot;(yay!)&quot; &quot;(huh?)&quot;)
+</code></pre> <p>It can also be <a href="#sqlClear">cleared</a>, <a href="#sqlReset">reset</a>, or even <a href="#sqlResetClear">reset/clear</a>’d.</p> <p><a id="sqlClear"></a></p> <h3 id="sql-clear"><a href="#sql-clear" aria-hidden="true" class="header-anchor">#</a> <code>sql-clear</code></h3> <p>Simply clear the local variables bound to a statement.</p> <pre><code>(sql-clear bind-stmt) ;; =&gt; #&lt;postgresql-statement&gt;
+(sql-query bind-stmt)
+; Evaluation aborted on postgresql-query!: [sql-error] bind message supplies 0
+; parameters, but prepared statement &quot;stmt149&quot; requires 1 --- irritants: (S .
+; ERROR) (V . ERROR) (C . 08P01) (M . bind message supplies 0 parameters, but
+; prepared statement &quot;stmt149&quot; requires 1) (F . postgres.c) (L . 1665) (R .
+; exec_bind_message)
+</code></pre> <p><a id="sqlReset"></a></p> <h3 id="sql-reset"><a href="#sql-reset" aria-hidden="true" class="header-anchor">#</a> <code>sql-reset</code></h3> <p>When interacting with the DB a stored proc, after being run, has a reference to
+the results and can be considered “set”.</p> <p>Imagine a statement that returns a certain amount of rows.</p> <pre><code>(for ((r (in-sql-query stmt)))
+  (displayln r))
+;(bar)
+;(bar)
+;(bar)
+;(yay!)
+;(yay!)
+;(huh?)
+;; =&gt; #!void
+</code></pre> <p>For some reason we only want a few. We can so do so and reset it so the database
+knows we are done with it.</p> <pre><code>(def count 0)
+(for ((r (in-sql-query stmt)))
+  (set! count (1+ count))
+  (displayln r count)
+  (when (= count 3) (sql-reset stmt)))
+;(bar)1
+;(bar)2
+;(bar)3
+;; =&gt; #!void
+</code></pre> <p><a id="sqlResetClear"></a></p> <h3 id="sql-reset-clear"><a href="#sql-reset-clear" aria-hidden="true" class="header-anchor">#</a> <code>sql-reset/clear</code></h3> <p>This <a href="#sqlClear">clears</a>, and <a href="#sqlReset">resets</a>, a stored procedure.</p> <pre><code>(sql-query bind-stmt) ;; =&gt; (#(#t &quot;yay!&quot;) #(#t &quot;yay!&quot;))
+(for ((r (in-sql-query bind-stmt)))
+  (displayln r) (sql-reset/clear bind-stmt))
+;#(#t yay!)
+;; =&gt; #!void
+(sql-query bind-stmt)
+; Evaluation aborted on postgresql-query!: [sql-error] bind message supplies 0
+; parameters, but prepared statement &quot;stmt137&quot; requires 1 --- irritants: (S .
+; ERROR) (V . ERROR) (C . 08P01) (M . bind message supplies 0 parameters, but
+; prepared statement &quot;stmt137&quot; requires 1) (F . postgres.c) (L . 1665) (R .
+; exec_bind_message)
+</code></pre> <p><a id="sqlFinalize"></a></p> <h3 id="sql-finalize"><a href="#sql-finalize" aria-hidden="true" class="header-anchor">#</a> <code>sql-finalize</code></h3> <p>When a stored procedure is finalized it is gone for good. While this is done by
+the <a href="#sqlPrepare">garbage collection</a> there may be times when we want to get rid of it now.</p> <pre><code>(map sql-finalize [stmt istmt bind-stmt bind-istmt])
+;; =&gt; (#!void #!void #!void #!void)
+(sql-query stmt)
+; Evaluation aborted on Invalid operation; statement finalized
+; #&lt;postgresql-statement&gt;
+</code></pre> <p><a id="orgfbab4ef"></a></p> <h3 id="sql-txn-begin"><a href="#sql-txn-begin" aria-hidden="true" class="header-anchor">#</a> <code>sql-txn-begin</code></h3> <p>Begins a transaction. See <a href="#sqlError"><code>sql-error?</code></a> for a transaction if you do not know what
+one is.</p> <pre><code>(sql-txn-begin db) ;; =&gt; #!void
+</code></pre> <p><a id="orgd4f2d76"></a></p> <h3 id="sql-txn-commit"><a href="#sql-txn-commit" aria-hidden="true" class="header-anchor">#</a> <code>sql-txn-commit</code></h3> <p>Commits a transaction if there’s one that can be commited. It errors if the
+transaction cannot be commited and otherwise, if there is no transaction, does
+nothing at all.</p> <p>See <a href="#sqlError"><code>sql-error?</code></a> for a transaction that can and cannot be commited.</p> <pre><code>(sql-txn-commit db) ;; =&gt; #!void
+(sql-txn-commit db) ;; =&gt; #!void
+(sql-txn-commit db) ;; =&gt; #!void
+(sql-txn-commit db) ;; =&gt; #!void
+(sql-txn-commit db) ;; =&gt; #!void
+</code></pre> <p><a id="orgf3adeda"></a></p> <h3 id="sql-txn-abort"><a href="#sql-txn-abort" aria-hidden="true" class="header-anchor">#</a> <code>sql-txn-abort</code></h3> <p>Aborts a transaction. Sometimes we choose to abort, sometimes it is needed.</p> <pre><code>(sql-txn-abort db)
+</code></pre> <p><a id="sqlError"></a></p> <h3 id="sql-error"><a href="#sql-error" aria-hidden="true" class="header-anchor">#</a> <code>sql-error?</code></h3> <p>Is this error a database error or something else? This predicate tells us so.</p> <p>Using it with <a href="/gerbil/reference/std/sugar.html">try</a>, we can for example we can make a connection not error if we
+have a transaction that error yet leave other errors thrown.</p> <p>To start with, no catcher.</p> <pre><code>(sql-txn-begin db) ;; =&gt; #!void
+(sql-eval-query db &quot;SELECT 1&quot;) ;; =&gt; (1)
+(sql-eval-query db &quot;SELECT asd&quot;)
+; Evaluation aborted on postgresql-prepare!: [sql-error] column &quot;asd&quot; does not
+; exist --- irritants: (S . ERROR) (V . ERROR) (C . 42703) (M . column &quot;asd&quot;
+; does not exist) (P . 8) (F . parse_relation.c) (L . 3349) (R .
+; errorMissingColumn)
+
+(sql-txn-commit db))
+; Evaluation aborted on postgresql-exec!: [sql-error] current transaction is
+; aborted, commands ignored until end of transaction block --- irritants: (S .
+; ERROR) (V . ERROR) (C . 25P02) (M . current transaction is aborted, commands
+; ignored until end of transaction block) (F . postgres.c) (L . 1682) (R .
+; exec_bind_message)
+
+(sql-eval-query db &quot;SELECT 1&quot;)
+; Evaluation aborted on postgresql-prepare!: [sql-error] current transaction is
+; aborted, commands ignored until end of transaction block --- irritants: (S .
+; ERROR) (V . ERROR) (C . 25P02) (M . current transaction is aborted, commands
+; ignored until end of transaction block) (F . postgres.c) (L . 1424) (R .
+; exec_parse_message)
+</code></pre> <p>Now a better <code>try</code>.</p> <pre><code>(import :std/sugar)
+
+(try
+ (sql-txn-begin db)
+ (sql-eval-query db &quot;SELECT 1&quot;)
+ (sql-eval-query db &quot;SELECT asd&quot;)
+ (catch sql-error? =&gt; (lambda _ (sql-txn-abort db)))
+ (finally (sql-txn-commit db))) ;; =&gt; #!void
+
+(sql-eval-query db &quot;SELECT 1&quot;) ;; =&gt; (1)
+</code></pre> <p><a id="sqlClose"></a></p> <h3 id="sql-close"><a href="#sql-close" aria-hidden="true" class="header-anchor">#</a> <code>sql-close</code></h3> <p>Close a database connection.</p> <pre><code>(sql-eval-query db &quot;SELECT 1&quot;) ;; =&gt; (1)
+(sql-close db) ;; =&gt; #!void
+(sql-eval-query db &quot;SELECT 1&quot;)
+; Evaluation aborted on Invalid operation; connection closed
+; #&lt;postgresql-connection&gt;
+(sql-close db) ;; =&gt; #!void
+(sql-close db) ;; =&gt; #!void
+</code></pre> <h2 id="sqlite-driver"><a href="#sqlite-driver" aria-hidden="true" class="header-anchor">#</a> SQLite driver</h2> <div class="tip custom-block"><p class="custom-block-title">usage</p> <p>(import :std/db/sqlite)</p></div> <h3 id="sqlite-open"><a href="#sqlite-open" aria-hidden="true" class="header-anchor">#</a> sqlite-open</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(sql-connect sqlite-open ...)
+</code></pre></div></div> <p>Please document me!</p> <h2 id="postgresql-driver"><a href="#postgresql-driver" aria-hidden="true" class="header-anchor">#</a> PostgreSQL driver</h2> <pre><code>(import :std/db/postgresql)
+</code></pre> <p>Have a look at <a href="https://github.com/vyzo/gerbil/blob/master/src/std/db/postgresql-test.ss" target="_blank" rel="noopener noreferrer">the postgresql-test.ss file<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a> to see more of how it is used with
+the <code>:std/db/dbi</code>.</p> <p><a id="org04d26f9"></a></p> <h3 id="postgresql-connect"><a href="#postgresql-connect" aria-hidden="true" class="header-anchor">#</a> <code>postgresql-connect</code></h3> <p>The first way is simply to use the function.</p> <pre><code>(postgresql-connect host: &quot;localhost&quot; user: &quot;foo&quot; passwd: &quot;bar&quot;)
+;; =&gt; #&lt;postgresql-connection #36&gt;
+</code></pre> <p>But, often, we may want to close the connection when garbage collected so we,
+the developer, don’t need to worry about hanging connections. Thus,
+<code>std/db/dbi#sql-connect</code> is often the better choice as it <code>will</code>’s the
+<code>sql-close</code> into being.</p> <pre><code>(import :std/db/dbi)
+(def pg (sql-connect postgresql-connect host: &quot;localhost&quot; user: &quot;foo&quot; passwd: &quot;bar&quot;))
+;; =&gt; #&lt;postgresql-connection #36&gt;
+</code></pre> <p><a id="defcatalog"></a></p> <h3 id="defcatalog-postgresql-gerbil-postgresql-mapping"><a href="#defcatalog-postgresql-gerbil-postgresql-mapping" aria-hidden="true" class="header-anchor">#</a> <code>defcatalog</code>, Postgresql-&gt;Gerbil-&gt;Postgresql mapping</h3> <p>A catalog tells us what to do with what postgresql gives us.</p> <p>Here’s the basic syntax.</p> <pre><code>((_ (name mixin ...) (oids serialize deserialize) ...)
+</code></pre> <p>A mixin is not always needed. Here is our first version.</p> <pre><code>(defcatalog my-default-catalog
+  ;; BOOLOID
+  ((16) (lambda _ &quot;TRUE&quot;) (lambda _ 42))
+  ;; INT8OID INT2OID INT4OID FLOAT4OID FLOAT8OID NUMERICOID
+  ((20 21 23 700 701 1700) (lambda _ &quot;42&quot;) (lambda _ 42)))
+</code></pre> <p>Try it out by <code>parameterize</code>’ing the <a href="#currentCatalog"><code>current-catalog</code></a>.</p> <pre><code>(parameterize ((current-catalog my-default-catalog))
+  (sql-eval-query pg &quot;SELECT 1, FALSE WHERE $1&quot; 'hey-you))
+;; =&gt; (#(42 42))
+</code></pre> <p><a id="orgd307da2"></a></p> <h3 id="defcatalog-default"><a href="#defcatalog-default" aria-hidden="true" class="header-anchor">#</a> <code>defcatalog-default</code></h3> <p>By default there is a <a href="#defaultCatalog"><code>default-catalog</code></a>. If we want to declare a new type within
+the default this is where to go.</p> <p>For example, <strong>PostgreSQL</strong> has a <strong>JSON</strong> type.</p> <pre><code>(let (stmt (sql-prepare pg &quot;SELECT typname, oid FROM pg_catalog.pg_type WHERE typname ILIKE '%json%'&quot;))
+          (cons (sql-columns stmt) (sql-query stmt)))
+
+;; =&gt; ((&quot;typname&quot; &quot;oid&quot;) #(&quot;json&quot; &quot;114&quot;) #(&quot;jsonb&quot; &quot;3802&quot;) #(&quot;jsonpath&quot; &quot;4072&quot;)
+;;      #(&quot;_json&quot; &quot;199&quot;) #(&quot;_jsonb&quot; &quot;3807&quot;) #(&quot;_jsonpath&quot; &quot;4073&quot;))
+</code></pre> <p>And, <strong>Gerbil</strong> does as well! Actually, the <code>:std/test/json</code> just turns it into a hash table.</p> <p>First we see the <code>oid</code>’s for postgres’ json types. Select them as JSON to see
+that as well.</p> <pre><code>(import :std/text/json)
+
+(def res
+  (let (stmt
+        (sql-prepare pg &quot;SELECT json_build_object(typname, oid)
+  FROM pg_catalog.pg_type WHERE typname ILIKE '%json%'&quot;))
+
+          (cons (sql-columns stmt) (sql-query stmt))))
+;; =&gt; ((&quot;json_build_object&quot;) &quot;{\&quot;json\&quot; : \&quot;114\&quot;}&quot; &quot;{\&quot;jsonb\&quot; : \&quot;3802\&quot;}&quot;
+;;      &quot;{\&quot;jsonpath\&quot; : \&quot;4072\&quot;}&quot; &quot;{\&quot;_json\&quot; : \&quot;199\&quot;}&quot; &quot;{\&quot;_jsonb\&quot; :
+;;      \&quot;3807\&quot;}&quot; &quot;{\&quot;_jsonpath\&quot; : \&quot;4073\&quot;}&quot;)
+;;
+
+(def json-res (map (cut call-with-input-string &lt;&gt; read-json) (cdr res)))
+
+(map table-&gt;list json-res)
+;; =&gt; (((json . &quot;114&quot;)) ((jsonb . &quot;3802&quot;)) ((jsonpath . &quot;4072&quot;))
+;;    ((_json . &quot;199&quot;)) ((_jsonb . &quot;3807&quot;)) ((_jsonpath . &quot;4073&quot;)))
+</code></pre> <p>All we need is to (de)serialize them…</p> <pre><code>(def (serialize-json gerbil-json)
+ (call-with-output-string &quot;&quot; (cut write-json gerbil-json &lt;&gt;)))
+
+(def (deserialize-json str)
+  (call-with-input-string str read-json))
+</code></pre> <p>… and add them to the default catalog.</p> <pre><code>(defcatalog-default ((114 3802) serialize-json deserialize-json))
+</code></pre> <p>Now our query return hash tables.</p> <pre><code>(let (stmt (sql-prepare pg &quot;SELECT json_build_object(typname, oid) FROM pg_catalog.pg_type WHERE typname ILIKE '%json%'&quot;))
+  (cons (sql-columns stmt) (sql-query stmt)))
+;; =&gt; ((&quot;json_build_object&quot;) #&lt;table #47&gt; #&lt;table #48&gt; #&lt;table #49&gt; #&lt;table #50&gt;
+;;      #&lt;table #51&gt; #&lt;table #52&gt;)
+</code></pre> <p>Even better, we can pass them to queries!</p> <pre><code>(let (stmt (sql-prepare pg &quot;SELECT * from json_each_text($1)&quot;))
+  (cons (sql-columns stmt) (begin (sql-bind stmt (list-&gt;hash-table '((&quot;foo&quot; . 1) (&quot;bar&quot; . &quot;baz&quot;))))
+                                  (sql-query stmt))))
+;; =&gt; ((&quot;key&quot; &quot;value&quot;) #(&quot;bar&quot; &quot;baz&quot;) #(&quot;foo&quot; &quot;1&quot;))
+</code></pre> <p><a id="defaultCatalog"></a></p> <h3 id="default-catalog"><a href="#default-catalog" aria-hidden="true" class="header-anchor">#</a> <code>default-catalog</code></h3> <p>What if we only want to change certain things from the default and not have them
+be default, yet still have most of the default (de)serializers available?
+<code>default-catalog</code> and <a href="#defcatalog"><code>defcatalog</code></a> to the rescue.</p> <p>Yes, mixin time!</p> <p>First, note the difference. The default has a timestamp whereas ours does not.</p> <pre><code>(sql-eval-query pg &quot;SELECT '2021-03-12'::timestamp, 1&quot;)
+;; =&gt; (#(#&lt;date #57 nanosecond: 0 second: 0 minute: 0 hour: 0 day: 12 month: 3
+;;       year: 2021 zone-offset: 0&gt; 1))
+(parameterize ((current-catalog my-default-catalog))
+  (sql-eval-query pg &quot;SELECT '2021-03-12'::timestamp, 1&quot;))
+;;=&gt; (#(&quot;2021-03-12 00:00:00&quot; 42))
+</code></pre> <p>Make a new catalog with some mixins.</p> <pre><code>(defcatalog (united-default-catalog my-default-catalog default-catalog))
+</code></pre> <p>Which works as expected.</p> <pre><code>(parameterize ((current-catalog united-default-catalog))
+  (sql-eval-query pg &quot;SELECT '2021-03-12'::timestamp, 1&quot;))
+;; =&gt; (#(#&lt;date #58 nanosecond: 0 second: 0 minute: 0 hour: 0 day: 12 month: 3
+;;         year: 2021 zone-offset: 0&gt; 42))
+</code></pre> <p><a id="currentCatalog"></a></p> <h3 id="current-catalog"><a href="#current-catalog" aria-hidden="true" class="header-anchor">#</a> <code>current-catalog</code></h3> <p>The <code>current-catalog</code> parameter determines which catalog is used by default.</p> <pre><code>(eq? (current-catalog) default-catalog) ;; =? #t
+</code></pre> <p>We can <code>parameterize</code> it.</p> <pre><code> [ (parameterize ((current-catalog my-default-catalog))
+     (sql-eval-query pg &quot;SELECT '2021-03-12'::timestamp, 1&quot;))
+   (parameterize ((current-catalog united-default-catalog))
+     (sql-eval-query pg &quot;SELECT '2021-03-12'::timestamp, 1&quot;)) ]
+;; =&gt; ( (#(&quot;2021-03-12 00:00:00&quot; 42))
+;;      (#(#&lt;date #62 nanosecond: 0 second: 0 minute: 0 hour: 0 day: 12 month: 3
+;    ;       year: 2021 zone-offset: 0&gt; 42)))
+</code></pre> <p>Use it to declare a global default.</p> <pre><code>(current-catalog my-default-catalog)
+
+(sql-eval-query pg &quot;SELECT 1&quot;) ;; =&gt; (42)
+</code></pre> <p>Don’t forget to set it back 😃.</p> <pre><code>(current-catalog default-catalog)
+
+(sql-eval-query pg &quot;SELECT 1&quot;) ;; =&gt; (1)
+</code></pre> <h2 id="mysql-driver"><a href="#mysql-driver" aria-hidden="true" class="header-anchor">#</a> MySQL driver</h2> <div class="warning custom-block"><p>The driver for MySQL is deprecated and will be removed in a future
+release; it will certainly not be in-tree for v1.0.</p> <p>If you are using MySQL and want to keep it alive, consider hosting and
+maintaining an out of tree package for the driver.</p></div> <div class="tip custom-block"><p class="custom-block-title">usage</p> <p>(import :std/db/mysql)</p></div> <h3 id="mysql-connect"><a href="#mysql-connect" aria-hidden="true" class="header-anchor">#</a> mysql-connect</h3> <div class="tip custom-block"><p class="custom-block-title">usage</p> <div class="language- extra-class"><pre class="language-text"><code>(sql-connect mysql-connect ...)
+</code></pre></div></div> <p>Please document me!</p> <h2 id="connection-pools"><a href="#connection-pools" aria-hidden="true" class="header-anchor">#</a> Connection Pools</h2> <pre><code>(import :std/db/conpool)
+</code></pre> <p>A connection pool is simply a pool of database connections that use the same
+connect function. Beyond that there’s a <code>max</code> parameter where one can specify
+the max connections.</p> <p><a id="org755c44e"></a></p> <h3 id="make-conpool"><a href="#make-conpool" aria-hidden="true" class="header-anchor">#</a> <code>make-conpool</code></h3> <p>We need a pool to grab db connections from. The init for a conpool is simple
+enough.</p> <pre><code>(lambda (self connect (max #f)) ... )
+</code></pre> <p>So let’s make a pool.</p> <pre><code>(def (make-pgpool)
+  (make-conpool
+   (cut sql-connect postgresql-connect
+        host: &quot;localhost&quot; user: &quot;foo&quot; passwd: &quot;bar&quot; db: &quot;baz&quot;)
+   2))
+
+(def pgpool (make-pgpool))
+</code></pre> <p>We now have a pool of two connections to our database. Yay!</p> <p><a id="org171cbe6"></a></p> <h3 id="conpool"><a href="#conpool" aria-hidden="true" class="header-anchor">#</a> <code>conpool?</code></h3> <p>A predicate. I’ll leave you to guess what it does by looking at the code.</p> <pre><code>(conpool? pgpool) ;; =&gt; #t
+(conpool? 'not-pgpool) ;; =&gt; #f
+</code></pre> <p><a id="orgf9a0b6f"></a></p> <h3 id="conpool-get"><a href="#conpool-get" aria-hidden="true" class="header-anchor">#</a> <code>conpool-get</code></h3> <p>A way to get a connection is somewhat important. <code>(conpool-get pool timeout-in-seconds)</code> is that way.</p> <pre><code>(def (conpool-get cp (timeo absent-obj)) ...)
+</code></pre> <p>That timeout is somewhat important was well. After all, we only have two
+connections and once they are used, once, for now ....</p> <pre><code>(def (my-first-query q . args)
+  (apply sql-eval-query (conpool-get pgpool 5) q args))
+
+(my-first-query &quot;select 42&quot;) ;; =&gt; (42)
+(my-first-query &quot;select 42&quot;) ;; =&gt; (42)
+
+;; But!!
+
+(my-first-query &quot;select 42&quot;)
+
+; Evaluation aborted on conpool-get: [timeout-error] Error getting connection; timeout
+</code></pre> <p>Because of that we need to close and reset the conpool for now using
+<a href="#conpoolClose"><code>conpool-close</code></a>.</p> <pre><code>(conpool-close pgpool)
+(set! pgpool (make-pgpool))
+</code></pre> <p><a id="org97c2122"></a></p> <h3 id="conpool-put"><a href="#conpool-put" aria-hidden="true" class="header-anchor">#</a> <code>conpool-put</code></h3> <p>When we’re done with a connection that’s still working we need to put it back.</p> <pre><code>(import :std/sugar)
+
+(def (my-sql-e sql-fn . args)
+  (def con (conpool-get pgpool 5))
+  (try
+   (apply sql-fn con args)
+   (finally (conpool-put pgpool con))))
+</code></pre> <p>It works.</p> <pre><code>(my-sql-e sql-eval-query &quot;select 42&quot;) ;; =&gt; (42)
+(my-sql-e sql-eval-query &quot;select 42&quot;) ;; =&gt; (42)
+(my-sql-e sql-eval-query &quot;select 42&quot;) ;; =&gt; (42)
+(my-sql-e sql-eval-query &quot;select 42&quot;) ;; =&gt; (42)
+;;; etc ...
+</code></pre> <p>But there’s still a problem of course. Connections themselves may have errors so
+they do not work.</p> <p>Like, for example, erroring out in the middle of a transaction.</p> <pre><code>(my-sql-e sql-eval-query &quot;begin;&quot;) ;; =&gt; ()
+(my-sql-e sql-eval-query &quot;select foo&quot;)
+; Evaluation aborted on postgresql-prepare!: [sql-error] column &quot;foo&quot; does not
+; exist --- irritants: (S . ERROR) (V . ERROR) (C . 42703) (M . column &quot;foo&quot;
+; does not exist) (P . 8) (F . parse_relation.c) (L . 3349) (R .
+; errorMissingColumn)
+
+(my-sql-e sql-eval-query &quot;select 1&quot;)
+; Evaluation aborted on postgresql-prepare!: [sql-error] current transaction is
+; aborted, commands ignored until end of transaction block --- irritants: (S .
+; ERROR) (V . ERROR) (C . 25P02) (M . current transaction is aborted, commands
+; ignored until end of transaction block) (F . postgres.c) (L . 1424) (R .
+; exec_parse_message)
+</code></pre> <p>We can still use <a href="#conpoolClose"><code>conpool-close</code></a>, of course, but closing the entire conpool
+because one connection is in error ruins the point of a pool, more or less.</p> <pre><code>(conpool-close pgpool)
+(set! pgpool (make-pgpool))
+</code></pre> <p>To get around that, <a href="#conpoolRelease"><code>conpool-release</code></a> does exactly what we want.</p> <p><a id="conpoolRelease"></a></p> <h3 id="conpool-release"><a href="#conpool-release" aria-hidden="true" class="header-anchor">#</a> <code>conpool-release</code></h3> <p>In the case of an error the easy way is to release the connection. This
+basically says to the pool maintenance guy that there’s been some usage and we
+need to refill it a little bit.</p> <pre><code>(import :std/sugar)
+
+(def (my-sql-ee sql-fn . args)
+  (def err #f)
+  (def con (conpool-get pgpool 5))
+  (try
+   (apply sql-fn con args)
+   (catch (e) (set! err e))
+   (finally
+    (if err (begin (conpool-release pgpool con) (raise err))
+        (conpool-put pgpool con)))))
+</code></pre> <p>Now it always has the pool ready for swimmers.</p> <pre><code>(my-sql-e sql-eval-query &quot;begin;&quot;) ;; =&gt; ()
+(my-sql-e sql-eval-query &quot;select foo&quot;)
+; Evaluation aborted on postgresql-prepare!: [sql-error] column &quot;foo&quot; does not
+; exist --- irritants: (S . ERROR) (V . ERROR) (C . 42703) (M . column &quot;foo&quot;
+; does not exist) (P . 8) (F . parse_relation.c) (L . 3349) (R .
+; errorMissingColumn)
+
+(my-sql-e sql-eval-query &quot;select 1&quot;) ;; =&gt; (1)
+</code></pre> <p><a id="conpoolClose"></a></p> <h3 id="conpool-close"><a href="#conpool-close" aria-hidden="true" class="header-anchor">#</a> <code>conpool-close</code></h3> <p>If you’ve read this far you already know: <code>conpool-close</code> is for closing a
+conpool. After all, one does need to shut things down and often database servers
+prefer a clean shutdown of an open connection.</p> <pre><code>(conpool-close pgpool)
+
+(my-sql-ee sql-eval-query &quot;select 1&quot;)
+; Evaluation aborted on Connection pool is closed
+</code></pre></div> <footer class="page-edit"><div class="edit-link"><a href="https://github.com/vyzo/gerbil/edit/master/doc/reference/std/db.md" target="_blank" rel="noopener noreferrer">Help us improve this page!</a> <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></div> <!----></footer> <div class="page-nav"><p class="inner"><span class="prev">
+      ←
+      <a href="/gerbil/reference/std/web.html" class="prev">Web Serving with FastCGI</a></span> <span class="next"><a href="/gerbil/reference/std/kvstore.html">Key-Value Stores</a>→
+    </span></p></div> </main></div><div class="global-ui"></div></div>
+    <script src="/gerbil/assets/js/app.b87f709e.js" defer></script><script src="/gerbil/assets/js/2.49c3c7a9.js" defer></script><script src="/gerbil/assets/js/56.bef46214.js" defer></script>
+  </body>
+</html>

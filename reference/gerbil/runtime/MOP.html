@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>MOP | Gerbil Scheme</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="preload" href="/gerbil/assets/css/0.styles.d220ca87.css" as="style"><link rel="preload" href="/gerbil/assets/js/app.b87f709e.js" as="script"><link rel="preload" href="/gerbil/assets/js/2.49c3c7a9.js" as="script"><link rel="preload" href="/gerbil/assets/js/33.724a468e.js" as="script"><link rel="prefetch" href="/gerbil/assets/js/10.eda2953e.js"><link rel="prefetch" href="/gerbil/assets/js/11.c2c54508.js"><link rel="prefetch" href="/gerbil/assets/js/12.c3552989.js"><link rel="prefetch" href="/gerbil/assets/js/13.f7a147c0.js"><link rel="prefetch" href="/gerbil/assets/js/14.0ac7f35f.js"><link rel="prefetch" href="/gerbil/assets/js/15.f18d7243.js"><link rel="prefetch" href="/gerbil/assets/js/16.a159c4c0.js"><link rel="prefetch" href="/gerbil/assets/js/17.c4d99772.js"><link rel="prefetch" href="/gerbil/assets/js/18.64a81472.js"><link rel="prefetch" href="/gerbil/assets/js/19.dc3a603c.js"><link rel="prefetch" href="/gerbil/assets/js/20.4fbb60a5.js"><link rel="prefetch" href="/gerbil/assets/js/21.279098d2.js"><link rel="prefetch" href="/gerbil/assets/js/22.95d3eb4f.js"><link rel="prefetch" href="/gerbil/assets/js/23.6e8e9987.js"><link rel="prefetch" href="/gerbil/assets/js/24.e7473781.js"><link rel="prefetch" href="/gerbil/assets/js/25.bd9fcb77.js"><link rel="prefetch" href="/gerbil/assets/js/26.49fdfa24.js"><link rel="prefetch" href="/gerbil/assets/js/27.f5a2d5f2.js"><link rel="prefetch" href="/gerbil/assets/js/28.b9541435.js"><link rel="prefetch" href="/gerbil/assets/js/29.6c02f16d.js"><link rel="prefetch" href="/gerbil/assets/js/3.a062a7a2.js"><link rel="prefetch" href="/gerbil/assets/js/30.af13a5b6.js"><link rel="prefetch" href="/gerbil/assets/js/31.46437d7c.js"><link rel="prefetch" href="/gerbil/assets/js/32.cfbb96d8.js"><link rel="prefetch" href="/gerbil/assets/js/34.2cb4b318.js"><link rel="prefetch" href="/gerbil/assets/js/35.82654949.js"><link rel="prefetch" href="/gerbil/assets/js/36.51b2d388.js"><link rel="prefetch" href="/gerbil/assets/js/37.154e5efe.js"><link rel="prefetch" href="/gerbil/assets/js/38.429142e5.js"><link rel="prefetch" href="/gerbil/assets/js/39.4f989688.js"><link rel="prefetch" href="/gerbil/assets/js/4.2a3280e3.js"><link rel="prefetch" href="/gerbil/assets/js/40.b6f730dd.js"><link rel="prefetch" href="/gerbil/assets/js/41.9585ef46.js"><link rel="prefetch" href="/gerbil/assets/js/42.3073a000.js"><link rel="prefetch" href="/gerbil/assets/js/43.db98924d.js"><link rel="prefetch" href="/gerbil/assets/js/44.270a15fc.js"><link rel="prefetch" href="/gerbil/assets/js/45.bcdae37a.js"><link rel="prefetch" href="/gerbil/assets/js/46.2b0a3ea3.js"><link rel="prefetch" href="/gerbil/assets/js/47.183222f8.js"><link rel="prefetch" href="/gerbil/assets/js/48.aad26d51.js"><link rel="prefetch" href="/gerbil/assets/js/49.327cfe79.js"><link rel="prefetch" href="/gerbil/assets/js/5.0205c9c9.js"><link rel="prefetch" href="/gerbil/assets/js/50.3319d48d.js"><link rel="prefetch" href="/gerbil/assets/js/51.6d18a216.js"><link rel="prefetch" href="/gerbil/assets/js/52.7c30309e.js"><link rel="prefetch" href="/gerbil/assets/js/53.5ee4df3d.js"><link rel="prefetch" href="/gerbil/assets/js/54.de56b4f5.js"><link rel="prefetch" href="/gerbil/assets/js/55.48242ba4.js"><link rel="prefetch" href="/gerbil/assets/js/56.bef46214.js"><link rel="prefetch" href="/gerbil/assets/js/57.e109d663.js"><link rel="prefetch" href="/gerbil/assets/js/58.072f6055.js"><link rel="prefetch" href="/gerbil/assets/js/59.a855801d.js"><link rel="prefetch" href="/gerbil/assets/js/6.90283f14.js"><link rel="prefetch" href="/gerbil/assets/js/60.5e3e9faf.js"><link rel="prefetch" href="/gerbil/assets/js/61.d4541484.js"><link rel="prefetch" href="/gerbil/assets/js/62.61d13ef3.js"><link rel="prefetch" href="/gerbil/assets/js/63.290f1c5a.js"><link rel="prefetch" href="/gerbil/assets/js/64.56bc89d3.js"><link rel="prefetch" href="/gerbil/assets/js/65.c06534a4.js"><link rel="prefetch" href="/gerbil/assets/js/66.910e7bef.js"><link rel="prefetch" href="/gerbil/assets/js/67.d8623ef9.js"><link rel="prefetch" href="/gerbil/assets/js/68.234e5149.js"><link rel="prefetch" href="/gerbil/assets/js/69.b5a1a297.js"><link rel="prefetch" href="/gerbil/assets/js/7.775644cd.js"><link rel="prefetch" href="/gerbil/assets/js/70.9ef878ad.js"><link rel="prefetch" href="/gerbil/assets/js/71.904eb19c.js"><link rel="prefetch" href="/gerbil/assets/js/72.5e61222d.js"><link rel="prefetch" href="/gerbil/assets/js/73.388c2845.js"><link rel="prefetch" href="/gerbil/assets/js/74.25a2349b.js"><link rel="prefetch" href="/gerbil/assets/js/75.e46d4639.js"><link rel="prefetch" href="/gerbil/assets/js/76.eaed50a2.js"><link rel="prefetch" href="/gerbil/assets/js/77.ea80eeef.js"><link rel="prefetch" href="/gerbil/assets/js/78.3448cf9c.js"><link rel="prefetch" href="/gerbil/assets/js/79.844cb94c.js"><link rel="prefetch" href="/gerbil/assets/js/8.2fa73310.js"><link rel="prefetch" href="/gerbil/assets/js/80.0a3364d9.js"><link rel="prefetch" href="/gerbil/assets/js/81.8fb4bef9.js"><link rel="prefetch" href="/gerbil/assets/js/82.9bc73ec0.js"><link rel="prefetch" href="/gerbil/assets/js/83.cd0e799b.js"><link rel="prefetch" href="/gerbil/assets/js/84.b73c3911.js"><link rel="prefetch" href="/gerbil/assets/js/85.3dcc7fb7.js"><link rel="prefetch" href="/gerbil/assets/js/86.d0103165.js"><link rel="prefetch" href="/gerbil/assets/js/87.c247ce39.js"><link rel="prefetch" href="/gerbil/assets/js/88.0265ebbc.js"><link rel="prefetch" href="/gerbil/assets/js/89.d8b13cb7.js"><link rel="prefetch" href="/gerbil/assets/js/9.e2839a60.js"><link rel="prefetch" href="/gerbil/assets/js/90.7f5ec41a.js"><link rel="prefetch" href="/gerbil/assets/js/91.9a3a2bdb.js"><link rel="prefetch" href="/gerbil/assets/js/92.38ed9649.js"><link rel="prefetch" href="/gerbil/assets/js/93.60f6c1c1.js"><link rel="prefetch" href="/gerbil/assets/js/94.5df5307b.js"><link rel="prefetch" href="/gerbil/assets/js/95.9804b74e.js">
+    <link rel="stylesheet" href="/gerbil/assets/css/0.styles.d220ca87.css">
+  </head>
+  <body>
+    <div id="app" data-server-rendered="true"><div class="theme-container"><header class="navbar"><div class="sidebar-button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" viewBox="0 0 448 512" class="icon"><path fill="currentColor" d="M436 124H12c-6.627 0-12-5.373-12-12V80c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12z"></path></svg></div> <a href="/gerbil/" class="home-link router-link-active"><!----> <span class="site-name">Gerbil Scheme</span></a> <div class="links"><div class="search-box"><input aria-label="Search" autocomplete="off" spellcheck="false" value=""> <!----></div> <nav class="nav-links can-hide"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link router-link-active">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav></div></header> <div class="sidebar-mask"></div> <aside class="sidebar"><nav class="nav-links"><div class="nav-item"><a href="/gerbil/" class="nav-link">Home</a></div><div class="nav-item"><a href="/gerbil/guide/" class="nav-link">Guide</a></div><div class="nav-item"><a href="/gerbil/tutorials/" class="nav-link">Tutorials</a></div><div class="nav-item"><a href="/gerbil/reference/" class="nav-link router-link-active">Reference</a></div><div class="nav-item"><a href="https://gitter.im/gerbil-scheme/community" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  Gitter
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></div> <a href="https://github.com/vyzo/gerbil" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Contribute!
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></nav>  <ul class="sidebar-links"><li><section class="sidebar-group collapsable depth-0"><p class="sidebar-heading open"><span>Gerbil Runtime</span> <span class="arrow down"></span></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/gerbil/reference/gerbil/runtime/" class="sidebar-link">Runtime Builtins</a></li><li><a href="/gerbil/reference/gerbil/runtime/special-objects.html" class="sidebar-link">Special Objects</a></li><li><a href="/gerbil/reference/gerbil/runtime/lists.html" class="sidebar-link">Lists</a></li><li><a href="/gerbil/reference/gerbil/runtime/hash-tables.html" class="sidebar-link">Hash Tables</a></li><li><a href="/gerbil/reference/gerbil/runtime/numerics.html" class="sidebar-link">Numerics</a></li><li><a href="/gerbil/reference/gerbil/runtime/symbols.html" class="sidebar-link">Symbols</a></li><li><a href="/gerbil/reference/gerbil/runtime/strings.html" class="sidebar-link">Strings</a></li><li><a href="/gerbil/reference/gerbil/runtime/MOP.html" class="active sidebar-link">MOP</a><ul class="sidebar-sub-headers"><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-object" class="sidebar-link">make-object</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#object" class="sidebar-link">object?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#object-type" class="sidebar-link">object-type</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#type-descriptor" class="sidebar-link">type-descriptor?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#struct-type" class="sidebar-link">struct-type?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#class-type" class="sidebar-link">class-type?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#struct-subtype" class="sidebar-link">struct-subtype?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#class-subtype" class="sidebar-link">class-subtype?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#direct-instance" class="sidebar-link">direct-instance?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#struct-instance" class="sidebar-link">struct-instance?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#direct-struct-instance" class="sidebar-link">direct-struct-instance?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#class-instance" class="sidebar-link">class-instance?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#direct-class-instance" class="sidebar-link">direct-class-instance?</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-struct-type" class="sidebar-link">make-struct-type</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-struct-predicate" class="sidebar-link">make-struct-predicate</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-struct-field-accessor" class="sidebar-link">make-struct-field-accessor</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-struct-field-mutator" class="sidebar-link">make-struct-field-mutator</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-struct-field-unchecked-accessor" class="sidebar-link">make-struct-field-unchecked-accessor</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-struct-field-unchecked-mutator" class="sidebar-link">make-struct-field-unchecked-mutator</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-struct-instance" class="sidebar-link">make-struct-instance</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#struct-instance-init" class="sidebar-link">struct-instance-init!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#struct-field-offset" class="sidebar-link">struct-field-offset</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#struct-field-ref" class="sidebar-link">struct-field-ref</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#struct-field-set" class="sidebar-link">struct-field-set!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#unchecked-field-ref" class="sidebar-link">unchecked-field-ref</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#unchecked-field-set" class="sidebar-link">unchecked-field-set!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#struct-list" class="sidebar-link">struct-&gt;list</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-class-type" class="sidebar-link">make-class-type</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-class-predicate" class="sidebar-link">make-class-predicate</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-class-slot-accessor" class="sidebar-link">make-class-slot-accessor</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-class-slot-mutator" class="sidebar-link">make-class-slot-mutator</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-class-slot-unchecked-accessor" class="sidebar-link">make-class-slot-unchecked-accessor</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-class-slot-unchecked-mutator" class="sidebar-link">make-class-slot-unchecked-mutator</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#make-class-instance" class="sidebar-link">make-class-instance</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#class-instance-init" class="sidebar-link">class-instance-init!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#class-slot-offset" class="sidebar-link">class-slot-offset</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#class-slot-ref" class="sidebar-link">class-slot-ref</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#class-slot-set" class="sidebar-link">class-slot-set!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#slot-ref" class="sidebar-link">slot-ref</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#slot-set" class="sidebar-link">slot-set!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#unchecked-slot-ref" class="sidebar-link">unchecked-slot-ref</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#unchecked-slot-set" class="sidebar-link">unchecked-slot-set!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#class-list" class="sidebar-link">class-&gt;list</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#bind-method" class="sidebar-link">bind-method!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#call-method" class="sidebar-link">call-method</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#find-method" class="sidebar-link">find-method</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#call-next-method" class="sidebar-link">call-next-method</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#next-method" class="sidebar-link">next-method</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#method-ref" class="sidebar-link">method-ref</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#bound-method-ref" class="sidebar-link">bound-method-ref</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#checked-method-ref" class="sidebar-link">checked-method-ref</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#checked-bound-method-ref" class="sidebar-link">checked-bound-method-ref</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#direct-method-ref" class="sidebar-link">direct-method-ref</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#seal-class" class="sidebar-link">seal-class!</a></li><li class="sidebar-sub-header"><a href="/gerbil/reference/gerbil/runtime/MOP.html#bind-specializer" class="sidebar-link">bind-specializer!</a></li></ul></li><li><a href="/gerbil/reference/gerbil/runtime/control-flow.html" class="sidebar-link">Control Flow</a></li><li><a href="/gerbil/reference/gerbil/runtime/exception-objects.html" class="sidebar-link">Exception Objects</a></li><li><a href="/gerbil/reference/gerbil/runtime/misc-procedures.html" class="sidebar-link">Miscellaneous Procedures</a></li><li><a href="/gerbil/reference/gerbil/runtime/syntax-objects.html" class="sidebar-link">Syntax Objects</a></li><li><a href="/gerbil/reference/gerbil/runtime/system-information.html" class="sidebar-link">System Information</a></li><li><a href="/gerbil/reference/gerbil/runtime/thread-primitives.html" class="sidebar-link">Thread Primitives</a></li></ul></section></li><li><a href="/gerbil/reference/" class="sidebar-link">&lt; Back to Reference</a></li></ul> </aside> <main class="page"> <div class="theme-default-content content__default"><h1 id="mop"><a href="#mop" aria-hidden="true" class="header-anchor">#</a> MOP</h1> <p>See the <a href="/gerbil/guide/intro.html#structs-and-classes">Guide</a>
+for an introduction to Gerbil's object system.
+These procedures provide the meta-object protocol.</p> <h2 id="make-object"><a href="#make-object" aria-hidden="true" class="header-anchor">#</a> make-object</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-object</span> class fields<span class="token punctuation">)</span> -&gt; object
+
+  class  := type-descriptor<span class="token comment">; the class of the constructed object</span>
+  fields := the number of fields in the object
+</code></pre></div><p>Creates an object with class <em>class</em> and <em>fields</em> fields.</p> <h2 id="object"><a href="#object" aria-hidden="true" class="header-anchor">#</a> object?</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">object?</span> obj<span class="token punctuation">)</span> -&gt; boolean
+
+  obj := any object
+</code></pre></div><p>Returns true if <em>obj</em> is an object instance.</p> <h2 id="object-type"><a href="#object-type" aria-hidden="true" class="header-anchor">#</a> object-type</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">object-type</span> obj<span class="token punctuation">)</span> -&gt; type
+
+  obj := any object
+</code></pre></div><p>Returns the class of an object; <em>obj</em> <em>must</em> be an object instance.</p> <h2 id="type-descriptor"><a href="#type-descriptor" aria-hidden="true" class="header-anchor">#</a> type-descriptor?</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">type-descriptor?</span> obj<span class="token punctuation">)</span> -&gt; boolean
+
+  obj := any object
+</code></pre></div><p>:::</p> <p>Returns true if <em>obj</em> is a runtime type descriptor.</p> <h2 id="struct-type"><a href="#struct-type" aria-hidden="true" class="header-anchor">#</a> struct-type?</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">struct-type?</span> obj<span class="token punctuation">)</span> -&gt; boolean
+
+  obj := any object
+</code></pre></div><p>:::</p> <p>Returns true if <em>obj</em> is a struct type descriptor.</p> <h2 id="class-type"><a href="#class-type" aria-hidden="true" class="header-anchor">#</a> class-type?</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">class-type?</span> obj<span class="token punctuation">)</span> -&gt; boolean
+
+  obj := any object
+</code></pre></div><p>Returns true if <em>obj</em> is a class type descriptor.</p> <h2 id="struct-subtype"><a href="#struct-subtype" aria-hidden="true" class="header-anchor">#</a> struct-subtype?</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">struct-subtype?</span> a b<span class="token punctuation">)</span> -&gt; boolean
+
+  a, b := type-descriptor
+</code></pre></div><p>Returns true if <em>b</em> is a struct subtype of <em>a</em>; <em>a</em> and <em>b</em> <em>must</em> be type descriptors.</p> <p>This procedures checks the inheritance chain of <em>b</em>; <em>b</em> is a struct subtype
+of <em>a</em> if it is included in <em>b</em>'s inheritance chain.</p> <h2 id="class-subtype"><a href="#class-subtype" aria-hidden="true" class="header-anchor">#</a> class-subtype?</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">class-subtype?</span> a b<span class="token punctuation">)</span> -&gt; boolean
+
+  a, b := type-descriptor
+</code></pre></div><p>Returns true if <em>b</em> is a class subtype of <em>a</em>; <em>a</em> and <em>b</em> <em>must</em> be type descriptors.</p> <p>This procedures checks the linearized mixin list of <em>b</em>; <em>b</em> is a class subtype
+of <em>a</em> if it is included in <em>b</em>'s mixins.</p> <h2 id="direct-instance"><a href="#direct-instance" aria-hidden="true" class="header-anchor">#</a> direct-instance?</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">direct-instance?</span> klass obj<span class="token punctuation">)</span> -&gt; boolean
+
+  klass := type-descriptor
+</code></pre></div><p>Returns true if <em>obj</em> is an immediate instance of <em>klass</em>.</p> <h2 id="struct-instance"><a href="#struct-instance" aria-hidden="true" class="header-anchor">#</a> struct-instance?</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">struct-instance?</span> klass obj<span class="token punctuation">)</span> -&gt; boolean
+
+  klass := type-descriptor
+  obj   := any object
+</code></pre></div><p>Returns true if <em>obj</em> is a struct instance of <em>klass</em>.</p> <p>This procedures checks the inheritance chain of <em>obj</em>'s type; <em>obj</em> is a struct
+instance of <em>klass</em> if it is an object and its type is includes <em>klass</em> in its
+inheritance chain.</p> <h2 id="direct-struct-instance"><a href="#direct-struct-instance" aria-hidden="true" class="header-anchor">#</a> direct-struct-instance?</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">direct-struct-instance?</span> klass obj<span class="token punctuation">)</span> -&gt; boolean
+
+  klass := type-descriptor
+  obj   := any object
+</code></pre></div><p>Same as <code>(direct-instance? klass obj)</code>.</p> <h2 id="class-instance"><a href="#class-instance" aria-hidden="true" class="header-anchor">#</a> class-instance?</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">class-instance?</span> klass obj<span class="token punctuation">)</span> -&gt; boolean
+
+  klass := type-descriptor
+  obj   := any object
+</code></pre></div><p>Returns true if <em>obj</em> is a class instance of <em>klass</em>.</p> <p>This procedures checks the linearized mixin list of <em>obj</em>'s type; <em>obj</em> is a class
+instance of <em>klass</em> if it is an object and its type is includes <em>klass</em> in its
+mixin list.</p> <h2 id="direct-class-instance"><a href="#direct-class-instance" aria-hidden="true" class="header-anchor">#</a> direct-class-instance?</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">direct-class-instance?</span> klass obj<span class="token punctuation">)</span> -&gt; boolean
+
+  klass := type-descriptor
+  obj   := any object
+</code></pre></div><p>Same as <code>(direct-instance? klass obj)</code>.</p> <h2 id="make-struct-type"><a href="#make-struct-type" aria-hidden="true" class="header-anchor">#</a> make-struct-type</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-struct-type</span> id super fields name plist ctor <span class="token punctuation">[</span><span class="token function">field-names</span> = <span class="token boolean">#f</span><span class="token punctuation">]</span><span class="token punctuation">)</span> -&gt; type-descriptor
+
+  id          := symbol<span class="token comment">; the type id</span>
+  super       := type-descriptor or <span class="token boolean">#f</span><span class="token comment">; the struct type to inherit from</span>
+  fields      := fixnum<span class="token comment">; number of (new) fields in the type</span>
+  name        := symbol<span class="token comment">; the (displayed) type name</span>
+  plist       := alist<span class="token comment">; type properties</span>
+  ctor        := symbol or <span class="token boolean">#f</span><span class="token comment">; id of constructor method</span>
+  field-names := list of symbols or <span class="token boolean">#f</span><span class="token comment">; (displayed) field names</span>
+
+plist elements:
+ <span class="token punctuation">(</span><span class="token function">transparent:</span> . boolean<span class="token punctuation">)</span> <span class="token comment">; controls whether the object is transparent</span>
+                            in equality and printing
+ <span class="token punctuation">(</span><span class="token function">final:</span> . boolean<span class="token punctuation">)</span>       <span class="token comment">; controls whether the class if final</span>
+ <span class="token punctuation">(</span><span class="token function">print:</span> field ...<span class="token punctuation">)</span>       <span class="token comment">; printable field names</span>
+ <span class="token punctuation">(</span><span class="token function">equal:</span> field ...<span class="token punctuation">)</span>       <span class="token comment">; equality comparable field names</span>
+</code></pre></div><p>Creates a new struct type descriptor.</p> <h2 id="make-struct-predicate"><a href="#make-struct-predicate" aria-hidden="true" class="header-anchor">#</a> make-struct-predicate</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-struct-predicate</span> klass<span class="token punctuation">)</span> -&gt; procedure
+
+  klass := type-descriptor
+</code></pre></div><p>:::</p> <p>Creates a struct instance predicate for instances of <em>klass</em>.</p> <h2 id="make-struct-field-accessor"><a href="#make-struct-field-accessor" aria-hidden="true" class="header-anchor">#</a> make-struct-field-accessor</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-struct-field-accessor</span> klass field<span class="token punctuation">)</span> -&gt; procedure
+
+  klass := type-descriptor
+  field := fixnum
+
+</code></pre></div><p>Creates a <em>klass</em> instance accessor for field <em>field</em> (relative to super).</p> <h2 id="make-struct-field-mutator"><a href="#make-struct-field-mutator" aria-hidden="true" class="header-anchor">#</a> make-struct-field-mutator</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-struct-field-mutator</span> klass field<span class="token punctuation">)</span> -&gt; procedure
+
+  klass := type-descriptor
+  field := fixnum
+</code></pre></div><p>Creates a <em>klass</em> instance mutator for field <em>field</em> (relative to super).</p> <h2 id="make-struct-field-unchecked-accessor"><a href="#make-struct-field-unchecked-accessor" aria-hidden="true" class="header-anchor">#</a> make-struct-field-unchecked-accessor</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-struct-field-unchecked-accessor</span> klass field<span class="token punctuation">)</span> -&gt; procedure
+
+  klass := type-descriptor
+  field := fixnum
+</code></pre></div><p>Like <code>make-struct-field-accessor</code>, but the accessor is unchecked.</p> <h2 id="make-struct-field-unchecked-mutator"><a href="#make-struct-field-unchecked-mutator" aria-hidden="true" class="header-anchor">#</a> make-struct-field-unchecked-mutator</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-struct-field-unchecked-mutator</span> klass field<span class="token punctuation">)</span> -&gt; procedure
+
+  klass := type-descriptor
+  field := fixnum
+</code></pre></div><p>Like <code>make-struct-field-mutator</code>, but the mutator is unchecked.</p> <h2 id="make-struct-instance"><a href="#make-struct-instance" aria-hidden="true" class="header-anchor">#</a> make-struct-instance</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-struct-instance</span> klass . args<span class="token punctuation">)</span> -&gt; object
+
+  klass := type-descriptor
+  args  := rest of arguments
+</code></pre></div><p>Creates a new instance of <em>klass</em>. If there is a constructor method,
+it will be invoked with <em>args</em> on a freshly allocated object.
+Otherwise, the object is initialized with <em>args</em>, which must have the
+same length as the struct has fields.</p> <h2 id="struct-instance-init"><a href="#struct-instance-init" aria-hidden="true" class="header-anchor">#</a> struct-instance-init!</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">struct-instance-init!</span> obj . args<span class="token punctuation">)</span>
+
+  obj  := any object
+  args := rest of arguments
+</code></pre></div><p>Initializes <em>obj</em> by setting its fields to <em>args</em> from left to right.
+If there are more fields than arguments, then they are left uninitialized.
+It is an error if there are more arguments than fields in the object.</p> <h2 id="struct-field-offset"><a href="#struct-field-offset" aria-hidden="true" class="header-anchor">#</a> struct-field-offset</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">struct-field-offset</span> klass field<span class="token punctuation">)</span> -&gt; fixnum
+
+  klass := type-descriptor
+  field := fixnum
+
+</code></pre></div><p>Returns the absolute field offset for <em>klass</em>'s field <em>field</em>.</p> <h2 id="struct-field-ref"><a href="#struct-field-ref" aria-hidden="true" class="header-anchor">#</a> struct-field-ref</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">struct-field-ref</span> klass obj off<span class="token punctuation">)</span> -&gt; any
+
+  klass := type-descriptor
+  obj   := instance of klass
+  off   := fixnum<span class="token comment">; absolute field offset</span>
+</code></pre></div><p>:::</p> <p>Accesses <em>obj</em>'s field with absolute offset <em>off</em>;
+<em>obj</em> is checked to be an instance of <em>klass</em>.</p> <h2 id="struct-field-set"><a href="#struct-field-set" aria-hidden="true" class="header-anchor">#</a> struct-field-set!</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">struct-field-set!</span> klass obj off val<span class="token punctuation">)</span> -&gt; void
+
+  klass := type-descriptor
+  obj := instance of klass
+  off := fixnum<span class="token comment">; absolute field offset</span>
+  val := any
+</code></pre></div><p>Mutates <em>obj</em>'s field with absolute offset <em>off</em> to <em>val</em>;
+<em>obj</em> is checked to be an instance of <em>klass</em>.</p> <h2 id="unchecked-field-ref"><a href="#unchecked-field-ref" aria-hidden="true" class="header-anchor">#</a> unchecked-field-ref</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">unchecked-field-ref</span> obj off<span class="token punctuation">)</span> -&gt; any
+
+  obj := instance of klass
+  off := fixnum<span class="token comment">; absolute field offset</span>
+</code></pre></div><p>Accesses <em>obj</em>'s field with absolute offset <em>off</em>; there is no type check.</p> <h2 id="unchecked-field-set"><a href="#unchecked-field-set" aria-hidden="true" class="header-anchor">#</a> unchecked-field-set!</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">unchecked-field-set!</span> obj off val<span class="token punctuation">)</span> -&gt; void
+</code></pre></div><p>Mutates <em>obj</em>'s field with absolute offset <em>off</em> to <em>val</em>; there is no type check.</p> <h2 id="struct-list"><a href="#struct-list" aria-hidden="true" class="header-anchor">#</a> struct-&gt;list</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">struct-&gt;list</span> obj<span class="token punctuation">)</span> -&gt; list
+
+  obj := any object
+</code></pre></div><p>Converts <em>obj</em> to a list, which conses its type and to its fields.</p> <h2 id="make-class-type"><a href="#make-class-type" aria-hidden="true" class="header-anchor">#</a> make-class-type</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-class-type</span> id super slots name plist ctor<span class="token punctuation">)</span> -&gt; type-descriptor
+
+  id     := symbol<span class="token comment">; the type id</span>
+  super  := list of type-descriptors or <span class="token boolean">#f</span><span class="token comment">; super types</span>
+  slots  := list of symbols<span class="token comment">; class slot names</span>
+  plist  := alist<span class="token comment">; type properties</span>
+  ctor   := symbol or <span class="token boolean">#f</span><span class="token comment">; id of constructor method</span>
+
+plist elements:
+ <span class="token punctuation">(</span><span class="token function">transparent:</span> . boolean<span class="token punctuation">)</span> <span class="token comment">; controls whether the object is transparent</span>
+                            in equality and printing
+ <span class="token punctuation">(</span><span class="token function">final:</span> . boolean<span class="token punctuation">)</span>       <span class="token comment">; controls whether the class if final</span>
+ <span class="token punctuation">(</span><span class="token function">print:</span> slot ...<span class="token punctuation">)</span>        <span class="token comment">; printable slots</span>
+ <span class="token punctuation">(</span><span class="token function">equal:</span> slot ...<span class="token punctuation">)</span>        <span class="token comment">; equality comparable slots</span>
+</code></pre></div><p>Creates a new class type descriptor.</p> <h2 id="make-class-predicate"><a href="#make-class-predicate" aria-hidden="true" class="header-anchor">#</a> make-class-predicate</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-class-predicate</span> klass<span class="token punctuation">)</span> -&gt; procedure
+
+  klass := type-descriptor
+</code></pre></div><p>Creates a class instance predicate for instances of <em>klass</em>.</p> <h2 id="make-class-slot-accessor"><a href="#make-class-slot-accessor" aria-hidden="true" class="header-anchor">#</a> make-class-slot-accessor</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-class-slot-accessor</span> klass slot<span class="token punctuation">)</span> -&gt; procedure
+
+  klass := type-descriptor
+  slot  := symbol
+</code></pre></div><p>Creates a slot accessor for <em>slot</em>.</p> <h2 id="make-class-slot-mutator"><a href="#make-class-slot-mutator" aria-hidden="true" class="header-anchor">#</a> make-class-slot-mutator</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-class-slot-mutator</span> klass slot<span class="token punctuation">)</span> -&gt; procedure
+
+  klass := type-descriptor
+  slot  := symbol
+</code></pre></div><p>Creates a slot mutator for <em>slot</em>.</p> <h2 id="make-class-slot-unchecked-accessor"><a href="#make-class-slot-unchecked-accessor" aria-hidden="true" class="header-anchor">#</a> make-class-slot-unchecked-accessor</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-class-slot-unchecked-accessor</span> klass slot<span class="token punctuation">)</span> -&gt; procedure
+
+  klass := type-descriptor
+  slot  := symbol
+</code></pre></div><p>Like <code>make-class-slot-accessor</code>, but creates an unchecked accessor.</p> <h2 id="make-class-slot-unchecked-mutator"><a href="#make-class-slot-unchecked-mutator" aria-hidden="true" class="header-anchor">#</a> make-class-slot-unchecked-mutator</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-class-slot-unchecked-mutator</span> klass slot<span class="token punctuation">)</span> -&gt; procedure
+
+  klass := type-descriptor
+  slot  := symbol
+</code></pre></div><p>Like <code>make-class-slot-mutator</code>, but creates an unchecked mutator.</p> <h2 id="make-class-instance"><a href="#make-class-instance" aria-hidden="true" class="header-anchor">#</a> make-class-instance</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">make-class-instance</span> klass . args<span class="token punctuation">)</span> -&gt; object
+
+  klass := type-descriptor
+  args  := rest of arguments
+</code></pre></div><p>Creates a new instance of <em>klass</em>. If there is a constructor method,
+it will be invoked with <em>args</em> on a freshly allocated object.
+Otherwise, the object is initialized with <em>args</em>, which must be a plist
+of slot keywords/symbols and values.</p> <h2 id="class-instance-init"><a href="#class-instance-init" aria-hidden="true" class="header-anchor">#</a> class-instance-init!</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">class-instance-init!</span> obj . args<span class="token punctuation">)</span>
+
+  obj  := any object
+  args := rest of arguments
+</code></pre></div><p>Initializes <em>obj</em>, using <em>args</em> as a plist of slot keywords/symbols and values.
+For every slot and value in the plist, the corresponding object slot is set to
+the value.</p> <h2 id="class-slot-offset"><a href="#class-slot-offset" aria-hidden="true" class="header-anchor">#</a> class-slot-offset</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">class-slot-offset</span> klass slot<span class="token punctuation">)</span> -&gt; fixnum
+
+  klass := type-descriptor
+  slot  := symbol or keyword
+</code></pre></div><p>Returns the absolute field offset for <em>slot</em> in instances of <em>klass</em>.</p> <h2 id="class-slot-ref"><a href="#class-slot-ref" aria-hidden="true" class="header-anchor">#</a> class-slot-ref</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">class-slot-ref</span> klass obj slot<span class="token punctuation">)</span> -&gt; any
+
+  klass := type-descriptor
+  obj   := instance of klass
+  slot  := symbol or keyword
+</code></pre></div><p>Checks that <em>obj</em> is a class instance of <em>klass</em> and returns the value in slot <em>slot</em>.</p> <h2 id="class-slot-set"><a href="#class-slot-set" aria-hidden="true" class="header-anchor">#</a> class-slot-set!</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">class-slot-set!</span> klass obj slot val<span class="token punctuation">)</span> -&gt; void
+
+  klass := type-descriptor
+  obj   := instance of klass
+  slot  := symbol or keyword
+  val   := any
+</code></pre></div><p>Checks that <em>obj</em> is a class instance of <em>klass</em> and sets the value in the slot <em>slot</em>
+to <em>val</em>.</p> <h2 id="slot-ref"><a href="#slot-ref" aria-hidden="true" class="header-anchor">#</a> slot-ref</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">slot-ref</span> obj slot <span class="token punctuation">[</span><span class="token function">E</span> = slot-error<span class="token punctuation">]</span><span class="token punctuation">)</span> -&gt; any
+
+  obj  := object
+  slot := symbol or keyword
+  E    := procedure
+</code></pre></div><p>Returns the value associated with slot <em>slot</em> in <em>obj</em>.
+If the object has no such slot, then <em>E</em> is invoked in tail position as <code>(E obj slot)</code>.
+By default, this raises an error.</p> <h2 id="slot-set"><a href="#slot-set" aria-hidden="true" class="header-anchor">#</a> slot-set!</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">slot-set!</span> obj slot val <span class="token punctuation">[</span><span class="token function">E</span> = slot-error<span class="token punctuation">]</span><span class="token punctuation">)</span> -&gt; void
+
+  obj  := object
+  slot := symbol or keyword
+  val  := any
+  E    := procedure<span class="token comment">;</span>
+</code></pre></div><p>Sets the value associated with slot <em>slot</em> in <em>obj</em> to <em>val</em>.
+If the object has no such slot, then <em>E</em> is invoked in tail position as <code>(E obj slot)</code>.
+By default, this raises an error.</p> <h2 id="unchecked-slot-ref"><a href="#unchecked-slot-ref" aria-hidden="true" class="header-anchor">#</a> unchecked-slot-ref</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">unchecked-slot-ref</span> obj slot<span class="token punctuation">)</span> -&gt; any
+
+  obj  := object
+  slot := symbol or keyword
+</code></pre></div><p>Returns the value associated with slot <em>slot</em> in <em>obj</em>, without any checks.</p> <h2 id="unchecked-slot-set"><a href="#unchecked-slot-set" aria-hidden="true" class="header-anchor">#</a> unchecked-slot-set!</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">unchecked-slot-set!</span> obj slot val<span class="token punctuation">)</span> -&gt; void
+
+  obj  := object
+  slot := symbol or keyword
+  val  := any
+</code></pre></div><p>Sets the value associated with slot <em>slot</em> in <em>obj</em> to <em>val</em>, without any checks.</p> <h2 id="class-list"><a href="#class-list" aria-hidden="true" class="header-anchor">#</a> class-&gt;list</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">class-&gt;list</span> obj<span class="token punctuation">)</span>
+
+  obj := any object
+</code></pre></div><p>Converts <em>obj</em> to a list, which conses its type and to a plist of slot keywords
+and values.</p> <h2 id="bind-method"><a href="#bind-method" aria-hidden="true" class="header-anchor">#</a> bind-method!</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">bind-method!</span> klass id proc <span class="token punctuation">[</span><span class="token function">rebind?</span> = <span class="token boolean">#t</span><span class="token punctuation">]</span><span class="token punctuation">)</span> -&gt; void
+
+  klass   := type-descriptor or builtin record descriptor
+  id      := symbol<span class="token comment">; method id</span>
+  proc    := procedure<span class="token comment">; method implementation</span>
+  rebind? := boolean<span class="token comment">; allow method rebinding?</span>
+</code></pre></div><p>Binds <em>proc</em> as the method with <em>id</em> in class <em>klass</em>.</p> <h2 id="call-method"><a href="#call-method" aria-hidden="true" class="header-anchor">#</a> call-method</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">call-method</span> obj id . args<span class="token punctuation">)</span> -&gt; any
+
+  obj  := any object
+  id   := symbol<span class="token comment">; method id</span>
+  args := rest of arguments
+</code></pre></div><p>Applies the method with <em>id</em> in <em>obj</em> to <em>args</em>, with the object itself
+as the first argument. Raises an error if the object has no such method bound.</p> <h2 id="find-method"><a href="#find-method" aria-hidden="true" class="header-anchor">#</a> find-method</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">find-method</span> klass id<span class="token punctuation">)</span> -&gt; procedure | <span class="token boolean">#f</span>
+
+  klass := type-descriptor or builtin record descriptor
+  id    := symbol<span class="token comment">; method id</span>
+</code></pre></div><p>Looks up the method with <em>id</em> in klass <em>class</em>. Returns the procedure
+implementing the method or <code>#f</code> if the method is not bound in the class
+hierarchy.</p> <h2 id="call-next-method"><a href="#call-next-method" aria-hidden="true" class="header-anchor">#</a> call-next-method</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">call-next-method</span> klass obj id . args<span class="token punctuation">)</span> -&gt; any
+
+  klass := type-descriptor or builtin record descriptor
+  obj   := object
+  id    := symbol<span class="token comment">; method id</span>
+</code></pre></div><p>Invokes the next method in <em>obj</em>'s hierarchy, following <em>klass</em>.</p> <h2 id="next-method"><a href="#next-method" aria-hidden="true" class="header-anchor">#</a> next-method</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">next-method</span> klass obj id<span class="token punctuation">)</span> -&gt; procedure | <span class="token boolean">#f</span>
+
+  klass := type-descriptor or builtin record descriptor
+  obj   := object
+  id    := symbol<span class="token comment">; method id</span>
+</code></pre></div><p>Returns the next method in <em>obj</em>'s hierarchy, following <em>klass</em>.</p> <h2 id="method-ref"><a href="#method-ref" aria-hidden="true" class="header-anchor">#</a> method-ref</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">method-ref</span> obj id<span class="token punctuation">)</span> -&gt; procedure | <span class="token boolean">#f</span>
+  obj := object
+  id  := symbol<span class="token comment">; method id</span>
+</code></pre></div><p>Looks up the method with <em>id</em> in <em>obj</em>'s hierarchy.</p> <h2 id="bound-method-ref"><a href="#bound-method-ref" aria-hidden="true" class="header-anchor">#</a> bound-method-ref</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">bound-method-ref</span> obj id<span class="token punctuation">)</span> -&gt; procedure | <span class="token boolean">#f</span>
+
+  obj := object
+  id  := symbol<span class="token comment">; method id</span>
+</code></pre></div><p>Looks up the method with <em>id</em> in <em>obj</em>'s hierarchy and returns
+a procedure which applies the method currying the object.</p> <h2 id="checked-method-ref"><a href="#checked-method-ref" aria-hidden="true" class="header-anchor">#</a> checked-method-ref</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">checked-method-ref</span> obj id<span class="token punctuation">)</span> -&gt; procedure | <span class="token boolean">#f</span>
+  obj := object
+  id  := symbol<span class="token comment">; method id</span>
+</code></pre></div><p>Like <code>method-ref</code>, but raises an error if the method is not found.</p> <h2 id="checked-bound-method-ref"><a href="#checked-bound-method-ref" aria-hidden="true" class="header-anchor">#</a> checked-bound-method-ref</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">checked-bound-method-ref</span> obj id<span class="token punctuation">)</span> -&gt; procedure | <span class="token boolean">#f</span>
+
+  obj := object
+  id  := symbol<span class="token comment">; method id</span>
+</code></pre></div><p>Like <code>bound-method-ref</code>, but raises an error if the method is not found.</p> <h2 id="direct-method-ref"><a href="#direct-method-ref" aria-hidden="true" class="header-anchor">#</a> direct-method-ref</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">direct-method-ref</span> klass id<span class="token punctuation">)</span> -&gt; procedure | <span class="token boolean">#f</span>
+
+  klass := type-descriptor
+  id    := symbol<span class="token comment">; method id</span>
+</code></pre></div><p>Returns the binding of method with <code>id</code> in class <code>klass</code>.</p> <h2 id="seal-class"><a href="#seal-class" aria-hidden="true" class="header-anchor">#</a> seal-class!</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">seal-class!</span> klass<span class="token punctuation">)</span> -&gt; unspecified
+
+  klass := type-descriptor
+</code></pre></div><p>Seals a class, which must be <em>final</em>. Sealing a class specializes and coalesces
+all methods in the hierarchy to the class' method table.</p> <h2 id="bind-specializer"><a href="#bind-specializer" aria-hidden="true" class="header-anchor">#</a> bind-specializer!</h2> <div class="language-scheme extra-class"><pre class="language-scheme"><code><span class="token punctuation">(</span><span class="token function">bind-specializer!</span> method specializer<span class="token punctuation">)</span> -&gt; unspecified
+
+  method      := procedure implementing a method
+  specializer := procedure of one argument that returns the specialized method
+</code></pre></div><p>Binds a specializer procedure associated with a method. When a class
+is sealed, the specializer is invoked with the concrete class to
+generate a version of the method that is specialized for the concrete
+class.</p></div> <footer class="page-edit"><div class="edit-link"><a href="https://github.com/vyzo/gerbil/edit/master/doc/reference/gerbil/runtime/MOP.md" target="_blank" rel="noopener noreferrer">Help us improve this page!</a> <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></div> <!----></footer> <div class="page-nav"><p class="inner"><span class="prev">
+      ←
+      <a href="/gerbil/reference/gerbil/runtime/strings.html" class="prev">Strings</a></span> <span class="next"><a href="/gerbil/reference/gerbil/runtime/control-flow.html">Control Flow</a>→
+    </span></p></div> </main></div><div class="global-ui"></div></div>
+    <script src="/gerbil/assets/js/app.b87f709e.js" defer></script><script src="/gerbil/assets/js/2.49c3c7a9.js" defer></script><script src="/gerbil/assets/js/33.724a468e.js" defer></script>
+  </body>
+</html>

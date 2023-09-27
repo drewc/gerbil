@@ -2,7 +2,90 @@
 
 I just got a Mac. I need to run gerbil. Bleeding edge even!
 
-As luck would have it =@ober= has already taken care of making the past ones work so it's just a simple matter of merging them.
+* Usage
+
+Right now it's not in the upstream tap, or any tap for that matter. 
+
+
+
+
+For a homebrew 
+* The Formula
+:PROPERTIES:
+:header-args:ruby: :tangle gerbil-scheme.rb :padline no
+:END:
+
+Homebrew uses [[#RubyIsms][Ruby]] for its DSL. That means =GerbilScheme= is a subclass of =Formula=.
+
+#+begin_src ruby
+class GerbilScheme < Formula
+#+end_src
+
+There's some meta-info that's nice to have.
+
+#+begin_src ruby
+  desc "Opinionated dialect of Scheme designed for Systems Programming"
+  homepage "https://cons.io"
+  license any_of: ["LGPL-2.1-or-later", "Apache-2.0"]
+#+end_src
+
+Now where it will install from, and how it gets it. The tag is the version.
+
+#+begin_src ruby
+  url "https://github.com/drewc/gerbil.git", using: :git, tag: "v18-alpha-1"
+  head "https://github.com/mighty-gerbils/gerbil.git", using: :git, branch: "master"
+  version "v18-alpha-1"
+#+end_src
+
+Now the things it depends on.
+
+#+begin_src ruby
+  depends_on "openssl@3"
+  depends_on "sqlite"
+  depends_on "gcc"
+
+  fails_with :clang do
+    cause "gerbil-scheme is built with GCC"
+  end
+#+end_src
+
+Now the dirt. The install process is as it should be! ~./configure && make && make install~.
+
+
+
+
+#+begin_src ruby
+    def install
+        system "./configure", "--prefix=#{prefix}", "--disable-shared"
+              
+        system "make"
+        ENV.deparallelize
+        system "make", "install"
+    end
+
+    test do
+      assert_equal "0123456789", shell_output("#{bin}/gxi -e \"(for-each write '(0 1 2 3 4 5 6 7 8 9))\"")
+    end
+#+end_src
+
+
+#+begin_src ruby
+end
+#+end_src
+  
+* Ruby-isms
+:PROPERTIES:
+:CUSTOM_ID: RubyIsms
+:END:
+
+Haven't really used ruby at all? So, install it!
+
+#+begin_src sh
+  brew install ruby
+  echo 'export PATH="/usr/local/opt/ruby/bin:$PATH"' >> ~/.profile
+  . ~/.profile 
+#+end_src
+
 
 
 * Development, AKA =gerbil-scheme-local=
@@ -115,7 +198,7 @@ When running it fails with
     version "0.18-dev"
     depends_on "openssl@3"
 
-    on_macos do
+    On_macos do
       depends_on "gcc"
     end
 
@@ -295,7 +378,7 @@ end
 #+end_src
 
 
-  #+begin_src ruby :tangle gerbil-scheme.rb
+  #+begin_src ruby :tangle a-gerbil-scheme.rb
         class GerbilScheme < Formula
           desc "Opinionated dialect of Scheme designed for Systems Programming"
           homepage "https://cons.io"
@@ -421,3 +504,7 @@ end
     end
   end
 #+end_src
+
+# Local Variables:
+# org-src-preserve-indentation: t
+# END:

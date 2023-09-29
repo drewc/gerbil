@@ -61,7 +61,12 @@ else
 fi
 
 DYLD_LIBRARY_PATH="$LD_LIBRARY_PATH"
-export LD_LIBRARY_PATH DYLD_LIBRARY_PATH
+
+# Does OSX really sanitize this FFS?
+
+_THE_LIBRARY_PATH="$LD_LIBRARY_PATH"
+
+export LD_LIBRARY_PATH DYLD_LIBRARY_PATH _THE_LIBRARY_PATH
 
 if [ "x${GERBIL_BUILD_FLAGS:-}" != "x" ]; then
     num_cores=$(build_flags_cores "${GERBIL_BUILD_FLAGS}")

@@ -2,6 +2,8 @@
 set -eu
 cd $(dirname "$0") # Change to this directory
 
+export GERBIL_GCC='gcc-13'
+export CC='gcc-13'
 #===============================================================================
 # Assuming this script is run with: `cd $GERBIL_BASE/src && ./build.sh`
 #===============================================================================

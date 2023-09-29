@@ -32,9 +32,9 @@ There's some meta-info that's nice to have.
 Now where it will install from, and how it gets it. The tag is the version.
 
 #+begin_src ruby
-  url "https://github.com/drewc/gerbil.git", using: :git, tag: "v18-alpha-1"
-  head "https://github.com/mighty-gerbils/gerbil.git", using: :git, branch: "master"
-  version "v18-alpha-1"
+  url "https://github.com/drewc/gerbil.git", using: :git, branch: "homebrew-v18"
+  head "file:///Users/drewc/me/src/gerbil", using: :git, branch: "homebrew-v18"
+  version "18-alpha-1"
 #+end_src
 
 Now the things it depends on.

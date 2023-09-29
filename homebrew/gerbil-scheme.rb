@@ -2,9 +2,9 @@ class GerbilScheme < Formula
   desc "Opinionated dialect of Scheme designed for Systems Programming"
   homepage "https://cons.io"
   license any_of: ["LGPL-2.1-or-later", "Apache-2.0"]
-  url "https://github.com/drewc/gerbil.git", using: :git, tag: "v18-alpha-1"
-  head "https://github.com/mighty-gerbils/gerbil.git", using: :git, branch: "master"
-  version "v18-alpha-1"
+  head "file:///Users/drewc/me/src/gerbil", using: :git, branch: "homebrew-v18"
+  url "https://github.com/drewc/gerbil.git", using: :git, branch: "homebrew-v18"
+  version "18-alpha-1"
   depends_on "openssl@3"
   depends_on "sqlite"
   depends_on "gcc"

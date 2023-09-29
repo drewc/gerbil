@@ -1,10 +1,13 @@
 ;;; -*- Gerbil -*-
 ;;; © vyzo
 ;;; contracts and type assertions
-(export using with-interface with-struct with-class with-contract)
+(export using
+        with-interface with-struct with-class with-contract
+        maybe list-of? in-range? in-range-inclusive? nonnegative-fixnum?)
 (import (for-syntax :gerbil/expander)
         ./error
-        ./interface)
+        ./interface
+        ./sugar)
 
 (defsyntax (using stx)
   (syntax-case stx (:~)
@@ -45,7 +48,7 @@
    (let ()
      (begin-annotation @contract
        (unless (predicate-expr id)
-         (raise-contract-violation id predicate-expr)))
+         (raise-contract-violation id predicate-expr id)))
      body ...)))
 
 (begin-syntax
@@ -188,6 +191,8 @@
   (def (expand-body meta var Type body)
     (with-syntax ((@ref (syntax-local-introduce '%%ref))
                   (@set! (stx-identifier var 'set!)) ; need to get the right set! context
+                  (Type::t (runtime-type-identifier meta))
+                  (var-quoted (core-quote-syntax var))
                   (var var)
                   (meta meta)
                   ((body ...) body))
@@ -228,7 +233,7 @@
                                ((_ place val)
                                 (syntax/loc stx
                                   (__set! place val)))))))
-            (begin-annotation (@type (var struct: Type))
+            (begin-annotation (@type var-quoted struct: Type::t)
               (let ()
                 body ...))))))
 
@@ -260,6 +265,8 @@
   (def (expand-body meta var Type body)
     (with-syntax ((@ref (syntax-local-introduce '%%ref))
                   (@set! (stx-identifier var 'set!))
+                  (Type::t (runtime-type-identifier meta))
+                  (var-quoted (core-quote-syntax var))
                   (var var)
                   (meta meta)
                   ((body ...) body))
@@ -279,11 +286,10 @@
                                     (object (string->symbol (car split)))
                                     (slot (string->symbol (cadr split))))
                                (with-syntax ((object (stx-identifier #'id object))
-                                             (getf (get-class-accessor stx slot meta)))
-                                 (if (identifier? getf)
-                                   (with-syntax ((getf getf))
-                                     (syntax/loc stx
-                                       (getf object)))
+                                             (getf (get-class-accessor stx slot 'meta)))
+                                 (if (identifier? #'getf)
+                                   (syntax/loc stx
+                                     (getf object))
                                    (with-syntax ((slot slot))
                                      (syntax/loc stx
                                        (unchecked-slot-ref object 'slot)))))))
@@ -297,20 +303,19 @@
                                 (dotted-identifier? #'id #'var)
                                 (let* ((split (string-split (symbol->string (stx-e #'id)) #\.))
                                        (object (string->symbol (car split)))
-                                       (field (string->symbol (cadr split))))
+                                       (slot (string->symbol (cadr split))))
                                   (with-syntax ((object (stx-identifier #'id object))
-                                                (setf (get-class-mutator stx slot meta)))
-                                    (if (identifier? setf)
-                                      (with-syntax ((setf setf))
-                                        (syntax/loc stx
-                                          (setf object val)))
+                                                (setf (get-class-mutator stx slot 'meta)))
+                                    (if (identifier? #'setf)
+                                      (syntax/loc stx
+                                        (setf object val))
                                       (with-syntax ((slot slot))
                                         (syntax/loc stx
                                           (unchecked-slot-set! object 'slot val)))))))
                                ((_ place val)
                                 (syntax/loc stx
                                   (__set! place val)))))))
-            (begin-annotation (@type (var class: Type))
+            (begin-annotation (@type var-quoted class: Type::t)
               (let ()
                 body ...))))))
 
@@ -341,6 +346,8 @@
 
   (def (expand-body var Interface body checked?)
     (with-syntax ((@app (syntax-local-introduce '%%app))
+                  (Type::t (interface-info-descriptor (syntax-local-value Interface)))
+                  (var-quoted (core-quote-syntax var))
                   (var var)
                   (Interface Interface)
                   (checked? checked?)
@@ -364,7 +371,7 @@
                             ((_ . args)
                              (syntax/loc stx
                                (__app . args)))))))
-            (begin-annotation (@type (var interface: Interface))
+            (begin-annotation (@type var-quoted interface: Interface)
               (let ()
                 body ...))))))
 
@@ -385,3 +392,29 @@
      (and (identifier? #'var)
           (interface-id? #'Interface))
      (expand #'var #'Interface #'(body ...) #f))))
+
+(defrule (maybe pred)
+  (lambda (o)
+    (or (not o)
+        (pred o))))
+
+(defrule (in-range? start end)
+  (lambda (o)
+    (and (fixnum? o)
+         (fx>= o start)
+         (fx< o end))))
+
+(defrule (in-range-inclusive? start end)
+  (lambda (o)
+    (and (fixnum? o)
+         (fx<= start o end))))
+
+(defrule (list-of? pred)
+  (lambda (o)
+    (and (list? o)
+         (andmap pred o))))
+
+(defrule (nonnegative-fixnum? o)
+  (lambda (o)
+    (and (fixnum? o)
+         (fx>= o 0))))

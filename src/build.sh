@@ -59,7 +59,9 @@ if [ "x${LD_LIBRARY_PATH:-}" = "x" ]; then
 else
     LD_LIBRARY_PATH="${GERBIL_BUILD_PREFIX}/lib:${LD_LIBRARY_PATH}"
 fi
-export LD_LIBRARY_PATH
+
+DYLD_LIBRARY_PATH="$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH DYLD_LIBRARY_PATH
 
 if [ "x${GERBIL_BUILD_FLAGS:-}" != "x" ]; then
     num_cores=$(build_flags_cores "${GERBIL_BUILD_FLAGS}")
@@ -124,9 +126,9 @@ build_gambit() {
   cp -v gambit/lib/_define-syntax.scm "${GERBIL_BUILD_PREFIX}/lib"
   cp -v gambit/gsc/*\#.scm "${GERBIL_BUILD_PREFIX}/lib"
   cp -v gambit/lib/_gambit.c "${GERBIL_BUILD_PREFIX}/lib"
-  for f in lib/libgambit.so lib/libgambit.a \
-           gsi/libgambitgsi.so gsi/libgambitgsi.a \
-           gsc/libgambitgsc.so gsc/libgambitgsc.a;
+  for f in lib/libgambit.so lib/libgambit.a lib/libgambit.dylib\
+           gsi/libgambitgsi.so gsi/libgambitgsi.a  gsi/libgambitgsi.dylib\
+           gsc/libgambitgsc.so gsc/libgambitgsc.a gsc/libgambitgsc.dylib;
   do
       if [ -e gambit/$f ]; then
           cp -v gambit/$f "${GERBIL_BUILD_PREFIX}/lib"

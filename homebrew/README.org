@@ -56,7 +56,7 @@ Now the dirt. The install process is as it should be! ~./configure && make && ma
 
 #+begin_src ruby
     def install
-        system "./configure", "--prefix=#{prefix}", "--disable-shared"
+        system "./configure", "--prefix=#{prefix}" #, "--disable-shared"
               
         system "make"
         ENV.deparallelize

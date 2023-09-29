@@ -2,8 +2,8 @@ class GerbilScheme < Formula
   desc "Opinionated dialect of Scheme designed for Systems Programming"
   homepage "https://cons.io"
   license any_of: ["LGPL-2.1-or-later", "Apache-2.0"]
-  head "file:///Users/drewc/me/src/gerbil", using: :git, branch: "homebrew-v18"
   url "https://github.com/drewc/gerbil.git", using: :git, branch: "homebrew-v18"
+  head "file:///Users/drewc/me/src/gerbil", using: :git, branch: "homebrew-v18"
   version "18-alpha-1"
   depends_on "openssl@3"
   depends_on "sqlite"
@@ -13,7 +13,7 @@ class GerbilScheme < Formula
     cause "gerbil-scheme is built with GCC"
   end
     def install
-        system "./configure", "--prefix=#{prefix}", "--disable-shared"
+        system "./configure", "--prefix=#{prefix}" #, "--disable-shared"
               
         system "make"
         ENV.deparallelize

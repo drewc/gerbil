@@ -242,27 +242,27 @@ build_stdlib () {
 
 build_libgerbil () {
   feedback_low "Building libgerbil"
-  ./build/build-libgerbil.ss || die
+  gxi ./build/build-libgerbil.ss || die
 }
 
 build_lang () {
   feedback_low "Building languages"
-  (cd lang && ./build.ss) || die
+  (cd lang && gxi ./build.ss) || die
 }
 
 build_r7rs_large() {
   feedback_low "Building R7RS large"
-  (cd r7rs-large && ./build.ss) || die
+  (cd r7rs-large && gxi ./build.ss) || die
 }
 
 build_srfi() {
     feedback_low "Building SRFI shims"
-    (cd srfi && ./build.ss) || die
+    (cd srfi && gxi ./build.ss) || die
 }
 
 build_tools () {
   feedback_low "Building gerbil tools"
-  (cd tools && ./build.ss) || die
+  (cd tools && gxi ./build.ss) || die
   for tool in tools/gx*.ss; do
       toolname=$(basename $tool .ss)
       (cd "${GERBIL_BUILD_PREFIX}/bin" && ln -sf gerbil $toolname)

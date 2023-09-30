@@ -200,7 +200,7 @@
 	  "-ld-options" ,(append-options
 			  (ldflags "libssl" "-lssl")
 			  (ldflags "libcrypto" "-lcrypto")
-			  (string-append "-L" (gerbil-libdir)) "-lgerbil"))
+			  (string-append "-L" (gerbil-libdir)) "-lgambit"))
     "net/ssl/error"
     "net/ssl/interface"
     "net/ssl/socket"

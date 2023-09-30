@@ -237,7 +237,7 @@ build_stage1 () {
 ## commands
 build_stdlib () {
   feedback_low "Building stdlib"
-  (cd std && ./build.ss) || die
+  (cd std && gxi ./build.ss) || die
 }
 
 build_libgerbil () {

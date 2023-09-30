@@ -2,6 +2,33 @@
 
 I just got a Mac. I need to run gerbil. Bleeding edge even!
 
+#+begin_src sh
+./build.sh env bash
+cd std/crypto
+gxc -s -S libcrypto.ss
+cd ~/.gerbil/lib/std/crypto
+gsc -link -flat -o libcrypto__0.o1.c -e '(include "~~lib/_gambit#.scm")' ~/.gerbil/lib/std/crypto/libcrypto__0
+gsc -obj -cc-options -D___DYNAMIC libcrypto__0.c libcrypto__0.o1.c
+
+## all this should succeed and now we get to the link phase, which is what we are trying to debug:
+
+## current incantation is (you need to sub the XXX with /path/to/brew-ssl-libdir):
+
+gcc -shared -o libcrypto.o1 libcrypto__0.o libcrypto__0.o1.o -L XXX -lssl
+
+#+end_src
+
+#+begin_src sh
+./build.sh env bash
+export DYLD_LIBRARY_PATH="$LD_LIBRARY_PATH"
+cd std/net/ssl
+gxc -s -S libssl.ss
+cd ~/.gerbil/lib/std/net/ssl/
+gsc -link -flat -o libssl__0.o1.c -e '(include "~~lib/_gambit#.scm")' ~/.gerbil/lib/std/net/ssl/libssl__0
+gsc -obj -cc-options -D___DYNAMIC libssl__0.c libssl__0.o1.c
+gcc -shared -o libssl.o1 libssl__0.o libssl__0.o1.o `pkg-config --libs libssl` `pkg-config --libs libcrypto` -L${LD_LIBRARY_PATH} -lgambit
+#+end_src
+
 * Usage
 
 Right now it's not in the upstream tap, or any tap for that matter. 

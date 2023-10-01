@@ -20,12 +20,12 @@ class GerbilScheme < Formula
         system "make"
         ENV.deparallelize
         system "make", "install"
-    end
+    # end
 
-    test do
-      assert_equal "0123456789", shell_output("#{bin}/gxi -e \"(for-each write '(0 1 2 3 4 5 6 7 8 9))\"")
-    end
-    def post_install
+    # test do
+    #   assert_equal "0123456789", shell_output("#{bin}/gxi -e \"(for-each write '(0 1 2 3 4 5 6 7 8 9))\"")
+    # end
+    # def post_install
         rm prefix/"bin"
         mkdir prefix/"bin"
 
@@ -33,5 +33,8 @@ class GerbilScheme < Formula
            ln "gerbil", prefix/"bin", verbose: true
            cp %w(gxc gxensemble gxi gxpkg gxprof gxtags gxtest), prefix/"bin"
         end
+    end
+    test do
+      assert_equal "0123456789", shell_output("#{bin}/gxi -e \"(for-each write '(0 1 2 3 4 5 6 7 8 9))\"")
     end
 end

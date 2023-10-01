@@ -89,11 +89,11 @@ Now the dirt. The install process is as it should be! ~./configure && make && ma
         system "make"
         ENV.deparallelize
         system "make", "install"
-    end
+    # end
 
-    test do
-      assert_equal "0123456789", shell_output("#{bin}/gxi -e \"(for-each write '(0 1 2 3 4 5 6 7 8 9))\"")
-    end
+    # test do
+    #   assert_equal "0123456789", shell_output("#{bin}/gxi -e \"(for-each write '(0 1 2 3 4 5 6 7 8 9))\"")
+    # end
 #+end_src
 
 
@@ -103,7 +103,7 @@ way we can choose what files actually go in the global bin.
 
 
 #+begin_src ruby
-    def post_install
+    # def post_install
         rm prefix/"bin"
         mkdir prefix/"bin"
 
@@ -115,7 +115,15 @@ way we can choose what files actually go in the global bin.
 
 #+end_src
 
-That's that! 
+That's that!
+
+
+#+begin_src ruby
+
+    test do
+      assert_equal "0123456789", shell_output("#{bin}/gxi -e \"(for-each write '(0 1 2 3 4 5 6 7 8 9))\"")
+    end
+#+end_src
 
 
 #+begin_src ruby

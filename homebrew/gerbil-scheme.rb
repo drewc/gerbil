@@ -25,4 +25,13 @@ class GerbilScheme < Formula
     test do
       assert_equal "0123456789", shell_output("#{bin}/gxi -e \"(for-each write '(0 1 2 3 4 5 6 7 8 9))\"")
     end
+    def post_install
+        rm prefix/"bin"
+        mkdir prefix/"bin"
+
+        cd prefix/"current/bin" do
+           ln "gerbil", prefix/"bin", verbose: true
+           cp %w(gxc gxensemble gxi gxpkg gxprof gxtags gxtest), prefix/"bin"
+        end
+    end
 end

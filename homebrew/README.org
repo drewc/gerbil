@@ -97,6 +97,27 @@ Now the dirt. The install process is as it should be! ~./configure && make && ma
 #+end_src
 
 
+Now we want to have homebrew link certain binaries. The default
+install has a symlink for the =./bin/= and that's a good thing! This
+way we can choose what files actually go in the global bin.
+
+
+#+begin_src ruby
+    def post_install
+        rm prefix/"bin"
+        mkdir prefix/"bin"
+
+        cd prefix/"current/bin" do
+           ln "gerbil", prefix/"bin", verbose: true
+           cp %w(gxc gxensemble gxi gxpkg gxprof gxtags gxtest), prefix/"bin"
+        end
+    end
+
+#+end_src
+
+That's that! 
+
+
 #+begin_src ruby
 end
 #+end_src

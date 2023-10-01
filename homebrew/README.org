@@ -2,31 +2,32 @@
 
 I just got a Mac. I need to run gerbil. Bleeding edge even!
 
-#+begin_src sh
-./build.sh env bash
-cd std/crypto
-gxc -s -S libcrypto.ss
-cd ~/.gerbil/lib/std/crypto
-gsc -link -flat -o libcrypto__0.o1.c -e '(include "~~lib/_gambit#.scm")' ~/.gerbil/lib/std/crypto/libcrypto__0
-gsc -obj -cc-options -D___DYNAMIC libcrypto__0.c libcrypto__0.o1.c
-
-## all this should succeed and now we get to the link phase, which is what we are trying to debug:
-
-## current incantation is (you need to sub the XXX with /path/to/brew-ssl-libdir):
-
-gcc -shared -o libcrypto.o1 libcrypto__0.o libcrypto__0.o1.o -L XXX -lssl
-
-#+end_src
+* Diff
 
 #+begin_src sh
-./build.sh env bash
-export DYLD_LIBRARY_PATH="$LD_LIBRARY_PATH"
-cd std/net/ssl
-gxc -s -S libssl.ss
-cd ~/.gerbil/lib/std/net/ssl/
-gsc -link -flat -o libssl__0.o1.c -e '(include "~~lib/_gambit#.scm")' ~/.gerbil/lib/std/net/ssl/libssl__0
-gsc -obj -cc-options -D___DYNAMIC libssl__0.c libssl__0.o1.c
-gcc -shared -o libssl.o1 libssl__0.o libssl__0.o1.o `pkg-config --libs libssl` `pkg-config --libs libcrypto` -L${LD_LIBRARY_PATH} -lgambit
+git clone git@github.com:drewc/gerbil.git gerbil-diff
+cd gerbil-diff
+git remote add upstream git@github.com:mighty-gerbils/gerbil.git
+git checkout -b oldmaster master
+git push --set-upstream origin oldmaster
+git branch -d master
+git checkout -b master upstream/master
+git push --force --set-upstream origin master
+
+git checkout homebrew-v18
+git checkout -b other-homebrew-v18 homebrew-v18
+git merge -Xtheirs master
+git push --force --set-upstream origin other-homebrew-v18
+
+git diff --raw -p master > master-diff
+git checkout -b homebrew-diff master
+patch -p1 < master-diff
+
+git add --all
+git restore --staged master-diff
+rm master-diff
+git commit -m "Fix the MacOS build and add a homebrew"
+git push --set-upstream origin homebrew-diff
 #+end_src
 
 * Usage
@@ -59,9 +60,10 @@ There's some meta-info that's nice to have.
 Now where it will install from, and how it gets it. The tag is the version.
 
 #+begin_src ruby
-  url "https://github.com/drewc/gerbil.git", using: :git, branch: "homebrew-v18"
-  head "file:///Users/drewc/me/src/gerbil", using: :git, branch: "homebrew-v18"
-  version "18-alpha-1"
+  url "https://github.com/drewc/gerbil.git", using: :git, branch: "homebrew-diff"
+  head "file:///Users/drewc/me/src/gerbil-diff", using: :git, branch: "homebrew-diff"
+  version "17.9"
+  revision 0
 #+end_src
 
 Now the things it depends on.
@@ -69,6 +71,7 @@ Now the things it depends on.
 #+begin_src ruby
   depends_on "openssl@3"
   depends_on "sqlite"
+  depends_on "zlib"
   depends_on "gcc"
 
   fails_with :clang do
@@ -77,8 +80,6 @@ Now the things it depends on.
 #+end_src
 
 Now the dirt. The install process is as it should be! ~./configure && make && make install~.
-
-
 
 
 #+begin_src ruby
@@ -99,8 +100,38 @@ Now the dirt. The install process is as it should be! ~./configure && make && ma
 #+begin_src ruby
 end
 #+end_src
-  
-* Ruby-isms
+
+* Appendix
+
+This is just random junk that I do not yet wish to get rid of.
+
+#+begin_src sh
+./build.sh env bash
+cd std/crypto
+gxc -s -S libcrypto.ss
+cd ~/.gerbil/lib/std/crypto
+gsc -link -flat -o libcrypto__0.o1.c -e '(include "~~lib/_gambit#.scm")' ~/.gerbil/lib/std/crypto/libcrypto__0
+gsc -obj -cc-options -D___DYNAMIC libcrypto__0.c libcrypto__0.o1.c
+
+## all this should succeed and now we get to the link phase, which is what we are trying to debug:
+
+## current incantation is (you need to sub the XXX with /path/to/brew-ssl-libdir):
+
+gcc -shared -o libcrypto.o1 libcrypto__0.o libcrypto__0.o1.o -L XXX -lssl
+
+#+end_src
+
+#+begin_src sh
+./build.sh env bash
+export DYLD_LIBRARY_PATH="$LD_LIBRARY_PATH"
+cd std/net/ssl
+gxc -s -S libssl.ss
+cd ~/.gerbil/lib/std/net/ssl/
+gsc -link -flat -o libssl__0.o1.c -e '(include "~~lib/_gambit#.scm")' ~/.gerbil/lib/std/net/ssl/libssl__0
+gsc -obj -cc-options -D___DYNAMIC libssl__0.c libssl__0.o1.c
+gcc -shared -o libssl.o1 libssl__0.o libssl__0.o1.o `pkg-config --libs libssl` `pkg-config --libs libcrypto` -L${LD_LIBRARY_PATH} -lgambit
+#+end_src
+** Ruby-isms
 :PROPERTIES:
 :CUSTOM_ID: RubyIsms
 :END:

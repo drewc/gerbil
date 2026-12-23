@@ -24,7 +24,35 @@ import { start } from './host.js';
  */
 export async function createGerbil({ library, ...options } = {}) {
   const { addModule, load: run, importValues, compileFile, reloadSource, moduleInfo,
-          setFetchLibrary, ...gerbil } = await start('gerbil', program, createFs, options);
+          setFetchLibrary, RTS, eval: evaluate, ...gerbil } =
+    await start('gerbil', program, createFs, options);
+
+  // A gerbil.js made by trim.mjs has left out the procedures that no code it was made for
+  // uses, and lists their names. Code that names one of them loads them first, from
+  // gerbil-rest.js. A gerbil.js that isn't trimmed has no list, and gerbil-rest.js is empty.
+  const cut = RTS.trimmed && new Set(RTS.trimmed.cut);
+  let rest;                             // a promise, once it is loading
+  const NAME = /"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|`([^`\\$]*)`|\.([A-Za-z_$][\w$]*)|[^\s()[\]{}"'`;,.]+/g;
+  const namesCut = (text) => {
+    for (const m of text.matchAll(NAME)) if (cut.has(m[1] ?? m[2] ?? m[3] ?? m[4] ?? m[0])) return true;
+    return false;
+  };
+  const loadRest = () => rest ??= import('./gerbil-rest.js')
+    .then(({ default: define }) => define(RTS.trimmed.scope()))
+    .catch((exn) => { rest = undefined; throw exn; });
+  // before code runs: the source of compiled modules, or Scheme for eval
+  const prepare = async (...texts) => {
+    if (cut && !rest && texts.some(namesCut)) await loadRest();
+    else if (rest) await rest;
+  };
+  const sources = (compiled, seen = new Set()) => {
+    if (typeof compiled === 'function') return [compiled.toString()];
+    if (loaded.has(compiled) || seen.has(compiled)) return [];
+    seen.add(compiled);
+    return [...Object.values(compiled.modules).map((module) => module.toString()),
+            ...Object.values(compiled.exports ?? {}),
+            ...(compiled.imports ?? []).flatMap((other) => sources(other, seen))];
+  };
 
   // Compiled Gerbil modules become available for import and load-module, and run on first
   // use. A function is the output of gsc and runs now.
@@ -44,6 +72,7 @@ export async function createGerbil({ library, ...options } = {}) {
     }
   };
   const load = async (compiled) => {
+    if (cut) await prepare(...sources(compiled));
     if (typeof compiled === 'function') return run(compiled);
     const adding = new Set();
     add(compiled, adding);
@@ -79,7 +108,12 @@ export async function createGerbil({ library, ...options } = {}) {
     });
   }
 
-  return { ...gerbil, load, import: importModule,
+  const evalScheme = async (code) => {
+    if (cut) await prepare(String(code));
+    return evaluate(code);
+  };
+
+  return { ...gerbil, eval: evalScheme, load, import: importModule,
            compiler: { compileFile, reloadSource, moduleInfo } };       // for compile.js
 }
 

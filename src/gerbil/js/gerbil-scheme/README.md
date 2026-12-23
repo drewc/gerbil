@@ -96,6 +96,28 @@ await addExpander(gerbil);
 await gerbil.eval('(import :fib) (map fib [1 2 3])');  // [1, 1, 2]
 ```
 
+## A smaller runtime
+
+`gerbil.js`, the runtime, has all of Gambit's library and Gerbil's runtime, most of which
+a given program never calls. `trim.mjs` makes a smaller one for the code that will run on
+it, from the unminified `gerbil-scheme/gerbil.js` that `../build.sh` leaves in its output:
+
+```sh
+node trim.mjs $BUILD_DIR/gerbil-scheme/gerbil.js out/ dist/assets/ ...
+node trim-check.mjs out/gerbil.js dist/assets/ ...
+```
+
+The roots, files or directories, are all the compiled code that will run on it: a bundle
+with its modules of `:std`. `out/gerbil.js` replaces `dist/gerbil.js`, and
+`out/gerbil-rest.js`, what was left out, replaces `dist/gerbil-rest.js`. For the ECM's
+bundle it is 4.4 MB instead of 7.1 MB, minified.
+
+`trim-check.mjs` fails and lists the names when the code names a procedure that was left
+out. The runtime still works then: before `load`, `import` or `eval` runs code that names
+one, it loads `gerbil-rest.js`, which puts them all back. Code that makes a name at run
+time, as `(eval (string->symbol s))`, can still miss one; it is unbound then. So trim again
+whenever the code changes, and check it.
+
 ## Compile
 
 Compiled code is much faster than `gerbil.eval`. `compile` compiles a Gerbil module and

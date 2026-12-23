@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
+import { fileURLToPath } from 'url';
 import loader from 'gerbil-loader';
 import plugin from 'gerbil-loader/vite';
 
@@ -164,6 +165,36 @@ await test('vite', true, async () =>
     .includes('"macroState"'));
 await test('vite, files to watch', ['app/state.ss', 'app/util/macros.ss'], () => watched.sort());
 await test('vite, another file', null, () => plugin().transform.call(context, '', '/a.js'));
+
+// a build with trim: a smaller gerbil.js, which runs what the bundle has without gerbil-rest.js
+const { rolldown } = await import('rolldown');
+write('trim/main.mjs', `import { fib, makeAdder } from '../basic.ss';
+console.log(JSON.stringify([await fib(10), await (await makeAdder(2))(3)]));`);
+const bundle = async (options) => {
+  const build = await rolldown({ input: path.join(tmp, 'trim/main.mjs'), plugins: [plugin(options)],
+                                 logLevel: 'silent' });
+  const dir = path.join(tmp, `trim/out-${options.trim}`);
+  const { output } = await build.write({ dir, format: 'es', minify: true });
+  return { dir, output };
+};
+const whole = await bundle({ trim: false });
+const trimmed = await bundle({ trim: true });
+const main = ({ output }) => output.find((c) => c.fileName === 'main.js').code;
+await test('trim, the bundle is smaller', true, () => main(trimmed).length < main(whole).length - 2e6);
+await test('trim, checked by the build', [false, true], () =>
+  [whole, trimmed].map((b) => /trimmed=\{cut:.*checked:!0/s.test(main(b))));
+await test('trim, what was left out', true, () =>
+  trimmed.output.some((c) => /^gerbil-rest-.*\.js$/.test(c.fileName) && c.code.length > 1e6));
+await test('trim, it runs', '[55,5]', async () => {
+  const { stdout } = await promisify(execFile)(process.execPath, [path.join(trimmed.dir, 'main.js')]);
+  return stdout.trim();
+});
+await test('trim, not in a dev server', null, async () => {
+  const p = plugin({ trim: true });
+  p.configResolved({ command: 'serve' });
+  await p.buildStart();
+  return p.load.handler(fileURLToPath(import.meta.resolve('gerbil-scheme/runtime')).replace(/runtime\.js$/, 'gerbil.js'));
+});
 
 console.log(failures ? `${failures} FAILED` : 'all ok');
 process.exitCode = failures ? 1 : 0;

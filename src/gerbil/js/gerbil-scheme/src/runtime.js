@@ -27,10 +27,14 @@ export async function createGerbil({ library, ...options } = {}) {
           setFetchLibrary, RTS, eval: evaluate, ...gerbil } =
     await start('gerbil', program, createFs, options);
 
-  // A gerbil.js made by trim.mjs has left out the procedures that no code it was made for
+  // A gerbil.js made by trim.js has left out the procedures that no code it was made for
   // uses, and lists their names. Code that names one of them loads them first, from
   // gerbil-rest.js. A gerbil.js that isn't trimmed has no list, and gerbil-rest.js is empty.
+  // When the build checked all its compiled code (gerbil-loader's plugin does), that code
+  // isn't searched again here: searching costs time on every load. What the library gives
+  // and eval still are.
   const cut = RTS.trimmed && new Set(RTS.trimmed.cut);
+  const checked = Boolean(RTS.trimmed?.checked);
   let rest;                             // a promise, once it is loading
   const NAME = /"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|`([^`\\$]*)`|\.([A-Za-z_$][\w$]*)|[^\s()[\]{}"'`;,.]+/g;
   const namesCut = (text) => {
@@ -71,8 +75,9 @@ export async function createGerbil({ library, ...options } = {}) {
       addModule(`/gerbil/lib/${path}.o1`, module);
     }
   };
-  const load = async (compiled) => {
-    if (cut) await prepare(...sources(compiled));
+  const load = async (compiled, unchecked = !checked) => {
+    if (cut && unchecked) await prepare(...sources(compiled));
+    else if (rest) await rest;
     if (typeof compiled === 'function') return run(compiled);
     const adding = new Set();
     add(compiled, adding);
@@ -98,7 +103,7 @@ export async function createGerbil({ library, ...options } = {}) {
       if (!fetching.has(key)) {
         const fetch = (async () => {
           const compiled = await library(path, forExpander);
-          if (compiled) await load(compiled);
+          if (compiled) await load(compiled, true);
           return compiled !== undefined;
         })();
         fetching.set(key, fetch);
@@ -113,7 +118,7 @@ export async function createGerbil({ library, ...options } = {}) {
     return evaluate(code);
   };
 
-  return { ...gerbil, eval: evalScheme, load, import: importModule,
+  return { ...gerbil, eval: evalScheme, load: (compiled) => load(compiled), import: importModule,
            compiler: { compileFile, reloadSource, moduleInfo } };       // for compile.js
 }
 

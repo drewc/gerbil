@@ -42,6 +42,10 @@ import gerbil from 'gerbil-loader/vite';
 export default { plugins: [gerbil()] };
 ```
 
+With `gerbil({ trim: true })`, a build gets a smaller runtime: only what its code can call.
+The rest is loaded if something asks for it, such as `eval`. See gerbil-scheme's README,
+"A smaller runtime".
+
 ## webpack and rspack
 
 ```js

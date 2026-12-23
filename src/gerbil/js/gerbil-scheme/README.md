@@ -99,24 +99,33 @@ await gerbil.eval('(import :fib) (map fib [1 2 3])');  // [1, 1, 2]
 ## A smaller runtime
 
 `gerbil.js`, the runtime, has all of Gambit's library and Gerbil's runtime, most of which
-a given program never calls. `trim.mjs` makes a smaller one for the code that will run on
-it, from the unminified `gerbil-scheme/gerbil.js` that `../build.sh` leaves in its output:
+a given program never calls. A build can leave out what its code can't call:
+
+```js
+// vite.config.js or rollup.config.js
+import gerbil from 'gerbil-loader/vite';
+export default { plugins: [gerbil({ trim: true })] };
+```
+
+Then `gerbil.js` has only what the bundle's code names, and the rest is in a file of its own,
+`gerbil-rest.js`, which is only loaded if something asks for it: code given to `eval`, or a
+module that the `library` option fetches, that names a procedure left out. The build checks
+the bundle's compiled code, and fails if it names something left out, so the runtime doesn't
+search that code again. Code that makes a name at run time, as `(eval (string->symbol s))`,
+can still miss one; it is unbound then. For the ECM's bundle the runtime is 4.4 MB instead of
+7.1 MB, minified. Trimming needs `@swc/core`.
+
+Without a bundler, `trim.mjs` does it for given code, and `trim-check.mjs` checks it:
 
 ```sh
-node trim.mjs $BUILD_DIR/gerbil-scheme/gerbil.js out/ dist/assets/ ...
+node trim.mjs out/ dist/assets/ ...
 node trim-check.mjs out/gerbil.js dist/assets/ ...
 ```
 
 The roots, files or directories, are all the compiled code that will run on it: a bundle
 with its modules of `:std`. `out/gerbil.js` replaces `dist/gerbil.js`, and
-`out/gerbil-rest.js`, what was left out, replaces `dist/gerbil-rest.js`. For the ECM's
-bundle it is 4.4 MB instead of 7.1 MB, minified.
-
-`trim-check.mjs` fails and lists the names when the code names a procedure that was left
-out. The runtime still works then: before `load`, `import` or `eval` runs code that names
-one, it loads `gerbil-rest.js`, which puts them all back. Code that makes a name at run
-time, as `(eval (string->symbol s))`, can still miss one; it is unbound then. So trim again
-whenever the code changes, and check it.
+`out/gerbil-rest.js` replaces `dist/gerbil-rest.js`. Both start from `dist/trim/gerbil.js`,
+the runtime before it is minified, and use `gerbil-scheme/trim`.
 
 ## Compile
 

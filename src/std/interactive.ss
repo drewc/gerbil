@@ -125,5 +125,27 @@
         (identifier? #'id)
         (let (binding (resolve-identifier #'id))
           (with-syntax ((full-id (and binding (symbol->string (binding-id binding)))))
-            #'(show-documentation full-id 'id)))))))
+            #'(show-documentation full-id 'id))))))
+
+   ;; Gambit's help hook, for ,h and (help x) at the REPL: subject is a symbol, as ,(h car)
+   ;; gives it, or a procedure, as (help car) and ,h after an error give it. Gambit's own
+   ;; looks for its manual in ~~doc, which Gerbil doesn't install.
+   (def (repl-help subject)
+     (def (show name)
+       (let (binding (resolve-identifier (datum->syntax #f name)))
+         (show-documentation (and binding (symbol->string (binding-id binding))) name)))
+     ;; the name of a procedure without its module, or #f for a lambda
+     (def (procedure-name proc)
+       (let (name (##procedure-name proc))
+         (and (symbol? name)
+              (let* ((full (symbol->string name))
+                     (hash (string-rindex full #\#)))
+                (string->symbol (if hash (substring full (fx1+ hash) (string-length full)) full))))))
+     (let (name (if (procedure? subject) (procedure-name subject) subject))
+       (cond
+        ((eq? name 'help)
+         (displayln ",(h id), (help id) or (@doc id) shows the documentation of a binding;")
+         (displayln ",? lists the commands of the REPL."))
+        ((symbol? name) (show name))
+        (else (displayln "No documentation for " subject))))))
   (else))

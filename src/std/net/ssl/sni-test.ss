@@ -106,6 +106,21 @@
                 (ctx (make-server-ssl-context (car files) (cdr files))))
            (check (ssl-context-certificate-names ctx) => ["b.test" "*.c.test"])
            (foreign-release! ctx)))))
+    (test-case "no context, or one that could not be made: an error, not a crash"
+      (check-exception (ssl-context-certificate-names #f) ContractViolation?)
+      (check-exception (ssl-context-add-server-name! #f "x.test" #f) ContractViolation?)
+      (call-with-directory
+       (lambda (dir)
+         (let ((files (make-certificate dir "e.test" "DNS:e.test"))
+               (missing (path-expand "missing.pem" dir))
+               (garbage (path-expand "garbage.pem" dir)))
+           (call-with-output-file garbage (cut display "not a certificate" <>))
+           (check-exception (make-server-ssl-context missing (cdr files)) io-error?)
+           (check-exception (make-server-ssl-context (car files) missing) io-error?)
+           (check-exception (make-server-ssl-context garbage (cdr files)) io-error?)
+           (let (ctx (make-server-ssl-context (car files) (cdr files)))
+             (check-exception (ssl-context-add-server-name! ctx "x.test" #f) ContractViolation?)
+             (foreign-release! ctx))))))
     (test-case "a certificate with many names: every one of them"
       ;; 1500 names of 19 bytes, past any fixed buffer of 16 KiB
       (call-with-directory

@@ -48,6 +48,8 @@ directory before constructing the options.
    (file            : :string    := "gerbil.log")    ; log base file name
    (size            : :integer   := (expt 2 22))     ; log file size rotation trigger
    (backlog         : :integer   := (expt 2 24))     ; aggregate backlog size
+   (max-age         : (Maybe :real) := #f)           ; seconds a rotated file is kept; #f: as long as the backlog allows
+   (interval        : (Maybe :real) := #f)           ; seconds a file covers at most; #f: only size rotates
    (flush           : :flonum    := 0.1)             ; log flush interval, seconds
    (compress        : (Fn (:string) :string) := compress-gzip)   ; file compressor procedure lambda (path) => path
    (compress-suffix : :string    := ".gz")           ; compressor output suffix; empty for identity
@@ -63,6 +65,20 @@ The default name is `/system/log/rotate` and the default level is
 
 `size:` sets the rotation threshold (4 MiB), `backlog:` the aggregate
 backlog budget (16 MiB), and `flush:` the flush interval (0.1 seconds).
+
+`interval:` rotates a nonempty file at multiples of the interval in seconds
+since the Unix epoch. It must be finite and positive. On startup, the sink
+rotates a nonempty file last written in an earlier interval.
+
+`max-age:` expires archives after a finite, nonnegative number of seconds.
+The timestamp in the archive name records when the file rotated. A zero
+limit expires archives as soon as their age is positive.
+
+Both settings default to `#f`. The sink checks them on incoming messages
+and flush timeouts. For example, `interval: 86400 max-age: 432000` rotates
+at midnight UTC and retains each archive for up to five more days, subject
+to the backlog budget and the time of the next check.
+
 `compress:` maps a path to the resulting path and `compress-suffix:`
 defaults to `".gz"`. Use `identity` with an empty suffix to leave files
 uncompressed. `accept:` filters records. `write:` receives a buffered
@@ -83,5 +99,9 @@ for managing the destination.
                          events: (events :? Channel := #f))
   => LogSink)
 ```
+
+If an archive has already been removed when the sink expires it, the sink
+continues. If the current log is missing at rotation, the sink opens a new
+one. Other failures, including compression errors, still reach the owner.
 
 The optional channel receives rotation notifications. The sink starts when the logging system processes its registration.

@@ -194,27 +194,6 @@ package: gerbil
     (load-init! (path-expand "lib/init.ss" (gerbil-home)))
     (load-init! (path-expand "init.ss" "~/.gerbil"))))
 
-(def (find-runtime-symbol ctx id)
-  (cond
-   ((find-export-binding ctx id)
-    => (lambda (bind)
-         (unless (runtime-binding? bind)
-           (error "export is not a runtime binding" id))
-         (binding-id bind)))
-   (else
-    (error "module does not export symbol" (expander-context-id ctx) id))))
-
-(def (find-export-binding ctx id)
-  (cond
-   ((find (match <>
-            ((? module-export? xport)
-            (and (eqv? (module-export-phi xport) 0)
-                 (eq? (module-export-name xport) id)))
-            (else #f))
-          (module-context-export ctx))
-    => core-resolve-module-export)
-   (else #f)))
-
 (def (tool-main program-name args)
   (cond
    ((equal? program-name "gxi")
@@ -222,11 +201,12 @@ package: gerbil
    ((equal? program-name "gxc")
     (apply gxc-main args))
    (else
-    (let* ((tool-id (string->symbol (string-append ":gerbil/tools/" program-name)))
-           (tool-module (import-module tool-id #f #t))
-           (tool-main-id (find-runtime-symbol tool-module 'main))
-           (tool-main (eval tool-main-id)))
-      (apply tool-main args)))))
+    ;; Built-in tools define main in the module's runtime namespace.
+    ;; Follow :std/dynamic's convention without importing the tool into
+    ;; the expander or introducing a dependency from Bach to the stdlib.
+    (let (modpath (string-append "gerbil/tools/" program-name))
+      (load-module modpath)
+      (apply (eval (make-symbol modpath "#main")) args)))))
 
 (def (bach-main program-name args)
   (match args

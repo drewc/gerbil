@@ -9,6 +9,7 @@
         ../interface
         ../util
         ./types
+        (only-in ./macros if-input-buffer if-output-buffer)
         (only-in ./cache buffer-cache.get buffer-cache.put!)
         ./port
         (only-in ./reader bio-read-string-utf8-generic)
@@ -37,6 +38,35 @@
 
 (def bio-input-test
   (test-suite "buffered reader"
+    (test-case "input windows commit explicitly and never refill"
+      (let ((reader (open-buffered-reader #u8(11 22)))
+            (calls 0))
+        (check (if-input-buffer (begin (set! calls (1+ calls)) reader)
+                   (buf start end advance!)
+                 (u8vector-ref buf start)
+                 #f)
+               => 11)
+        (check calls => 1)
+        (check-exception
+         (if-input-buffer reader (buf start end advance!)
+           (advance! (1+ end))
+           #f)
+         ContractViolation?)
+        (check (BufferedReader-read-u8 reader) => 11)
+        (check (if-input-buffer reader (buf start end advance!)
+                 (begin (advance! end) start)
+                 #f)
+               => 1)
+        (check (if-input-buffer reader (buf start end advance!) #t #f) => #f)
+        (BufferedReader-close reader)
+        (check (if-input-buffer reader (buf start end advance!) #t #f) => #f))
+      (let (reader (open-string-port-buffered-reader (open-input-string "abc")))
+        (check (if-input-buffer reader (buf start end advance!) #t #f) => #f)
+        (check (BufferedReader-read-u8 reader) => 97)
+        (check (if-input-buffer reader (buf start end advance!) (u8vector-ref buf start) #f)
+               => 98)
+        (BufferedReader-close reader)))
+
     (test-case "u8vector input"
       (let* ((u8v (make-test-u8vector 1024))
              (brd (open-buffered-reader u8v))
@@ -353,6 +383,34 @@
 
 (def bio-output-test
   (test-suite "buffered writer"
+    (test-case "output windows commit explicitly and never drain"
+      (let ((writer (open-memory-buffered-writer (make-u8vector 3) #f))
+            (calls 0))
+        (BufferedWriter-write-u8 writer 1)
+        (check (if-output-buffer writer (begin (set! calls (1+ calls)) 3)
+                   (buf start advance!) #t #f)
+               => #f)
+        (check calls => 1)
+        (check-exception
+         (if-output-buffer writer 1 (buf start advance!)
+           (advance! (+ start 2))
+           #f)
+         ContractViolation?)
+        (check (if-output-buffer writer 2 (buf start advance!)
+                 (begin (u8vector-set! buf start 42) start)
+                 #f)
+               => 1)
+        (check (get-memory-output-u8vector writer #f) => #u8(1))
+        (if-output-buffer writer 2 (buf start advance!)
+          (begin
+            (u8vector-set! buf start 2)
+            (u8vector-set! buf (1+ start) 3)
+            (advance! (+ start 2)))
+          (error "expected space for two bytes"))
+        (check (if-output-buffer writer 1 (buf start advance!) #t #f) => #f)
+        (check (get-memory-output-u8vector writer) => #u8(1 2 3))
+        (check (if-output-buffer writer 1 (buf start advance!) #t #f) => #f)))
+
     (test-case "close preserves drain failures including false"
       (for-each
        (lambda (failure)

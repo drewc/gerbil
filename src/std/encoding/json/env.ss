@@ -6,13 +6,14 @@
 
 ;;; Reader options: control JSON → Scheme decoding
 (defclass JSONReadOptions
-  ((key-as-symbol   : :boolean := #f)   ; read JSON keys as symbols; default: #f (strings)
-   (array-as-vector : :boolean := #f)   ; read JSON arrays as vectors; default: #f (lists)
-   (object-as-hash  : :boolean := #f))  ; read JSON objects as hash-tables; default: #f (walist)
+  ((key-as-symbol     : :boolean := #f)  ; intern object names as symbols
+   (array-as-vector   : :boolean := #f)  ; use vectors for arrays
+   (object-as-hash    : :boolean := #f)  ; use hash tables for objects
+   (reject-duplicates : :boolean := #f)) ; reject repeated names within an object
   final: #t)
 
 (def default-json-read-options
-  (JSONReadOptions key-as-symbol: #f array-as-vector: #f object-as-hash: #f))
+  (JSONReadOptions))
 
 (def current-json-read-options
   (make-parameter default-json-read-options))

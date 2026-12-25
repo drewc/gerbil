@@ -22,7 +22,7 @@ after parsing.
 | [`read-json-hash/string`](#read-json-hashstring) | Collect the members of an object in a hash table indexed by strings. |
 | [`read-json-hash/symbol`](#read-json-hashsymbol) | Collect the members of an object in a hash table indexed by symbols. |
 | [`read-json-list`](#read-json-list) | Read array elements in order after the opening bracket. |
-| [`read-json-number`](#read-json-number) | Parse a JSON numeric token with `string->number`. |
+| [`read-json-number`](#read-json-number) | Read a number starting with an already consumed character. |
 | [`read-json-string`](#read-json-string) | Decode escapes after the opening quote and return the string, consuming its closing quote. |
 | [`read-json-walist/string`](#read-json-waliststring) | Preserve object members in a wrapped association list with string keys. |
 | [`read-json-walist/symbol`](#read-json-walistsymbol) | Preserve object members in a wrapped association list with symbol keys. |
@@ -59,12 +59,16 @@ the input ends before the next value.
 ```
 
 Read the members after an opening brace. The options select string or symbol keys
-and a hash table or wrapped association list. Duplicate names raise an I/O error.
+and a hash table or wrapped association list. By default a wrapped list keeps
+all members in order and a table keeps the last value for each name.
+Set `reject-duplicates: #t` in [`JSONReadOptions`](../json.md#jsonreadoptions)
+to raise an I/O error on repeated names in either representation.
 
 #### read-json-hash/string
 
 ```scheme def
-(def (read-json-hash/string (reader : BufferedReader) (opt : JSONReadOptions)))
+(def (read-json-hash/string (reader : BufferedReader) (opt : JSONReadOptions))
+  => HashTable)
 ```
 
 Collect the members of an object in a hash table indexed by strings.
@@ -72,7 +76,8 @@ Collect the members of an object in a hash table indexed by strings.
 #### read-json-hash/symbol
 
 ```scheme def
-(def (read-json-hash/symbol (reader : BufferedReader) (opt : JSONReadOptions)))
+(def (read-json-hash/symbol (reader : BufferedReader) (opt : JSONReadOptions))
+  => HashTable)
 ```
 
 Collect the members of an object in a hash table indexed by symbols.
@@ -92,8 +97,10 @@ Read array elements in order after the opening bracket. Return a vector when
 (def (read-json-number first-char (reader : BufferedReader)))
 ```
 
-Combine the initial character with the following numeric token and pass the text
-to `string->number` for conversion.
+Read the rest of the number, leaving the following delimiter in the reader.
+The reader accumulates small decimal integers directly from buffered bytes.
+It uses `string->number` for larger integers, fractions, exponents and tokens
+that span buffer refills.
 
 #### read-json-string
 
@@ -108,7 +115,8 @@ closing quote.
 #### read-json-walist/string
 
 ```scheme def
-(def (read-json-walist/string (reader : BufferedReader) (opt : JSONReadOptions)))
+(def (read-json-walist/string (reader : BufferedReader) (opt : JSONReadOptions))
+  => WAList)
 ```
 
 Preserve object members in a wrapped association list with string keys.
@@ -116,7 +124,8 @@ Preserve object members in a wrapped association list with string keys.
 #### read-json-walist/symbol
 
 ```scheme def
-(def (read-json-walist/symbol (reader : BufferedReader) (opt : JSONReadOptions)))
+(def (read-json-walist/symbol (reader : BufferedReader) (opt : JSONReadOptions))
+  => WAListq)
 ```
 
 Preserve object members in a wrapped association list with symbol keys.

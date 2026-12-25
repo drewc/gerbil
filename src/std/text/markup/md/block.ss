@@ -18,6 +18,13 @@
    (pending    : List))
   final: #t)
 
+;;; The lines, each with a line end. However many they are: a procedure takes only so
+;;; many arguments.
+(def (lines->string (lines : List)) => :string
+  (let (port (open-output-string))
+    (for-each (lambda (line) (write-string line port) (newline port)) lines)
+    (get-output-string port)))
+
 ;;; The dialect being parsed; md-blocks sets it.
 (def current-dialect (make-parameter commonmark))
 
@@ -420,7 +427,7 @@
 (def (code-block (lines    : List)
                  (language :? :string)) => markup-node
   (make-md-code-block [] [] #f
-                        (apply string-append (map (cut string-append <> "\n") lines))
+                        (lines->string lines)
                         language))
 
 (def (join-lines (lines : List)) => :string
@@ -593,29 +600,36 @@
 ;;; that isn't indented enough continues a paragraph, lazily.
 (def (list-item-lines (lines : List)
                       (width : :fixnum))
+  => (Values List List)
   (let* ((first (car lines))
          (start (fx+ (indent first) width)))
-    (let loop ((rest (cdr lines)) (inner [(rest-of first start)])
-               (paragraph? (not (blank? (rest-of first start)))))
-      (cond
-       ((null? rest) (values (reverse inner) rest))
-       ((blank? (car rest)) (loop (cdr rest) (cons "" inner) #f))
-       ((fx>= (indent (car rest)) start)
-        (let (line (unindent (car rest) start))
-          (loop (cdr rest) (cons line inner)
-                (and (not (interrupts-paragraph? line)) (fx< (indent line) 4)))))
-       ;; a line that isn't indented enough continues a paragraph, unless it starts
-       ;; another item: any list marker does, not only those that may interrupt a paragraph
-       ((and paragraph? (not (interrupts-paragraph? (car rest)))
-             (not (thematic-break? (trim-left (car rest))))
-             (not (and (fx< (indent (car rest)) 4) (list-marker (trim-left (car rest))))))
-        (loop (cdr rest) (cons (car rest) inner) #t))
-       (else
-        ;; the blank lines at the end are between the items, not in this one
-        (let blanks ((inner inner) (rest rest))
-          (if (and (pair? inner) (string=? (car inner) ""))
-            (blanks (cdr inner) (cons "" rest))
-            (values (reverse inner) rest))))))))
+    (item-body (rest-of first start) (cdr lines) start)))
+
+;;; Footnotes already have the first line without a marker.
+(def (item-body (first : :string)
+                (lines : List)
+                (start : :fixnum))
+  => (Values List List)
+  (let loop ((rest lines) (inner [first]) (paragraph? (not (blank? first))))
+    (cond
+     ((null? rest) (values (reverse inner) rest))
+     ((blank? (car rest)) (loop (cdr rest) (cons "" inner) #f))
+     ((fx>= (indent (car rest)) start)
+      (let (line (unindent (car rest) start))
+        (loop (cdr rest) (cons line inner)
+              (and (not (interrupts-paragraph? line)) (fx< (indent line) 4)))))
+     ;; a line that isn't indented enough continues a paragraph, unless it starts
+     ;; another item: any list marker does, not only those that may interrupt a paragraph
+     ((and paragraph? (not (interrupts-paragraph? (car rest)))
+           (not (thematic-break? (trim-left (car rest))))
+           (not (and (fx< (indent (car rest)) 4) (list-marker (trim-left (car rest))))))
+      (loop (cdr rest) (cons (car rest) inner) #t))
+     (else
+      ;; the blank lines at the end are between the items, not in this one
+      (let blanks ((inner inner) (rest rest))
+        (if (and (pair? inner) (string=? (car inner) ""))
+          (blanks (cdr inner) (cons "" rest))
+          (values (reverse inner) rest)))))))
 
 ;;; Footnotes
 
@@ -635,7 +649,7 @@
                (lines      : List)
                (definition : List))
   (let ((values inner after)
-        (list-item-lines (cons (string-append "    " (cadr definition)) (cdr lines)) 0))
+        (item-body (cadr definition) (cdr lines) 4))
     (values (make-md-footnote [] [] #f (parse-blocks ctx inner)
                               (normalize-reference-label (car definition)))
             after)))
@@ -659,22 +673,25 @@
            (and (blank? (cadr lines)) (pair? (cddr lines))
                 (definition-marker (caddr lines)) #t))))
 
-(def (skip-blanks (lines : List)) => List
-  (if (and (pair? lines) (blank? (car lines))) (skip-blanks (cdr lines)) lines))
+(def (skip-blanks (lines : List)) => (Values List :boolean)
+  (let loop ((rest lines))
+    (if (and (pair? rest) (blank? (car rest)))
+      (loop (cdr rest))
+      (values rest (not (eq? rest lines))))))
 
 (def (definition-list (ctx   : block-context)
                       (lines : List))
   (let items ((rest lines) (result []))
     (if (term? rest)
       (let ((term (inline-container! ctx (make-md-term [] [] #f []) (trim-left (car rest)))))
-        (let more ((rest (skip-blanks (cdr rest))) (definitions []))
-          (let (width (and (pair? rest) (definition-marker (car rest))))
+        (let more ((pending (cdr rest)) (definitions []))
+          (let* (((values next _) (skip-blanks pending))
+                 (width (and (pair? next) (definition-marker (car next)))))
             (if width
-              (let ((values inner after) (list-item-lines rest width))
-                (more (skip-blanks after)
-                             (cons (make-md-definition [] [] #f (parse-blocks ctx inner))
-                                   definitions)))
-              (items rest
+              (let ((values inner after) (list-item-lines next width))
+                (more after (cons (make-md-definition [] [] #f (parse-blocks ctx inner))
+                                  definitions)))
+              (items next
                      (cons (make-md-definition-list-item [] [] #f
                                                          (cons term (reverse definitions)))
                            result))))))
@@ -714,21 +731,19 @@
 (def (md-list (ctx    : block-context)
               (lines  : List)
               (marker : List))
-  (let loop ((rest lines) (items []) (loose? #f))
-    (let ((values inner after) (list-item-lines rest (cadddr (list-marker (trim-left (car rest))))))
-      (let* ((items (cons inner items))
-             (loose? (or loose? (loose-item? inner)))
-             (skip (let skip ((after after) (n 0))
-                     (if (and (pair? after) (blank? (car after))) (skip (cdr after) (fx+ n 1))
-                         (cons n after))))
-             (next (cdr skip))
-             (next-marker (and (pair? next)
-                               (let (content (block-content (car next)))
-                                 (and content (not (thematic-break? content))
-                                      (list-marker content))))))
-        (if (and next-marker (same-list? marker next-marker))
-          (loop next items (or loose? (fx> (car skip) 0)))
-          (values (list-node ctx (reverse items) marker (not loose?)) after))))))
+  => (Values markup-node List)
+  (let loop ((rest lines) (width (cadddr marker)) (items []) (loose? #f))
+    (let* (((values inner after) (list-item-lines rest width))
+           (items (cons inner items))
+           (loose? (or loose? (loose-item? inner)))
+           ((values next separated?) (skip-blanks after))
+           (next-marker (and (pair? next)
+                             (let (content (block-content (car next)))
+                               (and content (not (thematic-break? content))
+                                    (list-marker content))))))
+      (if (and next-marker (same-list? marker next-marker))
+        (loop next (cadddr next-marker) items (or loose? separated?))
+        (values (list-node ctx (reverse items) marker (not loose?)) after)))))
 
 (def (list-node (ctx    : block-context)
                 (items  : List)
@@ -805,7 +820,7 @@
     (let loop ((rest (cdr lines)) (yaml []))
       (cond ((null? rest) (values #f lines))
             ((member (car rest) '("---" "..."))
-             (values (apply string-append (map (cut string-append <> "\n") (reverse yaml)))
+             (values (lines->string (reverse yaml))
                      (cdr rest)))
             (else (loop (cdr rest) (cons (car rest) yaml)))))
     (values #f lines)))

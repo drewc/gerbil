@@ -2,7 +2,9 @@
 ;;; © Gerbil contributors
 ;;; The sources the XML and HTML readers take, read into scan input buffers
 ;;; (./scan-input). Unchecked internals of :std/text/markup.
-(import :std/io
+(import :std/io/interface/base
+        :std/io/bio/api
+        :std/io/util
         (only-in :std/misc/ports read-all-as-string)
         ./scan-input)
 (export source->scan-input)

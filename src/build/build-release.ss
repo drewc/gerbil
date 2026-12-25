@@ -7,13 +7,9 @@
   (only-in :std/cli/getopt argument optional-argument option)
   (only-in :std/cli/multicall define-multicall-main define-entry-point set-default-entry-point!)
   (only-in :std/error dump-stack-trace?)
-  (only-in :std/misc/list when/list)
-  (only-in :std/misc/path path-absolute?)
   (only-in :std/misc/ports read-file-string read-all-as-lines)
   (only-in :std/misc/process run-process run-process/batch)
-  (only-in :std/pregexp pregexp-match)
-  (only-in :std/srfi/1 second)
-  (only-in :std/sugar ignore-errors))
+  (only-in :std/text/rx compile-rx rx-search))
 
 (def platform "linux-x86-64")
 
@@ -43,8 +39,9 @@
   (def version
     (or version_
         (and checkout-has-manifest?
-             (second (pregexp-match "gerbil_stamp_version=([-_.0-9a-zA-Z]+)\n"
-                                    (read-file-string (in-gerbil "MANIFEST")))))
+             (alet (match (rx-search (compile-rx "gerbil_stamp_version=([-_.0-9a-zA-Z]+)\n")
+                                     (read-file-string (in-gerbil "MANIFEST"))))
+               (cadr match)))
         (run-process ["git" "describe" "--tags" "--always"]
                      directory: gerbil
                      coprocess: read-line)))
@@ -78,7 +75,7 @@
 sudo mkdir /opt/src ; sudo chown $USER /opt/src"))
   (current-directory "/opt/src")
   (def prefix
-    (let* ((file (first (run-process ["tar" "tf" tarball] coprocess: read-all-as-lines)))
+    (let* ((file (car (run-process ["tar" "tf" tarball] coprocess: read-all-as-lines)))
            (pos (string-index file #\/)))
       (substring file 0 pos)))
   (run-process/batch ["tar" "xf" tarball])

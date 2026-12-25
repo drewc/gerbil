@@ -49,4 +49,16 @@
                                   ";; also in: :std/other\n"))
          (check (doc only-an-example)
                 => ";; :std/example  (src/std/example.md:8)\n## Example\n(only-an-example)\n")
-         (check (doc no-such-name) => "No documentation for no-such-name\n"))))))
+         (check (doc no-such-name) => "No documentation for no-such-name\n"))))
+    (test-case "repl-help, for ,h and (help x)"
+      (with-index
+       (lambda ()
+         ;; ,(h cons) gives a symbol, and (help cons) or ,h after an error a procedure
+         (check (help-of 'cons) => (doc cons))
+         (check (help-of cons) => (doc cons))
+         (check (help-of (lambda () 1)) ? (cut string-prefix? "No documentation for #<procedure" <>))
+         (check (help-of 'no-such-name) => "No documentation for no-such-name\n")
+         (check (help-of 42) => "No documentation for 42\n"))))))
+
+(def (help-of subject)
+  (with-output-to-string [] (lambda () (repl-help subject))))

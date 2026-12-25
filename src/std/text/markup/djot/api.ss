@@ -1,6 +1,7 @@
 ;;; -*- Gerbil -*-
 ;;; © Gerbil contributors
-(import :std/io
+(import :std/io/interface/base
+        :std/io/util
         (only-in ../html/writer html->u8vector)
         ./ast
         ./parse

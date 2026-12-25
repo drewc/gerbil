@@ -14,6 +14,27 @@
 (defclass Right ((b : :fixnum)))
 (defclass (Joined Left Right) ((c : :fixnum)))
 
+;; The :init! method gives the constructor its signature, without self.
+(defstruct InitPoint ((x : :fixnum) (y : :fixnum))
+  constructor: :init!
+  final: #t)
+(defmethod {:init! InitPoint}
+  (lambda (self (x : :fixnum) (y :? :fixnum := 0))
+    (set! self.x x)
+    (set! self.y y)))
+
+;; the formals and result of each arm of a binding's signature, or #f
+(defsyntax (signature-of stx)
+  (def (arm-repr arm)
+    [(map (lambda (formal) (syntax->datum (slot-ref formal 'name)))
+          (slot-ref arm 'formals))
+     (syntax->datum (slot-ref arm 'result))])
+  (syntax-case stx ()
+    ((_ id)
+     (let (type (runtime-binding-type (resolve-identifier #'id)))
+       (with-syntax ((repr (and type (map arm-repr (slot-ref type 'arms)))))
+         #''repr)))))
+
 (def mop-dispatch-test
   (test-suite "MOP dispatch"
     (test-case "class-of distinguishes vectors, user classes and Gambit shadow classes"
@@ -22,6 +43,11 @@
                => [A::t vector::t thread::t B::t vector::t A::t])
         (check (map sequence? objects) => [#f #t #f #f #t #f])
         (check (map builtin-subtyped? objects) => [#f #t #t #f #t #f])))
+
+    (test-case "an :init! method gives the constructor its signature"
+      (check (signature-of make-InitPoint) => '(((x y) InitPoint)))
+      (check (InitPoint-y (make-InitPoint 3)) => 0)
+      (check (InitPoint-y (make-InitPoint 3 4)) => 4))
 
     (test-case "typed constructor follows descriptor order for sibling mixins"
       (let (v (Joined a: 10 b: 20 c: 30))

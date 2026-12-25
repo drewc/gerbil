@@ -309,7 +309,7 @@
             read-init ...
             (let lp ()
               (unless (eof-object? (%%app-dotted buf.peek-u8))
-                (let ((values key tag) (%%app-dotted buf.read-field))
+                (let ((values key tag) (%%app-dotted buf.read-field-header))
                   (case key
                     cases ...
                     (else
@@ -456,7 +456,7 @@
                             ((_ bio-write-e) (type-unchecked-io-methods type))
                             (do-write (make-write-e type #'bio-write-e)))
                #'(let* ((val (getf obj))
-                        (n (%%app-dotted buf.write-field key (quote tag))))
+                        (n (%%app-dotted buf.write-field-header key (quote tag))))
                    (fx+ n do-write)))))
           ((optional:)
            (with ([key type] rest)
@@ -467,7 +467,7 @@
                #'(cond
                   ((getf obj)
                    => (lambda (val)
-                        (let (n (%%app-dotted buf.write-field key (quote tag)))
+                        (let (n (%%app-dotted buf.write-field-header key (quote tag)))
                           (fx+ n do-write))))
                   (else 0)))))
           ((repeated:)
@@ -479,7 +479,7 @@
                #'(let (vals (getf obj))
                    (foldl
                      (lambda (val wr)
-                       (let (n (%%app-dotted buf.write-field key (quote tag)))
+                       (let (n (%%app-dotted buf.write-field-header key (quote tag)))
                          (fx+ wr n do-write)))
                      0 vals)))))
           ((packed:)
@@ -487,7 +487,7 @@
              (with-syntax ((key key)
                            ((_ bio-write-e) (type-unchecked-io-methods type)))
                #'(let* ((vals (getf obj))
-                        (n (%%app-dotted buf.write-field key (quote VARLEN))))
+                        (n (%%app-dotted buf.write-field-header key (quote VARLEN))))
                    (fx+ n (%%app-dotted buf.write-packed vals bio-write-e))))))
           ((map:)
            (with ([key key-type value-type] rest)
@@ -506,7 +506,7 @@
                         (foldl
                           (lambda (kv wr)
                             (with ([k . v] kv)
-                              (let (n (%%app-dotted buf.write-field key (quote VARLEN)))
+                              (let (n (%%app-dotted buf.write-field-header key (quote VARLEN)))
                                 (fx+ wr n
                                      (%%app-dotted buf.write-key-value-pair k v
                                                                (quote key-tag)
@@ -526,7 +526,7 @@
                                                  (do-write
                                                   (make-write-e type #'bio-write-e)))
                                     #'((kw)
-                                       (let (n (%%app-dotted buf.write-field key (quote tag)))
+                                       (let (n (%%app-dotted buf.write-field-header key (quote tag)))
                                          (fx+ n do-write))))))
                                rest)))
              #'(cond

@@ -73,6 +73,15 @@
         (encrypt-init! cipher key iv)
         (check (encrypt-update! cipher output 0 input) => 16)
         (check (encrypt-final! cipher (make-u8vector 1)) => 0)))
+    (test-case "empty input"
+      (encrypt-decrypt Cipher::aes-128-cbc "")
+      (encrypt-decrypt Cipher::aes-128-ctr "")
+      (io-encrypt-decrypt Cipher::aes-128-cbc "")
+      (let* ((cipher (Cipher::aes-128-ctr))
+             (key (random-bytes 16))
+             (iv (random-bytes 16)))
+        (encrypt-init! cipher key iv)
+        (check (encrypt-update! cipher (make-u8vector 16) 0 (u8vector 1 2 3) 3) => 0)))
     (test-case "io"
       (io-encrypt-decrypt Cipher::aes-128-cfb plaintext)
       (io-encrypt-decrypt Cipher::aes-192-cfb plaintext)

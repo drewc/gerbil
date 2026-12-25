@@ -1429,7 +1429,10 @@ namespace: gxc
   (meta-state-end-phi! self.state)
   (ast-case stx ()
     ((_ id . body)
-     (let (key (core-identifier-key #'id))
+     ;; The expander names the module context and its runtime section after
+     ;; the bare symbol, so a macro-introduced (marked) id is fine; only a
+     ;; gensym has no name that the interface can declare.
+     (let (key (stx-e #'id))
        (unless (interned-symbol? key)
          (raise-compile-error "Cannot compile module with uninterned id"
                               stx #'id key))

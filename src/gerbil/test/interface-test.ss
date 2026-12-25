@@ -81,6 +81,33 @@
 (definterface-extension-method RestMethods (extend-from self (first : :fixnum) . args) => List
   (cons first args))
 
+;; Two interfaces named Probe: one imported under a prefix, one local.
+(module probe-backend
+  (export #t)
+  (interface Probe (value (x : :fixnum)) => :fixnum)
+  (definterface-extension-method Probe (twice self (x : :fixnum)) => :fixnum
+    (fx* 2 (self.value x))))
+(import (prefix-in probe-backend backend/))
+(interface Probe (value) => :fixnum)
+(definterface-extension-method Probe (twice self) => :fixnum
+  (fx* 2 (self.value)))
+;; This extension belongs to backend/Probe but is defined in its client.
+(definterface-extension-method backend/Probe (triple self (x : :fixnum)) => :fixnum
+  (fx* 3 (self.value x)))
+(definterface-extension-method backend/Probe (again self) => backend/Probe self)
+(defstruct ProbeImpl ())
+(defmethod {value ProbeImpl}
+  (lambda (self (x : :fixnum)) (fx+ x 1))
+  interface: backend/Probe)
+(defstruct ProbeFacade ((inner : backend/Probe)))
+(defmethod {value ProbeFacade}
+  (lambda (self) (self.inner.twice 20))
+  interface: Probe)
+(def (backend-probe (p : backend/Probe))
+  (let (q (p.again))
+    [(p.value 42) (p.twice 42) (q.triple 42)]))
+(def (local-probe (p : Probe)) [(p.value) (p.twice)])
+
 (def interface-test
   (test-suite "test :std/interface"
     (test-case "late method binding preserves unrelated interface prototypes"
@@ -167,6 +194,12 @@
          (lambda (proc)
            (check-exception (proc obj "bad") contract-violation-error?))
          [RestMethods-prepend RestMethods-extend-from])))
+
+    (test-case "dotted calls use the identity of the receiver's interface"
+      (let* ((impl (backend/Probe (ProbeImpl)))
+             (facade (Probe (ProbeFacade impl))))
+        (check (backend-probe impl) => [43 86 129])
+        (check (local-probe facade) => [42 84])))
 
     (test-case "a bare dynamic method cannot satisfy an interface"
       (let (obj (DynamicOnly))

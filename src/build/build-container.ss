@@ -3,6 +3,12 @@
 ;;; Compile the expanded loadable modules with the target's compiler and FFI
 ;;; options. build-libgerbil.ss separately consumes lib/static for executables.
 (import :std/build-config :std/error :std/make :std/misc/process :std/sync/wg)
+
+;; Parallel workers print progress; write each line whole and flush it, so lines
+;; don't interleave or sit in the buffer while the compiler runs.
+(def (progress . args)
+  (write-string (with-output-to-string (lambda () (for-each display args) (newline))))
+  (force-output))
 (include "../std/build-spec.ss")
 
 (def (main (action : :string := "compile"))
@@ -51,7 +57,7 @@
                 ((string-suffix? ".scm" file)
                  (wg-add! jobs
                    (lambda ()
-                     (displayln "... compile " path)
+                     (progress "... compile " path)
                      (invoke gsc [options ... opts ... path] stdout-redirection: #f))))))))
          (directory-files dir))))
     (def (compile! spec)

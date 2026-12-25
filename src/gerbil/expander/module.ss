@@ -132,6 +132,122 @@ namespace: gx
      ((prelude-context? e) e)
      (else #f))))
 
+;; The linker and extension lookup follow the same runtime edges. A syntax
+;; import can itself import a template at the caller's phase.
+(def (fold-runtime-imports proc init ctx)
+  (def (import-set-template in phi)
+    (let ((iphi (fx+ phi (import-set-phi in)))
+          (imports (module-context-import (import-set-source in))))
+      (let lp ((rest imports) (r []))
+        (match rest
+          ([in . rest]
+           (cond
+            ((module-context? in)
+             (if (fxzero? iphi)
+               (lp rest (cons in r))
+               (lp rest r)))
+            ((module-import? in)
+             (let (iphi (fx+ phi (module-import-phi in)))
+               (if (fxzero? iphi)
+                 (lp rest (cons (module-export-context (module-import-source in)) r))
+                 (lp rest r))))
+            ((import-set? in)
+             (let (xphi (fx+ iphi (import-set-phi in)))
+               (cond
+                ((fxzero? xphi)
+                 (lp rest (cons (import-set-source in) r)))
+                ((fxpositive? xphi)
+                 (lp rest (foldl cons r (import-set-template in iphi))))
+                (else
+                 (lp rest r)))))
+            (else
+             (lp rest r))))
+          (else r)))))
+
+  (let loop ((rest (if (prelude-context? ctx)
+                    (prelude-context-import ctx)
+                    (let (imports (module-context-import ctx))
+                      (cond
+                       ((core-context-prelude ctx) => (cut cons <> imports))
+                       (else imports)))))
+             (r init))
+    (match rest
+      ([hd . rest]
+       (cond
+        ((or (module-context? hd) (prelude-context? hd))
+         (loop rest (proc hd r)))
+        ((module-import? hd)
+         (if (fxzero? (module-import-phi hd))
+           (loop (cons (module-import-source hd) rest) r)
+           (loop rest r)))
+        ((module-export? hd)
+         (loop (cons (module-export-context hd) rest) r))
+        ((import-set? hd)
+         (cond
+          ((fxzero? (import-set-phi hd))
+           (loop (cons (import-set-source hd) rest) r))
+          ((fxpositive? (import-set-phi hd))
+           (loop (foldl cons rest (import-set-template hd 0)) r))
+          (else (loop rest r))))
+        (else
+         (error "Unexpected module import" hd))))
+      (else r))))
+
+;; Link dependencies before their users. A prelude can import its own
+;; module under the same id, in which case the module takes precedence.
+(def (core-runtime-module-deps ctx)
+  (def seen (make-hash-table-eq))
+  (def (visit dep deps)
+    (let (id (expander-context-id dep))
+      (if (hash-get seen id)
+        deps
+        (let (deps (fold-runtime-imports visit deps dep))
+          (if (and (prelude-context? dep) (hash-get seen id))
+            deps
+            (begin
+              (hash-put! seen id dep)
+              (cons dep deps)))))))
+  (reverse (filter expander-context-id (fold-runtime-imports visit [] ctx))))
+
+;; Visit one import depth at a time. Nested modules inherit the imports of
+;; their enclosing modules. Index by context so a prelude and its module
+;; can both contribute edges even though they have the same id.
+(def (runtime-dependency-index ctx)
+  (def distances (make-hash-table-eq))
+  (def (roots ctx)
+    (hash-put! distances ctx 0)
+    (let (parent (phi-context-super ctx))
+      (if (module-context? parent)
+        (cons ctx (roots parent))
+        [ctx])))
+  (let loop ((level (roots ctx)) (depth 1))
+    (def (enqueue dep next)
+      (if (hash-get distances dep)
+        next
+        (begin
+          (hash-put! distances dep depth)
+          (cons dep next))))
+    (let (next (foldl (lambda (ctx next) (fold-runtime-imports enqueue next ctx)) [] level))
+      (if (null? next)
+        distances
+        (loop next (fx1+ depth))))))
+
+;; Cache the index until another import extends this module's import list.
+;; A module entered at the REPL inherits an open top level.
+(def last-runtime-deps (make-parameter #f))
+(def (core-runtime-module-distance ctx provider)
+  (let* ((imports (module-context-import ctx))
+         (last (last-runtime-deps))
+         (deps (if (and last (eq? ctx (car last)) (eq? imports (cadr last)))
+                 (cddr last)
+                 (let (ht (and (core-context-prelude ctx) (runtime-dependency-index ctx)))
+                   (last-runtime-deps (cons* ctx imports ht))
+                   ht))))
+    (if deps (hash-get deps provider) 1)))
+
+(def (core-runtime-module-dependency? ctx provider)
+  (and (core-runtime-module-distance ctx provider) #t))
+
 (def (core-module->prelude-context ctx)
   (cond
    ((hash-get __module-registry ctx))
@@ -427,12 +543,21 @@ namespace: gx
   (string->symbol (core-module-path->namespace path)))
 
 ;; rel: source-location/path
+;; Without an extension, try .ss, .sld and .scm like a library module path;
+;; when none exists, resolve the .ss path so the error names it.
 (def (core-resolve-module-path stx-path (rel #f))
-  (let* ((path (stx-e stx-path))
-         (path (if (string-empty? (path-extension path))
-                 (string-append path ".ss")
-                 path)))
-    (core-resolve-path path (or (stx-source stx-path) rel))))
+  (let ((path (stx-e stx-path))
+        (rel (or (stx-source stx-path) rel)))
+    (if (string-empty? (path-extension path))
+      (let lp ((exts '(".ss" ".sld" ".scm")) (default #f))
+        (match exts
+          ([ext . rest]
+           (let (resolved (core-resolve-path (string-append path ext) rel))
+             (if (file-exists? resolved)
+               resolved
+               (lp rest (or default resolved)))))
+          (else default)))
+      (core-resolve-path path rel))))
 
 ;; for each path in load-path look for subpath with .ssi
 ;; (compiled module interface), then .ss, .sld or .scm source.

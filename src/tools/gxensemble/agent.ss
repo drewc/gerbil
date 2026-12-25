@@ -4,7 +4,7 @@
         :std/error
         (only-in :std/list/list delete-duplicates/hash)
         :std/string/misc
-        :std/text/pregexp
+        :std/text/rx
         :std/time/date
         :std/time/duration
         :std/time/time
@@ -183,7 +183,7 @@
 (def (make-server-confirmation)
   (let (rules [])
     (lambda (slot target create?)
-      (or (auto-passphrases?) (ormap (cut pregexp-match <> slot) rules)
+      (or (auto-passphrases?) (ormap (cut rx-match? <> slot) rules)
           (begin
             (displayln (if create? "Provision " "Unlock ") (json->string slot)
                        " for " (json->string target))
@@ -193,8 +193,8 @@
                  ((equal? answer "yes") #t)
                  ((and (string? answer) (string-prefix? "regex " answer))
                   (let* ((pattern (substring answer 6 (string-length answer)))
-                         (rx (try (pregexp (string-append "^(?:" pattern ")$")) (catch (_) #f))))
-                    (if (and rx (pregexp-match rx slot))
+                         (rx (try (compile-rx (string-append "^(?:" pattern ")$")) (catch (_) #f))))
+                    (if (and rx (rx-match? rx slot))
                       (begin (set! rules (cons rx rules)) #t)
                       (begin (displayln "Enter a regular expression that matches this server name.") (loop)))))
                  (else #f)))))))))

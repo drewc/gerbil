@@ -40,7 +40,8 @@ a catch-all. Without one a failed match raises an exception.
 | `(? test p)` | Require the test to succeed and match the original value |
 
 A quasiquoted pattern matches literal structure with subpatterns at the
-unquoted positions. With alternatives, bind the same names along each
+unquoted positions. ``(foo ,x ,@rest)`` binds `rest` to the remaining
+elements; `,@` is only supported at the end of a list. With alternatives, bind the same names along each
 successful path. Keep tests and projections free of side effects so their
 order doesn't become part of the program.
 

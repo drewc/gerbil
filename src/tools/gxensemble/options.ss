@@ -3,7 +3,7 @@
 (import :std/cli/getopt
         :std/error
         (only-in :std/net/address/parser parse-ip6-address)
-        :std/text/pregexp
+        :std/text/rx
         ../env)
 (export call-with-ensemble-options
         (struct-out SSHTarget)
@@ -42,8 +42,8 @@
   final: #t)
 
 ;; A bare IPv6 literal has no port. Brackets delimit IPv6 when a port follows.
-(def ssh-name-rx (pregexp "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"))
-(def ssh-port-rx (pregexp "^[0-9]{1,5}$"))
+(def ssh-name-rx (compile-rx "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$"))
+(def ssh-port-rx (compile-rx "^[0-9]{1,5}$"))
 
 (def (parse-ssh-target (value : :string))
   => SSHTarget
@@ -55,7 +55,7 @@
          (end (string-length address))
          (colon (string-index address #\:))
          (bracket? (string-prefix? "[" address)))
-    (when (and at (not (pregexp-match ssh-name-rx (substring value 0 at))))
+    (when (and at (not (rx-match? ssh-name-rx (substring value 0 at))))
       (invalid))
     (let-values (((host port)
                   (cond
@@ -70,15 +70,15 @@
                    ((and colon (= colon (string-rindex address #\:)))
                     (values (substring address 0 colon) (substring address (fx1+ colon) end)))
                    (else (values address #f)))))
-      (when (and port (not (and (pregexp-match ssh-port-rx port) (<= 1 (string->number port) 65535))))
+      (when (and port (not (and (rx-match? ssh-port-rx port) (<= 1 (string->number port) 65535))))
         (invalid))
       (let (ipv6? (or bracket? (string-index host #\:)))
         (if ipv6?
           (let (zone (string-index host #\%))
-            (when (and zone (not (pregexp-match ssh-name-rx (substring host (fx1+ zone) (string-length host)))))
+            (when (and zone (not (rx-match? ssh-name-rx (substring host (fx1+ zone) (string-length host)))))
               (invalid))
             (parse-ip6-address (if zone (substring host 0 zone) host)))
-          (unless (pregexp-match ssh-name-rx host) (invalid)))
+          (unless (rx-match? ssh-name-rx host) (invalid)))
         (SSHTarget (string-append login host)
                    (if ipv6? (string-append login "[" host "]") (string-append login host))
                    port)))))

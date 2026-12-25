@@ -117,6 +117,19 @@ Now import the compiled library.
 If you've already loaded an older build into a running interpreter,
 start a fresh one or [reload the module](./shell.md#reload).
 
+To run the program from source without building, put the project
+directory on the load path and import the entry point by its module name:
+
+```sh
+gxi -e '(add-load-path! ".")' -e '(import :example/hello/main)' -e '(main "Ada Lovelace")'
+```
+
+The interpreter expands the modules from their sources, so this needs no
+`gerbil build`. Running the file directly with `gxi hello/main.ss` or
+`gerbil interactive hello/main.ss` doesn't work. The interpreter loads such a
+file as a script, outside the package. A relative import such as `./lib` then
+fails with "cannot resolve relative module path; not in module context".
+
 ## Test the library
 
 Create `hello/lib-test.ss`.

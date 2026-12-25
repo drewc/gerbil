@@ -70,15 +70,16 @@
         (loop (fx+ i 1))))
     s))
 
-;; a transaction's id: unique enough for a log
+;; a transaction's id: unique enough for a log. In hexadecimal: the JavaScript runtime's
+;; number->string takes only the radixes 2, 8, 10 and 16.
 (def (next-id! (self :- waf-handler))
   => :string
   (mutex-lock! self.mutex)
   (let (n self.count)
     (set! self.count (fx+ n 1))
     (mutex-unlock! self.mutex)
-    (string-append (number->string (inexact->exact (floor (##current-time-point))) 36)
-                   (number->string n 36))))
+    (string-append (number->string (inexact->exact (floor (##current-time-point))) 16)
+                   (number->string n 16))))
 
 ;; the body, read to its end or to limit bytes, as Coraza reads it
 (def (read-body (reader : BufferedReader) (limit : :fixnum))

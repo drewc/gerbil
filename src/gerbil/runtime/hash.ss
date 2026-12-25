@@ -564,6 +564,14 @@ namespace: #f
     (h.for-each (lambda (k v) (set! result (cons v result))))
     result))
 
+(definterface-extension-method Table find   hash-find receiver: 1)
+(definterface-extension-method Table fold   hash-fold receiver: 2)
+(definterface-extension-method Table get    hash-get)
+(definterface-extension-method Table key?   hash-key?)
+(definterface-extension-method Table keys   hash-keys)
+(definterface-extension-method Table map    hash-map receiver: 1)
+(definterface-extension-method Table values hash-values)
+
 ;; Preserve the concrete interface, even when two instances have the same K and V.
 (def {H} (hash-copy (h :~ Table::instance? :- H))
   => (:- H)

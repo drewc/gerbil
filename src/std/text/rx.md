@@ -40,12 +40,12 @@ rules out one alternative, the engine never has to revisit earlier input.
 For large patterns, compiling and building the first few states can still
 cost more than matching a short string.
 
-Use [`:std/text/pregexp`](pregexp.md) when you need backreferences, lookaround,
-replacement or splitting. It also works in character offsets, which makes
+The external [`:clan/pregexp` package](https://git.cons.io/mighty-gerbils/gerbil-pregexp) supports backreferences, lookaround,
+replacement and splitting. It also works in character offsets, which makes
 the results convenient for `substring`. It backtracks, so the cost of a
 match can depend strongly on the input.
 
-| | `:std/text/rx` | `:std/text/pregexp` |
+| | `:std/text/rx` | `:clan/pregexp` |
 |---|---|---|
 | Compile a pattern | `compile-rx` | `pregexp` |
 | Test for a match | `rx-match?` | truth value of `pregexp-match` |
@@ -193,7 +193,7 @@ subject is encoded as UTF-8. A u8vector supplies the encoded bytes directly.
 The octet procedures take a string whose character codes represent bytes.
 In all three cases, offsets refer to **bytes**. Use the same offsets to
 select the next search range. For a character index into a Scheme string,
-use [`pregexp-match-positions`](pregexp.md#pregexp-match-positions) instead.
+use `pregexp-match-positions` from `:clan/pregexp`.
 
 The selected range is decoded independently. Each malformed byte counts as
 one replacement character (U+FFFD) for matching. Captures retain the original
@@ -237,10 +237,12 @@ A collision replaces the cached entry. Unanchored searches also consider
 the beginning of the pattern at each new input position.
 
 [`rx-match`](#rx-match) and [`rx-search`](#rx-search) first run the predicate.
-On success a second pass runs a Pike virtual machine over the selected range.
-It keeps capture offsets for the active alternatives in preference order.
-When several paths reach the same instruction at one position, the first
-wins. Use the predicate alone when you can skip that extra work.
+On success a second pass follows the active alternatives in preference
+order. When several paths reach the same instruction at one position, the
+first wins. A match rules out lower-priority paths, but a greedy repetition
+can still extend it. The engine caches these decisions and which capture
+slots to update. The byte offsets themselves belong to each call, so the
+same pattern can be reused with different subjects and search ranges.
 
 ## Limits and guarantees
 
@@ -248,8 +250,8 @@ wins. Use the predicate alone when you can skip that extra work.
   length. Building a missing transition examines the active instructions.
   Capturing groups also cost space and time to copy capture positions.
   Passing a string incurs a UTF-8 conversion, even if the match ends early.
-- **Memory.** The state table is cleared when inserting a new state would
-  take it past 10,000 entries. States still in use can outlive that reset.
+- **Memory.** Predicate and capture states share a table. Adding a state
+  beyond 10,000 entries clears the table. States still in use can outlive that reset.
   A pattern can compile to at most 100,000 instructions. Counts are limited
   to 1,000.
 - **Threads.** Threads can share a compiled pattern. Each pattern has a lock
@@ -306,7 +308,7 @@ Some syntax and matching differences matter when moving patterns between engines
 #### rx
 
 ```scheme def
-(defstruct rx (source binary? code start groups states initial mutex marks mark) final: #t)
+(defstruct rx (source binary? code start groups states initial captures mutex marks mark) final: #t)
 ```
 
 A compiled pattern, made by [`compile-rx`](#compile-rx). It holds its automaton and the

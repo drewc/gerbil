@@ -19,7 +19,7 @@
   (getenv "GERBIL_GCC"
     (cond-expand
       (visualc "cl")
-      (else "gcc"))))
+      (else (gambit-c-compiler (gerbil-gsc))))))
 
 (def gerbil-bindir
   (path-expand "bin" build-home))

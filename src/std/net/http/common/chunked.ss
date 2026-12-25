@@ -62,7 +62,7 @@
             (raise-premature-end-of-input chunked-reader-read))
            (else read))))
        ((> self.remaining 0)
-        (let (rd (self.reader.read buffer start (fx+ start self.remaining) need))
+        (let (rd (self.reader.read buffer start (fx+ start self.remaining) (fxmin need self.remaining)))
           (cond
            ((fx> rd 0)
             (set! self.remaining

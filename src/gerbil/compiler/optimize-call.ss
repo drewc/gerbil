@@ -833,6 +833,21 @@ namespace: gxc
           (xform-call% ctx stx))))
       (xform-call% ctx stx))))
 
+;; The nominal component of a refinement cannot discharge its predicate.
+;; Fn signatures likewise retain their checked entry across erasure.
+(def (check-signature-argument! stx arg declaration)
+  (match declaration
+    (['soft _] #t) ; the ordinary entry accepts this argument as supplied
+    (['refined base]
+     (check-signature-argument! stx arg base)
+     #f)
+    (['fn . arms]
+     (check-callable-cast! stx arg (map (cut apply make-!fn-arm <>) arms))
+     #f)
+    (else
+     (check-expression-type! stx arg
+       (optimizer-resolve-type-expression stx declaration)))))
+
 ;; Return true only if the entry checks can be skipped. Report a contradiction
 ;; immediately and keep checking later positions even after one argument has an
 ;; unknown type.
@@ -840,35 +855,21 @@ namespace: gxc
   (lambda (self ctx stx args)
     (alet* ((signature self.signature)
             (argument-types (!signature-arguments signature)))
-      ;; The nominal component of a refinement cannot discharge its predicate.
-      ;; Fn signatures likewise retain their checked entry across erasure.
-      (def (check-argument arg declaration)
-        (match declaration
-          (['soft _] #t) ; the ordinary entry accepts this argument as supplied
-          (['refined base]
-           (check-argument arg base)
-           #f)
-          (['fn . arms]
-           (check-callable-cast! stx arg (map (cut apply make-!fn-arm <>) arms))
-           #f)
-          (else
-           (check-expression-type! stx arg
-             (optimizer-resolve-type-expression stx declaration)))))
       (let loop ((rest-args args) (rest-types argument-types) (result #t))
         (match rest-args
           ([arg . rest-args]
            (match rest-types
              ([(? (cut memq <> '(nullable union fn application values soft refined))) . _]
-              (and (check-argument arg rest-types)
-                   (andmap (cut check-argument <> rest-types) rest-args) result))
+              (and (check-signature-argument! stx arg rest-types)
+                   (andmap (cut check-signature-argument! stx <> rest-types) rest-args) result))
              ([type . rest-types]
               (loop rest-args rest-types
-                    (and (check-argument arg type)
+                    (and (check-signature-argument! stx arg type)
                          result)))
              ([] (raise-compile-error "signature arity mismatch" stx argument-types))
              (tail-type
-              (and (check-argument arg tail-type)
-                   (andmap (cut check-argument <> tail-type) rest-args)
+              (and (check-signature-argument! stx arg tail-type)
+                   (andmap (cut check-signature-argument! stx <> tail-type) rest-args)
                    result))))
           (else result))))))
 
@@ -1061,6 +1062,49 @@ namespace: gxc
              (and (not (!class-metaclass type)) (pair? rest)
                   (loop (optimizer-lookup-class (car rest)) (cdr rest)))))))
 
+;; Check the supplied operands of a declared arm. Defaults belong to the
+;; implementation. Do not use the outcome to bypass the checked entry.
+(def (check-declared-call! stx (arm :- !fn-arm) args)
+  (let-values (((pos keys)
+                (if (or (pair? arm.keywords) arm.other-keys?)
+                  (!kw-lambda-split-args stx args)
+                  (values args []))))
+    (unless (accepts-positional-arity? arm (length pos))
+      (raise-compile-error "signature arity mismatch" stx arm))
+    (let loop ((rest pos) (types arm.positional))
+      (when (pair? rest)
+        (check-signature-argument! stx (car rest) (if (pair? types) (car types) arm.rest))
+        (loop (cdr rest) (if (pair? types) (cdr types) []))))
+    (for-each
+     (lambda (entry)
+       (cond
+        ((assq (car entry) arm.keywords)
+         => (lambda (formal)
+              (check-signature-argument! stx (cdr entry) (caddr formal))))
+        ((not arm.other-keys?)
+         (raise-compile-error "unexpected keyword argument" stx (car entry)))))
+     keys)
+    (for-each
+     (lambda (formal)
+       (when (and (cadr formal) (not (assq (car formal) keys)))
+         (raise-compile-error "missing keyword argument" stx (car formal))))
+     arm.keywords)))
+
+;; Only the public constructor binding carries the initializer's domain.
+;; An inherited initializer can still be overridden by the concrete class.
+(defmethod {check-arguments !constructor}
+  (lambda (self ctx stx args)
+    (ast-case stx (%#ref)
+      ((_ (%#ref id) . _)
+       (alet* ((binding (compile-resolve-identifier #'id))
+               (_ (and (runtime-binding? binding) (not (&runtime-binding-mutable? binding))))
+               (meta (runtime-binding-type binding))
+               (arms (declared-implementation-arms stx meta))
+               (_ (and (pair? arms) (null? (cdr arms)))))
+         (check-declared-call! stx (car arms) args)))
+      (_ (void)))
+    #f))
+
 ;; Use the class layout to allocate the receiver. A known initializer can be
 ;; called directly. When inheritance leaves room for a later override, consult
 ;; the descriptor's initializer cache.
@@ -1073,6 +1117,7 @@ namespace: gxc
                         ['%#if ['%#ref cached] ['%#ref cached]
                                ['%#call ['%#ref '__resolve-class-initializer] ['%#ref id] ['%#ref obj]]]]
          stx ctx)))
+    {self.check-arguments ctx stx args}
     (let* ((klass (optimizer-resolve-class stx self.id))
            (fields (length (!class-fields klass)))
            (args (map (cut compile-e ctx <>) args))

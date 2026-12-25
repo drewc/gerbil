@@ -25,6 +25,8 @@
    (file            : :string    := "gerbil.log")    ; log base file name
    (size            : :integer   := (expt 2 22))     ; log file size rotation trigger
    (backlog         : :integer   := (expt 2 24))     ; aggregate backlog size
+   (max-age         : (Maybe :real) := #f)           ; seconds a rotated file is kept; #f: as long as the backlog allows
+   (interval        : (Maybe :real) := #f)           ; seconds a file covers at most; #f: only size rotates
    (flush           : :flonum    := 0.1)             ; log flush interval, seconds
    (compress        : (Fn (:string) :string) := compress-gzip)   ; file compressor procedure lambda (path) => path
    (compress-suffix : :string    := ".gz")           ; compressor output suffix; empty for identity
@@ -35,7 +37,8 @@
 
 (defstruct BacklogFile
   ((path : :string)
-   (size : :integer))
+   (size : :integer)
+   (time : :real))                      ; when it was rotated, seconds
   final: #t)
 
 (definstance BacklogQueue (QueueOf BacklogFile))
@@ -46,6 +49,7 @@
    (thread   :- :thread)
    (path     :- :string)
    (size     :- :fixnum)
+   (period   :- :t)                     ; which interval the file is for, or #f
    (backlog  :- :integer)
    (backlogq :- BacklogQueue)
    (file     :- Writer)
@@ -61,6 +65,12 @@
 (def (new-log-rotate-sink (opt : LogRotateOpt := (LogRotateOpt))
                          events: (events :? Channel := #f))
   => LogSink
+  (when (and opt.interval
+             (not (and (finite? opt.interval) (positive? opt.interval))))
+    (raise-bad-argument new-log-rotate-sink "finite positive interval in seconds" opt.interval))
+  (when (and opt.max-age
+             (not (and (finite? opt.max-age) (>= opt.max-age 0))))
+    (raise-bad-argument new-log-rotate-sink "finite nonnegative maximum age in seconds" opt.max-age))
   (LogSink
    (LogRotateSink
     name: opt.name
@@ -118,11 +128,14 @@
                        (and (string-prefix? prefix name)
                             (let* ((file (path-expand name dir))
                                    (info (file-info file))
-                                   (time (time->seconds (file-info-creation-time info))))
-                              (cons time (BacklogFile file (file-info-size info))))))
+                                   (created (time->seconds (file-info-creation-time info)))
+                                   (time (or (archive-timestamp name (string-length prefix)) created)))
+                              (cons created (BacklogFile file (file-info-size info) time)))))
                      (directory-files dir)))
+             ;; oldest rotation first; those of one second by the file's own time
              (files (list-sort (lambda ((a :- :pair) (b :- :pair))
-                                 (fl< (car a) (car b)))
+                                 (let ((ta (BacklogFile-time (cdr a))) (tb (BacklogFile-time (cdr b))))
+                                   (or (< ta tb) (and (= ta tb) (< (car a) (car b))))))
                                files)))
         (set! self.backlog
           (foldl (lambda ((file :- :pair) total)
@@ -149,32 +162,67 @@
            (buffer
             (open-buffered-writer file)))
       (set! self.size size)
+      ;; a file from before is for the interval it was last written in
+      (set! self.period
+        (and self.opt.interval
+             (log-period self.opt.interval
+                         (if (> size 0)
+                           (time->seconds (file-info-last-modification-time (file-info path)))
+                           (##current-time-point)))))
       (set! self.file file)
       (set! self.buffer buffer))))
 
 (defmethod {__rotate LogRotateSink}
   (lambda (self)
     {self.__close}
-    (let* ((next-file       (path-with-timestamp self.path self.opt.compress-suffix))
-           (_               (move-file self.path next-file))
-           (compressed-file (self.opt.compress next-file))
+    ;; Only a missing source at rename time is benign. Compressor errors
+    ;; must still reach the owner of the sink.
+    (let (next-file (path-with-timestamp self.path self.opt.compress-suffix))
+      (when (try
+             (move-file self.path next-file)
+             #t
+             (catch (no-such-file-or-directory-exception? _) #f))
+        {self.__archive next-file}))
+    {self.__prepare}))
+
+(defmethod {__archive LogRotateSink}
+  (lambda (self (next-file : :string))
+    (let* ((compressed-file (self.opt.compress next-file))
            (compressed-size (file-info-size (file-info compressed-file)))
            (backlog         (+ compressed-size self.backlog)))
       ;; remove the file if the compressor didn't
       (when (and (not (string=? next-file compressed-file))
                  (file-exists? next-file))
-        (delete-file next-file))
+        (delete-archive! next-file))
       ;; adjust the backlog
-      (enqueue! self.backlogq (BacklogFile compressed-file compressed-size))
+      (enqueue! self.backlogq (BacklogFile compressed-file compressed-size (##current-time-point)))
       (let loop ((backlog backlog))
         (if (and (> backlog self.opt.backlog)
                  (non-empty-queue? self.backlogq))
           (let (entry (dequeue! self.backlogq))
-            (delete-file entry.path)
+            (delete-archive! entry.path)
             (loop (- backlog entry.size)))
-          (set! self.backlog backlog)))
-      ;; prepare the output file
-      {self.__prepare})))
+          (set! self.backlog backlog))))))
+
+;; what time asks for: a file for the new interval, the end of archives past their age
+(defmethod {__tick LogRotateSink}
+  (lambda (self)
+    (when self.opt.interval
+      (let (period (log-period self.opt.interval (##current-time-point)))
+        (unless (equal? period self.period)
+          (if (> self.size 0)
+            {self.__rotate}
+            (set! self.period period)))))
+    (when self.opt.max-age
+      (let (since (- (##current-time-point) self.opt.max-age))
+        (let loop ()
+          (when (non-empty-queue? self.backlogq)
+            (let (entry (queue-peek self.backlogq) :- BacklogFile)
+              (when (< entry.time since)
+                (dequeue! self.backlogq)
+                (delete-archive! entry.path)
+                (set! self.backlog (- self.backlog entry.size))
+                (loop)))))))))
 
 (defmethod {__close LogRotateSink}
   (lambda (self)
@@ -190,6 +238,8 @@
        (log-rotate-notify! self ['startup self.name])
        (while #t
          (let (next (thread-receive self.opt.flush #f))
+           (when (or self.opt.interval self.opt.max-age)
+             {self.__tick})
            (match next
              ((? Record? record)
               (let (wr (self.opt.write self.buffer record))
@@ -213,6 +263,27 @@
 
 (@implement Logger LogRotateSink)
 (@implement LogSink LogRotateSink)
+
+;; the number of the interval a time is in, counted from the epoch
+(def (log-period (interval : :real) (time : :real))
+  => (:- :integer)
+  (inexact->exact (floor (/ time interval))))
+
+;; An archive may be gone already: someone made room, or another program looks after the directory.
+(def (delete-archive! (path : :string))
+  => :void
+  (try
+   (delete-file path)
+   (catch (no-such-file-or-directory-exception? _) (void))))
+
+;; The seconds in an archive's name, app.log~1766500000.gz, or #f when it has none; start: where they begin.
+(def (archive-timestamp (name : :string) (start : :fixnum))
+  => (Maybe :real)
+  (let loop ((end start :- :fixnum))
+    (if (and (fx< end (string-length name)) (char-numeric? (string-ref name end)))
+      (loop (fx1+ end))
+      (and (fx> end start)
+           (string->number (substring name start end))))))
 
 (def (path-with-timestamp (path            : :string)
                           (compress-suffix : :string))

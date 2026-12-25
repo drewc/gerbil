@@ -461,7 +461,7 @@ namespace: gxc
      (set! self.system? system?)
      (set! self.metaclass metaclass)
      (when methods
-       (set! self.methods (list->hash-table-eq methods))))))
+       (set! self.methods (list->hash-table-eq methods seed: 0))))))
 
 (def (compute-class-fields where precedence-list direct-slots)
   (c4-compute-class-slots precedence-list direct-slots
@@ -607,7 +607,8 @@ namespace: gxc
   (cond
    ((!class-methods klass))
    (else
-    (let (tab (make-hash-table-eq))
+    ;; The SSXI class declaration includes the method table in iteration order.
+    (let (tab (make-hash-table-eq seed: 0))
       (set! (!class-methods klass) tab)
       tab))))
 

@@ -8,6 +8,7 @@
         :std/io
         :std/io/bio/buffer
         :std/net/ssl
+        (only-in :std/net/ssl/error ssl-connection-lost?)
         :std/net/address
         :std/time/timeout
         :std/os/error
@@ -71,10 +72,11 @@
 
 (def (do-server-start! (self : http-server))
   => :void
-  (def (start-listener! (sock : ServerSocket))
+  ;; ssl-ctx: TLS, its handshake done in the connection's own thread
+  (def (start-listener! (sock : ServerSocket) (ssl-ctx #f))
     (with-error (ignore-errors (sock.close))
       (let* ((address (sock.address))
-             (thread (spawn-actor (cut server-listener self sock address)
+             (thread (spawn-actor (cut server-listener self sock address ssl-ctx)
                                   [] 'httpd/listener self.tgroup)))
         (self.listeners.set! sock thread))))
 
@@ -87,10 +89,13 @@
 
   (def (add-ssl-listener! addr ssl-ctx)
     (syslog.info "adding ssl listener" address: addr)
+    ;; a plain listener: a client that connects and says nothing (a browser's
+    ;; preconnect) must not hold up the others while it does
     (start-listener!
-     (ssl-listen addr ssl-ctx
+     (tcp-listen addr
                  backlog: self.cfg.backlog
-                 sockopts: self.cfg.sockopts)))
+                 sockopts: self.cfg.sockopts)
+     ssl-ctx))
 
   (try
    (for (addr self.cfg.listen)
@@ -194,7 +199,8 @@
 
 (def (server-listener (self : http-server)
                       (sock : ServerSocket)
-                      (address : Address))
+                      (address : Address)
+                      (ssl-ctx #f))
   => :void
   (def (accept)
     (let (cli (sock.accept))
@@ -203,7 +209,7 @@
       (let (accepted
             (do-with-lock self.mx
               (if (fx< (self.handlers.length) self.cfg.max-connections)
-                (let (thread (spawn/name 'httpd/handler (cut server-handler self cli)))
+                (let (thread (spawn/name 'httpd/handler (cut server-connection self cli ssl-ctx)))
                   (self.handlers.set! cli thread)
                   #t)
                 #f)))
@@ -268,6 +274,30 @@
                          (or (not (char=? (string-ref length i) #\0))
                              (loop (fx1+ i))))))))
           (else #f)))))
+
+;; a connection: with ssl-ctx, the TLS handshake first, here and not in the listener
+(def (server-connection (self : http-server) (cli : StreamSocket) ssl-ctx)
+  => :void
+  (if ssl-ctx
+    (let (tls (try
+               (ssl-server-upgrade cli ssl-ctx)
+               (catch (e)
+                 ;; the client went, timed out or spoke no TLS: the upgrade
+                 ;; closed cli, and the log can't keep its slot taken
+                 (ignore-errors
+                  (syslog.debug "TLS handshake failed"
+                                client: (ignore-errors (cli.peer-address))
+                                exception: (call-with-output-string ""
+                                             (cut display-exception e <>))))
+                 #f)))
+      (do-with-lock self.mx
+        (self.handlers.delete! cli)
+        (if tls
+          (self.handlers.set! tls (current-thread))
+          (condition-variable-broadcast! self.cv)))
+      (when tls
+        (server-handler self tls)))
+    (server-handler self cli)))
 
 (def (server-handler (self : http-server) (sock : StreamSocket))
   => :void
@@ -384,7 +414,8 @@
          (unless (try (eof-object? (reader.peek-u8))
                       (catch (Timeout? _) #t)
                       (catch (OSError? e)
-                        (if (memv (OSError-errno e) [ECONNRESET EPIPE]) #t (raise e))))
+                        (if (memv (OSError-errno e) [ECONNRESET EPIPE]) #t (raise e)))
+                      (catch (ssl-connection-lost? e) #t))
            (loop))))
      (catch (e)
        (try

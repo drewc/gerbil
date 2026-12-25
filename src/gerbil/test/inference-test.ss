@@ -1914,6 +1914,33 @@
                              (if (null? rest) out
                                  (loop (cdr rest) (cons (first-item rest) out)))))
 
+                         ;; A helper returning one list carries the same
+                         ;; guarantee as a list in a multiple-value result.
+                         (def (advance (xs : List)) => List (cdr xs))
+                         (def (walk-result (xs : List))
+                           (let loop ((rest xs))
+                             (when (pair? rest)
+                               (first-item rest)
+                               (loop (advance rest)))))
+                         (def (walk-alias (xs : List))
+                           (let loop ((rest xs))
+                             (when (pair? rest)
+                               (first-item rest)
+                               (let (next (advance rest)) (loop next)))))
+                         (def (walk-mixed (xs : List) skip)
+                           (let loop ((rest xs))
+                             (when (pair? rest)
+                               (if (first-item rest) (loop (advance rest)) (loop (skip rest))))))
+                         (def (walk-splice (xs : List) other)
+                           (let loop ((rest xs))
+                             (when (pair? rest)
+                               (set-cdr! rest other)
+                               (loop (advance rest)))))
+                         (def (changed-tail (xs : List) other) => List
+                           (let (tail (cdr xs))
+                             (set-cdr! tail other)
+                             tail))
+
                          (def (consume (xs : (List :string)))
                            (let loop ((rest (cdr xs)))
                              (if (and (pair? rest) (equal? (car rest) ""))
@@ -1985,9 +2012,13 @@
                   (check (pair? code) => #t)
                   (contains-symbol? code op)))
               (for-each (lambda (name) (check (uses? name 'list-of?__1) => #f))
-                '(collect build entries nested __plain __parse __fresh-tail))
+                '(collect build entries nested __plain __parse __fresh-tail
+                          __advance __walk-result __walk-alias))
               (for-each (lambda (name) (check (uses? name 'list-of?__1) => #t))
-                '(__mixed __escaped __splice __sibling-write __saved __written-tail __volatile-tail))
+                '(__mixed __escaped __splice __sibling-write __saved __written-tail __volatile-tail
+                          advance __walk-mixed __walk-splice __changed-tail))
+              ;; The input can be empty, so the projection must still check.
+              (check (uses? '__advance 'cdr) => #t)
               (check (uses? 'properties 'plist-of?__1) => #f)
               (check (uses? 'incomplete 'plist-of?__1) => #t)
               (check (uses? 'unknown-value 'plist-of?__1) => #t)

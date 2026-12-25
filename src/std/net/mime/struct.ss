@@ -1,5 +1,5 @@
 (import (for-syntax :std/string/misc
-                    :std/text/pregexp))
+                    :std/text/rx))
 (export #t)
 
 ;;* Mime Types
@@ -30,14 +30,10 @@
 (defsyntax (define-mime-types stx)
   (def (read-mime.types (path "/etc/mime.types") (make list))
     (def (tylin? line) (not (or (equal? "" line) (equal? (string-ref line 0) #\#))))
+    (def row (compile-rx "([^\t]*)(.*)"))
     (def (maker line)
-      (with ([_ name extstrlst ...] (pregexp-match "([^\t]*)(.*)" line))
-
-	(def exts (and (not (null? extstrlst))
-		       (string-split (string-trim (car extstrlst)) #\space)))
-	(apply make name exts)))
-
-
+      (with ([_ name extensions] (rx-search row line))
+        (apply make name (string-split (string-trim extensions) #\space))))
     (map maker (filter tylin? (read-file-string-list path))))
 
   (syntax-case stx ()

@@ -6,7 +6,7 @@
         :std/misc/ports
         :std/misc/process
         :std/source
-        :std/text/pregexp)
+        :std/text/rx)
 (export gxtest-test)
 
 (def tool-source (path-expand "gxtest.ss" (this-source-directory)))
@@ -54,7 +54,7 @@
             (check status => 0)
             (check (length (filter (cut string-suffix? ".pid" <>)
                                   (directory-files directory))) => 2)
-            (check (and (pregexp-match "CASE-OK fresh process" output) #t) => #t)))))
+            (check (rx-match? (compile-rx "CASE-OK fresh process") output) => #t)))))
 
     (test-case "suite filters and feature flags reach isolated children"
       (call-with-temporary-directory "gxtest-options-"
@@ -75,8 +75,8 @@
                         (run-cli directory ["--parallel" "2" "-D" "gxtest-isolation-feature"
                                             "-r" "^selected-test$" "-v" "5" "."])))
             (check status => 0)
-            (check (and (pregexp-match "CASE-OK feature forwarded" output) #t) => #t)
-            (check (pregexp-match "CASE must not run" output) => #f)))))
+            (check (rx-match? (compile-rx "CASE-OK feature forwarded") output) => #t)
+            (check (rx-match? (compile-rx "CASE must not run") output) => #f)))))
 
     (test-case "failed and abruptly exiting children do not skip later modules"
       (call-with-temporary-directory "gxtest-failure-"
@@ -103,10 +103,10 @@
             (lambda (options)
               (let-values (((status output) (run-cli directory [options ... "-v" "0" "."])))
                 (check status => (* 42 256))
-                (check (and (pregexp-match "ERROR MODULE .*a-fail-test.ss" output) #t) => #t)
-                (check (and (pregexp-match "ERROR MODULE .*b-exit-test.ss" output) #t) => #t)
-                (check (and (pregexp-match "ERROR MODULE .*c-kill-test.ss" output) #t) => #t)
-                (check (and (pregexp-match "ERROR MODULE .*d-import-test.ss" output) #t) => #t)
+                (check (rx-match? (compile-rx "ERROR MODULE .*a-fail-test.ss") output) => #t)
+                (check (rx-match? (compile-rx "ERROR MODULE .*b-exit-test.ss") output) => #t)
+                (check (rx-match? (compile-rx "ERROR MODULE .*c-kill-test.ss") output) => #t)
+                (check (rx-match? (compile-rx "ERROR MODULE .*d-import-test.ss") output) => #t)
                 (let (summary (member "FAILED MODULES (4):"
                                      (call-with-input-string output read-all-as-lines)))
                   (check (and summary (length summary)) => 5)
@@ -134,7 +134,7 @@
                       stdout-redirection: #f stderr-redirection: #f]))))))
           (let-values (((status output) (run-cli directory ["--isolate" "-v" "0" "."])))
             (check status => 0)
-            (check (pregexp-match "leaked-helper-output" output) => #f)))))
+            (check (rx-match? (compile-rx "leaked-helper-output") output) => #f)))))
 
     (test-case "an unusable cgroup fails the module before it starts"
       (call-with-temporary-directory "gxtest-cgroup-"
@@ -142,7 +142,7 @@
           (passing-fixture directory "never-test.ss")
           (let-values (((status output) (run-cli directory ["--cgroup" directory "."])))
             (check status => (* 42 256))
-            (check (and (pregexp-match "ERROR MODULE .*never-test.ss" output) #t) => #t)
+            (check (rx-match? (compile-rx "ERROR MODULE .*never-test.ss") output) => #t)
             (check (filter (cut string-suffix? ".pid" <>) (directory-files directory)) => [])))))
 
     (when (getenv "GERBIL_TEST_CGROUP_ROOT" #f)
@@ -165,7 +165,7 @@
                              => 0))))))
             (let-values (((status output) (run-cli directory ["--cgroup" root "."])))
               (check status => 0)
-              (check (pregexp-match "escaped-helper-output" output) => #f)
+              (check (rx-match? (compile-rx "escaped-helper-output") output) => #f)
               (let (leaf (path-strip-directory
                           (call-with-input-file (path-expand "scope" directory) read-line)))
                 (check (string-prefix? "gxexec-" leaf) => #t)

@@ -445,17 +445,18 @@
   final: #t)
 
 (defstruct rx
-  ((source  :- :string)
-   (binary? :- :boolean)
-   (code    :- :vector)
-   (start   :- :fixnum)
-   (groups  :- :fixnum)
-   (states  :- HashTable)
-   (initial :- :t)
-   (mutex   :- :mutex)
+  ((source   :- :string)
+   (binary?  :- :boolean)
+   (code     :- :vector)
+   (start    :- :fixnum)
+   (groups   :- :fixnum)
+   (states   :- HashTable)
+   (initial  :- :t)
+   (captures :- :t)
+   (mutex    :- :mutex)
    ;; closure's marks, one per instruction, and the current one; used under the mutex
-   (marks   :- :vector)
-   (mark    :- :fixnum))
+   (marks    :- :vector)
+   (mark     :- :fixnum))
   final: #t)
 
 (def max-states 10000)
@@ -533,6 +534,15 @@
   => :boolean
   (has-op? code pcs 'assert))
 
+(def (cache-state! (re :- rx) key state)
+  (let (states re.states)
+    (when (fx>= (states.length) max-states)
+      (states.clear!)
+      (set! re.initial #f)
+      (set! re.captures #f))
+    (states.set! key state)
+    state))
+
 ;; the state for `pcs` after a byte of kind `before`, made if it's new; #t if it matches.
 ;; Called under the mutex.
 (def (intern-state! (re :- rx) (pcs :- (List :fixnum)) (before :- :fixnum))
@@ -543,12 +553,7 @@
              (key (cons before pcs))
              (states re.states))
         (or (states.ref key #f)
-            (let (state (make-dstate pcs before (make-vector 256 #f) 'unknown))
-              (when (fx>= (states.length) max-states)
-                (states.clear!)
-                (set! re.initial #f))
-              (states.set! key state)
-              state))))))
+            (cache-state! re key (make-dstate pcs before (make-vector 256 #f) 'unknown)))))))
 
 (def (initial-state (re :- rx))
   (or re.initial
@@ -615,7 +620,7 @@
                      (if bytes? bytes-flag 0)))
     (let*-values (((tree groups) (parse-rx pattern flags))
                   ((code start) (compile-nfa tree)))
-      (make-rx pattern (and bytes? #t) code start groups (make-hash-table) #f (make-mutex 'rx)
+      (make-rx pattern (and bytes? #t) code start groups (make-hash-table) #f #f (make-mutex 'rx)
                (make-vector (vector-length code) 0) 0))))
 
 ;; Decode only on the non-ASCII path. An ill-formed byte represents one
@@ -745,6 +750,9 @@
   => (:- (Maybe (List :t)))
   (let* ((bytes (subject-bytes rx-search subject))
          (positions (rx-match re bytes start end))
+         ;; For ASCII subjects byte offsets already index the original string.
+         (ascii? (and (not raw?) (string? subject)
+                      (fx= (string-length subject) (u8vector-length bytes))))
          ;; A whole text subject cannot have a partial character in a capture.
          (text? (and (string? subject) (not re.binary?) (fxzero? start) (not end))))
     (and positions
@@ -752,80 +760,160 @@
            (if (fx< i 0)
              out
              (let* ((from (vector-ref positions i))
-                    (part (and from (subu8vector bytes from (vector-ref positions (fx+ i 1))))))
-               (loop (fx- i 2)
-                     (cons (cond ((or raw? (not part)) part)
-                                 (text? (utf8->string part))
-                                 (else (capture-text part)))
-                           out))))))))
+                    (to (vector-ref positions (fx+ i 1)))
+                    (part (and from
+                               (if ascii?
+                                 (substring subject from to)
+                                 (let (part (subu8vector bytes from to))
+                                   (cond (raw? part)
+                                         (text? (utf8->string part))
+                                         (else (capture-text part))))))))
+               (loop (fx- i 2) (cons part out))))))))
 
-;; Threads are [pc . slots], kept in the order of their priority. Its callers have found a
-;; match between `start` and `end`, which are within the subject.
+;; Memoize one step of the ordered Pike machine. A state names the active
+;; instructions in priority order, never their subject-specific captures.
+;; Each move (source . saves) takes a thread's captures and sets the listed
+;; slots to the current byte position. Source #f starts a fresh thread.
+(defstruct capture-state
+  ((pcs     :- (List :fixnum))
+   (before  :- :fixnum)
+   (search? :- :boolean)
+   (next    :- :vector))
+  final: #t)
+
+(defstruct capture-step
+  ((moves  :- :t)                  ; #f for an identity transfer
+   (winner :- :t)                  ; the winning move, if any
+   (next   :- (Maybe capture-state)))
+  final: #t)
+
+;; Share the state budget with the predicate, but keep the keys distinct.
+;; The last transition in a capture state is for end of input.
+(def (capture-state! (re :- rx) pcs before search?)
+  (let ((key (cons 'capture (cons before (cons search? pcs))))
+        (states re.states))
+    (or (states.ref key #f)
+        (cache-state! re key (make-capture-state pcs before search? (make-vector 257 #f))))))
+
+(def (initial-captures (re :- rx))
+  (or re.captures
+      (with-lock re.mutex
+        (lambda ()
+          (or re.captures
+              (let (state (capture-state! re [] 0 #t))
+                (set! re.captures state)
+                state))))))
+
+;; Visit each instruction once, keeping the first path to it. A match
+;; cuts off lower priorities and further starts. Higher-priority threads
+;; already queued can still improve it, as in a greedy repetition.
+(def (capture-step! (re :- rx) (state :- capture-state) b)
+  (with-lock re.mutex
+    (lambda ()
+      (let* ((code re.code)
+             (marks re.marks)
+             (mark (fx+ re.mark 1))
+             (pcs [])
+             (moves [])
+             (identity? #t)
+             (count 0))
+        (def (visit pc source saves)
+          (and (not (eq? (vector-ref marks pc) mark))
+               (let (ins (vector-ref code pc) :- :vector)
+                 (vector-set! marks pc mark)
+                 (case (vector-ref ins 0)
+                   ((split)
+                    (or (visit (vector-ref ins 1) source saves)
+                        (visit (vector-ref ins 2) source saves)))
+                   ((save)
+                    (visit (vector-ref ins 2) source (cons (vector-ref ins 1) saves)))
+                   ((assert)
+                    (and (assert-holds? (vector-ref ins 1) state.before b)
+                         (visit (vector-ref ins 2) source saves)))
+                   ((set)
+                    (when (and b (accepts? ins b))
+                      (unless (and (eq? count source) (null? saves))
+                        (set! identity? #f))
+                      (set! count (fx+ count 1))
+                      (set! pcs (cons (vector-ref ins 2) pcs))
+                      (set! moves (cons (cons source saves) moves)))
+                    #f)
+                   (else (cons source saves))))))
+        (set! re.mark mark)
+        (let* ((winner (let loop ((rest state.pcs) (k 0))
+                         (if (pair? rest)
+                           (or (visit (car rest) k []) (loop (cdr rest) (fx+ k 1)))
+                           (and state.search? (visit re.start #f [])))))
+               (search? (and state.search? (not winner)))
+               (next (and b (or search? (pair? pcs))
+                          (capture-state! re (reverse pcs) (byte-kind b) search?)))
+               (step (make-capture-step (and (not identity?) (list->vector (reverse moves))) winner next)))
+          (cond
+           ((not b) (vector-set! state.next 256 step))
+           ((or (fx< b 128) re.binary?) (vector-set! state.next b step))
+           (else (vector-set! state.next (wide-index b) (cons b step))))
+          step)))))
+
+;; Only changed threads need a private copy. Plain transitions through
+;; literals and character runs usually leave the entire queue untouched.
+(def (move-captures (current :- :vector) move (i :- :fixnum) (slots :- :fixnum))
+  (let (source (car move))
+    (save-captures (and source (vector-ref current source)) (cdr move) i slots)))
+
+(def (save-captures caps saves (i :- :fixnum) (slots :- :fixnum))
+  (if (null? saves)
+    caps
+    (let (out (if caps (vector-copy caps) (make-vector slots #f)))
+      (let loop ((rest saves))
+        (when (pair? rest)
+          (vector-set! out (car rest) i)
+          (loop (cdr rest))))
+      out)))
+
 (defrules define-pike ()
   ((_ name type ref decode)
    (def (name (re :- rx) (bytes :- type) (start :- :fixnum) (end :- :fixnum))
-     (let* ((code re.code)
-            (seen (make-vector (vector-length code) -1))
-            (slots (fx* 2 (fx+ re.groups 1)))
-            (generation 0))
-       ;; `start` is the beginning of the text, as for the automaton
-       (def (kind-before i)
-         (if (fx= i start) 0 (byte-kind (ref bytes (fx- i 1)))))
-       ;; the threads `pc` leads to at position `i`, in front of `acc` (which is reversed)
-       (def (add pc caps i acc)
-         (let ((before (kind-before i))
-               (after (and (fx< i end) (ref bytes i))))
-           (let add ((pc pc) (caps caps) (acc acc))
-             (if (fx= (vector-ref seen pc) generation)
-               acc
-               (let (ins (:- (vector-ref code pc) :vector))
-                 (vector-set! seen pc generation)
-                 (case (vector-ref ins 0)
-                   ((split) (add (vector-ref ins 2) caps (add (vector-ref ins 1) caps acc)))
-                   ((save)
-                    (let (caps (vector-copy caps))
-                      (vector-set! caps (vector-ref ins 1) i)
-                      (add (vector-ref ins 2) caps acc)))
-                   ((assert)
-                    (if (assert-holds? (vector-ref ins 1) before after)
-                      (add (vector-ref ins 2) caps acc)
-                      acc))
-                   (else (cons (cons pc caps) acc))))))))
-       (def (fresh) (make-vector slots #f))
-       (set! generation (fx+ generation 1))
+     (let ((slots (fx* 2 (fx+ re.groups 1)))
+           (binary? re.binary?))
        (let loop ((i start :- :fixnum)
-                  (threads (reverse (add re.start (fresh) start [])))
-                  (best #f))
-         ;; no thread left: done once a match is had; else the next start may still find one
-         (if (and (null? threads) (or best (fx>= i end)))
-           best
-           (let ()
-             (def (advance b j)
-               (set! generation (fx+ generation 1))
-               (let step ((threads threads) (next []) (best best))
-                 (cond
-                  ((null? threads)
-                   (if (fx>= i end)
-                     best
-                     (loop j
-                           (reverse (if best next (add re.start (fresh) j next)))
-                           best)))
-                  (else
-                   (let* ((thread (car threads))
-                          (ins (vector-ref code (car thread))))
-                     (case (vector-ref ins 0)
-                       ((match) (step [] next (cdr thread)))
-                       ((set)
-                        (step (cdr threads)
-                              (if (and b (accepts? ins b))
-                                (add (vector-ref ins 2) (cdr thread) j next)
-                                next)
-                              best))
-                       (else (step (cdr threads) next best))))))))
-             (let (first (and (fx< i end) (ref bytes i)))
-               (if (and first (fx>= first 128) (not re.binary?))
-                 (let-values (((code j) (decode bytes i end first))) (advance code j))
-                 (advance first (fx+ i 1)))))))))))
+                  (state (initial-captures re) :- capture-state)
+                  (current #() :- :vector)
+                  (next #() :- :vector)
+                  (best #f) (pending #f) (at start))
+         (def (advance (step :- capture-step) j)
+           (let* ((winner step.winner)
+                  ;; A greedy loop may replace the winner on every byte.
+                  ;; Keep its source and apply its saves only once, at the end.
+                  (best (if winner (and (car winner) (vector-ref current (car winner))) best))
+                  (pending (or winner pending))
+                  (at (if winner i at))
+                  (dest step.next)
+                  (moves step.moves))
+             (cond
+              ((not dest)
+               (and pending (save-captures best (cdr pending) at slots)))
+              ((not moves) (loop j dest current next best pending at))
+              (else
+               ;; Size the queues by simultaneous threads, not program length.
+               (let* ((moves moves :- :vector)
+                      (n (vector-length moves))
+                      (next (if (fx< (vector-length next) n) (make-vector n) next)))
+                 (let fill ((k 0))
+                   (when (fx< k n)
+                     (vector-set! next k (move-captures current (vector-ref moves k) i slots))
+                     (fill (fx+ k 1))))
+                 (loop j dest next current best pending at))))))
+         (if (fx= i end)
+           (advance (or (##vector-ref state.next 256) (capture-step! re state #f)) i)
+           (let (b (ref bytes i))
+             (if (or (fx< b 128) binary?)
+               (advance (or (##vector-ref state.next b) (capture-step! re state b)) (fx+ i 1))
+               (let-values (((code j) (decode bytes i end b)))
+                 (let (entry (vector-ref state.next (wide-index code)))
+                   (advance (if (and entry (eq? code (car entry)))
+                              (cdr entry)
+                              (capture-step! re state code))
+                            j)))))))))))
 
 (define-pike pike-bytes :u8vector unchecked-u8vector-ref decode-bytes)
 (define-pike pike-octets :string unchecked-octet-ref decode-octets)

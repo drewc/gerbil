@@ -42,6 +42,8 @@
           (def tool (path-expand "~~bin/gxhttpd"))
           (create-directory lib)
           (invoke (path-expand "~~bin/gxc") ["-d" lib (path-expand "site/handler.ss" fixtures)])
+          ;; A compiled mount needs only its runtime bindings, even alongside a servlet.
+          (delete-file (path-expand "test/site/handler.ssi" lib))
           (let* ((reservation (open-tcp-server [server-address: "127.0.0.1:0"]))
                  (port (socket-info-port-number (tcp-server-socket-info reservation)))
                  (endpoint (string-append "127.0.0.1:" (number->string port)))

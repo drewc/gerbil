@@ -334,6 +334,7 @@ build_tools () {
 }
 
 link_tools () {
+  gxi ./build/build-libgerbil.ss tools || die
   for tool in tools/gx*.ss; do
       # Test modules are run by gxtest, not installed as commands.
       case "${tool}" in *-test.ss) continue ;; esac

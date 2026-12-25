@@ -4,7 +4,8 @@
 (import :std/error
         :std/interface
         :std/iter
-        ../interface
+        ../interface/base
+        ../interface/bio
         ./types
         ./buffer
         ./cache

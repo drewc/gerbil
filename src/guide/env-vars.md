@@ -69,7 +69,7 @@ also works.
 | --- | --- |
 | `GERBIL_GXC` | Gerbil compiler invoked by the build system |
 | `GERBIL_GSC` | Gambit compiler used to generate native code |
-| `GERBIL_GCC` | C compiler driver |
+| `GERBIL_GCC` | C compiler driver for linking; defaults to the compiler Gambit was configured with, else `gcc` |
 | `GERBIL_AR` | Archiver for static libraries |
 
 If you override a compiler, keep the generated code, headers and runtime

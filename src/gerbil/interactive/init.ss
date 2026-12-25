@@ -8,6 +8,9 @@
 ;; Interactive development utilities
 (import :std/interactive)
 
+;; ,h and (help id) show Gerbil's documentation
+(##help-hook-set! repl-help)
+
 ;; hook the repl path normalization -- it breaks buffer location popping
 ;; in gerbil mode for out of tree sources
 (when (getenv "EMACS" #f)

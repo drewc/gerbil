@@ -1,0 +1,27 @@
+;;; -*- Gerbil -*-
+;;; The loadable tools and their static objects must cover the same modules.
+(def tool-modules
+  '("env"
+    "gxrun"
+    "gxensemble/options"
+    "gxensemble/common"
+    "gxensemble/identity"
+    "gxensemble/alias"
+    "gxensemble/agent"
+    "gxensemble/cap"
+    "gxensemble/addr"
+    "gxensemble/console"
+    "gxensemble/remote"
+    "gxensemble/server"
+    "gxensemble/dispatch"
+    "gxensemble"
+    "gxtest"
+    "gxpkg"
+    "gxdoc"
+    "gxtags"
+    "gxprof"
+
+    "gxhttpd/opt"
+    "gxhttpd/config"
+    "gxhttpd/server"
+    "gxhttpd"))

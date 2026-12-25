@@ -3,7 +3,8 @@
 ;;; delimited input buffers
 (import :std/error
         :std/interface
-        ../interface
+        ../interface/base
+        ../interface/bio
         ./types
         ./macros
         ./buffer

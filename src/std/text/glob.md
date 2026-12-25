@@ -8,7 +8,7 @@ pattern can span several components of a path.
 
 Choose a glob when users should be able to supply a pattern such as
 `report-*.csv`. For captures or alternatives inside a match, consider [regular
-expressions](pregexp.md).
+expressions](rx.md).
 
 ```scheme
 (import :std/text/glob)

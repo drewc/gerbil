@@ -41,28 +41,35 @@
      (let (clisock (server-socket-accept self))
        (ssl-server-upgrade clisock self.ctx)))))
 
+;; The upgrade owns clisock: whatever fails, from the context's check to the
+;; handshake, closes it, once, and frees the SSL that wraps it.
 (def (ssl-server-upgrade (clisock : StreamSocket)
-                         (ctx      :~ SSL_CTX? :- :foreign)
+                         ctx
                          timeout: (timeo : IOTimeout := default-connect-timeout))
   => StreamSocket
-  (let* ((deadline (timeout->deadline timeo))
-         (ssl (check-pointer ssl-server-upgrade (SSL_new ctx))))
-    (using (sslsock (__ssl-socket-from-stream-socket
-                     (&interface-instance-object clisock)
-                     ssl)
-                    : ssl-socket)
-      (set! sslsock.timeo-in deadline)
-      (set! sslsock.timeo-out deadline)
-      (try
-       (with-ssl-result (SSL_set_fd ssl sslsock.dev.fd sslsock.diagnostic))
-       (ssl-server-handshake sslsock)
-       (catch (e)
-         (foreign-release! ssl)
-         (clisock.close)
-         (raise e)))
-      (set! sslsock.timeo-in #f)
-      (set! sslsock.timeo-out #f)
-      (StreamSocket sslsock))))
+  (try
+   (unless (SSL_CTX? ctx)
+     (raise-bad-argument ssl-server-upgrade "a TLS context (SSL_CTX)" ctx))
+   (let* ((deadline (timeout->deadline timeo))
+          (ssl (check-pointer ssl-server-upgrade (SSL_new ctx))))
+     (try
+      (using (sslsock (__ssl-socket-from-stream-socket
+                       (&interface-instance-object clisock)
+                       ssl)
+                      : ssl-socket)
+        (set! sslsock.timeo-in deadline)
+        (set! sslsock.timeo-out deadline)
+        (with-ssl-result (SSL_set_fd ssl sslsock.dev.fd sslsock.diagnostic))
+        (ssl-server-handshake sslsock)
+        (set! sslsock.timeo-in #f)
+        (set! sslsock.timeo-out #f)
+        (StreamSocket sslsock))
+      (catch (e)
+        (foreign-release! ssl)
+        (raise e))))
+   (catch (e)
+     (ignore-errors (clisock.close))
+     (raise e))))
 
 (def (ssl-server-handshake (sock : ssl-socket))
   (do-with-read-lock sock.lock

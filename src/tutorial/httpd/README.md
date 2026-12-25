@@ -192,12 +192,13 @@ gerbil httpd server -c "$cfg"
 
 A GET on `/posts` shows the entries from Part 1. Under `gxhttpd` the
 handler factory still produces precisely the same interface. The dynamic
-mux imports the configured module, calls its exported `request-handler`
-once at startup and uses that object for matching requests. We can also
+mux loads the compiled module, calls `tutorial/httpd/blog#request-handler`
+once at startup and uses that object for matching requests. Define the
+factory in the module's default namespace so the runtime can find it. We can also
 use this mux in an embedded application by importing
 `:std/net/http/server/mux/dynamic` explicitly. The static mux in Part 1
 has no dependency on the expander.
-[Dynamic mux](../../std/net/http/server/mux/dynamic.ss)
+[Dynamic mux](../../std/net/http/server/mux/dynamic.md)
 
 ### Try a change without rebuilding
 
@@ -238,6 +239,27 @@ worker’s file.
 ```sh
 tail -n 5 .gerbil/request-log/request.log
 ```
+
+### Tuning the worker heap
+
+If garbage collection takes a noticeable share of request time, give
+the worker more room to allocate between collections. Try these
+[gxhttpd](../../tools/gxhttpd.md) commands one at a time with the same
+configuration and load.
+
+```sh
+gxhttpd -:m128M server -c "$cfg"
+gxhttpd -:l25 server -c "$cfg"
+```
+
+`-:m128M` sets a 128 MiB minimum heap, useful when the worker retains
+little data between requests. If that amount varies, try `-:l25`.
+Gambit then targets a heap about four times the size of the data that
+survives a collection, up from twice that size by default.
+
+Warm up the static page and `/posts`, then compare throughput, tail
+latency and peak memory with the defaults. Each worker has its own heap,
+so budget for all of them.
 
 ## Part 3. Deploy the journal on Spark
 

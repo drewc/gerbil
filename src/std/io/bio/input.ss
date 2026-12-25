@@ -2,24 +2,13 @@
 ;;; © vyzo
 ;;; buffered input
 (import :std/error
-        ../interface
+        ../interface/base
+        ../interface/bio
         ./types
         ./buffer
         ./cache
         ./macros)
 (export #t)
-
-(defrule (__bio-input-advance! input-buffer new-rlo rhi)
-  (using (bio input-buffer :- basic-input-buffer)
-    (let (rlo new-rlo)
-      (if (fx< rlo rhi)
-        (set! bio.rlo rlo)
-        (__bio-input-consume! bio)))))
-
-(defrule (__bio-input-consume! input-buffer)
-  (using (bio input-buffer :- basic-input-buffer)
-    (set! bio.rlo 0)
-    (set! bio.rhi 0)))
 
 (defrule (__bio-input-normalize! input-buffer buf rlo rhi need)
   (using (bio input-buffer :- basic-input-buffer)

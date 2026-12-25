@@ -848,6 +848,22 @@
     ;;; 6. Exit on error
 
     ;; The help goes to current-error-port, then the process exits with status 2.
+    (test-case "a value parser's failure is a getopt error naming the option and value"
+      (def (number-or-fail v)
+        (or (string->number v) (error "expected a number")))
+      (def parser
+        (getopt (option 'level "-l" "--level" value: number-or-fail default: 1)
+                (argument 'n value: number-or-fail)
+                (rest-arguments 'more value: number-or-fail)))
+      (def (failure args)
+        (try (getopt-parse parser args) #f
+             (catch (getopt-error? e) (error-irritants e))))
+      (check (failure ["-l" "x" "1"]) => ["-l" "x" "expected a number"])
+      (check (failure ["--level=x" "1"]) => ["--level" "x" "expected a number"])
+      (check (failure ["y"]) => ['n "y" "expected a number"])
+      (check (failure ["1" "2" "z"]) => ['more "z" "expected a number"])
+      (check (hash-ref (getopt-parse parser ["-l" "2" "3" "4"]) 'level) => 2))
+
     ;; Gambit's exit only flushes its console ports: a file port must be flushed first.
     (test-case "exit-on-error flushes the help before exiting"
       (let (result (gxi-exit-output

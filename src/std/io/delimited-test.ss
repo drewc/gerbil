@@ -4,11 +4,55 @@
 (import :std/error
         :std/test
         :std/interface
-        :std/io)
+        :std/io
+        (only-in :std/io/bio/macros if-input-buffer))
 (export delimited-test)
 
 (def delimited-test
   (test-suite "Delimited input"
+    (test-case "direct windows follow nested limits and leave trailing bytes alone"
+      (for-each
+       (lambda (make-view)
+         (let* ((source (open-buffered-reader #u8(1 2 3 4 5)))
+                (outer (make-view source 3))
+                (inner (make-view outer (expt 2 70)))
+                (budget (delimited-remaining inner)))
+           (check (BufferedReader-read-u8 outer) => 1)
+           (check (if-input-buffer inner (buf start end advance!)
+                    (subu8vector buf start end)
+                    #f)
+                  => #u8(2 3))
+           (check (delimited-remaining outer) => 2)
+           (check (if-input-buffer inner (buf start end advance!)
+                    (begin (advance! end) (- end start))
+                    #f)
+                  => 2)
+           (check (delimited-remaining outer) => 0)
+           (check (delimited-remaining inner) => (- budget 2))
+           (check (if-input-buffer inner (buf start end advance!) #t #f) => #f)
+           (check (BufferedReader-read-u8 source) => 4)
+           (BufferedReader-close inner)))
+       [delimit-buffered-reader
+        (lambda ((reader : BufferedReader) limit) (reader.delimit limit))])
+      (let* ((source (open-buffered-reader #u8(1 2 3 4)))
+             (outer (BufferedReader-delimit source 3))
+             (inner (BufferedReader-delimit outer 2)))
+        (check (if-input-buffer inner (buf start end advance!)
+                 (begin (advance! end) end)
+                 #f)
+               => 2)
+        (check (delimited-remaining inner) => 0)
+        (check (delimited-remaining outer) => 1)
+        (check (BufferedReader-read-u8 outer) => 3)
+        (check (BufferedReader-read-u8 source) => 4)))
+
+    (test-case "a closed source has no window through an open delimiter"
+      (let* ((source (open-buffered-reader #u8(1 2)))
+             (input (delimit-buffered-reader source 1)))
+        (BufferedReader-close source)
+        (check (if-input-buffer input (buf start end advance!) #t #f) => #f)
+        (check-exception (BufferedReader-read-u8 input) Closed?)))
+
     (test-case "plain readers expose their remaining budget through the mixin and fast call"
       (using ((source (Reader (open-buffered-reader #u8(1 2 3 4))) : Reader)
               (input (delimit-reader source 3) : Reader)
@@ -79,6 +123,7 @@
                     (bound (Delimited input) : Delimited)
                     (nested (input.delimit 2) : BufferedReader))
               (check (bound.remaining) => 3)
+              (check (if-input-buffer nested (buf start end advance!) #t #f) => #f)
               (check (nested.read-u8) => 1)
               (check (delimited-remaining nested) => 1)
               (check (bound.remaining) => 2)

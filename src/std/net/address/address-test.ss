@@ -66,6 +66,34 @@
       (check-exception
        (string->ip4-address "192.168.1")
        contract-violation-error?))
+    (test-case "inet-aton reads what inet_aton reads"
+      ;; the results of glibc's inet_aton for the same strings
+      (for-each
+        (lambda (vector)
+          (check (inet-aton (car vector)) => (cadr vector)))
+        '(("127.0.0.1" #u8(127 0 0 1))
+          ("127.1" #u8(127 0 0 1))
+          ("0x7f.1" #u8(127 0 0 1))
+          ("0177.0.0.1" #u8(127 0 0 1))
+          ("2130706433" #u8(127 0 0 1))
+          ("0x7f000001" #u8(127 0 0 1))
+          ("10.0x10203" #u8(10 1 2 3))
+          ("1.2.0x304" #u8(1 2 3 4))
+          ("0xffffffff" #u8(255 255 255 255))
+          ("0XFF.0.0.1" #u8(255 0 0 1))
+          ("1.0xffffff" #u8(1 255 255 255))
+          ("0" #u8(0 0 0 0))
+          ("00" #u8(0 0 0 0))))
+      ;; what inet_aton refuses, and text after the address, which it ignores
+      (for-each
+        (lambda (str)
+          (check-exception (inet-aton str) contract-violation-error?))
+        '("4294967296" "256.1.1.1" "1.2.3.256" "1.2.65536" "1.0x1000000" "0x100000000"
+          "08" "0x" "0x1g" "" "1..2" "1.2.3." ".1" "1.2.3.4.5" "-1" "+1" "1e3"
+          " 1.2.3.4" "99999999999999999999" "1 2" "1.2.3.4 junk"))
+      ;; the strict parser keeps reading a leading 0 as decimal
+      (check (IPAddress-bytes (string->ip4-address "010.1.1.1")) => #u8(10 1 1 1))
+      (check (inet-aton "010.1.1.1") => #u8(8 1 1 1)))
     (test-case "IPv6"
       (check-exception (string->ip6-address "π::") contract-violation-error?)
       (test-ip6<->string "::" inaddr-any6)

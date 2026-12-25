@@ -66,7 +66,7 @@ Cleanup finishes before the notification is sent; it carries no client result.
 (defclass log-search
   ((config  :  LogSearchConfig)
    (cursor  :  LogSearchCursor)
-   (pattern :  List)
+   (pattern :~ rx?)
    (files   :  List := [])
    (pending :? LogMatch := #f)
    (closed  :  :boolean := #f))
@@ -143,7 +143,7 @@ close the scan and send one terminal notification. The owning service joins it.
   => log-search)
 ```
 
-`(open-log-search files pattern config cursor) => log-search` compiles the regexp,
+`(open-log-search files pattern config cursor) => log-search` compiles the [rx pattern](../../../../text/rx.md#syntax),
 checks inventory size and expiry, and acquires finite snapshots through `LogFiles`.
 Gzip snapshots are wrapped with `open-inflate-reader`; all inputs use the existing
 buffered UTF-8 line reader. Partial acquisition failure closes earlier snapshots.

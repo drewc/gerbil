@@ -9,7 +9,9 @@
         ./handlers/file
         ./handlers/directory
         ./handlers/closure
-        ./handlers/proxy)
+        ./handlers/proxy
+        ./handlers/rate-limit
+        ./handlers/ban)
 (export (import: ./interface
                  ./status
                  ./server
@@ -18,4 +20,6 @@
                  ./handlers/file
                  ./handlers/directory
                  ./handlers/closure
-                 ./handlers/proxy))
+                 ./handlers/proxy
+                 ./handlers/rate-limit
+                 ./handlers/ban))

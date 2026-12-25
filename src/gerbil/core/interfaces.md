@@ -171,6 +171,84 @@ without changing the wrapper layout or imposing a new requirement on
 implementations. Use an inherited protocol when implementations must
 supply new behavior.
 
+For a receiver of known type, `(view.above? 6)` calls the same procedure
+as `(Readable-above? view 6)`. The expander resolves the selector against
+the receiver's interface, so a prefixed import or an unrelated local
+`Readable` cannot redirect the call.
+
+An extension may live in a separate module. Import its provider at runtime,
+directly or through another dependency. A syntax-only import does not make
+the extension available to compiled code. An ordinary interface method
+always takes precedence over an extension.
+
+The nearest provider wins. For example, if you import A and B, and B
+privately imports C, an extension from A takes precedence over one from C.
+Two paths to the same provider count once. If distinct providers tie at
+the shortest distance, the dotted call is ambiguous. Import the procedures
+under distinct names and call the one you want explicitly.
+
+Nested modules can use extensions imported by an enclosing module. At
+the REPL, dotted lookup has access to loaded providers, including inside
+a module entered interactively. Reloading a provider replaces its previous
+declaration for the same selector.
+
+### Extending an interface template
+
+In the declaration below, `K` and `V` are fresh type parameters bound by
+the extension. The receiver has type `(Table K V)`. To extend one
+concrete type, use its instance name, such as `Counts`. Writing
+`(Table :symbol :fixnum)` in place of the parameter list is an error.
+
+```scheme
+(definterface-extension-method (Table K V) (lookup-or self (key : K) (fallback : V))
+  => (:- V)
+  (self.ref key fallback))
+
+(definstance Counts (Table :symbol :fixnum))
+(def (hits (counts : Counts))
+  (counts.lookup-or 'hits 0))
+```
+
+This defines the parametric procedure `Table-lookup-or`. Both a concrete
+`Counts` receiver and a generic `(Table K V)` receiver can use the dotted
+form. An extension declared specifically for `Counts` takes precedence
+over the template for that selector alone. All other template extensions
+remain available on `Counts`.
+
+A library can also attach a procedure it defines locally. The receiver
+goes first by default. Use `receiver:` to specify its zero-based position
+among the positional arguments. A keyword and its value do not count.
+For example, the runtime declares
+
+```scheme
+(definterface-extension-method Table get hash-get)
+(definterface-extension-method Table fold hash-fold receiver: 2)
+```
+
+This lets `(counts.get 'hits)` use the existing `hash-get` binding,
+including its argument contracts and its `(Maybe :fixnum)` result for
+this instance. Similarly, `(counts.fold f 0)` expands to `(hash-fold f 0 counts)`.
+Both calls retain the procedure's signature without a forwarding procedure
+or additional dispatch slot.
+
+For example, here the receiver follows the key. Both calls supply the
+same two positional arguments and the same fallback.
+
+```scheme
+(def (lookup key (table : HashTable) fallback: (fallback #f))
+  (table.ref key fallback))
+(definterface-extension-method HashTable at lookup receiver: 1)
+
+(def (lookups (t : HashTable))
+  (list (t.at 'x fallback: 42)
+        (t.at fallback: 42 'x)))
+```
+
+When upgrading an extension provider, rebuild it before its clients.
+The provider’s `.ssi` records the procedure binding. An older `.ssi`
+lacks this information, so a client can see an unknown method even if
+the procedure itself is in scope.
+
 ## Exporting the interface {#interface-out}
 
 ```scheme

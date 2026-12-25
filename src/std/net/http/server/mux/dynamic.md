@@ -1,8 +1,9 @@
 # Dynamic HTTP routing
 
 The dynamic mux resolves files and configured handlers under a root
-directory. It loads the expander at construction. Interpreted servlets are
-disabled by default.
+directory. Compiled library handlers load through the runtime. Source
+files and interpreted servlets use the expander. Servlets are disabled
+by default.
 
 Consider how a new file should become visible. With a directory-based layout
 the mux can follow the site tree. For a fixed collection of application
@@ -49,5 +50,19 @@ multiplexer. Servlets are disabled by default.
   => ServerMux)
 ```
 
-Initializes configured modules once. Servlet factories receive this mux's
-configuration even when called on a different HTTP server thread.
+Each entry in `handlers:` pairs a mount path with a library ID or source
+path. For example, `handlers: [(cons "/posts" ':site/blog)]` loads the compiled
+module `site/blog` using [dynamic-ref](../../../../dynamic.md). Define
+`request-handler` in the module's default namespace. The mux calls this
+zero-argument factory once per mount and reuses the returned `RequestHandler`.
+
+If the module defines `handler-init!`, the mux calls it with the
+`DynamicConfig` before calling the factory. Both names are runtime entry
+points. A private definition under either name is visible to the loader.
+Renaming or re-exporting another module's binding does not create an
+entry point. Define a local wrapper when delegating to another module.
+
+A source file path uses the module's exports instead. With
+`enable-servlets: #t`, the mux also loads servlet files on demand and
+reloads changed files. Servlet initializers receive the same configuration
+even when called on a different HTTP server thread.

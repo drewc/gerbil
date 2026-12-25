@@ -2,6 +2,7 @@
 ;;; © vyzo
 ;;; Files, handler modules and interpreted servlets for the embedded HTTP server.
 (import :gerbil/expander
+        :std/dynamic
         :std/error
         :std/iter
         :std/net/http/server
@@ -24,7 +25,7 @@
 ;; configuration even when called on a different HTTP server thread.
 (def (new-dynamic-mux (cfg : DynamicConfig))
   => ServerMux
-  (gerbil-load-expander!)
+  (when cfg.enable-servlets (gerbil-load-expander!))
   (ServerMux (make-dynamic-mux cfg)))
 
 (defstruct dynamic-mux ((cfg :- DynamicConfig)
@@ -54,16 +55,34 @@
       (set! self.servlets (make-hash-table-string))
       (set! self.mx (make-mutex 'mux-loader)))
     (for ([path . handler-module] cfg.handlers)
-      (let* ((ctx (import-module handler-module #f #t))
-             (init! (find-runtime-symbol ctx 'handler-init!))
-             (request-handler (find-runtime-symbol ctx 'request-handler)))
-          (unless request-handler
-            (raise-bad-argument new-dynamic-mux "module exporting request-handler" handler-module))
-          (when init!
-            ((: (eval init!) :procedure) cfg))
-          (hash-put! self.handlers path
-                     (: ((: (eval request-handler) :procedure))
-                        RequestHandler))))))
+      (hash-put! self.handlers path
+        (if (core-library-module-path? handler-module)
+          (load-compiled-handler handler-module cfg)
+          (load-source-handler handler-module cfg #f))))))
+
+;; Compiled mounts use the module's conventional runtime entry points.
+;; Resolve the required factory first so a load error can never be mistaken
+;; for an absent optional initializer.
+(def (load-compiled-handler (id : :symbol) (cfg : DynamicConfig))
+  => RequestHandler
+  (let* ((name (symbol->string id))
+         (path (substring name 1 (string-length name)))
+         (factory (dynamic-ref path 'request-handler))
+         (init! (try (dynamic-ref path 'handler-init!)
+                     (catch (unbound-global-exception? _) #f))))
+    (when init! ((: init! :procedure) cfg))
+    (: ((: factory :procedure)) RequestHandler)))
+
+(def (load-source-handler path (cfg : DynamicConfig) reload?)
+  => RequestHandler
+  (gerbil-load-expander!)
+  (let* ((ctx (import-module path reload? #t))
+         (init! (find-runtime-symbol ctx 'handler-init!))
+         (factory (find-runtime-symbol ctx 'request-handler)))
+    (unless factory
+      (raise-bad-argument load-source-handler "module exporting request-handler" path))
+    (when init! ((: (eval init!) :procedure) cfg))
+    (: ((: (eval factory) :procedure)) RequestHandler)))
 
 (defmethod {request-handler dynamic-mux}
   (lambda (self req)
@@ -133,19 +152,10 @@
 (def (find-servlet-handler servlet-tab mx file-path cfg)
   (def (load-servlet! file-path reload?)
     (let* ((load-time (time->seconds (current-time)))
-           (ctx (import-module file-path reload? #t))
-           (init! (find-runtime-symbol ctx 'handler-init!))
-           (request-handler (find-runtime-symbol ctx 'request-handler)))
-      (unless request-handler
-        (raise-bad-argument find-servlet-handler "servlet exporting request-handler" file-path))
-      (when init!
-        ((eval init!) cfg))
-      (let* ((request-handler
-              (: ((: (eval request-handler) :procedure))
-                 RequestHandler))
-             (srv (servlet request-handler file-path load-time)))
-        (hash-put! servlet-tab file-path srv)
-        srv)))
+           (handler (load-source-handler file-path cfg reload?))
+           (srv (servlet handler file-path load-time)))
+      (hash-put! servlet-tab file-path srv)
+      srv))
 
   (do-with-lock mx
     (cond

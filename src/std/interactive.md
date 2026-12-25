@@ -30,6 +30,10 @@ The first line has the page and the line of the section in the source of
 the documentation. A last line that starts with `;; also in:` names the
 other pages that document the binding.
 
+`gxi` also shows it for Gambit's help command: `,(h list-sort)` and
+`(help list-sort)` are the same as `(@doc list-sort)`, and `,h` alone says
+so.
+
 ### Expanding a form
 
 ```scheme
@@ -59,6 +63,7 @@ expression.
 | [`macro-expand`](#macro-expand) | Expand a computed form. |
 | [`macro-expand-expr`](#macro-expand-expr) | Expand a computed expression. |
 | [`macro-expand1`](#macro-expand1) | Expand a computed form once. |
+| [`repl-help`](#repl-help) | Show the documentation for `,h` and `help`. |
 
 ## Reference
 
@@ -182,3 +187,16 @@ Use `core-expand-expression` as the expansion procedure.
 ```
 
 Use `core-expand1` as the expansion procedure.
+
+#### repl-help
+
+```scheme def
+(def (repl-help subject))
+```
+
+Show the documentation of `subject`, a symbol or a procedure, as `@doc`
+does; `subject` is resolved when this is called, so it needs the binding in
+the current context. A procedure stands for its name, without its module.
+`gxi` makes this Gambit's help hook, `(##help-hook-set! repl-help)`, so
+that `,(h id)` and `(help id)` show the documentation of `id`, and `,h`
+alone, or after an error, says how to use them.

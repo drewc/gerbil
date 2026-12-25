@@ -115,6 +115,15 @@ phases. Use both the name and phase when building an export index.
 accept an optional relative origin. A source location lets a transformer
 resolve a file beside its input independently of the working directory.
 
+`(core-runtime-module-deps ctx)` returns the runtime dependencies of a
+module context in link order. It includes transitive dependencies and
+the prelude, taking phase shifts into account. Extension lookup uses
+`(core-runtime-module-distance ctx provider)` to find the shortest runtime
+import path, measured in import edges. It returns `#f` for an unreachable
+provider. The expander caches distances for the current module until its
+import list changes. A module entered at the REPL treats loaded providers
+as direct imports.
+
 | Record | Inspection |
 | --- | --- |
 | Module context | `module-context-import`, `module-context-export` and `module-context-code` give dependencies, exports and expanded code |

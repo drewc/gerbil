@@ -6,7 +6,7 @@
         :std/interface
         :std/actor
         :std/io
-        :std/text/pregexp
+        :std/text/rx
         :std/time/time
         :std/ensemble/host/interface
         (only-in :std/ensemble/ucan/interface DELEGATE)
@@ -40,7 +40,7 @@
 (defclass log-search
   ((config  :  LogSearchConfig)
    (cursor  :  LogSearchCursor)
-   (pattern :  List)
+   (pattern :~ rx?)
    (files   :  List := [])
    (pending :? LogMatch := #f)
    (closed  :  :boolean := #f))
@@ -68,7 +68,7 @@
                      (config  : LogSearchConfig)
                      (cursor  : LogSearchCursor))
   => log-search
-  (using (self (log-search config: config cursor: cursor pattern: (pregexp pattern)) : log-search)
+  (using (self (log-search config: config cursor: cursor pattern: (compile-rx pattern)) : log-search)
     (let ((inventory (files.list-logs))
           (transferred? #f))
       (when (and (fxpositive? config.max-files)
@@ -142,7 +142,7 @@
                                     file.name self.config.page-chars))
                   (set! file.line (+ file.line 1))
                   (when scan (set! scan (- scan size 1)))
-                  (when (pregexp-match self.pattern line)
+                  (when (rx-match? self.pattern line)
                     (emit! (LogMatch name: file.name line: file.line text: line))))))))))
     (LogSearchPage matches: (reverse! matches)
                    cursor: (and (or self.pending (pair? self.files)) self.cursor))))

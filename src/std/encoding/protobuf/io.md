@@ -21,7 +21,7 @@ encodings produce an integer in Gerbil.
 | [`BufferedReader-read-delimited-string`](#bufferedreader-read-delimited-string) | Read a UTF-8 string prefixed with its byte length. |
 | [`BufferedReader-read-delimited-u8vector`](#bufferedreader-read-delimited-u8vector) | Read a byte vector prefixed with its length. |
 | [`BufferedReader-read-double`](#bufferedreader-read-double) | Read a 64-bit floating-point field. |
-| [`BufferedReader-read-field`](#bufferedreader-read-field) | Read a field header and return the field number and wire tag as two values. |
+| [`BufferedReader-read-field-header`](#bufferedreader-read-field-header) | Read a field header and return the field number and wire tag as two values. |
 | [`BufferedReader-read-fixed32`](#bufferedreader-read-fixed32) | Read a 32-bit unsigned integer in little-endian byte order. |
 | [`BufferedReader-read-fixed64`](#bufferedreader-read-fixed64) | Read a 64-bit unsigned integer in little-endian byte order. |
 | [`BufferedReader-read-float`](#bufferedreader-read-float) | Read a 32-bit floating-point field. |
@@ -38,7 +38,7 @@ encodings produce an integer in Gerbil.
 | [`BufferedWriter-write-delimited-string`](#bufferedwriter-write-delimited-string) | Write a UTF-8 string prefixed with its byte length. |
 | [`BufferedWriter-write-delimited-u8vector`](#bufferedwriter-write-delimited-u8vector) | Write a byte vector prefixed with its length. |
 | [`BufferedWriter-write-double`](#bufferedwriter-write-double) | Write a 64-bit floating-point field. |
-| [`BufferedWriter-write-field`](#bufferedwriter-write-field) | Write a field header by combining the field number and wire tag into a single varint. |
+| [`BufferedWriter-write-field-header`](#bufferedwriter-write-field-header) | Write a field header by combining the field number and wire tag into a single varint. |
 | [`BufferedWriter-write-fixed32`](#bufferedwriter-write-fixed32) | Write a 32-bit unsigned integer in little-endian byte order. |
 | [`BufferedWriter-write-fixed64`](#bufferedwriter-write-fixed64) | Write a 64-bit unsigned integer in little-endian byte order. |
 | [`BufferedWriter-write-float`](#bufferedwriter-write-float) | Write a 32-bit floating-point field. |
@@ -98,10 +98,10 @@ Read a byte vector prefixed with its length.
 
 Read a 64-bit floating-point field.
 
-#### BufferedReader-read-field
+#### BufferedReader-read-field-header
 
 ```scheme def
-(def (BufferedReader-read-field (buf : BufferedReader)))
+(def (BufferedReader-read-field-header (buf : BufferedReader)))
 ```
 
 Read a field header and return the field number and wire tag as two values.
@@ -236,10 +236,10 @@ Write a byte vector prefixed with its length.
 
 Write a 64-bit floating-point field.
 
-#### BufferedWriter-write-field
+#### BufferedWriter-write-field-header
 
 ```scheme def
-(def (BufferedWriter-write-field (buf : BufferedWriter) x tag) => :fixnum)
+(def (BufferedWriter-write-field-header (buf : BufferedWriter) x tag) => :fixnum)
 ```
 
 Write a field header by combining the field number and wire tag into a single

@@ -49,15 +49,35 @@ install_src_files() {
     done
 }
 
+# Point base/name at target, replacing only a symbolic link: with a prefix that
+# other software shares, such as /usr/local, base/bin is a directory of its own.
+link_entry() {
+    local base="${1}"
+    local name="${2}"
+    local target="${3}"
+    if [ -L "${base}/${name}" ] || [ ! -e "${base}/${name}" ]; then
+        (cd "${base}" && rm -f "${name}" && ln -s "${target}" "${name}") || die
+    else
+        echo "not replacing ${base}/${name}, which is not a symbolic link"
+        link_skipped=yes
+    fi
+}
+
 link_version() {
     local base="${1}"
     local version="${2}"
-    (cd "${base}" && rm -f current && ln -sf "${version}" current) || die
-    (cd "${base}" && rm -f bin && ln -sf current/bin bin) || die
-    (cd "${base}" && rm -f lib && ln -sf current/lib lib) || die
-    (cd "${base}" && rm -f include && ln -sf current/include include) || die
-    (cd "${base}" && rm -f src && ln -sf current/src src) || die
-    (cd "${base}" && rm -f share && ln -sf current/share share) || die
+    local link_skipped=
+    local name
+    link_entry "${base}" current "${version}"
+    # All the other links would point into an unrelated directory.
+    if [ -z "${link_skipped}" ]; then
+        for name in bin lib include src share; do
+            link_entry "${base}" "${name}" "current/${name}"
+        done
+    fi
+    if [ -n "${link_skipped}" ]; then
+        echo "Gerbil is installed in ${GERBIL_PREFIX}; add ${GERBIL_PREFIX}/bin to your PATH"
+    fi
 }
 
 if [ -e build-env.sh ]; then

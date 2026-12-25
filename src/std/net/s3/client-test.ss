@@ -13,7 +13,7 @@
         :std/net/url
         :std/test
         (only-in :std/test/base raise-test-error)
-        :std/text/pregexp
+        :std/text/rx
         :std/time/timeout
         ../s3)
 (export client-test test-setup! test-cleanup!)
@@ -366,14 +366,15 @@
           (check (header-value headers "Content-Type") => "application/x-s3-test")
           (check (header-value headers "X-Amz-Content-Sha256") => (hex-encode (sha256 data)))
           (check (and (string? timestamp)
-                      (if (pregexp-match "^[0-9]{8}T[0-9]{6}Z$" timestamp) #t #f)) => #t)
+                      (rx-match? (compile-rx "^[0-9]{8}T[0-9]{6}Z$") timestamp)) => #t)
           (check (and (string? authorization)
-                      (if (pregexp-match
-                           (string-append
+                      (rx-match?
+                       (compile-rx
+                         (string-append
                             "^AWS4-HMAC-SHA256 Credential=test-access-key/"
                             (substring timestamp 0 8)
-                            "/us-east-1/s3/aws4_request,SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date,Signature=[0-9a-f]{64}$")
-                           authorization) #t #f)) => #t))
+                            "/us-east-1/s3/aws4_request,SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date,Signature=[0-9a-f]{64}$"))
+                       authorization)) => #t))
         (check (bucket.exists? "nested/data.bin") => #t)
         (check (bucket.get "nested/data.bin") => data)
         (check (bucket.list-objects) => ["nested/data.bin"])

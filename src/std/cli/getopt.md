@@ -66,6 +66,13 @@ It defaults to `identity`, so a flag stores `#t` and an option a string.
 `value:` is a compatible alias of `parse:`; passing both is an error
 when the specifier is created, as is passing an unknown keyword.
 
+If the procedure raises an exception, parsing fails with a getopt error whose
+irritants are the option as written (or the argument's name), the value and
+the exception's message, so `call-with-getopt` reports it with the usage.
+For example, `(option 'count "-n" parse: (lambda (v) (or (string->number v) (error "expected a number"))))`
+makes `-n many` a "Bad value" error with the irritants `-n`, `many` and
+`expected a number`.
+
 A keyword counts as supplied whenever it is passed, whatever its value:
 `default: #f` supplies the default `#f`, and `optional-value: #f` makes `#f`
 the optional value. Not passing the keyword at all is what "no default" or

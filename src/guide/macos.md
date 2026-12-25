@@ -33,7 +33,8 @@ gerbil version
 
 For MacPorts, substitute its include and library directories. If you
 use an alternative C compiler, select it with `CC` before configuration.
-Set `GERBIL_GCC` as well for the Gerbil compiler driver. Use a toolchain
+The Gerbil compiler driver links with the same compiler; set `GERBIL_GCC`
+only to use a different one. Use a toolchain
 and libraries built for the same architecture, particularly if you have
 both Intel and Apple Silicon installations on your machine.
 

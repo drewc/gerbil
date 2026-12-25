@@ -19,7 +19,7 @@ module](parser/ebnf/lang.md) and export a parser to the rest of the program.
 
 For a grammar that needs backtracking, see the separate
 [Parsec library](parsec.md). For matching text without building a syntax
-tree, see [regular expressions](pregexp.md).
+tree, see [regular expressions](rx.md).
 
 ## A grammar as a module
 

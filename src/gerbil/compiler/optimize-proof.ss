@@ -731,8 +731,12 @@ namespace: gxc
      (identifier? #'id)
      ;; Entry contracts bind their checked formals inside the return check.
      ;; Start with the initializer's own evidence, not facts from before it.
-     (or (path-operand-type self.context (result-expression #'body)
-           (bind-rhs self.context #'id #'value []))
+     (or (let ((facts (bind-rhs self.context #'id #'value []))
+               (result (result-expression #'body)))
+           ;; A successful projection of a checked spine can itself be
+           ;; a spine. Keep the read and discharge only the result check.
+           (or (projected-shape result facts)
+               (path-operand-type self.context result facts)))
          (alet* ((name (proof-reference #'id))
                  (_ (eq? name (proof-result-reference #'body)))
                  (type (compile-e self #'value))
@@ -859,7 +863,11 @@ namespace: gxc
 ;; Fresh operands have their usual structural evidence. A reference can also
 ;; use the shape established on this control-flow path, including via an alias.
 (def (path-operand-type self expr facts)
-  (ast-case expr (%#ref %#if %#begin-annotation @loop)
+  (ast-case expr (%#ref %#if %#begin-annotation @loop %#let-values)
+    ;; Recover the result inside the lexical scope before the nominal
+    ;; type of the whole let hides its structural evidence.
+    ((%#let-values _ _)
+     (or (apply-result-ascription expr context: self) (soft-operand-type expr)))
     ((%#begin-annotation @loop body)
      (or (loop-construction-type self #'body) (soft-operand-type expr)))
     ((%#if . _) (conditional-operand-type self expr facts))

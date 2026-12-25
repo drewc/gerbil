@@ -1,6 +1,5 @@
 (import :std/test
         :std/error
-        :std/text/pregexp
         :std/text/rx
         (only-in ./address/types DNSAddress-port)
         ./url)
@@ -9,19 +8,12 @@
         url-relative-test
         url-with-query-test)
 
-;; Compare the URL fields with the original pregexp captures.
-(def url-pregexp
-  (pregexp "^(?:([a-z]+(?=://))://)?([a-zA-Z0-9][^/?#:]*(?::[0-9]+)?)(/(?:[^/?#][^?#]*)?)?(?:[?]([^#]+))?(?:#.*)?$"))
-
-(defrule (check-well-formed-URLs string ...)
-  (begin
-    (let (url (URL string))
-      (match (pregexp-match url-pregexp string)
-        ([_ proto host path query]
-         (check (URL-proto url) => (or proto "https"))
-         (check (URL-host url) => host)
-         (check (URL-path url) => (or path "/"))
-         (check (URL-query url) => query)))) ...))
+(defrule (check-url string proto host path query)
+  (let (url (URL string))
+    (check (URL-proto url) => proto)
+    (check (URL-host url) => host)
+    (check (URL-path url) => path)
+    (check (URL-query url) => query)))
 
 (defrule (check-malformed-URLs string ...)
   (begin
@@ -61,12 +53,17 @@
       (check-exception (URL "unknown://example.org") ContractViolation?))
 
     (test-case "Well-formed URL"
-      (check-well-formed-URLs "http://www.example.com/api/v1/users?id=42#section2" ; complete URL string
-                              "www.example.com/api/v1/users?id=42#section2" ; empty proto
-                              "www.example.com:8080/api/v1/users?id=42#section2" ; explicit port
-                              "http://127.0.0.1/api" ; IPv4 string
-                              "http://www.example.com/?id=42#section2" ; empty path
-                              "http://www.example.com/api/v1/users"))  ; empty query
+      (check-url "http://www.example.com/api/v1/users?id=42#section2"
+                 "http" "www.example.com" "/api/v1/users" "id=42")
+      (check-url "www.example.com/api/v1/users?id=42#section2"
+                 "https" "www.example.com" "/api/v1/users" "id=42")
+      (check-url "www.example.com:8080/api/v1/users?id=42#section2"
+                 "https" "www.example.com:8080" "/api/v1/users" "id=42")
+      (check-url "http://127.0.0.1/api" "http" "127.0.0.1" "/api" #f)
+      (check-url "http://www.example.com/?id=42#section2"
+                 "http" "www.example.com" "/" "id=42")
+      (check-url "http://www.example.com/api/v1/users"
+                 "http" "www.example.com" "/api/v1/users" #f))
 
     (test-case "Malformed URL"
       (check-malformed-URLs "https:///api/v1/users" "http://?id=42" ; empty domain

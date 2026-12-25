@@ -59,7 +59,6 @@
   ("src/std/text/parser.md" . "std/parser")
   ("src/std/text/parser/char-set.md" . "std/text/char-set")
   ("src/std/text/parser/ll1.md" . "std/parser/ll1")
-  ("src/std/text/pregexp.md" . "std/regexp")
   ("src/tutorial/lang/README.md" . "tutorials/languages"))
  (sections
   ("guide" "Guide"

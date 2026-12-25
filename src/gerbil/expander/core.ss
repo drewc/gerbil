@@ -652,7 +652,8 @@ namespace: gx
        (with ((expander-mark subst) mark)
          (cond
           ((not subst)
-           (let (subst (make-hash-table-eq))
+           ;; The compiler serializes substitutions in table order.
+           (let (subst (make-hash-table-eq seed: 0))
              (set! (&expander-mark-subst mark) subst)
              (gensubst subst id)))
           ((hash-get subst id))
@@ -895,7 +896,7 @@ namespace: gx
 (def (core-deserialize-mark repr (ctx (current-expander-context)))
   (match repr
     ([phi . subs]
-     (let (subst (and (not (null? subs)) (list->hash-table-eq subs)))
+     (let (subst (and (not (null? subs)) (list->hash-table-eq subs seed: 0)))
        (make-expander-mark subst ctx phi #f)))))
 
 (def (syntax-local-rewrap stx)

@@ -174,6 +174,7 @@ namespace: #f
             (mutex-unlock! __modstate-mx)
             result))))))
 
-  (if (pair? in)
+  ;; an empty (import) is a no-op, as in compiled modules
+  (if (list? in)
     (for-each (lambda (in) (import1 in 0)) in)
     (import1 in 0)))

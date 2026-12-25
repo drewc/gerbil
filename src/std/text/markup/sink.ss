@@ -4,7 +4,9 @@
 ;;; memory, or one over the sink they write to. Unchecked internals of
 ;;; :std/text/markup.
 (import :std/error
-        :std/io
+        :std/io/interface/base
+        :std/io/interface/bio
+        :std/io/bio/api
         :std/io/bio/types
         (only-in :std/io/bio/buffer buffer-detach!)
         (only-in :std/io/bio/cache buffer-cache.get)

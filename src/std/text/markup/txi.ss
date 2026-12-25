@@ -1,7 +1,8 @@
 ;;; -*- Gerbil -*-
 ;;; © Gerbil contributors
 ;;; Texinfo, the format of the manuals of GNU and of Gambit, as markup documents.
-(import :std/io
+(import :std/io/interface/base
+        :std/io/util
         ./txi/ast
         ./txi/parse
         ./base/document

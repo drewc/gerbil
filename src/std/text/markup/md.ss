@@ -3,7 +3,8 @@
 ;;; Markdown, as markup documents: CommonMark, and the extensions of a dialect, such as
 ;;; those of GitHub, VuePress or Pandoc. See md/dialect.ss.
 (import (only-in :gerbil/core/runtime char-set:punctuation char-set-contains?)
-        :std/io
+        :std/io/interface/base
+        :std/io/util
         ./md/ast
         ./md/dialect
         ./base/render

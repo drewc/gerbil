@@ -9,7 +9,7 @@
         (only-in :std/io/util with-buffered-reader)
         :std/os/process
         :std/sync/wg
-        :std/text/pregexp
+        :std/text/rx
         :std/test/base
         ./env)
 (export main)
@@ -23,9 +23,9 @@
     help: "run Gerbil tests"
     global-env-flag
     (option 'verbosity "-v" "--verbosity"
-            value: string->number
+            value: parse-verbosity
             default: 3
-            help: "set the test verobisyt mode")
+            help: "set the test verbosity mode")
     (option 'run "-r" "--run"
             help: "only run test suites whose name matches a given regex")
     (flag 'isolate "--isolate"
@@ -41,7 +41,7 @@
             default: []
             help: "define one or more conditional expansion feature (comma separated) for enabling tests that require external services")
     (rest-arguments 'args
-                    help: "test files or directories to execute tests in; appending /... to a directory will recursively execute or tests in it. If no arguments are passed, all tests in the current directory are executed.")))
+                    help: "test files or directories to execute tests in; appending /... to a directory will recursively execute the tests in it. If no arguments are passed, all tests in the current directory are executed.")))
 
 (def (gxtest-main opt)
   (setup-local-env! opt)
@@ -53,12 +53,19 @@
                              (or .?parallel 1) .?cgroup)
          (run-tests args .?run .features .verbosity))))))
 
+(def (parse-verbosity (value : :string))
+  => :fixnum
+  (let (level (string->number value))
+    (if (and (fixnum? level) (fx>= level 0))
+      level
+      (error "expected a non-negative integer"))))
+
 (def (parse-parallelism (value : :string))
   => :fixnum
   (let (cores (string->number value))
     (if (and (fixnum? cores) (fxpositive? cores))
       cores
-      (raise-bad-argument gxtest "positive integer for --parallel" value))))
+      (error "expected a positive integer"))))
 
 (def (run-isolated-tests (args : List) (filter :? :string)
                         (features : List) (verbosity : :fixnum)
@@ -154,8 +161,8 @@
 
   (let* ((files   (collect-files args))
          (allow   (if filter
-                    (let (rx (pregexp filter))
-                      (lambda (sym) (pregexp-match rx (if (symbol? sym) (symbol->string sym) sym))))
+                    (let (rx (compile-rx filter))
+                      (lambda (sym) (rx-match? rx (if (symbol? sym) (symbol->string sym) sym))))
                     (lambda (sym) #t)))
          (harness (prepare-harness files allow verbosity))
          (result  (test-run! harness)))

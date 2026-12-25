@@ -67,6 +67,7 @@ See also [HTTP server](../server.md).
 | `Service-Unavailable` | 503 | Service Unavailable |
 | `Switching-Protocols` | 101 | Switching Protocols |
 | `Temporary-Redirect` | 307 | Temporary Redirect |
+| `Too-Many-Requests` | 429 | Too Many Requests |
 | `Unauthorized` | 401 | Unauthorized |
 | `Unsupported-Media-Type` | 415 | Unsupported Media Type |
 | `Use-Proxy` | 305 | Use Proxy |

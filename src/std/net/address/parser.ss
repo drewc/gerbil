@@ -26,6 +26,61 @@
     (else
      (raise-bad-argument string->ip4-address "ip4 address string" str))))
 
+;; The address that BSD's inet_aton reads from str, as 4 bytes. There are 1 to 4 parts
+;; between the dots, each decimal, octal after a leading 0, or hexadecimal after 0x or
+;; 0X; the last part fills the bytes that the others leave: a.b.c.d, a.b.16-bit,
+;; a.24-bit or one 32-bit number. Unlike inet_aton, text after the address is an error.
+(def (inet-aton (str : :string))
+  => :u8vector
+  (def (fail)
+    (raise-bad-argument inet-aton "inet_aton address string" str))
+  (def (digit-value c radix)
+    (let (d (cond
+             ((and (char>=? c #\0) (char<=? c #\9)) (fx- (char->integer c) 48))
+             ((and (char>=? c #\a) (char<=? c #\f)) (fx- (char->integer c) 87))
+             ((and (char>=? c #\A) (char<=? c #\F)) (fx- (char->integer c) 55))
+             (else #f)))
+      (and d (fx< d radix) d)))
+  ;; the value of the part between start and end, or #f; at most 32 bits
+  (def (part-value start end)
+    (let* ((n (fx- end start))
+           (hex? (and (fx>= n 2)
+                      (char=? (string-ref str start) #\0)
+                      (memv (string-ref str (fx1+ start)) '(#\x #\X))))
+           (radix (cond (hex? 16)
+                        ((and (fx>= n 2) (char=? (string-ref str start) #\0)) 8)
+                        (else 10)))
+           (start (if hex? (fx+ start 2) start)))
+      (and (fx< start end)
+           (let loop ((i start) (value 0))
+             (if (fx= i end)
+               value
+               (let (d (digit-value (string-ref str i) radix))
+                 (and d
+                      (let (value (+ (* value radix) d))
+                        (and (<= value #xffffffff)
+                             (loop (fx1+ i) value))))))))))
+  ;; Each dot commits one octet. The last part fills the remaining bytes.
+  (let (bytes (make-u8vector 4 0))
+    (let loop ((start 0) (i 0) (index 0))
+      (cond
+       ((fx= i (string-length str))
+        (let (value (part-value start i))
+          (unless value (fail))
+          (let fill ((j 3) (v value))
+            (u8vector-set! bytes j (modulo v 256))
+            (cond
+             ((fx> j index) (fill (fx1- j) (quotient v 256)))
+             ((> v 255) (fail))
+             (else bytes)))))
+       ((char=? (string-ref str i) #\.)
+        (when (fx= index 3) (fail))
+        (let (value (part-value start i))
+          (unless (and value (<= value 255)) (fail))
+          (u8vector-set! bytes index value)
+          (loop (fx1+ i) (fx1+ i) (fx1+ index))))
+       (else (loop start (fx1+ i) index))))))
+
 (def (string->ip6-address (addr : :string))
   => IP6Address
   (IP6Address (parse-ip6-address addr)))

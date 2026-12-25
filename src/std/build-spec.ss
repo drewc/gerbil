@@ -185,6 +185,7 @@
     "func"
     "shuffle"
     "stxparam"
+    "six"
 
     "hash/types"
     "hash/misc"
@@ -202,7 +203,6 @@
     "cli/print-exit"
     "cli/shell"
 
-    "text/pregexp"
     "text/rx"
     "text/glob"
     "text/diff"
@@ -391,6 +391,8 @@
     "net/http/server/handlers/directory"
     "net/http/server/handlers/closure"
     "net/http/server/handlers/proxy"
+    "net/http/server/handlers/rate-limit"
+    "net/http/server/handlers/ban"
     "net/http/server/handlers/waf"
     "net/http/server/mux/static"
     "net/http/server/request"

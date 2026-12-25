@@ -136,6 +136,7 @@
      ENOMEM
      ENOSPC
      ENOTBLK
+     ENOTCONN
      ENOTDIR
      ENOTTY
      ENXIO
@@ -184,6 +185,7 @@
      (ENOMEM 12)
      (ENOSPC 28)
      (ENOTBLK 15)
+     (ENOTCONN 57)
      (ENOTDIR 20)
      (ENOTTY 25)
      (ENXIO 6)

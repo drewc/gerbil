@@ -39,6 +39,12 @@ use `config --print`. The settings for the site are as follows.
 | `--handlers list` | Scheme list of `(path . module)` entries. |
 | `--enable-servlets` | Interpret `.ss` servlets in the content root. |
 
+For a compiled handler such as `--handlers '(("/posts" . :site/blog))'`,
+define `request-handler` and the optional `handler-init!` in the default
+namespace of `site/blog`. The runtime looks them up by name, including
+private definitions. See [Dynamic HTTP routing](../std/net/http/server/mux/dynamic.md)
+for the calling convention and source file handling.
+
 ## Workers
 
 Both `config` and `server` accept `--backlog n` for the listen queue
@@ -46,3 +52,33 @@ length and `--response-buffer n` for the response buffer size in bytes.
 The initial values are 128 and 65536 respectively. Use `--reuse-port`
 to allow independent workers to listen on the same port. Give each
 worker a separate `--log-dir dir` for its rotating request log.
+
+### Sharing a port
+
+On Linux, each worker started with `--reuse-port` has its own listening
+socket. By default the kernel hashes the source and destination addresses
+and ports to select a listener for each new TCP connection. All HTTP
+requests over a persistent connection stay with the same worker.
+
+The kernel does not rotate through the workers or pick the shortest
+queue. A few busy keep-alive connections can concentrate work on one
+worker even when the connection counts look balanced. Compare request
+counts and CPU use per worker before changing the dispatch policy.
+
+Linux has no round-robin switch for `SO_REUSEPORT`. An operator can
+attach a custom selector to the socket group using
+[`SO_ATTACH_REUSEPORT_CBPF` or `SO_ATTACH_REUSEPORT_EBPF`](https://man7.org/linux/man-pages/man7/socket.7.html).
+`gxhttpd` leaves selection to the kernel.
+
+### Tuning the worker heap
+
+Pass Gambit runtime options immediately after the executable name.
+This starts one worker with a minimum heap of 128 MiB.
+
+```sh
+gxhttpd -:m128M server -c site.conf
+```
+
+Each worker has its own heap. An unsuffixed size is in KiB. The
+[HTTP server tutorial](../tutorial/httpd/README.md#tuning-the-worker-heap)
+shows how to compare a minimum heap with a target live percentage.

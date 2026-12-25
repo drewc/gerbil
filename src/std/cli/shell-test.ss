@@ -6,7 +6,6 @@
   :std/string/misc
   :std/test
   :std/io
-  :std/text/pregexp
   :std/cli/shell)
 
 (def shell-test

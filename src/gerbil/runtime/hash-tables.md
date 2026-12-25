@@ -155,6 +155,22 @@ storage constructor. The result parameter selects the concrete interface.
 | `(hash-remove! h key)` | Delete an entry |
 | `(hash-clear! h)` | Remove all entries |
 
+A table with a known type also supports these
+[template extensions](../core/interfaces.md#definterface-extension-method).
+The dotted calls use the corresponding procedure directly. For example,
+on a `(Table K V)`, `(h.get key)` accepts a `K` and returns a `(Maybe V)`.
+
+| Dotted call | Equivalent procedure call |
+| --- | --- |
+| `(h.find proc)` | `(hash-find proc h)` |
+| `(h.find proc default)` | `(hash-find proc h default)` |
+| `(h.fold proc initial)` | `(hash-fold proc initial h)` |
+| `(h.get key)` | `(hash-get h key)` |
+| `(h.key? key)` | `(hash-key? h key)` |
+| `(h.keys)` | `(hash-keys h)` |
+| `(h.map proc)` | `(hash-map proc h)` |
+| `(h.values)` | `(hash-values h)` |
+
 ## Traversal and conversion
 
 ```scheme def

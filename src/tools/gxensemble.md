@@ -85,6 +85,8 @@ previous window title on terminals supporting the xterm title stack. Use
 `--no-title` to keep the terminal’s own title throughout. Title changes are disabled for redirected diagnostics and `TERM=dumb`.
 
 `agent --color auto|always|never` controls its terminal palette.
+At a passphrase prompt, `regex PATTERN` remembers an [rx pattern](../std/text/rx.md#syntax)
+for this agent session. The pattern must match the entire server name.
 `--auto-confirm-passphrases` approves passphrase operations for this session.
 Capability requests still prompt. At a grant prompt we can approve the
 requested path, decline it, or enter a broader parent path. We can shorten

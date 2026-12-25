@@ -39,6 +39,7 @@ Use `string->ip4-address` to check the numeric range of each octet.
 | [`ip6-compression-rx`](#ip6-compression-rx) | Recognize the compressed part of an IPv6 address during address parsing. |
 | [`ip6-group-rx`](#ip6-group-rx) | Recognize one group of an IPv6 address during address parsing. |
 | [`domain-table`](#domain-table) | Character classification table for domain names. |
+| [`inet-aton`](#inet-aton) | Read an IPv4 address in any of the forms that BSD's `inet_aton` accepts. |
 | [`parse-ip4-address`](#parse-ip4-address) | Parse a dotted decimal IPv4 literal into a four-byte vector. |
 | [`parse-ip6-address`](#parse-ip6-address) | Expand an IPv6 literal into sixteen address bytes, rejecting malformed forms. |
 | [`string->address`](#string-address) | Parse a canonical address. |
@@ -105,6 +106,27 @@ domain-table
 Character classification table for domain names.
 
 ### Procedures
+
+#### inet-aton
+
+```scheme def
+(def (inet-aton (str : :string))
+  => :u8vector)
+```
+
+Read an IPv4 address the way BSD's `inet_aton` does and return its four bytes. There are 1 to 4 parts between the dots. Each is decimal, octal after a leading `0`, or hexadecimal after `0x` or `0X`. The last part fills the bytes that the others leave: `a.b.c.d`, `a.b` and a 16-bit number, `a` and a 24-bit number, or one 32-bit number. Unlike `inet_aton`, text after the address is an error rather than ignored. A bad string raises a bad-argument error.
+
+```scheme
+> (import :std/net/address/parser)
+> (inet-aton "127.1")
+#u8(127 0 0 1)
+> (inet-aton "0x7f000001")
+#u8(127 0 0 1)
+> (inet-aton "010.1.1.1")
+#u8(8 1 1 1)
+```
+
+[`string->ip4-address`](#string-ip4-address) reads only four decimal octets, so `010.1.1.1` is 10.1.1.1 there. Use `inet-aton` for addresses written for the C library.
 
 #### parse-ip4-address
 

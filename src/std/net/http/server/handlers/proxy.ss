@@ -6,6 +6,7 @@
         :std/interface
         :std/io
         :std/net/address
+        (only-in :std/net/ssl/error ssl-connection-lost?)
         :std/net/url
         :std/os/error
         :std/string/misc
@@ -222,7 +223,8 @@
 
 (def (client-gone? e)
   => :boolean
-  (and (OSError? e) (memv (OSError-errno e) [EPIPE ECONNRESET]) #t))
+  (or (and (OSError? e) (memv (OSError-errno e) [EPIPE ECONNRESET]) #t)
+      (ssl-connection-lost? e)))
 
 ;; a Content-Length as given, for an answer without a body (HEAD, 304): it
 ;; frames nothing, so one that is invalid is only not passed on

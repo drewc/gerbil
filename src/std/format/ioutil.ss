@@ -3,6 +3,7 @@
 ;;; format object utilities
 (import :std/io/interface
         :std/io/bio/api
+        (only-in :std/io/bio/macros __output-buffer __if-output-buffer)
         :std/serde/serialize
         :std/serde/interned
         :std/iter
@@ -266,7 +267,28 @@
   (write-integer writer int base: 8))
 
 (defwriter-ext (write-fixnum-decimal writer (int : :fixnum))
-  (write-integer writer int))
+  (__write-fixnum-decimal writer (__output-buffer writer) int))
+
+(def (__write-fixnum-decimal (writer :- BufferedWriter) output (int :- :fixnum)) => :fixnum
+  ;; A signed 64-bit integer needs at most 20 bytes. Emit the digits
+  ;; directly when they fit, leaving drains and other writers to write-integer.
+  (def (write-digits (buf : :u8vector) (start : :fixnum) (n : :fixnum))
+    => :fixnum
+    ;; Keep n nonpositive so the least fixnum needs no special case.
+    (let (pos (if (fx<= n -10)
+                (write-digits buf start (fxquotient n 10))
+                start))
+      (u8vector-set! buf pos (fx- #x30 (fxremainder n 10)))
+      (fx+ pos 1)))
+  (__if-output-buffer output 20 (buf start advance!)
+    (let (end (if (fxnegative? int)
+                (begin
+                  (u8vector-set! buf start #x2d)
+                  (write-digits buf (fx+ start 1) int))
+                (write-digits buf start (fx- int))))
+      (advance! end)
+      (fx- end start))
+    (write-integer writer int)))
 
 (defwriter-ext (write-fixnum-hex writer (int : :fixnum))
   (write-integer writer int base: 16))

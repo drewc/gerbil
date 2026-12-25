@@ -26,6 +26,10 @@
       (check (html "x <kbd>C-c</kbd> y") => "<p>x <kbd>C-c</kbd> y</p>\n")
       (check (html "<https://cons.io>") => "<p><a href=\"https://cons.io\">https://cons.io</a></p>\n")
       (check (html "a < b") => "<p>a &lt; b</p>\n"))
+    (test-case "inline spaces and line endings"
+      (check (html "a   b \nc  \nd") => "<p>a   b\nc<br>\nd</p>\n")
+      (check (html "*x*  \ny") => "<p><em>x</em><br>\ny</p>\n")
+      (check (html "a \\*  b \nλ   \nend ") => "<p>a *  b\nλ<br>\nend</p>\n"))
     (test-case "links"
       (check (html "[Gerbil](https://cons.io)") => "<p><a href=\"https://cons.io\">Gerbil</a></p>\n")
       (check (html "[a *b*](x.md \"T\")") => "<p><a href=\"x.md\" title=\"T\">a <em>b</em></a></p>\n")
@@ -49,6 +53,8 @@
       (check (html "- a\n- b") => "<ul>\n<li>\na\n</li>\n<li>\nb\n</li>\n</ul>\n")
       (check (html "- a\n\n- b") => "<ul>\n<li>\n<p>a</p>\n</li>\n<li>\n<p>b</p>\n</li>\n</ul>\n")
       (check (html "3. a\n4. b") => "<ol start=\"3\">\n<li>\na\n</li>\n<li>\nb\n</li>\n</ol>\n")
+      (check (html "9. a\n10. b\n    c") => "<ol start=\"9\">\n<li>\na\n</li>\n<li>\nb\nc\n</li>\n</ol>\n")
+      (check (html "- a\n- b\n\n* c") => "<ul>\n<li>\na\n</li>\n<li>\nb\n</li>\n</ul>\n<ul>\n<li>\nc\n</li>\n</ul>\n")
       (check (html "- a\n  - b") => "<ul>\n<li>\na\n<ul>\n<li>\nb\n</li>\n</ul>\n</li>\n</ul>\n")
       (check (html "- [x] done") => "<ul class=\"task-list\">\n<li>\n<input disabled=\"\" type=\"checkbox\" checked=\"\">\ndone\n</li>\n</ul>\n")
       ;; only the items with a box are tasks, in bullet and ordered lists
@@ -80,11 +86,47 @@
       ;; new-md-dialect changes only what it is given
       (check (md-dialect-tables? (new-md-dialect base: gfm math?: #f)) => #t)
       (check (md-dialect-math? (new-md-dialect base: gfm math?: #f)) => #f))
+    ;; each of these took minutes, or more arguments than a procedure takes
+    (test-case "long texts"
+      (let ((repeated (lambda (str n)
+                        (let (port (open-output-string))
+                          (let loop ((i 0))
+                            (when (< i n) (display str port) (loop (+ i 1))))
+                          (get-output-string port))))
+            (seconds (lambda () (time->seconds (current-time)))))
+        (for-each
+          (lambda (str)
+            (let ((text (repeated str 10000)) (start (seconds)))
+              (check (string? (html text dialect: gfm)) => #t)
+              (check (string? (html text dialect: obsidian)) => #t)
+              (check (< (- (seconds) start) 20) => #t)))
+          '("[" "![" "[[a" "[a](" "[a](x (y " "[a][" "`" "x <!-- "))
+        (check (html (repeated "[" 10000)) => (string-append "<p>" (repeated "[" 10000) "</p>\n"))
+        (check (html (string-append "[" (repeated "a" 10000) "](x)"))
+               => (string-append "<p><a href=\"x\">" (repeated "a" 10000) "</a></p>\n"))
+        (check (html (string-append "```\n" (repeated "a\n" 10000) "```\n"))
+               => (string-append "<pre><code>" (repeated "a\n" 10000) "</code></pre>\n"))
+        (check (html (repeated "*a* " 10000)) => (string-append "<p>" (repeated "<em>a</em> " 9999) "<em>a</em></p>\n"))))
+    (test-case "reference labels end at 999 characters"
+      (def (reference label)
+        (html (string-append "[x][" label "]\n\n[" label "]: /ok\n") dialect: commonmark))
+      (check (reference (make-string 999 #\a)) => "<p><a href=\"/ok\">x</a></p>\n")
+      (let (label (make-string 1000 #\a))
+        (check (reference label) => (string-append "<p>[x][" label "]</p>\n"))))
+    (test-case "links with brackets and parentheses in them"
+      (check (html "[a [b] c](x)") => "<p><a href=\"x\">a [b] c</a></p>\n")
+      (check (html "[a](x(y)z \"t\")") => "<p><a href=\"x(y)z\" title=\"t\">a</a></p>\n")
+      (check (html "[a](x(y") => "<p>[a](x(y</p>\n")
+      (check (html "[a\\](x)") => "<p>[a](x)</p>\n")
+      (check (html "[[a](x)") => "<p>[<a href=\"x\">a</a></p>\n")
+      (check (html "[![a](x)](y)") => "<p><a href=\"y\"><img alt=\"a\" src=\"x\"></a></p>\n"))
     (test-case "extensions"
       (check (html "see https://cons.io. and www.cons.io" dialect: gfm)
              => "<p>see <a href=\"https://cons.io\">https://cons.io</a>. and <a href=\"http://www.cons.io\">www.cons.io</a></p>\n")
       (check (html "a[^n]\n\n[^n]: The note." dialect: gfm)
              => "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\">\n<hr>\n<ol>\n<li id=\"fn1\">\n<p>The note.<a href=\"#fnref1\" role=\"doc-backlink\">↩︎</a></p>\n</li>\n</ol>\n</section>\n")
+      (check (html "a[^n]\n\n[^n]: first\n    second" dialect: gfm)
+             => (html "a[^n]\n\n[^n]: first\nsecond" dialect: gfm))
       ;; a definition directly under another is a new one
       (check (html "x[^1] y[^n]\n\n[^1]: one\n[^n]: two\n" dialect: gfm)
              => "<p>x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> y<a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a></p>\n<section role=\"doc-endnotes\">\n<hr>\n<ol>\n<li id=\"fn1\">\n<p>one<a href=\"#fnref1\" role=\"doc-backlink\">↩︎</a></p>\n</li>\n<li id=\"fn2\">\n<p>two<a href=\"#fnref2\" role=\"doc-backlink\">↩︎</a></p>\n</li>\n</ol>\n</section>\n")
@@ -100,5 +142,7 @@
              => "<h1 id=\"top\" class=\"big red\">Title</h1>\n")
       (check (html "## 1. Getting Started" dialect: pandoc)
              => "<h2 id=\"getting-started\">1. Getting Started</h2>\n")
+      (check (html "Term\n: first\n\n: second\n\nNext\n: third" dialect: pandoc)
+             => "<dl>\n<dt>Term</dt>\n<dd>\n<p>first</p>\n</dd>\n<dd>\n<p>second</p>\n</dd>\n<dt>Next</dt>\n<dd>\n<p>third</p>\n</dd>\n</dl>\n")
       (check (html "Term\n: Its definition." dialect: markdown-extra)
              => "<dl>\n<dt>Term</dt>\n<dd>\n<p>Its definition.</p>\n</dd>\n</dl>\n"))))

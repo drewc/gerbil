@@ -29,7 +29,10 @@ Reading JSON gives:
 | object          | a [walist](../list/walist.md), or a hash table with `object-as-hash: #t` |
 
 The keys of an object are strings, or symbols with `key-as-symbol: #t`.
-A walist keeps the keys in the order of the JSON text.
+A walist preserves every member in input order, including repeated names.
+Lookup with `waget` returns the first value for a name. A hash table keeps
+only the last value. To require unique names within each object, pass
+`reject-duplicates: #t` to `read-json` or set it in `JSONReadOptions`.
 
 Writing JSON takes the same values, and also:
 - vectors, written as arrays;
@@ -90,24 +93,27 @@ and its API changed. Parameters such as `read-json-key-as-symbol?` and
 #### JSONReadOptions
 ```scheme def
 (defclass JSONReadOptions
-  ((key-as-symbol   : :boolean := #f)   ; read JSON keys as symbols; default: #f (strings)
-   (array-as-vector : :boolean := #f)   ; read JSON arrays as vectors; default: #f (lists)
-   (object-as-hash  : :boolean := #f))  ; read JSON objects as hash-tables; default: #f (walist)
+  ((key-as-symbol     : :boolean := #f)  ; intern object names as symbols
+   (array-as-vector   : :boolean := #f)  ; use vectors for arrays
+   (object-as-hash    : :boolean := #f)  ; use hash tables for objects
+   (reject-duplicates : :boolean := #f)) ; reject repeated names within an object
   final: #t)
 
 (def default-json-read-options
-  (JSONReadOptions key-as-symbol: #f array-as-vector: #f object-as-hash: #f))
+  (JSONReadOptions))
 (def current-json-read-options
   (make-parameter default-json-read-options))
 ```
 
-The options for reading:
-- `key-as-symbol`: object keys are symbols, not strings;
-- `array-as-vector`: arrays are vectors, not lists;
-- `object-as-hash`: objects are hash tables, not walists.
+`current-json-read-options` initially holds `default-json-read-options`.
+All four options default to `#f`.
 
-`current-json-read-options` is a parameter, by default
-`default-json-read-options`, where all three are `#f`.
+- `key-as-symbol: #t` interns object names as symbols.
+- `array-as-vector: #t` builds vectors for arrays.
+- `object-as-hash: #t` builds hash tables for objects.
+- `reject-duplicates: #t` raises an I/O error when a name occurs twice
+  in one object. The comparison uses decoded names, so `"a"` and `"\u0061"`
+  count as the same name. Nested objects each have their own set of names.
 
 ::: tip Examples
 ```scheme
@@ -118,6 +124,10 @@ The options for reading:
 > (parameterize ((current-json-read-options (JSONReadOptions key-as-symbol: #t)))
     (walist->list (string->json "{\"k\": 1}")))
 ((k . 1))
+> (walist->list (read-json "{\"a\":1,\"a\":2}"))
+(("a" . 1) ("a" . 2))
+> (hash-ref (read-json "{\"a\":1,\"a\":2}" object-as-hash: #t) "a")
+2
 ```
 :::
 

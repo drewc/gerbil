@@ -31,7 +31,7 @@
         :std/misc/process
         :std/net/request
         :std/string/misc
-        :std/text/pregexp
+        :std/text/rx
         :std/text/template
         ./env)
 (export main
@@ -42,7 +42,8 @@
         with-pkg-build-env pkg-build pkg-clean
         pkg-list
         pkg-retag
-        pkg-plist pkg-dependents pkg-dependents*)
+        pkg-plist pkg-dependents pkg-dependents*
+        valid-pkg-name?)
 
 ;; TODO: have a generic version command, and a DSL to describe the API
 ;; with all of both CLI, REPL, JSON-RPC and Gerbil actor variants.
@@ -382,6 +383,23 @@
       (force once)
       (force +pkg-root-dir+))))
 
+;; The directory of a package in the package root. A package is a relative path, as
+;; github.com/user/repo, so that uninstall's rm -rf and the others stay in the root:
+;; ".", "" and "x/../.." would name the root itself or a directory above it.
+(def (pkg-dir pkg)
+  (unless (valid-pkg-name? pkg)
+    (error "Invalid package name" pkg))
+  (path-expand pkg (pkg-root-dir)))
+
+(def (valid-pkg-name? pkg)
+  (and (string? pkg)
+       (not (string-empty? pkg))
+       (not (memv (string-ref pkg 0) '(#\/ #\~)))
+       (not (char=? (string-ref pkg (fx1- (string-length pkg))) #\/))
+       (not (string-index pkg #\\))
+       (andmap (lambda (part) (not (member part '("" "." ".."))))
+               (string-split pkg #\/))))
+
 (def (pkg-new package-prefix package-name maybe-link)
   (with-pkg-build-env
    (def prefix (or package-prefix
@@ -444,7 +462,7 @@
 (def (pkg-uninstall pkg (force? #f))
   (with-pkg-build-env
    (let* ((root (pkg-root-dir))
-          (dest (path-expand pkg root)))
+          (dest (pkg-dir pkg)))
      (and (file-exists? dest)
           (not (file-symbolic-link? dest))
           (begin
@@ -477,7 +495,7 @@
 (def (pkg-update-git pkg)
   (let* ((root (pkg-root-dir))
          ((values pkg tag) (pkg+tag pkg))
-         (dest (path-expand pkg root)))
+         (dest (pkg-dir pkg)))
     (unless (file-exists? dest)
       (error "Cannot update unknown package" pkg))
     (and (not (file-symbolic-link? dest))
@@ -489,7 +507,7 @@
 
 (def (pkg-fetch-git pkg tag)
   (let* ((root (pkg-root-dir))
-         (dest (path-expand pkg root)))
+         (dest (pkg-dir pkg)))
     (if (file-exists? dest)
       (begin
         (displayln "... fetching " pkg)
@@ -523,12 +541,12 @@
 
 (def (pkg-tag-file pkg)
   (let* ((root (pkg-root-dir))
-         (dest (path-expand pkg root)))
+         (dest (pkg-dir pkg)))
     (string-append dest ".tag")))
 
 (def (pkg-tag-get pkg)
   (let ((tagf (pkg-tag-file pkg))
-        (top (path-expand pkg (pkg-root-dir))))
+        (top (pkg-dir pkg)))
     (cond
      ((file-exists? tagf)
       (call-with-input-file tagf read))
@@ -581,10 +599,10 @@
           (else other)))))))
 
 (def +rx-semver+
-  (pregexp "v(\\d+\\.)*\\d+"))
+  (compile-rx "v(\\d+\\.)*\\d+"))
 
 (def (pkg-tag-semver? tag)
-  (pregexp-match +rx-semver+ tag))
+  (rx-match? +rx-semver+ tag))
 
 (def (pkg-tag-semver tag)
   (map string->number
@@ -593,7 +611,7 @@
 
 (def (pkg-link pkg src)
   (let* ((root (pkg-root-dir))
-         (dest (path-expand pkg root)))
+         (dest (pkg-dir pkg)))
     (when (file-exists? dest)
       (error "Cannot link package; destination already exists" pkg dest))
     ;; We could do some sanity checks about the source package:
@@ -607,7 +625,7 @@
 
 (def (pkg-unlink pkg (force? #f))
   (let* ((root (pkg-root-dir))
-         (dest (path-expand pkg root)))
+         (dest (pkg-dir pkg)))
     (when (file-exists? dest)
       (unless (file-symbolic-link? dest)
         (error "Cannot unlink package; not a symbolic link" dest))
@@ -643,7 +661,7 @@
      (displayln "... build in current directory")
      (pkg-manifest! pkg)
      (let (build.ss (path-expand "build.ss" (current-directory)))
-       (run-process [build.ss "compile" build-options ...]
+       (run-process [(build-script-command build.ss) ... "compile" build-options ...]
                     stdout-redirection: #f)))
     (else
      (case (pkg-build-env-status pkg)
@@ -652,13 +670,13 @@
        ((#f dependencies-installed)
         (pkg-build-env-status-set! pkg 'building)
         (let* ((root (pkg-root-dir))
-               (path (path-expand pkg root))
+               (path (pkg-dir pkg))
                (_ (unless (file-exists? path)
                     (error "Cannot build unknown package" pkg)))
                (build.ss (pkg-build-script pkg)))
           (displayln "... build " pkg)
           (pkg-manifest! pkg)
-          (run-process [build.ss "compile" build-options ...]
+          (run-process [(build-script-command build.ss) ... "compile" build-options ...]
                        directory: path
                        coprocess: void
                        stdout-redirection: #f)
@@ -669,6 +687,17 @@
                 (unless (pkg-build-env-status p)
                   (pkg-build p #t #t)))
               (pkg-dependents pkg))))))))))
+
+;; A linked or unpacked package need not be in a git checkout.
+(def (pkg-source-version dir)
+  (with-catch
+   (lambda (_) "unknown")
+   (lambda ()
+     (let (version (run-process ["git" "describe" "--tags" "--always"]
+                                directory: dir
+                                stderr-redirection: #t
+                                coprocess: read-line))
+       (if (string? version) version "unknown")))))
 
 (def (pkg-manifest! pkg)
   (let* (((values pkg _) (pkg+tag pkg))
@@ -693,11 +722,13 @@
           (let lp ((rest deps) (result gerbil-system-manifest))
             (match rest
               ([dep . rest]
-               (let (manifest
-                     (call-with-input-file
-                         (path-expand (string-append dep ".manifest")
-                           (pkg-root-dir))
-                       read))
+               (let* ((path (path-expand (string-append dep ".manifest")
+                                         (pkg-root-dir)))
+                      (manifest
+                       (if (file-exists? path)
+                         (call-with-input-file path read)
+                         (error "Missing dependency manifest. Install or build the dependency first"
+                                dep))))
                  (lp rest (append result manifest))))
               (else
                (remove-duplicates result)))))
@@ -714,23 +745,17 @@
              output))))
 
     (if (equal? pkg ".")
-      (let* ((version
-              (if (file-exists? ".git")
-                (run-process ["git" "describe" "--tags" "--always"]
-                             coprocess: read-line)
-                "unknown"))
+      (let* ((version (pkg-source-version (current-directory)))
              (manifest1
               (cons (path-strip-directory
-                     (path-normalize (current-directory)))
+                     (path-strip-trailing-directory-separator
+                      (path-normalize (current-directory))))
                     version)))
         (call-with-output-file [path: "manifest.ss" create: 'maybe truncate: #t]
           (cut write-version-manifest manifest1 <>)))
-      (let (pkg-path (path-expand pkg (pkg-root-dir)))
+      (let (pkg-path (pkg-dir pkg))
         (when (file-exists? pkg-path)
-          (let* ((version
-                  (run-process ["git" "describe" "--tags" "--always"]
-                               directory: pkg-path
-                               coprocess: read-line))
+          (let* ((version (pkg-source-version pkg-path))
                  (manifest1
                   (cons pkg version)))
             (call-with-output-file [path: (path-expand "manifest.ss" pkg-path)
@@ -751,16 +776,16 @@
    ((equal? pkg ".")
     (displayln "... clean current package")
     (let (build.ss (path-expand "build.ss" (current-directory)))
-      (run-process [build.ss "clean"]
+      (run-process [(build-script-command build.ss) ... "clean"]
                    stdout-redirection: #f)))
    (else
      (let* ((root (pkg-root-dir))
-            (path (path-expand pkg root))
+            (path (pkg-dir pkg))
             (_ (unless (file-exists? path)
                  (error "Cannot build unknown package" pkg)))
             (build.ss (pkg-build-script pkg)))
        (displayln "... clean " pkg)
-       (run-process [build.ss "clean"]
+       (run-process [(build-script-command build.ss) ... "clean"]
                     directory: path
                     coprocess: void
                     stdout-redirection: #f)))))
@@ -798,9 +823,9 @@
 (def (pkg-search keywords dir as-list?)
   (def (search lst)
     (def (try-match kw)
-      (let (rx (pregexp (string-append "(?i:" kw ")")))
+      (let (rx (compile-rx kw caseless: #t))
         (lambda (pkg desc)
-          (or (pregexp-match rx pkg) (pregexp-match rx desc)))))
+          (or (rx-match? rx pkg) (rx-match? rx desc)))))
 
     (def matching
       (map try-match keywords))
@@ -1067,12 +1092,12 @@
 
 (def (pkg-plist-path pkg)
   (let* ((root (pkg-root-dir))
-         (path (path-expand pkg root)))
+         (path (pkg-dir pkg)))
     (path-expand "gerbil.pkg" path)))
 
 (def (pkg-build-script pkg)
   (let* ((root (pkg-root-dir))
-         (path (path-expand pkg root))
+         (path (pkg-dir pkg))
         (plist (pkg-plist pkg))
          (build (pgetq build: plist))
          (build.ss (path-expand (or build "build.ss") path)))
@@ -1236,6 +1261,13 @@ clean:
 
 END
 )
+
+;; A build script that lost its executable bit, as in an archive or a
+;; checkout without file modes, runs through gxi like its #! line would.
+(def (build-script-command build.ss)
+  (if (zero? (bitwise-and (file-info-mode (file-info build.ss #t)) #o100))
+    ["gxi" build.ss]
+    [build.ss]))
 
 (def build.ss-template #<<END
 #!/usr/bin/env gxi

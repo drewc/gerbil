@@ -122,7 +122,7 @@ operations against sinks without file access return an actor error.
 
 ### Paginated log searches
 
-`search-logs` compiles a regular expression with `:std/text/pregexp` and searches
+`search-logs` compiles an [rx pattern](../../../text/rx.md#syntax) and searches
 the selected sink's current inventory in filename order. It matches individual
 UTF-8 lines without their newline separator. Each match includes the file basename,
 one-based line number, and full line text. Gzip archives are decompressed as they

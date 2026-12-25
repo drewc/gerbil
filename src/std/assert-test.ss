@@ -1,7 +1,6 @@
 (export assert-test)
 (import :std/test
-        :std/assert
-        :std/text/pregexp)
+        :std/assert)
 
 (def assert-test
   (test-suite "test :std/assert"

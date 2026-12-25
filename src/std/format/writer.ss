@@ -81,25 +81,7 @@
                   (or width 0)
                   (+ (or precision 6) int-part-reserve))))
        (buffer-cache.get (+ buflen 1))))
-   ;; gambit sets the x87 fpu to double precision, but the printf of musl calculates
-   ;; with long double: without extended precision, it prints wrong digits
-   (C-declare #<<END-C
-static int ffi_print_float (char *buf, size_t len, const char *fmt, double num)
-{
- int r;
-#if defined (__GNUC__) && (defined (__x86_64__) || defined (__i386__))
- unsigned short cw, default_cw = 0x37f; /* extended precision */
- __asm__ __volatile__ ("fnstcw %0" : "=m" (cw));
- __asm__ __volatile__ ("fldcw %0" : : "m" (default_cw));
-#endif
- r = snprintf (buf, len, fmt, num);
-#if defined (__GNUC__) && (defined (__x86_64__) || defined (__i386__))
- __asm__ __volatile__ ("fldcw %0" : : "m" (cw));
-#endif
- return r;
-}
-END-C
-   )
+   (C-include-file "print-float.h")
    (def-C (__print-float (output-buf  :- :u8vector)
                          (fmt-buf     :- :u8vector)
                          (float       :- :flonum))

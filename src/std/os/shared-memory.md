@@ -18,7 +18,10 @@ Gambit runs Scheme on one core per process, so a program that uses every core
 runs several processes: several copies of one server on one port
 (`SO_REUSEPORT`), for instance. State they must agree on, such as how many
 requests a client has made, has to live outside any one of them. This module
-gives them a small, fixed-size table of numbers in memory they all map.
+gives them a small, fixed-size table of numbers in memory they all map. The
+HTTP server's [rate limit](../net/http/server/handlers/rate-limit.md#shared)
+and [ban](../net/http/server/handlers/ban.md) handlers keep their counts and
+bans in one.
 
 Only numbers live there, never Scheme objects: each cell holds a fixnum, from
 −2^60 to 2^60 − 1 on 64-bit Gambit, so no value read is ever a bignum. A cell

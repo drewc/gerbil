@@ -39,6 +39,16 @@
     ([_ code last] (SSL_error_is_local code last))
     (else #f)))
 
+;; Whether an SSLError is the other end's going: a system call failed because the connection was reset or closed, which a
+;; plain socket reports as an OSError with EPIPE or ECONNRESET. OpenSSL gives the errno with its flag for system errors.
+(def (ssl-connection-lost? e)
+  => :boolean
+  (and (SSLError? e)
+       (match (Error-irritants e)
+         ([_ _ [_ 5 (? exact-integer? last)]]   ; SSL_ERROR_SYSCALL
+          (and (memv (- last #x80000000) [EPIPE ECONNRESET]) #t))
+         (else #f))))
+
 (defrule (raise-ssl-error where result)
   (let (errstr
         (match result

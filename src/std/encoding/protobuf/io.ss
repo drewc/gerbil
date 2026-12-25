@@ -33,13 +33,13 @@
     (read-e buf)))
 
 ;; field encoding
-(defreader-ext (read-field buf)
+(defreader-ext (read-field-header buf)
   (let (field (buf.read-varuint))
     (values
       (arithmetic-shift field -3)
       (byte->tag (bitwise-and field #b111)))))
 
-(defwriter-ext (write-field buf x tag)
+(defwriter-ext (write-field-header buf x tag)
   (buf.write-varuint (bitwise-ior (arithmetic-shift x 3) (tag->byte tag))))
 
 (def (byte->tag x)
@@ -109,7 +109,7 @@
       (let lp ((key #f) (value #f))
         (if (eof-object? (buf.peek-u8))
           (cons key value)
-          (let ((values field tag) (buf.read-field))
+          (let ((values field tag) (buf.read-field-header))
             (case field
               ((1)
                (lp (read-key-e buf) value))
@@ -124,7 +124,7 @@
          (tmpbuf-write
           (using (tmpbuf :- BufferedWriter)
             (lambda (field tag val write-e)
-              (tmpbuf.write-field field tag)
+              (tmpbuf.write-field-header field tag)
               (write-e tmpbuf val)))))
     (tmpbuf-write 1 ktag k write-key-e)
     (tmpbuf-write 2 vtag v write-value-e)

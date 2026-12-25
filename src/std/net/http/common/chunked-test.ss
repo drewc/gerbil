@@ -2,6 +2,7 @@
 ;;; © vyzo
 ;;; chunked io tests
 (import :std/test
+        :std/error
         :std/io
         :std/io/bio/buffer
         ./chunked)
@@ -56,4 +57,21 @@
          mem-reader))
 
       (check (utf8->string (read-all-from-reader chunked-reader))
-             => "the quick brown fox."))))
+             => "the quick brown fox."))
+
+    (test-case "a read that needs more than one chunk"
+      (def (open-chunks)
+        (open-chunked-reader
+         (open-buffered-reader
+          (string->utf8 "4\r\nthe \r\n6\r\nquick \r\n4\r\nfox.\r\n0\r\n\r\n"))))
+      (def buffer (make-u8vector 20 0))
+
+      (check (Reader-read (open-chunks) buffer 0 14 14)
+             => 14)
+      (check (utf8->string (subu8vector buffer 0 14))
+             => "the quick fox.")
+      ;; no more is waited for than what is needed
+      (check (Reader-read (open-chunks) buffer 0 20 5)
+             => 10)
+      (check-exception (Reader-read (open-chunks) buffer 0 20 20)
+                       PrematureEndOfInput?))))

@@ -719,12 +719,22 @@
                   (loop (cdr segments) out)
                   (loop (cdr segments) (cons trimmed out)))))))))))
 
-(def (string-join-slash parts)
+;; not (apply string-append ...): a request can hold more segments than a procedure takes arguments
+(def (string-join-slash (parts :- :list))
+  => :string
   (if (null? parts)
     ""
-    (apply string-append
-           (car parts)
-           (map (lambda (p) (string-append "/" p)) (cdr parts)))))
+    (let* ((n (let size ((parts (cdr parts)) (n (string-length (:- (car parts) :string))))
+                (if (null? parts)
+                  n
+                  (size (cdr parts) (fx+ n 1 (string-length (:- (car parts) :string)))))))
+           (out (make-string n #\/)))
+      (let copy ((parts parts) (i 0))
+        (if (null? parts)
+          out
+          (let (part (:- (car parts) :string))
+            (string-copy! out i part)
+            (copy (cdr parts) (fx+ i (string-length part) 1))))))))
 
 (def (t-normalize-path-win (s : :string))
   (if (fx< (string-length s) 1)

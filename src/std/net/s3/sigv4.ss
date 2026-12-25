@@ -5,8 +5,7 @@
 (import :std/crypto/digest
         :std/crypto/hmac
         :std/encoding/hex
-        :std/net/uri
-        :std/text/pregexp)
+        :std/net/uri)
 (export aws4-canonical-query-string
         aws4-canonical-request
         aws4-sign-request
@@ -54,7 +53,23 @@
   => :boolean
   (string<? (car a) (car b)))
 
-(def header-whitespace (pregexp "[ \t\r\n]+"))
+;; Trim and collapse only the four ASCII separators used by SigV4.
+(def (canonical-header-value (value : :string))
+  => :string
+  (let* ((n (string-length value))
+         (out (make-string n)))
+    (let loop ((i 0) (j 0) (space? #f))
+      (if (< i n)
+        (let (c (string-ref value i))
+          (case c
+            ((#\space #\tab #\return #\newline)
+             (loop (1+ i) j (> j 0)))
+            (else
+             (when space? (string-set! out j #\space))
+             (let (j (if space? (1+ j) j))
+               (string-set! out j c)
+               (loop (1+ i) (1+ j) #f)))))
+        (if (= j n) out (substring out 0 j))))))
 
 (definstance HeaderValues (Table :string (List :string)))
 
@@ -65,10 +80,7 @@
     (for-each
      (lambda (header)
        (let ((name (string-downcase (car header)))
-             (value (string-join
-                     (filter (lambda (word) (not (string-empty? word)))
-                             (pregexp-split header-whitespace (cdr header)))
-                     " ")))
+             (value (canonical-header-value (cdr header))))
          (values-by-name.set! name (cons value (values-by-name.ref name [])))))
      headers)
     ;; Merge case-insensitive duplicates in wire order, then sort field names.

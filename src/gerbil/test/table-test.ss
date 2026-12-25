@@ -10,6 +10,18 @@
 (definstance Counters (Table :symbol :number))
 (definstance Gauges (Table :symbol :number))
 
+(definterface-extension-method (Table K V) (lookup-or self (key : K) (fallback : V))
+  => (:- V)
+  (self.ref key fallback))
+
+(definterface-extension-method Counters (lookup-or self (key : :symbol) (fallback : :number))
+  => :number
+  (self.ref key (+ fallback 1)))
+
+(def {K V} (generic-get (table : (Table K V)) (key : K))
+  => (:- (Maybe V))
+  (table.get key))
+
 (def (counter-entries (table : Counters))
   => (AList :symbol :number)
   (hash->list table))
@@ -118,6 +130,23 @@
 
 (def table-test ;; gambit tables
   (test-suite "table" ;; gambit tables
+    (test-case "extensions on a template and its instances"
+      (let ((counters (:> Counters (make-hash-table)))
+            (gauges (:> Gauges (make-hash-table))))
+        (counters.set! 'hits 42)
+        (check (counters.get 'hits) => 42)
+        (check (generic-get counters 'hits) => 42)
+        (check (counters.get 'missing) => #f)
+        (check (counters.key? 'hits) => #t)
+        (check (counters.keys) => ['hits])
+        (check (counters.values) => [42])
+        (check (counters.map (lambda (k v) (cons k v))) => [(cons 'hits 42)])
+        (check (counters.fold (lambda (k v sum) (+ sum v)) 8) => 50)
+        (check (counters.find (lambda (k v) (and (eq? k 'hits) v))) => 42)
+        (check (counters.find (lambda (k v) #f) 'missing) => 'missing)
+        (check (counters.lookup-or 'missing 0) => 1)
+        (check (gauges.lookup-or 'missing 0) => 0)
+        (check (Table-lookup-or counters 'missing 0) => 0)))
     (test-case "the mutators return void, not the table or its storage"
       (for-each
         (lambda (h)

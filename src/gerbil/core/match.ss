@@ -144,6 +144,9 @@ package: gerbil/core
          [datum: (stx-e #'datum)])
         ((quasiquote qp)
          (parse1 (quasiquote-expand #'qp)))
+        ;; quasiquote-expand quotes the constant parts of a template
+        ((qq-quote datum)
+         [datum: (stx-e #'datum)])
         ((quote datum)
          [datum: (stx-e #'datum)])
         ;; applicative destructuring

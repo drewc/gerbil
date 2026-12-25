@@ -2,7 +2,7 @@
 ;;; © Gerbil contributors
 ;;; :std/text/glob tests
 (import :std/test
-        :std/text/pregexp
+        :std/text/rx
         ./glob)
 (export glob-test)
 
@@ -14,7 +14,7 @@
 
 (def glob-test
   (test-suite "test :std/text/glob"
-    (test-case "short wildcard patterns agree with pregexp"
+    (test-case "short wildcard patterns agree with rx"
       ;; The only literals are a and b, and dot matches every input character.
       (def (visit-strings alphabet limit proc)
         (let walk ((s ""))
@@ -26,11 +26,11 @@
           (let* ((pieces (map (lambda (c)
                                 (case c ((#\*) ".*") ((#\?) ".") (else (string c))))
                               (string->list pattern)))
-                 (rx (pregexp (string-append "^" (apply string-append pieces) "$"))))
+                 (rx (compile-rx (string-append "^" (apply string-append pieces) "$"))))
             (visit-strings '(#\a #\b) 4
               (lambda (s)
                 (check (list pattern s (glob-match? pattern s))
-                       => (list pattern s (and (pregexp-match rx s) #t)))))))))
+                       => (list pattern s (rx-match? rx s)))))))))
 
     (test-case "many ambiguous stars before a missing suffix"
       (check (glob-match? "*a*a*a*a*a*a*a*a*b" (make-string 10000 #\a)) => #f))

@@ -4,19 +4,20 @@
 ;;; libgerbil build script
 
 (import :gerbil/expander
+        (only-in :gerbil/compiler gambit-c-compiler)
         :std/build-config
         :std/make
         :std/iter
         :std/sync/wg)
 
 (include "../std/build-spec.ss")
+(include "../tools/build-spec.ss")
 
 (def build-home
   (getenv "GERBIL_BUILD_PREFIX" (gerbil-home)))
 
 (def default-gerbil-gsc
   (path-expand "bin/gsc" build-home))
-(def default-gerbil-gcc "gcc")
 (def default-gerbil-ar "ar")
 
 (def stdlib-exclude
@@ -105,8 +106,9 @@
   (let (base (string-append "-I " (gerbil-static-dir)))
     (fold-options "-cc-options" stdlib-spec base)))
 
-(def (write-module-link-options spec)
+(def (write-module-build-options spec)
   (let* ((path (static-file-path (file-replace-extension (static-module-scm-file (car spec)) ".ldd")))
+         (cc (pget "-cc-options" (cdr spec)))
          (flags (pget "-ld-options" (cdr spec)))
          (options
           (filter
@@ -117,8 +119,14 @@
                    (else #t))))
            (if flags (string-split flags #\space) []))))
     (cond
-     ((pair? options)
-      (call-with-output-file path (cut write options <>)))
+     ((or (pair? options) (and cc (not (string-empty? cc))))
+      ;; Older drivers read only the first datum, the linker argument list.
+      (call-with-output-file path
+        (lambda (port)
+          (write options port)
+          (when (and cc (not (string-empty? cc)))
+            (newline port)
+            (write cc port)))))
      ((file-exists? path)
       (delete-file path)))))
 
@@ -285,6 +293,12 @@
   +gerbil-static-dir+)
 
 (def +gerbil-gsc+ #f)
+;; Parallel workers print progress; write each line whole and flush it, so lines
+;; don't interleave or sit in the buffer while the compiler runs.
+(def (progress . args)
+  (write-string (with-output-to-string (lambda () (for-each display args) (newline))))
+  (force-output))
+
 (def (invoke-gsc args)
   (unless +gerbil-gsc+
     (set! +gerbil-gsc+ (getenv "GERBIL_GSC" default-gerbil-gsc)))
@@ -293,7 +307,8 @@
 (def +gerbil-gcc+ #f)
 (def (invoke-gcc args)
   (unless +gerbil-gcc+
-    (set! +gerbil-gcc+ (getenv "GERBIL_GCC" default-gerbil-gcc)))
+    (set! +gerbil-gcc+ (or (getenv "GERBIL_GCC" #f)
+                            (gambit-c-compiler (getenv "GERBIL_GSC" default-gerbil-gsc)))))
   (invoke-process +gerbil-gcc+ args))
 
 (def +gerbil-ar+ #f)
@@ -330,10 +345,25 @@
                                    gerbil-expander
                                    gerbil-compiler
                                    ordered-modules)))
-         (static-module-scm-files (map static-module-scm-file ordered-modules))
-         (static-module-scm-paths (map static-file-path static-module-scm-files))
-         (static-module-c-paths   (map module-c-file static-module-scm-paths))
-         (static-module-o-paths   (map module-o-file static-module-c-paths))
+         (paths (map (lambda (id) (static-file-path (static-module-scm-file id))) ordered-modules)))
+    (build-static-objects paths cc-options)
+    (for-each write-module-build-options stdlib-spec)))
+
+;; Tools are built after libgerbil. Install their link inputs alongside the
+;; loadable modules so clients can link against a read-only installation.
+(def (build-tool-objects)
+  (def (tool-source name)
+    (static-file-path (static-module-scm-file (string-append "gerbil/tools/" name))))
+  (def (stale? scm)
+    (let ((c (module-c-file scm)) (o (module-o-file scm)))
+      (or (not (file-exists? c)) (not (file-exists? o))
+          (file-newer? scm c) (file-newer? c o))))
+  (let (paths (filter stale? (map tool-source tool-modules)))
+    (unless (null? paths)
+      (build-static-objects paths (fold-cc-options [])))))
+
+(def (build-static-objects static-module-scm-paths cc-options)
+  (let* ((static-module-c-paths (map module-c-file static-module-scm-paths))
          (gambit-sharp (library-file-path "_gambit#.scm"))
          (include-gambit-sharp
           (string-append "(include \"" gambit-sharp "\")"))
@@ -350,7 +380,7 @@
       (for (scm-path static-module-scm-paths)
         (wg-add! wg
           (lambda ()
-            (displayln "... compile " scm-path)
+            (progress "... compile " scm-path)
             (invoke-gsc ["-c"
                          gsc-debug-opts ...
                          gsc-gx-macros ...
@@ -363,13 +393,11 @@
       (for (c-path static-module-c-paths)
         (wg-add! wg
           (lambda ()
-            (displayln "... compile " c-path)
+            (progress "... compile " c-path)
             (invoke-gsc ["-obj"
                          "-cc-options" cc-options
                          c-path]))))
-      (wg-wait! wg))
-
-    (for-each write-module-link-options stdlib-spec)))
+      (wg-wait! wg))))
 
 (def (remove-duplicates lst)
   (let lp ((rest lst) (result []))
@@ -380,5 +408,8 @@
          (lp rest (cons hd result))))
       (else (reverse result)))))
 
-(def (main)
-  (build-libgerbil))
+(def (main . args)
+  (match args
+    ([] (build-libgerbil))
+    (["tools"] (build-tool-objects))
+    (else (error "unexpected build-libgerbil arguments" args))))

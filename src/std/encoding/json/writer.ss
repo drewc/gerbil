@@ -8,6 +8,7 @@
         :std/format/ioutil
         :std/list/walist
         :std/io/bio/api
+        (only-in :std/io/bio/macros __output-buffer __if-output-buffer)
         ./env)
 (export write-json-object
         write-json-string
@@ -75,38 +76,118 @@
          (writer.write-u8 (@eval (char->integer #\0)))
          (writer.write-u8 (@eval (char->integer #\0)))
          (writer.write-u8 (hex hi))
-         (writer.write-u8 (hex lo)))))))
+         (writer.write-u8 (hex lo))
+         wr)))))
 
 ;;;
 ;;; String writer
 ;;;
 
 (def (write-json-string (writer : BufferedWriter) (str : :string)) => :fixnum
-  (do-write (wr 0)
-    (writer.write-squote)
-    (writer.write-string/escape str json-string-escape)
-    (writer.write-squote)
-    wr))
+  (write-json-string* writer (__output-buffer writer) str))
+
+(def (write-json-string* (writer :- BufferedWriter) output (str :- :string)) => :fixnum
+  (def (write-escaped)
+    (do-write (wr 0)
+      (writer.write-squote)
+      (writer.write-string/escape str json-string-escape)
+      (writer.write-squote)
+      wr))
+  ;; Most keys and short values fit in the current window as plain ASCII.
+  ;; Commit only at the closing quote, so escaping can restart at the opening one.
+  (let (len (string-length str))
+    (__if-output-buffer output (fx+ len 2) (buf start advance!)
+      (begin
+        (u8vector-set! buf start #x22)
+        (let loop ((i 0))
+          (let (pos (fx+ start 1 i))
+            (if (fx< i len)
+              (let (c (char->integer (string-ref str i)))
+                (if (and (fx<= #x20 c #x7e) (not (fx= c #x22)) (not (fx= c #x5c)))
+                  (begin
+                    (u8vector-set! buf pos c)
+                    (loop (fx+ i 1)))
+                  (write-escaped)))
+              (begin
+                (u8vector-set! buf pos #x22)
+                (advance! (fx+ pos 1))
+                (fx+ len 2))))))
+      (write-escaped))))
 
 ;;;
 ;;; Number writer
 ;;;
 
+(cond-expand
+ (,(compilation-target? C)
+  (import :std/ffi)
+  (C-ffi-macrology)
+  (C-include "<math.h>" "<stdlib.h>" "<string.h>")
+  (C-include-file "../../format/print-float.h")
+  (C-declare #<<END-C
+/* Only handle Gambit's fixed-point range here. Leave the exponent
+   convention and unusual locale settings to the Scheme writer. */
+static int json_decimal_write(char *buf, double x)
+{
+  double mag = fabs(x);
+  if (mag < 0.001 || mag >= 1e10) return 0;
+  char *end;
+  int n = ffi_print_float(buf, 32, "%.16g", x);
+  if (n <= 0 || n >= 32) return 0;
+  if (strtod(buf, &end) != x || end != buf + n) {
+    n = ffi_print_float(buf, 32, "%.17g", x);
+    if (n <= 0 || n >= 32 || strtod(buf, &end) != x || end != buf + n) return 0;
+  } else if (n >= 17 && (buf[n-1] == '1' || buf[n-1] == '9')) {
+    /* A decimal with <= 15 significant digits can round to a neighboring
+       last digit at precision 16. Prefer its shorter spelling. */
+    char shorter[32];
+    int m = ffi_print_float(shorter, sizeof shorter, "%.15g", x);
+    if (m > 0 && m < n && strtod(shorter, &end) == x && end == shorter + m) {
+      memcpy(buf, shorter, m);
+      n = m;
+    }
+  }
+  if (!memchr(buf, '.', n)) return 0;
+  return n;
+}
+END-C
+  )
+  (def-C (print-decimal (buf :- :u8vector) (start :- :fixnum) (obj :- :flonum))
+    => :fixnum
+    "json_decimal_write((char *)___arg1 + ___INT(___ARG2), ___arg3)")))
+
 (def (write-json-number (writer : BufferedWriter) obj) => :fixnum
+  (write-json-number* writer (__output-buffer writer) obj))
+
+(def (write-json-number* (writer :- BufferedWriter) output obj) => :fixnum
   (cond
    ((fixnum? obj)
-    (writer.write-fixnum-decimal obj))
+    (__write-fixnum-decimal writer output obj))
    ((and (flonum? obj) (##flfinite? obj))
-    (write-json-float writer (inexact obj)))
+    (write-json-float* writer output obj))
    ((and (exact? obj) (integer? obj))  ; bignum
     (writer.write-string-utf8 (number->string obj)))
    ((rational? obj)
-    (write-json-number writer (inexact obj)))
+    (write-json-number* writer output (inexact obj)))
    (else
     (raise-bad-argument write-json-number "writable JSON number" obj))))
 
 (def (write-json-float (writer : BufferedWriter)
                        (obj :~ (? (and flonum? finite?)) :- :flonum)) => :fixnum
+  (write-json-float* writer (__output-buffer writer) obj))
+
+(def (write-json-float* (writer :- BufferedWriter) output (obj :- :flonum)) => :fixnum
+  (cond-expand
+   (,(compilation-target? C)
+    (__if-output-buffer output 32 (buf start advance!)
+      (let (n (print-decimal buf start obj))
+        (if (fx> n 0)
+          (begin (advance! (fx+ start n)) n)
+          (write-float-string writer obj)))
+      (write-float-string writer obj)))
+   (else (write-float-string writer obj))))
+
+(def (write-float-string (writer :- BufferedWriter) (obj :- :flonum)) => :fixnum
   (let ((s (number->string obj)))
     (cond
      ((string-prefix? "-." s)
@@ -136,45 +217,54 @@
 ;;; Compact container writers
 ;;;
 
-(def (write-json-list (writer : BufferedWriter) lst (ctx : JSONWriteContext)) => :fixnum
+;; Each public entry selects its buffer once. Recursive calls carry the
+;; selection alongside the original writer, including across custom methods.
+(defrule (def-json-writer (name impl writer output obj ctx) body ...)
+  (begin
+    (def (name (writer : BufferedWriter) obj (ctx : JSONWriteContext)) => :fixnum
+      (impl writer (__output-buffer writer) obj ctx))
+    (def (impl (writer :- BufferedWriter) output obj (ctx :- JSONWriteContext)) => :fixnum
+      body ...)))
+
+(def-json-writer (write-json-list write-json-list* writer output lst ctx)
   (do-write (wr 0)
     (writer.write-lbracket)
-    (let lp ((rest lst) (wr wr))
+    (let lp ((rest lst) (wr 0))
       (match rest
         ([obj . rest]
          (do-write (wr wr)
-           (write-json-object writer obj ctx)
+           (write-json-object* writer output obj ctx)
            (if (null? rest) 0 (writer.write-coma))
            (lp rest wr)))
         (else wr)))
     (writer.write-rbracket)
     wr))
 
-(def (write-json-vector (writer : BufferedWriter) v (ctx : JSONWriteContext)) => :fixnum
+(def-json-writer (write-json-vector write-json-vector* writer output v ctx)
   (let (len (vector-length v))
     (do-write (wr 0)
       (writer.write-lbracket)
-      (let lp ((i 0) (wr wr))
+      (let lp ((i 0) (wr 0))
         (if (fx< i len)
           (do-write (wr wr)
-            (write-json-object writer (vector-ref v i) ctx)
+            (write-json-object* writer output (vector-ref v i) ctx)
             (if (fx< (fx+ i 1) len) (writer.write-coma) 0)
             (lp (fx+ i 1) wr))
           wr))
       (writer.write-rbracket)
       wr)))
 
-(def (write-json-alist (writer : BufferedWriter) lst (ctx : JSONWriteContext)) => :fixnum
+(def-json-writer (write-json-alist write-json-alist* writer output lst ctx)
   (let (lst (if ctx.opt.sort-keys (json-sort-alist lst) lst))
     (do-write (wr 0)
       (writer.write-lbrace)
-      (let lp ((rest lst) (wr wr))
+      (let lp ((rest lst) (wr 0))
         (match rest
           ([[key . val] . rest]
            (do-write (wr wr)
-             (write-json-string writer (json-key-string key))
+             (write-json-string* writer output (json-key-string key))
              (writer.write-colon)
-             (write-json-object writer val ctx)
+             (write-json-object* writer output val ctx)
              (if (null? rest) 0 (writer.write-coma))
              (lp rest wr)))
           (else wr)))
@@ -185,20 +275,20 @@
 ;;; Main dispatch
 ;;;
 
-(def (write-json-object (writer : BufferedWriter) obj (ctx : JSONWriteContext)) => :fixnum
+(def-json-writer (write-json-object write-json-object* writer output obj ctx)
   (cond
    ((number? obj)
-    (write-json-number writer obj))
+    (write-json-number* writer output obj))
    ((string? obj)
-    (write-json-string writer obj))
+    (write-json-string* writer output obj))
    ((symbol? obj)
-    (write-json-string writer (symbol->string obj)))
+    (write-json-string* writer output (symbol->string obj)))
    ((keyword? obj)
-    (write-json-string writer (keyword->string obj)))
+    (write-json-string* writer output (keyword->string obj)))
    ((pair? obj)
     (if ctx.opt.pretty
-      (write-json-list/pretty writer obj ctx)
-      (write-json-list writer obj ctx)))
+      (write-json-list/pretty writer output obj ctx)
+      (write-json-list* writer output obj ctx)))
    ((null? obj)
     (do-write (wr 0)
       (writer.write-lbracket)
@@ -206,18 +296,18 @@
       wr))
    ((vector? obj)
     (if (and ctx.opt.pretty (fx> (vector-length obj) 0))
-      (write-json-vector/pretty writer obj ctx)
-      (write-json-vector writer obj ctx)))
+      (write-json-vector/pretty writer output obj ctx)
+      (write-json-vector* writer output obj ctx)))
    ((hash-table? obj)
     (let (lst (hash->list obj))
       (if (and ctx.opt.pretty (not (null? lst)))
-        (write-json-alist/pretty writer lst ctx)
-        (write-json-alist writer lst ctx))))
+        (write-json-alist/pretty writer output lst ctx)
+        (write-json-alist* writer output lst ctx))))
    ((WrappedAList? obj)
     (let (lst (walist->list obj))
       (if (and ctx.opt.pretty (not (null? lst)))
-        (write-json-alist/pretty writer lst ctx)
-        (write-json-alist writer lst ctx))))
+        (write-json-alist/pretty writer output lst ctx)
+        (write-json-alist* writer output lst ctx))))
    ((eq? #t obj)
     (writer.write-string-utf8 "true"))
    ((eq? #f obj)
@@ -227,7 +317,7 @@
    ((method-ref obj ':write-json)
     => (lambda (write-json) (: (write-json obj writer ctx) :fixnum)))
    ((method-ref obj ':json)
-    => (lambda (m) (write-json-object writer (m obj) ctx)))
+    => (lambda (m) (write-json-object* writer output (m obj) ctx)))
    (else
     (raise-bad-argument write-json-object "JSONable" obj))))
 
@@ -254,7 +344,7 @@
 ;;;
 
 ;;; write `[elem1, ..., elemN]` with indentation
-(def (write-json-list/pretty (writer : BufferedWriter) lst (ctx : JSONWriteContext)) => :fixnum
+(def (write-json-list/pretty (writer :- BufferedWriter) output lst (ctx : JSONWriteContext)) => :fixnum
   (let* ((old-ind ctx.ind)
          (new-ind (fx+ old-ind ctx.opt.indent))
          (standard? (eq? ctx.opt.pretty 'standard)))
@@ -262,11 +352,11 @@
     (do-write (wr 0)
       (writer.write-lbracket)
       (if standard? (write-nl-indent writer new-ind) 0)
-      (let lp ((rest lst) (wr wr))
+      (let lp ((rest lst) (wr 0))
         (match rest
           ([obj . rest]
            (do-write (wr wr)
-             (write-json-object writer obj ctx)
+             (write-json-object* writer output obj ctx)
              (if (null? rest)
                (begin
                  (set! ctx.ind old-ind)
@@ -281,7 +371,7 @@
       wr)))
 
 ;;; write `[elem1, ..., elemN]` (vector) with indentation
-(def (write-json-vector/pretty (writer : BufferedWriter) v (ctx : JSONWriteContext)) => :fixnum
+(def (write-json-vector/pretty (writer :- BufferedWriter) output v (ctx : JSONWriteContext)) => :fixnum
   (let* ((len (vector-length v))
          (old-ind ctx.ind)
          (new-ind (fx+ old-ind ctx.opt.indent))
@@ -290,10 +380,10 @@
     (do-write (wr 0)
       (writer.write-lbracket)
       (if standard? (write-nl-indent writer new-ind) 0)
-      (let lp ((i 0) (wr wr))
+      (let lp ((i 0) (wr 0))
         (if (fx< i len)
           (do-write (wr wr)
-            (write-json-object writer (vector-ref v i) ctx)
+            (write-json-object* writer output (vector-ref v i) ctx)
             (if (fx= (fx+ i 1) len)
               (begin
                 (set! ctx.ind old-ind)
@@ -308,7 +398,7 @@
       wr)))
 
 ;;; write `{"key": val, ...}` with indentation
-(def (write-json-alist/pretty (writer : BufferedWriter) lst (ctx : JSONWriteContext)) => :fixnum
+(def (write-json-alist/pretty (writer :- BufferedWriter) output lst (ctx : JSONWriteContext)) => :fixnum
   (let* ((lst (if ctx.opt.sort-keys (json-sort-alist lst) lst))
          (old-ind ctx.ind)
          (new-ind (fx+ old-ind ctx.opt.indent))
@@ -317,19 +407,19 @@
     (do-write (wr 0)
       (writer.write-lbrace)
       (if standard? (write-nl-indent writer new-ind) 0)
-      (let lp ((rest lst) (wr wr))
+      (let lp ((rest lst) (wr 0))
         (match rest
           ([[key . val] . rest]
            (do-write (wr wr)
              ;; write key
-             (write-json-string writer (json-key-string key))
+             (write-json-string* writer output (json-key-string key))
              (writer.write-colon)
              ;; in standard mode: always space; in lisp mode: space for simple, newline for complex
              (if (or standard? (json-simple? val))
                (writer.write-space)
                (write-nl-indent writer (fx+ new-ind 1)))
              ;; write value (ctx.ind is new-ind)
-             (write-json-object writer val ctx)
+             (write-json-object* writer output val ctx)
              ;; separator or closing
              (if (null? rest)
                (begin

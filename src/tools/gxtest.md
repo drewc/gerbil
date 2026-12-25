@@ -17,7 +17,7 @@ gerbil test --parallel 4 hello/...
 
 | Option | Effect |
 | --- | --- |
-| `-r`, `--run regex` | Match the regular expression against exported suite binding names, such as `scan-test`. |
+| `-r`, `--run regex` | Match the [rx pattern](../std/text/rx.md#syntax) against exported suite binding names, such as `scan-test`. |
 | `-D features` | Define comma-separated features for conditional expansion, for instance to enable tests that require a database. |
 | `--isolate` | Run each test module in a fresh process. |
 | `--parallel n` | Run up to `n` module processes concurrently. Implies `--isolate`. |

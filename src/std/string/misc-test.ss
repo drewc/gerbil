@@ -5,7 +5,7 @@
   :std/format
   :std/iter
   :std/string/misc
-  :std/text/pregexp
+  :std/text/rx
   :std/test)
 
 (def (vowel? c)
@@ -69,7 +69,7 @@
          " \n\t\r\f\v" => #t
          " a" => #f))
     (test-case "random-string"
-      (check-eq? (and (pregexp-match "^\\w+$" (random-string 100)) #t) #t)
+      (check-eq? (rx-match? (compile-rx "^\\w+$") (random-string 100)) #t)
       (check-function random-string
          0 => ""
          -1 => "")

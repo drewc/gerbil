@@ -51,6 +51,7 @@ proxy handler takes responsibility for the connection. See the
 | [`empty-request-handler`](#empty-request-handler) | Return an empty body. |
 | [`match-request-path`](#match-request-path) | Match a path exactly. |
 | [`match-request-rest`](#match-request-rest) | Match a subtree. |
+| [`new-ban-handler`](#new-ban-handler) | Refuse banned clients; ban those refused too often. |
 | [`new-caching-file-handler`](#new-caching-file-handler) | Cache file contents. |
 | [`new-closure-handler`](#new-closure-handler) | Wrap a procedure. |
 | [`new-directory-handler`](#new-directory-handler) | Serve files under a route. |
@@ -58,10 +59,16 @@ proxy handler takes responsibility for the connection. See the
 | [`new-file-handler`](#new-file-handler) | Serve one file. |
 | [`new-http-server`](#new-http-server) | Construct a stopped server. |
 | [`new-proxy-handler`](#new-proxy-handler) | Pass requests to another server. |
+| [`new-rate-limit-handler`](#new-rate-limit-handler) | Limit each client's requests. |
 | [`new-static-mux`](#new-static-mux) | Combine rules. |
 | [`proxy-request-headers`](#proxy-request-headers) | The fields a proxied request sends up. |
 | [`proxy-response-headers`](#proxy-response-headers) | The fields a proxied answer passes back. |
 | [`status-code->status`](#status-code-status) | Look up a numeric status. |
+
+The ban table's and the rate limit memory's own procedures (`open-ban-memory`,
+`ban-client!`, `open-rate-limit-memory`, …) are exported too; see the
+[ban](server/handlers/ban.md) and [rate limit](server/handlers/rate-limit.md)
+handlers.
 
 ## Reference
 
@@ -238,7 +245,10 @@ after one.
 Supply `mux:`, `log:` (a `LogSink`) and `listen:` (a list).
 A listener can be an address, a string, `[ssl: address context]` or
 `[ssl: string cert-path key-path]`. The server validates TLS listener
-specifications at startup. `sockopts:` is an association list and
+specifications at startup. A TLS listener accepts plain connections, and each
+connection's thread does its handshake: a client that connects and says
+nothing (a browser's preconnect) holds up no other, and a failed handshake
+closes only its own connection. `sockopts:` is an association list and
 `backlog:` controls the listen backlog.
 
 The defaults are 1024 concurrent connections, 1024 for the request
@@ -348,6 +358,25 @@ Match the path itself or the path followed by a slash and a suffix. For example,
 
 Serve a file with a cache for small responses.
 
+#### new-ban-handler
+
+```scheme def
+(def (new-ban-handler (next : RequestHandler)
+                      bans: bans
+                      strikes: (strikes #f)
+                      limit: (limit 20)
+                      window: (window 60)
+                      time: (time 600)
+                      key: (key request-client-ip)
+                      strike?: (strike? (lambda (code) (or (fx= code 403) (fx= code 429)))))
+  => RequestHandler)
+```
+
+Answer the clients banned in the shared table `bans` with 403 and
+`Retry-After`, and pass the others to `next`; with `strikes`, ban for
+`time` seconds a client refused `limit` times in `window` seconds. See
+[ban handlers](server/handlers/ban.md).
+
 #### new-closure-handler
 
 ```scheme def
@@ -410,6 +439,22 @@ A reverse proxy: each request is passed to the HTTP/1.1 server at
 `upstream` and its answer passed back as it comes, upgrades included. See
 [reverse proxy handlers](server/handlers/proxy.md) for what goes up, what
 comes back, kept connections and errors.
+
+#### new-rate-limit-handler
+
+```scheme def
+(def (new-rate-limit-handler (next : RequestHandler)
+                             events: (events 300)
+                             window: (window 10)
+                             key: (key request-client-ip)
+                             shared: (shared #f))
+  => RequestHandler)
+```
+
+Let each client make at most `events` requests in any `window` seconds
+through to `next`, and answer the others 429 with `Retry-After`; with
+`shared`, count together with other processes. See
+[rate limit handlers](server/handlers/rate-limit.md).
 
 #### new-static-mux
 

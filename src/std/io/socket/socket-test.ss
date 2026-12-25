@@ -6,6 +6,8 @@
         :std/net/address
         :std/net/address/parser
         :std/time/timeout
+        :std/os/error
+        :std/os/device
         :std/os/sockaddr
         :std/os/sockopt
         :std/os/socket
@@ -14,6 +16,7 @@
         ../util
         ../tempfile
         ./sockaddr
+        ./socket
         ./api)
 (export stream-socket-test
         datagram-socket-test)
@@ -94,6 +97,65 @@
             (check-exception (Socket-close (stream-listen addr sockopts: options))
                              contract-violation-error?))
           [[SOL_SOCKET.SO_REUSEADDR] [[#f . 1]]])))
+    (test-case "tcp connect completes handshake before returning"
+      (check (and (fixnum? ENOTCONN) (fxpositive? ENOTCONN)) => #t)
+      (let* ((srv (tcp-listen (InetAddress localhost4 0)))
+             (addr (Socket-address srv))
+             (server (spawn/name 'echo-server echo-server srv)))
+        (unwind-protect
+          (let loop ((i 0))
+            (when (fx< i 10)
+              (let (cli (tcp-connect addr (IOTimeout 2)))
+                (unwind-protect
+                  (check (do-echo cli "hello") => "hello")
+                  (Socket-close cli)))
+              (loop (fx1+ i))))
+          (Socket-close srv)
+          (check-exception (thread-join! server) true))))
+    (test-case "nonblocking connect retries spurious wakeups and re-raises unexpected getpeername errors"
+      (let ((addr (InetAddress localhost4 1))
+            (deadline (timeout->deadline (IOTimeout 2)))
+            (sock (open-client-socket-device AF_INET SOCK_STREAM 0)))
+        (unwind-protect
+          (begin
+            ;; Spurious wakeup (ENOTCONN while SO_ERROR is 0) retries with the
+            ;; same deadline and succeeds once getpeername returns normally.
+            (let ((waits []) (peers 0))
+              (check (eq? (wait-socket-connect
+                           sock addr deadline
+                           (lambda (_ d) (set! waits (cons d waits)) #t)
+                           (lambda (_) 0)
+                           (lambda (_)
+                             (set! peers (fx1+ peers))
+                             (if (fx= peers 1)
+                               (raise-os-error getpeername ENOTCONN)
+                               'connected)))
+                          sock)
+                     => #t)
+              (check (length waits) => 2)
+              (check (andmap (cut eq? <> deadline) waits) => #t))
+            ;; Spurious wakeup followed by timeout raises TimeoutError.
+            (let ((waits 0))
+              (check-exception
+               (wait-socket-connect
+                sock addr deadline
+                (lambda (_s _d)
+                  (set! waits (fx1+ waits))
+                  (fx= waits 1))
+                (lambda (_) 0)
+                (lambda (_) (raise-os-error getpeername ENOTCONN)))
+               timeout-error?)
+              (check waits => 2))
+            ;; Any OSError from getpeername other than ENOTCONN must be re-raised,
+            ;; never treated as a completed connection.
+            (check-exception
+             (wait-socket-connect
+              sock addr deadline
+              (lambda (_s _d) #t)
+              (lambda (_) 0)
+              (lambda (_) (raise-os-error getpeername EBADF)))
+             (lambda (e) (and (os-error? e) (fx= (OSError-errno e) EBADF)))))
+          (device-close sock))))
     (test-case "tcp echo"
       (let* ((input "the quick brown fox jumped over the fence")
              (srv (tcp-listen echo-server-address))

@@ -64,7 +64,7 @@ const SLOW = {
 };
 
 // the files that tests read or include, apart from modules of the library
-const DATA = /(-support\.ss|\.proto|testdata\/.*|test-data\/.*|fixtures\/.*|text\/parser\/ll1\.ss|ensemble\/network\/.*\.ss|ensemble\/ucan\/.*\.json|ports-test\.data|pregexp-test\.scm)$/;
+const DATA = /(-support\.ss|\.proto|testdata\/.*|test-data\/.*|fixtures\/.*|text\/parser\/ll1\.ss|ensemble\/network\/.*\.ss|ensemble\/ucan\/.*\.json|ports-test\.data)$/;
 
 // The same for a single test. A module's source hides the compiled module, so the others can't have these.
 const HOST = ['base', 'host', 'sender'].map((name) => `ensemble/host/${name}.ss`);

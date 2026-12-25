@@ -11,6 +11,7 @@
         :gerbil/expander/ast
         :gerbil/runtime/init)
 (export compiler-object-lock-test
+        compiler-exe-isolation-test
         compiler-meta-jobs-test
         compiler-specializer-test
         compiler-safety-test
@@ -25,22 +26,181 @@
         (lambda (dir)
           (def source (path-expand "source file.scm" dir))
           (def object (path-expand "object 'file.o" dir))
-          (def (build input)
-            (gxc#invoke-with-object-file-lock object input "/bin/sh"
-              ["-c" "sleep 0.1; printf x >> \"$1\"" "writer" object]))
-          (def (contents)
-            (call-with-input-file object (cut read-line <> #f)))
+          (def lock (string-append object ".lock"))
+          (def trace (path-expand "trace" dir))
+          (def (build)
+            (gxc#invoke-with-object-file-lock lock object source "/bin/sh"
+              (lambda (tmp)
+                ["-c" "sleep 0.1; printf x >> \"$1\"; printf good > \"$2\"" "writer" trace tmp])))
+          (def (contents file)
+            (call-with-input-file file (cut read-line <> #f)))
           (call-with-output-file source (cut display "source" <>))
           (if (zero? (shell-command "command -v flock >/dev/null || command -v lockf >/dev/null"))
-            (let ((first (spawn build source))
-                  (second (spawn build source)))
+            (let ((first (spawn build))
+                  (second (spawn build)))
               (thread-join! first)
               (thread-join! second)
-              (check (contents) => "x")
-              ;; The generated linker stub has no Scheme timestamp and always compiles.
-              (build #f)
-              (check (contents) => "xx"))
-            (check-exception (build source) syntax-error?)))))))
+              (check (contents trace) => "x")
+              ;; Even a compiler that wrote a partial file must not replace a good object.
+              (thread-sleep! 1.1)
+              (call-with-output-file source (cut display "changed" <>))
+              (check-exception
+               (gxc#invoke-with-object-file-lock lock object source "/bin/sh"
+                 (lambda (tmp) ["-c" "printf partial > \"$1\"; exit 1" "writer" tmp]))
+               syntax-error?)
+              (check (contents object) => "good")
+              (check (length (directory-files dir)) => 4))
+            (check-exception (build) syntax-error?)))))))
+
+(def compiler-exe-isolation-test
+  (test-suite "compiler executable dependency isolation and reuse"
+    (test-case "both linkers reject a shadowed runtime before writing the stub"
+      (call-with-temporary-directory "gxc-exe-override"
+        (lambda (dir)
+          (def prefix (getenv "GERBIL_BUILD_PREFIX" (gerbil-home)))
+          (def file "static/gerbil__runtime__hash.scm")
+          (def src (path-expand "app.ss" dir))
+          (def exe (path-expand "app" dir))
+          (call-with-output-file src
+            (lambda (p)
+              (display "package: exetest\n(export main)\n(def (main) (void))\n" p)))
+          (parameterize ((current-expander-context (make-top-context)))
+            (compile-module src [output-dir: dir static: #t invoke-gsc: #f])
+            (copy-file (path-expand file (path-expand "lib" prefix)) (path-expand file dir))
+            (for-each
+             (lambda (full?)
+               (check-exception
+                (compile-exe src [output-file: exe output-dir: dir invoke-gsc: #f
+                                  full-program-optimization: full?])
+                syntax-error?))
+             [#f #t])
+            (check (file-exists? (string-append exe "__exe.scm")) => #f)))))
+    (test-case "stale installed runtime artifacts recompile cleanly without writing to read-only prefix"
+      (call-with-temporary-directory "gxc-exe-stale"
+        (lambda (dir)
+          (def real-home (getenv "GERBIL_BUILD_PREFIX" (gerbil-home)))
+          (def real-lib (path-expand "lib" real-home))
+          (def real-static (path-expand "static" real-lib))
+          (def fake-home (path-expand "prefix" dir))
+          (def fake-lib (path-expand "lib" fake-home))
+          (def fake-static (path-expand "static" fake-lib))
+          (def work-lib (path-expand "work" dir))
+          (def bin-dir (path-expand "bin" dir))
+          (def app-src (path-expand "app.ss" dir))
+          (def app-bin (path-expand "app" bin-dir))
+          (def saved-load-path (load-path))
+          (def saved-build-prefix (getenv "GERBIL_BUILD_PREFIX" #f))
+          (create-directory* fake-static)
+          (create-directory* work-lib)
+          (for-each
+            (lambda (f)
+              (unless (equal? f "static")
+                (create-symbolic-link (path-expand f real-lib) (path-expand f fake-lib))))
+            (directory-files real-lib))
+          (for-each
+            (lambda (f)
+              (if (string-prefix? "gerbil__runtime__hash." f)
+                (copy-file (path-expand f real-static) (path-expand f fake-static))
+                (create-symbolic-link (path-expand f real-static) (path-expand f fake-static))))
+            (directory-files real-static))
+          ;; Make the installed .scm strictly newer than its .c/.o so it is stale.
+          (let ((stale-scm (path-expand "gerbil__runtime__hash.scm" fake-static)))
+            (thread-sleep! 1.1)
+            (call-with-output-file [path: stale-scm append: #t]
+              (lambda (p) (display "\n" p))))
+          (call-with-output-file app-src
+            (lambda (p)
+              (display "package: staletest\n" p)
+              (write '(export main) p) (newline p)
+              (write '(def (main . _) (let (ht (make-hash-table)) (hash-put! ht 'a 7) (displayln (hash-get ht 'a)))) p)
+              (newline p)))
+          (shell-command (string-append "chmod 555 " (object->string fake-static)))
+          (unwind-protect
+            (begin
+              (setenv "GERBIL_BUILD_PREFIX" fake-home)
+              (set-load-path! (cons* work-lib fake-lib saved-load-path))
+              (parameterize ((current-expander-context (make-top-context)))
+                (compile-module app-src [output-dir: work-lib static: #t invoke-gsc: #f optimize: #t])
+                (compile-exe app-src [output-file: app-bin output-dir: work-lib invoke-gsc: #t optimize: #t]))
+              (check (run-process [app-bin]) => "7\n")
+              (check (file-exists? (path-expand "gerbil__runtime__hash.o.lock" fake-static)) => #f))
+            (shell-command (string-append "chmod 755 " (object->string fake-static)))
+            (if saved-build-prefix
+              (setenv "GERBIL_BUILD_PREFIX" saved-build-prefix)
+              (setenv "GERBIL_BUILD_PREFIX"))
+            (set-load-path! saved-load-path)))))
+    (test-case "writable dependencies reuse compiled objects while read-only dependencies isolate parallel builds"
+      (call-with-temporary-directory "gxc-exe-reuse-ro"
+        (lambda (dir)
+          (def dep-lib (path-expand "deplib" dir))
+          (def dep-static (path-expand "static" dep-lib))
+          (def app-lib (path-expand "applib" dir))
+          (def bin-dir (path-expand "bin" dir))
+          (def dep-src (path-expand "shared.ss" dir))
+          (def app1-src (path-expand "app1.ss" dir))
+          (def app2-src (path-expand "app2.ss" dir))
+          (def app1-bin (path-expand "app1" bin-dir))
+          (def app2-bin (path-expand "app2" bin-dir))
+          (def dep-c (path-expand "reusetest__shared.c" dep-static))
+          (def dep-o (path-expand "reusetest__shared.o" dep-static))
+          (def saved-load-path (load-path))
+          (create-directory* dep-lib)
+          (create-directory* app-lib)
+          (call-with-output-file dep-src
+            (lambda (p)
+              (display "package: reusetest\n" p)
+              (write '(export tag) p) (newline p)
+              (write '(def (tag x) (string-append "ok:" x)) p) (newline p)))
+          (for-each
+            (lambda (src label)
+              (call-with-output-file src
+                (lambda (p)
+                  (display "package: reusetest\n" p)
+                  (write '(import ./shared) p) (newline p)
+                  (write '(export main) p) (newline p)
+                  (write `(def (main . _) (displayln (tag ,label))) p) (newline p))))
+            [app1-src app2-src] '("one" "two"))
+          (unwind-protect
+            (begin
+              (set-load-path! (cons* app-lib dep-lib saved-load-path))
+              (parameterize ((current-expander-context (make-top-context)))
+                (compile-module dep-src [output-dir: dep-lib static: #t invoke-gsc: #f optimize: #t])
+                (compile-module app1-src [output-dir: app-lib static: #t invoke-gsc: #f optimize: #t])
+                (compile-module app2-src [output-dir: app-lib static: #t invoke-gsc: #f optimize: #t])
+                ;; Writable build 1 compiles shared.c and shared.o in place.
+                (compile-exe app1-src [output-file: app1-bin output-dir: app-lib invoke-gsc: #t optimize: #t]))
+              (check (file-exists? dep-c) => #t)
+              (check (file-exists? dep-o) => #t)
+              (let ((c-ino (file-info-inode (file-info dep-c)))
+                    (o-ino (file-info-inode (file-info dep-o)))
+                    (o-mt  (time->seconds (file-info-last-modification-time (file-info dep-o)))))
+                (thread-sleep! 1.1)
+                ;; Writable build 2 reuses shared.c and shared.o without recompiling them.
+                (parameterize ((current-expander-context (make-top-context)))
+                  (compile-exe app2-src [output-file: app2-bin output-dir: app-lib invoke-gsc: #t optimize: #t]))
+                (check (file-info-inode (file-info dep-c)) => c-ino)
+                (check (file-info-inode (file-info dep-o)) => o-ino)
+                (check (time->seconds (file-info-last-modification-time (file-info dep-o))) => o-mt))
+              (check (run-process [app1-bin]) => "ok:one\n")
+              (check (run-process [app2-bin]) => "ok:two\n")
+              ;; Now remove compiled objects, make dep-static read-only, and build both in parallel.
+              (for-each (lambda (f) (when (file-exists? f) (delete-file f)))
+                        [dep-c dep-o (string-append dep-o ".lock") app1-bin app2-bin])
+              (shell-command (string-append "chmod 555 " (object->string dep-static)))
+              (let ((t1 (spawn (lambda ()
+                                 (parameterize ((current-expander-context (make-top-context)))
+                                   (compile-exe app1-src [output-file: app1-bin output-dir: app-lib invoke-gsc: #t optimize: #t])))))
+                    (t2 (spawn (lambda ()
+                                 (parameterize ((current-expander-context (make-top-context)))
+                                   (compile-exe app2-src [output-file: app2-bin output-dir: app-lib invoke-gsc: #t optimize: #t]))))))
+                (thread-join! t1)
+                (thread-join! t2))
+              (check (run-process [app1-bin]) => "ok:one\n")
+              (check (run-process [app2-bin]) => "ok:two\n")
+              (check (directory-files dep-static) => '("reusetest__shared.scm")))
+            (when (file-exists? dep-static)
+              (shell-command (string-append "chmod 755 " (object->string dep-static))))
+            (set-load-path! saved-load-path)))))))
 
 (def compiler-meta-jobs-test
   (test-suite "compiler meta and type section compilation"

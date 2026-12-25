@@ -20,7 +20,7 @@ context for each, and add each one to the listener's context under the names
 it is for. A client's handshake names the site it wants (SNI), and gets
 that site's certificate.
 
-```scheme
+```scheme nocheck
 (import :std/net/address :std/net/ssl)
 
 (def (sites-context default-cert default-key others)
@@ -152,6 +152,10 @@ Creates a server SSL context:
 To answer several server names with their own certificates, see
 [several names on one listener](#several-names-on-one-listener).
 
+It raises an `IOError` when either file is missing, or when OpenSSL cannot
+load them, such as a file that isn't PEM or a key that isn't the
+certificate's; OpenSSL's reasons are printed to the standard error.
+
 Contexts created with this procedure are suitable for servers, for
 example the [embedded HTTP server](http/server.md).
 
@@ -189,7 +193,7 @@ it is not supplied, it defaults to he car of the address.
 #### ssl-context-add-server-name!
 
 ```scheme def
-(def (ssl-context-add-server-name! ctx name named))
+(def (ssl-context-add-server-name! (ctx :~ SSL_CTX?) name (named :~ SSL_CTX?)))
 ```
 
 A handshake on the server context `ctx` whose client asks for the server
@@ -221,7 +225,7 @@ server names are not supported.
 #### ssl-context-certificate-names
 
 ```scheme def
-(def (ssl-context-certificate-names ctx))
+(def (ssl-context-certificate-names (ctx :~ SSL_CTX?)))
 ```
 
 The DNS names the certificate of `ctx` is for: all of its
@@ -230,7 +234,8 @@ none, as a list of strings; `[]` for a context without a certificate. A
 certificate may carry thousands of names, and every one is returned; a name
 that cannot be read (one holding a NUL byte) raises an error rather than
 being left out. Use it to add a context under each of
-its own names. Raises an error in JavaScript.
+its own names. `ctx` must be a context: anything else, such as `#f`,
+raises a `ContractViolation`. Raises an error in JavaScript.
 
 #### ssl-error?
 
@@ -256,7 +261,7 @@ Listens for incoming TLS connections in `addr`
 
 ```scheme def
 (def (ssl-server-upgrade (clisock : StreamSocket)
-                         (ctx      :~ SSL_CTX? :- :foreign)
+                         ctx
                          timeout: (timeo : IOTimeout := default-connect-timeout))
   => StreamSocket)
 ```
@@ -264,3 +269,7 @@ Listens for incoming TLS connections in `addr`
 Upgrades a server-side `StreamSocket` (see the [Standard IO
 Interfaces](../io.md) for details of this interface) to
 use SSL; this is the programmatic equivalent of responding of `STARTTLS`.
+
+The upgrade owns `clisock`: if it fails, for whatever reason, `clisock` is
+closed before the error is raised, whether the handshake failed or a step
+before it, such as a `ctx` that isn't a context (a `ContractViolation`).

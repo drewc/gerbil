@@ -72,6 +72,12 @@ default. On Debian or Ubuntu, install the build dependencies with
 sudo apt install build-essential git libssl-dev zlib1g-dev libsqlite3-dev
 ```
 
+On x86-64 Linux, we recommend GCC 15 or newer. GCC 15 introduced
+[`musttail`](https://gcc.gnu.org/gcc-15/changes.html), which lets the
+compiler enforce tail calls between C entry points. Older GCC versions
+use the conventional entry points. GCC 16 can also use `preserve_none`
+on supported targets.
+
 You can leave out zlib or SQLite by passing `--disable-zlib` or
 `--disable-sqlite` to `./configure`. See `./configure --help` for the
 other build options.
@@ -98,6 +104,18 @@ make install
 export PATH="$HOME/opt/gerbil/bin:$PATH"
 gerbil version
 ```
+
+On x86-64 Linux, Gerbil enables split C entry points when the compiler
+and calling convention support them. Splitting saves a dispatch on calls
+and returns, at the cost of more C code for the compiler to process.
+The limit counts externally reachable labels per procedure, including
+closures and return continuations. Local branches do not count.
+
+`./configure` selects 32 on builders with at most 8 GiB of RAM and 192
+otherwise. It takes Linux cgroup memory limits into account. To reduce
+peak RAM on a busy builder, try `./configure --enable-c-entries=32` and
+`make -j2`. Use `--disable-c-entries` to keep ordinary dispatch.
+The value `0` removes the limit and can greatly increase build memory.
 
 The default prefix is `/opt/gerbil`. If you choose a system directory,
 you may need elevated privileges for the install step. The installer

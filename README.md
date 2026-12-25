@@ -39,6 +39,12 @@ $ make -j4
 $ sudo make install
 ```
 
+For Linux on x86-64, we recommend GCC 15 or newer. GCC 15 added the
+`musttail` attribute used for split C entry points. Older GCC versions
+can still build Gerbil with conventional entry points. On machines with
+8 GiB of RAM or less, Gerbil lowers the entry limit automatically.
+See the [build guide](src/guide/README.md#build-from-source) for tuning.
+
 This will install Gerbil in `/opt/gerbil`; all you have to do then is
 add `/opt/gerbil/bin` to your path. Obviously, you can customize the
 install prefix by using the `--prefix=/path/to/gerbil/installation`

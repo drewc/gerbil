@@ -1,6 +1,8 @@
 ;;; -*- Gerbil -*-
 ;;; © vyzo
 ;;; libssl FFI
+(import (only-in :std/error raise-io-error))
+
 (def SSL_ERROR_WANT_READ  #\r)
 (def SSL_ERROR_WANT_WRITE #\w)
 
@@ -9,7 +11,13 @@
 
 (def (make-server-ssl-context cert-path key-path
                               (min-protocol-version TLS1_2_VERSION))
-  (make-server-ssl-context/v cert-path key-path min-protocol-version))
+  (for-each (lambda (path)
+              (unless (file-exists? path)
+                (raise-io-error make-server-ssl-context "no such file" path)))
+            [cert-path key-path])
+  (or (make-server-ssl-context/v cert-path key-path min-protocol-version)
+      (raise-io-error make-server-ssl-context
+                      "cannot load the certificate and its key" cert-path key-path)))
 
 ;; A handshake that asks for `name` (SNI) goes on with the certificate and
 ;; chain of the context `named` instead of `ctx`'s. A name is exact
@@ -18,7 +26,7 @@
 ;; The connection keeps the policy of `ctx`, its protocol versions and its
 ;; verification of clients, so `named` must have the same: one that differs
 ;; is refused. Add the names before `ctx` serves connections.
-(def (ssl-context-add-server-name! ctx name named)
+(def (ssl-context-add-server-name! (ctx :~ SSL_CTX?) name (named :~ SSL_CTX?))
   (let (r (ssl-context-add-server-name/c ctx name named))
     (unless (eqv? r 1)
       (error (case r
@@ -30,7 +38,7 @@
 
 ;; The DNS names on the certificate of `ctx`, all of them: its subjectAltName,
 ;; else its common name; [] without a certificate.
-(def (ssl-context-certificate-names ctx)
+(def (ssl-context-certificate-names (ctx :~ SSL_CTX?))
   (let (count (ssl-context-dns-name-count/c ctx))
     (cond
      ((fx< count 0) [])
@@ -731,6 +739,7 @@ error:
 
 
 #ifndef ___GERBIL_FFI_RELEASE_PKEY
+#define ___GERBIL_FFI_RELEASE_PKEY
 static ___SCMOBJ ffi_release_EVP_PKEY (void *ptr)
 {
   EVP_PKEY_free ((EVP_PKEY*)ptr);

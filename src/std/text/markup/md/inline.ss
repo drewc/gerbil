@@ -6,6 +6,8 @@
 ;;; then pairs up those runs.
 (import (only-in :gerbil/core/runtime char-set:punctuation char-set-contains?)
         :std/text/parsec
+        (only-in :std/text/parsec/stream input-advance input-xoff)
+        (only-in :std/string/misc string-concatenate/shared string-concatenate-reverse)
         (only-in ../base/text normalize-reference-label)
         ./ast
         ./dialect)
@@ -20,12 +22,37 @@
   final: #t)
 
 ;;; The text being parsed, the link reference definitions of the document, from
-;;; md-label to md-link-target, and the dialect.
+;;; md-label to md-link-target, and the dialect. depth: how many links this text is in.
+;;; The rest is what is known of the text, so that no part of it is read again and
+;;; again: brackets and destinations are made at the first [, see bracket-ends and
+;;; destination-ends; stops is from a key to a pair of positions, see next-stop.
 (defstruct inline-context
-  ((text       : :string)
-   (references : :t)
-   (dialect    : md-dialect))
+  ((text         : :string)
+   (references   : :t)
+   (dialect      : md-dialect)
+   (depth        : :fixnum)
+   (brackets     : :t)
+   (destinations : :t)
+   (stops        :? HashTable))
   final: #t)
+
+(def (new-inline-context (text       : :string)
+                         (references : :t)
+                         (dialect    : md-dialect)
+                         (depth      : :fixnum)) => inline-context
+  (make-inline-context text references dialect depth #f #f #f))
+
+;;; Plain text needs no lookup table.
+(def (inline-stops (ctx : inline-context)) => HashTable
+  (or ctx.stops
+      (let (stops (make-hash-table))
+        (set! ctx.stops stops)
+        stops)))
+
+;;; Links and images in the text of others, deeper than this, stay text.
+(def deepest-link 32)
+;;; The longest label of a reference, as in CommonMark.
+(def longest-label 999)
 
 ;;; A run of delimiters. count goes down as they are used.
 (defstruct delimiter-run
@@ -66,8 +93,28 @@
 (def (alnum? (c : :char)) => :boolean
   (or (char-alphabetic? c) (char-numeric? c)))
 
-(def (special? (c : :char)) => :boolean
-  (and (memv c '(#\\ #\` #\* #\_ #\~ #\^ #\= #\$ #\[ #\] #\! #\< #\& #\newline #\space)) #t))
+(def (ordinary? (c : :char)) => :boolean
+  (case c
+    ((#\\ #\` #\* #\_ #\~ #\^ #\= #\$ #\[ #\] #\! #\< #\& #\newline) #f)
+    (else #t)))
+
+;;; Keep spaces within a line in the same text run as the surrounding words.
+;;; At a line boundary the spaces belong to the break, not the text.
+(def (trim-end-spaces (str : :string)) => :string
+  (let (n (string-length str))
+    (let loop ((end n))
+      (cond
+       ((and (> end 0) (char=? (string-ref str (1- end)) #\space)) (loop (1- end)))
+       ((= end n) str)
+       (else (substring str 0 end))))))
+
+(def (line-break (text : :string)
+                 (pos  : :fixnum))
+  (if (and (>= pos 2)
+           (char=? (string-ref text (- pos 1)) #\space)
+           (char=? (string-ref text (- pos 2)) #\space))
+    (make-md-hard-break [] [] #f)
+    (make-md-soft-break [] [] #f)))
 
 ;;; Named entities that the docs use; others stay as they are.
 (def entities
@@ -135,37 +182,57 @@
     (let (dialect (inline-context-dialect ctx))
       (case c
         ((#\\) ESCAPE)
-        ((#\`) (.or (.try CODE) BACKTICKS))
+        ((#\`) (do-parsec
+                 pos <- (.xoff)
+                 (if (code-at? ctx pos) CODE BACKTICKS)))
         ((#\* #\_ #\~ #\^ #\=) DELIMITERS)
         ((#\$) (if (md-dialect-math? dialect) (.or (.try MATH) (one-char "$")) (one-char "$")))
-        ((#\[) (.choice (if (md-dialect-wiki-links? dialect) (.try WIKI-LINK) (.zero))
-                        (if (md-dialect-footnotes? dialect) (.try FOOTNOTE-REFERENCE) (.zero))
-                        (.try LINK)
-                        (one-char "[")))
-        ((#\!) (.or (.try IMAGE) (one-char "!")))
+        ((#\[) (do-parsec
+                 pos <- (.xoff)
+                 (.choice (if (and (md-dialect-wiki-links? dialect) (wiki-link-at? ctx pos))
+                            (.try WIKI-LINK)
+                            (.zero))
+                          (if (md-dialect-footnotes? dialect) (.try FOOTNOTE-REFERENCE) (.zero))
+                          (link-or-text (link-at ctx (fx+ pos 1) #f) "["))))
+        ((#\!) (do-parsec
+                 pos <- (.xoff)
+                 (link-or-text (and (char-at? ctx (fx+ pos 1) #\[) (link-at ctx (fx+ pos 2) #t))
+                               "!")))
         ((#\<) (.choice (.try AUTOLINK)
                         (if (md-dialect-raw-html? dialect) (.try HTML) (.zero))
                         (one-char "<")))
         ((#\&) (.or (.try ENTITY) (one-char "&")))
-        ((#\newline) (.>> (.char #\newline) (.return (make-md-soft-break [] [] #f))))
-        ((#\space) SPACES)
+        ((#\newline)
+         (do-parsec
+           pos <- (.xoff)
+           (.any-token)
+           (.return (line-break (inline-context-text ctx) pos))))
         ((#\]) (one-char "]"))
         (else TEXT)))
 
   ;; A character that is only text here.
   (one-char str) ::= (.>> (.any-token) (.return (text-node str)))
 
-  TEXT ::= (.liftM text-node (.take-while1 (lambda (c) (not (special? c)))))
+  ;; found: a pair of the link's end and its node, or #f.
+  (link-or-text found str) ::=
+    (if found
+      (.>> (skip-to (car found)) (.return (cdr found)))
+      (one-char str))
 
-  ;; Two spaces or more before the end of a line are a hard break.
-  SPACES ::=
-    spaces <- (.take-while1 (cut char=? <> #\space))
-    (.choice (.>> (.char #\newline)
-              (.return (if (fx>= (string-length spaces) 2)
-                         (make-md-hard-break [] [] #f)
-                         (make-md-soft-break [] [] #f))))
-         (.>> (.eof) (.return (text-node "")))
-         (.return (text-node spaces)))
+  ;; Consume the opener to signal progress to .many. The matching end
+  ;; is known, so advance the stream without a parser call per character.
+  (skip-to end) ::=
+    (.any-token)
+    input <- (.input)
+    (.input-set! (let loop ((in input))
+                   (if (fx>= (input-xoff in) end) in (loop (input-advance in)))))
+
+  TEXT ::=
+    str <- (.take-while1 ordinary?)
+    next <- (.peek-token)
+    (.return (text-node (if (or (eof-object? next) (eqv? next #\newline))
+                          (trim-end-spaces str)
+                          str)))
 
   ESCAPE ::=
     (.char #\\)
@@ -261,6 +328,9 @@
     (.char #\<)
     body <- (.or (do-parsec
                    (.try (.string "!--"))
+                   ctx <- (.user)
+                   pos <- (.xoff)
+                   (if (next-stop ctx "-->" comment-end? pos) (.return #t) (.fail "open comment"))
                    chars <- (.many-till (.any-token) (.try (.string "-->")))
                    (.return (string-append "!--" (list->string chars) "-->")))
                  (do-parsec
@@ -270,93 +340,203 @@
                    rest <- (.take-while (lambda (c) (not (memv c '(#\< #\>)))))
                    (.char #\>)
                    (.return (string-append slash name rest ">"))))
-    (.return (make-md-raw-inline [] [] #f (string-append "<" body) "html"))
+    (.return (make-md-raw-inline [] [] #f (string-append "<" body) "html")))
 
-  LINK ::=
-    (.char #\[)
-    label <- (bracketed 0 [])
-    (link-target label #f)
+;;; What brackets, backticks and comments lead to is found out before they are parsed. Each
+;;; of these looks at a character of the text a fixed number of times at most, however
+;;; many openers have no closer: a text of nothing but [ takes no longer than another.
 
-  IMAGE ::=
-    (.char #\!)
-    (.char #\[)
-    label <- (bracketed 0 [])
-    (link-target label #t)
+(def (char-at? (ctx : inline-context)
+               (pos : :fixnum)
+               (c   : :char)) => :boolean
+  (let (text (inline-context-text ctx))
+    (and (fx< pos (string-length text)) (char=? (string-ref text pos) c))))
 
-  ;; The text up to the matching ], which is consumed.
-  (bracketed depth chunks) ::=
-    c <- (.any-token)
+;;; The first position from pos on where (stop? text i) is true, or #f. key names stop?.
+(def (next-stop (ctx   : inline-context)
+                (key   : :t)
+                (stop? : :procedure)
+                (pos   : :fixnum)) => :t
+  (let* ((stops (inline-stops ctx)) (known (hash-get stops key)))
+    (if (and known (fx<= (car known) pos) (or (not (cdr known)) (fx<= pos (cdr known))))
+      (cdr known)
+      (let* ((text (inline-context-text ctx))
+             (n (string-length text))
+             (found (let loop ((i pos)) => :t
+                      (cond ((fx>= i n) #f) ((stop? text i) i) (else (loop (fx+ i 1)))))))
+        (hash-put! stops key (cons pos found))
+        found))))
+
+(def (char-stop (ctx   : inline-context)
+                (chars : List)
+                (pos   : :fixnum)) => :t
+  (next-stop ctx chars
+             (lambda ((text : :string) (i : :fixnum)) (and (memv (string-ref text i) chars) #t))
+             pos))
+
+(def (comment-end? (text : :string)
+                   (i    : :fixnum)) => :boolean
+  (and (fx<= (fx+ i 3) (string-length text))
+       (char=? (string-ref text i) #\-)
+       (char=? (string-ref text (fx+ i 1)) #\-)
+       (char=? (string-ref text (fx+ i 2)) #\>)))
+
+;;; Whether the backticks at pos are closed by a run of as many. The first time, the
+;;; last run of each length is noted.
+(def (code-at? (ctx : inline-context)
+               (pos : :fixnum)) => :boolean
+  (let* ((stops (inline-stops ctx))
+         (text (inline-context-text ctx))
+         (n (string-length text)))
+    (def (run-end (i : :fixnum)) => :fixnum
+      (if (and (fx< i n) (char=? (string-ref text i) #\`)) (run-end (fx+ i 1)) i))
+    (unless (hash-get stops 'backticks)
+      (hash-put! stops 'backticks #t)
+      (let loop ((i 0))
+        (when (fx< i n)
+          (let (end (run-end i))
+            (if (fx= end i)
+              (loop (fx+ i 1))
+              (begin (hash-put! stops (fx- end i) i) (loop end)))))))
+    (let (last (hash-get stops (fx- (run-end pos) pos)))
+      (and last (fx> last pos)))))
+
+;;; [[Page]] or [[Page|text]] at pos
+(def (wiki-link-at? (ctx : inline-context)
+                    (pos : :fixnum)) => :boolean
+  (and (char-at? ctx (fx+ pos 1) #\[)
+       (let* ((stop (char-stop ctx '(#\] #\| #\newline) (fx+ pos 2)))
+              (stop (if (and stop (char-at? ctx stop #\|))
+                      (char-stop ctx '(#\] #\newline) (fx+ stop 1))
+                      stop)))
+         (and stop (char-at? ctx stop #\]) (char-at? ctx (fx+ stop 1) #\])))))
+
+;;; For each position of the text, where the first ] is from there on that closes a [
+;;; before it, or #f. What follows a \ closes nothing.
+(def (bracket-ends (text : :string)) => :vector
+  (let* ((n (string-length text)) (ends (make-vector (fx+ n 2) #f)))
+    (let loop ((i (fx- n 1)))
+      (when (fx>= i 0)
+        (vector-set! ends i
+                     (case (string-ref text i)
+                       ((#\\) (vector-ref ends (fx+ i 2)))
+                       ((#\]) i)
+                       ((#\[) (let (inner (vector-ref ends (fx+ i 1)))
+                               (and inner (vector-ref ends (fx+ inner 1)))))
+                       (else (vector-ref ends (fx+ i 1)))))
+        (loop (fx- i 1))))
+    ends))
+
+;;; For each position, where a destination ends that begins there: at white space, at a )
+;;; that closes a ( before it, or at the end of the text. #f if that is right after a \.
+(def (destination-ends (text : :string)) => :vector
+  (let* ((n (string-length text)) (ends (make-vector (fx+ n 2) #f)))
+    (vector-set! ends n n)
+    (let loop ((i (fx- n 1)))
+      (when (fx>= i 0)
+        (let (c (string-ref text i))
+          (vector-set! ends i
+                       (cond
+                        ((or (char=? c #\)) (char-whitespace? c)) i)
+                        ((char=? c #\\) (vector-ref ends (fx+ i 2)))
+                        ((char=? c #\()
+                         (let (inner (vector-ref ends (fx+ i 1)))
+                           (if (and inner (fx< inner n) (char=? (string-ref text inner) #\)))
+                             (vector-ref ends (fx+ inner 1))
+                             inner)))
+                        (else (vector-ref ends (fx+ i 1))))))
+        (loop (fx- i 1))))
+    ends))
+
+;;; The link or image whose label begins at start, after its [, as a pair of its end and
+;;; its node, or #f if there is none.
+(def (link-at (ctx    : inline-context)
+              (start  : :fixnum)
+              (image? : :boolean)) => :t
+  (let* ((text (inline-context-text ctx))
+         (n (string-length text))
+         (close (and (fx< (inline-context-depth ctx) deepest-link)
+                     (begin
+                       (unless (inline-context-brackets ctx)
+                         (inline-context-brackets-set! ctx (bracket-ends text)))
+                       (vector-ref (inline-context-brackets ctx) start)))))
+    (def (made end target)
+      (cons end (link-node ctx (substring text start close) target image?)))
+    ;; a label with a [ in it is none, and is not read to its end
+    (def (reference from to end)
+      (and (fx<= (fx- to from) longest-label)
+           (let loop ((i from))
+             (cond
+              ((fx>= i to)
+               (alet (target (lookup-reference ctx (substring text from to)))
+                 (made end target)))
+              ((char=? (string-ref text i) #\[) #f)
+              ((char=? (string-ref text i) #\\) (loop (fx+ i 2)))
+              (else (loop (fx+ i 1)))))))
+    (and close
+         (let (after (fx+ close 1))
+           (cond
+            ((char-at? ctx after #\()
+             (let (found (link-target-at ctx (fx+ after 1)))
+               (and found (made (car found) (cdr found)))))
+            ((char-at? ctx after #\[)
+             (let loop ((i (fx+ after 1))) => :t
+               (cond
+                ((or (fx= i n) (char=? (string-ref text i) #\[)) #f)
+                ((not (char=? (string-ref text i) #\])) (loop (fx+ i 1)))
+                ((fx= i (fx+ after 1)) (reference start close (fx+ i 1)))
+                (else (reference (fx+ after 1) i (fx+ i 1))))))
+            (else (reference start close after)))))))
+
+;;; The destination and title that begin at start, after the (, as a pair of the position
+;;; after the ) and a md-link-target, or #f.
+(def (link-target-at (ctx   : inline-context)
+                     (start : :fixnum)) => :t
+  (let* ((text (inline-context-text ctx)) (n (string-length text)))
+    (def (after-spaces (i : :fixnum)) => :fixnum
+      (if (and (fx< i n) (char-whitespace? (string-ref text i))) (after-spaces (fx+ i 1)) i))
+    ;; the end and the title, by where the destination ended: that is the same for many
+    (def (title-at (i : :fixnum)) => :t
+      (let* ((i (after-spaces i)) (c (and (fx< i n) (string-ref text i))))
+        (cond
+         ((eqv? c #\)) (cons (fx+ i 1) #f))
+         ((memv c '(#\" #\' #\())
+          (let* ((close (char-stop ctx [(if (eqv? c #\() #\) c)] (fx+ i 1)))
+                 (end (and close (after-spaces (fx+ close 1)))))
+            (and end (char-at? ctx end #\))
+                 (cons (fx+ end 1) (substring text (fx+ i 1) close)))))
+         (else #f))))
+    ;; destination: a procedure, called when it is a link
+    (def (target destination after)
+      (let* ((stops (inline-stops ctx))
+             (known (hash-get stops 'title))
+             (found (if (and known (eqv? (car known) after))
+                      (cdr known)
+                      (let (found (title-at after))
+                        (hash-put! stops 'title (cons after found))
+                        found))))
+        (and found (cons (car found) (make-md-link-target (destination) (cdr found))))))
+    (let (from (after-spaces start))
+      (if (char-at? ctx from #\<)
+        (let (close (char-stop ctx '(#\> #\newline) (fx+ from 1)))
+          (and close (char-at? ctx close #\>)
+               (target (lambda () (substring text (fx+ from 1) close)) (fx+ close 1))))
+        (begin
+          (unless (inline-context-destinations ctx)
+            (inline-context-destinations-set! ctx (destination-ends text)))
+          (let (end (vector-ref (inline-context-destinations ctx) from))
+            (and end (target (lambda () (unescaped text from end)) end))))))))
+
+;;; Part of a text, without the \ that are before other characters.
+(def (unescaped (text  : :string)
+                (start : :fixnum)
+                (end   : :fixnum)) => :string
+  (let loop ((i start) (chars [])) => :string
     (cond
-     ((char=? c #\\)
-      (do-parsec
-        d <- (.any-token)
-        (bracketed depth (cons (string c d) chunks))))
-     ((char=? c #\`)
-      (do-parsec
-        run <- (.take-while (cut char=? <> #\`))
-        (bracketed depth (cons (string-append "`" run) chunks))))
-     ((char=? c #\[) (bracketed (fx+ depth 1) (cons "[" chunks)))
-     ((char=? c #\])
-      (if (fx= depth 0)
-        (.return (apply string-append (reverse chunks)))
-        (bracketed (fx- depth 1) (cons "]" chunks))))
-     (else (bracketed depth (cons (string c) chunks))))
-
-  (link-target label image?) ::=
-    ctx <- (.user)
-    c <- (.peek-token)
-    (cond
-     ((eqv? c #\()
-      (do-parsec
-        (.char #\()
-        (.take-while char-whitespace?)
-        destination <- (.or (.between (.char #\<) (.char #\>)
-                                      (.take-while (lambda (c) (not (memv c '(#\> #\newline))))))
-                            (destination-chars 0 []))
-        (.take-while char-whitespace?)
-        title <- (.option #f TITLE)
-        (.take-while char-whitespace?)
-        (.char #\))
-        (.return (link-node ctx label (make-md-link-target destination title) image?))))
-     ((eqv? c #\[)
-      (do-parsec
-        (.char #\[)
-        ref <- (.take-while (lambda (c) (not (memv c '(#\[ #\])))))
-        (.char #\])
-        (let (target (lookup-reference ctx (if (string=? ref "") label ref)))
-          (if target
-            (.return (link-node ctx label target image?))
-            (.fail "undefined reference")))))
-     (else
-      (let (target (lookup-reference ctx label))
-        (if target
-          (.return (link-node ctx label target image?))
-          (.fail "undefined reference")))))
-
-  ;; A destination may have parentheses in it, if they are balanced.
-  (destination-chars depth chars) ::=
-    c <- (.peek-token)
-    (cond
-     ((or (eof-object? c) (char-whitespace? c) (and (char=? c #\)) (fx= depth 0)))
-      (.return (list->string (reverse chars))))
-     ((char=? c #\\)
-      (do-parsec
-        (.any-token)
-        d <- (.any-token)
-        (destination-chars depth (cons d chars))))
-     (else
-      (do-parsec
-        (.any-token)
-        (destination-chars (case c ((#\() (fx+ depth 1)) ((#\)) (fx- depth 1)) (else depth))
-                           (cons c chars)))))
-
-  TITLE ::=
-    open <- (.one-of "\"'(")
-    (let (close (if (char=? open #\() #\) open))
-      (do-parsec
-        str <- (.take-while (lambda (c) (not (char=? c close))))
-        (.char close)
-        (.return str))))
+     ((fx>= i end) (list->string (reverse chars)))
+     ((char=? (string-ref text i) #\\)
+      (loop (fx+ i 2) (cons (string-ref text (fx+ i 1)) chars)))
+     (else (loop (fx+ i 1) (cons (string-ref text i) chars))))))
 
 (def (entity-string (name : :string)) => :t
   (if (and (fx> (string-length name) 1) (char=? (string-ref name 0) #\#))
@@ -376,8 +556,8 @@
                 (label  : :string)
                 (target : md-link-target)
                 (image? : :boolean)) => markup-node
-  (let ((children (md-inlines label (inline-context-references ctx) (inline-context-dialect ctx)
-                              link?: #t))
+  (let ((children (inlines-at label (inline-context-references ctx) (inline-context-dialect ctx)
+                              #t (fx+ (inline-context-depth ctx) 1)))
         (attributes (if (md-link-target-title target)
                       [(make-markup-attribute "title" (md-link-target-title target))]
                       [])))
@@ -387,7 +567,7 @@
 
 ;;; Spaces at both ends go when there are some at both, and line ends are spaces.
 (def (code-span-text (chunks : List)) => :string
-  (let* ((str (apply string-append chunks))
+  (let* ((str (string-concatenate/shared chunks))
          (str (list->string (map (lambda (c) (if (char=? c #\newline) #\space c))
                                  (string->list str))))
          (n (string-length str)))
@@ -498,18 +678,17 @@
 
 ;;; Adjacent text is one node, and the empty text of trailing spaces goes.
 (def (merge-text (nodes : List)) => List
+  ;; Reuse an isolated node. Only collect strings for adjacent text.
   (let loop ((rest nodes) (result []))
     (cond
      ((null? rest) (reverse result))
-     ((markup-text? (car rest))
-      (let (str (markup-textual-text (car rest)))
-        (cond
-         ((string=? str "") (loop (cdr rest) result))
-         ((and (pair? result) (markup-text? (car result)))
-          (loop (cdr rest)
-                (cons (text-node (string-append (markup-textual-text (car result)) str))
-                      (cdr result))))
-         (else (loop (cdr rest) (cons (car rest) result))))))
+     ((not (markup-text? (car rest))) (loop (cdr rest) (cons (car rest) result)))
+     ((string=? "" (markup-textual-text (car rest))) (loop (cdr rest) result))
+     ((and (pair? (cdr rest)) (markup-text? (cadr rest)))
+      (let gather ((tail rest) (strings []))
+        (if (and (pair? tail) (markup-text? (car tail)))
+          (gather (cdr tail) (cons (markup-textual-text (car tail)) strings))
+          (loop tail (cons (text-node (string-concatenate-reverse strings)) result)))))
      (else (loop (cdr rest) (cons (car rest) result))))))
 
 ;;; The inline nodes of Markdown text. references is a hash table from md-label to
@@ -518,9 +697,17 @@
                  (references : :t)
                  (dialect    : md-dialect)
                  link?: (link? : :boolean := #f)) => List
+  (inlines-at text references dialect link? 0))
+
+;;; The same, in the text of so many links.
+(def (inlines-at (text       : :string)
+                 (references : :t)
+                 (dialect    : md-dialect)
+                 (link?      : :boolean)
+                 (depth      : :fixnum)) => List
   (text-extensions
    (process-emphasis
-    (parse INLINES text user: (make-inline-context text references dialect))
+    (parse INLINES text user: (new-inline-context text references dialect depth))
     dialect)
    dialect
    link?))
@@ -556,7 +743,7 @@
     (if (or autolinks? smart?) (visit nodes autolinks?) nodes)))
 
 (def (append-map (f : :procedure) (lst : List)) => List
-  (apply append (map f lst)))
+  (foldr append [] (map f lst)))
 
 ;;; The text as nodes: text, URLs and smart punctuation. before is the character before it.
 (def (split-text (str     : :string)

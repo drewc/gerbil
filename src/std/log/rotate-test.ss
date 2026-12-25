@@ -151,6 +151,113 @@
                (check (contents dir) => ""))
              '("one" "two" "tri"))))))
 
+    (test-case "time limits are checked before the sink starts"
+      (for-each
+       (lambda (value)
+         (check-exception (new-log-rotate-sink (LogRotateOpt interval: value))
+                          contract-violation-error?))
+       [0 -1 +inf.0 +nan.0])
+      (for-each
+       (lambda (value)
+         (check-exception (new-log-rotate-sink (LogRotateOpt max-age: value))
+                          contract-violation-error?))
+       [-1 +inf.0 +nan.0])
+      (check (new-log-rotate-sink (LogRotateOpt max-age: 0)) ? LogSink?))
+
+    (test-case "an interval gives each period its own file, and max-age ends archives"
+      (call-with-temporary-directory "gerbil-log-"
+        (lambda (dir)
+          (def now (inexact->exact (floor (time->seconds (current-time)))))
+          (def (archive seconds) (path-expand (string-append "test.log~" (number->string seconds)) dir))
+          (let ((old (archive (- now 1000))) (recent (archive (- now 100))))
+            (for-each (lambda (path) (call-with-output-file path (cut display "old" <>))) [recent old])
+            ;; A fixed earlier period works with both BSD and GNU touch.
+            (call-with-output-file (path-expand "test.log" dir) (cut display "before\n" <>))
+            (run-process ["touch" "-t" "200001010000" (path-expand "test.log" dir)])
+            (using ((events (make-channel) : Channel)
+                    (sink (new-log-rotate-sink
+                           (LogRotateOpt name: "test" dir: dir file: "test.log" flush: 0.01
+                                         max-age: 500 interval: 3600
+                                         write: write-message compress: values compress-suffix: "")
+                           events: events) : LogSink))
+              (sink.start!)
+              (unwind-protect!
+                (begin
+                  (check (next-event events) => '(startup "test"))
+                  (sink.log (record "after\n"))
+                  (thread-sleep! .3))
+                (sink.stop!))
+              (check (next-event events) => '(shutdown "test")))
+            (check (file-exists? old) => #f)
+            (check (file-exists? recent) => #t)
+            (check (contents dir) => "after\n")
+            (check (map (lambda (path) (call-with-input-file path read-all-as-string))
+                        (filter (lambda (path) (not (equal? path recent))) (archive-paths dir "test.log")))
+                   => '("before\n"))))))
+
+    (test-case "a short interval rotates while nothing is written, and an empty file never"
+      (call-with-temporary-directory "gerbil-log-"
+        (lambda (dir)
+          (using (sink (new-log-rotate-sink
+                        (LogRotateOpt name: "test" dir: dir file: "test.log" flush: 0.01 interval: 0.2
+                                      write: write-message compress: values compress-suffix: "")) : LogSink)
+            (sink.start!)
+            (unwind-protect!
+              (begin
+                (sink.log (record "one\n"))
+                (thread-sleep! 1.))
+              (sink.stop!)))
+          (check (contents dir) => "")
+          (check (map (lambda (path) (call-with-input-file path read-all-as-string))
+                      (archive-paths dir "test.log"))
+                 => '("one\n")))))
+
+    (test-case "archives and the log itself removed by others don't stop the sink"
+      (call-with-temporary-directory "gerbil-log-"
+        (lambda (dir)
+          (let (gone (path-expand "test.log~1" dir))
+            (call-with-output-file gone (cut display "old" <>))
+            (using ((events (make-channel) : Channel)
+                    (sink (new-log-rotate-sink
+                           (LogRotateOpt name: "test" dir: dir file: "test.log" size: 0 backlog: 3 flush: 60.0
+                                         write: write-message compress: values compress-suffix: "")
+                           events: events) : LogSink))
+              (sink.start!)
+              (unwind-protect!
+                (begin
+                  (check (next-event events) => '(startup "test"))
+                  (delete-file gone)
+                  (sink.log (record "one"))
+                  (thread-sleep! .2)
+                  (delete-file (path-expand "test.log" dir))
+                  (sink.log (record "two"))
+                  (sink.log (record "six")))
+                (sink.stop!))
+              (check (next-event events) => '(shutdown "test")))
+            (check (map (lambda (path) (call-with-input-file path read-all-as-string))
+                        (archive-paths dir "test.log"))
+                   => '("six"))))))
+
+    (test-case "a missing file inside the compressor is still an error"
+      (call-with-temporary-directory "gerbil-log-"
+        (lambda (dir)
+          (using ((events (make-channel) : Channel)
+                  (sink (new-log-rotate-sink
+                         (LogRotateOpt name: "test" dir: dir size: 0 write: write-message
+                                       compress: (lambda (path)
+                                                   (delete-file (path-expand "missing" dir))
+                                                   path))
+                         events: events) : LogSink))
+            (sink.start!)
+            (unwind-protect!
+              (begin
+                (check (next-event events) => '(startup "test"))
+                (sink.log (record "one"))
+                (match (next-event events)
+                  (['error "test" error] (check error ? no-such-file-or-directory-exception?))
+                  (event (error "unexpected event" event))))
+              (sink.stop!))))))
+
     (test-case "rapid gzip rotations preserve messages and literal filenames"
       (call-with-temporary-directory "gerbil-log-"
         (lambda (dir)

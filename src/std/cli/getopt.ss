@@ -43,6 +43,18 @@
   (raise (GetOptError msg args (current-getopt-parser))))
 (def getopt-error-e GetOptError-getopt)
 
+;; Apply the value parser of an option or argument. What it raises becomes a getopt
+;; error that names the option or argument and the value, so it is reported with the
+;; usage rather than as a failure of the program.
+(def (parse-value parse name value)
+  (with-catch
+   (lambda (e)
+     (if (getopt-error? e)
+       (raise e)
+       (raise-getopt-error "Bad value" name value
+                           (if (Error? e) (error-message e) e))))
+   (lambda () (parse value))))
+
 (defstruct !top (key help))
 ;; A supplied default or optional value is wrapped so it can itself be #f.
 (defstruct (!opt !top)
@@ -331,8 +343,8 @@
        ((!flag? entry)
         (raise-getopt-error "Unexpected value for flag" hd))
        (else
-        (store! entry ((!opt-parse entry)
-                       (substring hd (if long? (fx+ split 1) split) len)))))))
+        (store! entry (parse-value (!opt-parse entry) (substring hd 0 split)
+                                   (substring hd (if long? (fx+ split 1) split) len)))))))
 
   (let lp ((rest rest))
     (match rest
@@ -360,7 +372,7 @@
                  (else
                   (match rest*
                     ([val . rest*]
-                     (store! opt (opt.parse val))
+                     (store! opt (parse-value opt.parse hd val))
                      (lp rest*))
                     (else
                      (raise-getopt-error "Missing value for option" hd)))))))
@@ -380,20 +392,20 @@
          ((!reqarg key _ value-e)
           (match rest
             ([val . rest]
-             (ht.set! key (value-e val))
+             (ht.set! key (parse-value value-e key val))
              (lp args rest))
             (else
              (raise-getopt-error "Missing argument" key))))
          ((!optarg key _ value-e default)
           (match rest
             ([val . rest]
-             (ht.set! key (value-e val))
+             (ht.set! key (parse-value value-e key val))
              (lp args rest))
             (else
              (ht.set! key default)
              (lp args rest))))
          ((!rest key _ value-e)
-          (ht.set! key (map value-e rest))
+          (ht.set! key (map (cut parse-value value-e key <>) rest))
           ht)))
       (else
        (unless (null? rest)

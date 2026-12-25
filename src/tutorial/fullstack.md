@@ -476,7 +476,7 @@ first, as a status and a value, and writes it in one place:
 
 ```scheme
 ;;; server.ss: the API, as a handler for gerbil httpd
-(import :std/net/http/server :std/encoding/json :std/text/pregexp "entry" "store")
+(import :std/net/http/server :std/encoding/json :std/text/rx "entry" "store")
 (export request-handler)
 
 (def json-headers '(("Content-Type" . "application/json")))
@@ -557,9 +557,11 @@ may not come from the page.
 Nothing in a request can be trusted: not the address, not the length, not the body.
 
 ```scheme
+(def item-path (compile-rx "^/api/items(/([0-9]{1,9}))?$"))
+
 ;; all for /api/items, the number for /api/items/<number>, #f for anything else.
 (def (path-id path)
-  (match (pregexp-match "^/api/items(/([0-9]{1,9}))?$" path)
+  (match (rx-search item-path path)
     ([_ _ #f] 'all)
     ([_ _ id] (string->number id))
     (else #f)))
@@ -1158,10 +1160,12 @@ forget to check:
         (string-append "session=" token "; Path=/api; Max-Age=" (number->string seconds)
                        "; HttpOnly; Secure; SameSite=Strict")))
 
+(def token-rx (compile-rx "(?:^|;\\s*)session=([0-9a-f]{64})(?:;|$)"))
+
 ;; The token in the cookie of the request, or #f.
 (def (request-token (req : Request))
   (let (cookies (aget "Cookie" req.headers))
-    (match (and cookies (pregexp-match "(?:^|;\\s*)session=([0-9a-f]{64})(?:;|$)" cookies))
+    (match (and cookies (rx-search token-rx cookies))
       ([_ token] token)
       (else #f))))
 ```

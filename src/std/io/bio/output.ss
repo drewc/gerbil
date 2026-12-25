@@ -11,10 +11,6 @@
 (export #t)
 (declare (not safe))
 
-(defrule (__bio-output-advance! output whi)
-  (using (bio output :- basic-output-buffer)
-    (set! bio.whi whi)))
-
 (defrule (__bio-output-consume! output)
   (using (bio output :- basic-output-buffer)
     (set! bio.whi 0)))

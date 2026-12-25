@@ -21,6 +21,7 @@ connection setup from an interrupted transfer.
 | [`raise-ssl-error`](#raise-ssl-error) | Translate a failed backend result and its diagnostics into a Gerbil I/O exception. |
 | [`raise-ssl-handshake-error`](#raise-ssl-handshake-error) | Negotiation failure is a stage distinction, not proof of peer fault. |
 | [`with-ssl-result`](#with-ssl-result) | Handle TLS success or a request for further I/O. |
+| [`ssl-connection-lost?`](#ssl-connection-lost) | Recognize a connection that the other end reset or closed. |
 | [`ssl-error?`](#ssl-error) | Recognize a TLS error. |
 | [`ssl-local-error?`](#ssl-local-error) | Recognize a failure in the local TLS implementation. |
 
@@ -77,6 +78,18 @@ Run a TLS operation, accepting a positive status or a character indicating the
 required I/O direction. Raise on other results.
 
 ### Procedures
+
+#### ssl-connection-lost?
+
+```scheme def
+(def (ssl-connection-lost? e)
+  => :boolean)
+```
+
+Whether `e` is an `SSLError` that only says the other end has gone: a read or
+a write failed because the connection was reset or closed. On a socket without
+TLS the same event is an `OSError` with `EPIPE` or `ECONNRESET`. Any other
+value gives `#f`, as does every error in JavaScript.
 
 #### ssl-error?
 

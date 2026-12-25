@@ -35,9 +35,10 @@ See also [JSON](../json.md).
 
 ```scheme def
 (defclass JSONReadOptions
-  ((key-as-symbol   : :boolean := #f)   ; read JSON keys as symbols; default: #f (strings)
-   (array-as-vector : :boolean := #f)   ; read JSON arrays as vectors; default: #f (lists)
-   (object-as-hash  : :boolean := #f))  ; read JSON objects as hash-tables; default: #f (walist)
+  ((key-as-symbol     : :boolean := #f)  ; intern object names as symbols
+   (array-as-vector   : :boolean := #f)  ; use vectors for arrays
+   (object-as-hash    : :boolean := #f)  ; use hash tables for objects
+   (reject-duplicates : :boolean := #f)) ; reject repeated names within an object
   final: #t)
 ```
 
@@ -93,7 +94,7 @@ See [`current-json-write-options`](../json.md#jsonwriteoptions) in the JSON refe
 
 ```scheme def
 (def default-json-read-options
-  (JSONReadOptions key-as-symbol: #f array-as-vector: #f object-as-hash: #f))
+  (JSONReadOptions))
 ```
 
 Default configuration for reading JSON values.

@@ -42,7 +42,7 @@ package: gerbil/core
               "expander"))
 (export  #t ; export the submodules themselves
          (except-out (import: TypeReference TypeCast Using ContractRules Interface TypedDefinitions Templates)
-                     define-interface)
+                     define-interface define-interface-extension)
          (phi: +1 (import: TypeInfo ClassMeta)))
 
 ;;; Expansion-time types and their clients
@@ -78,7 +78,8 @@ package: gerbil/core
      unchecked-implementation-methods
      implementation-macros
      unchecked-implementation-macros
-     prototype-call-macros))
+     prototype-call-macros
+     extension-methods))
 
   ;; The template retains signatures in terms of its parameters. A concrete
   ;; instance has its own nominal identity and the substituted signatures.
@@ -577,6 +578,40 @@ package: gerbil/core
           (make-procedure-arm-info (stx-map restore-formal #'formals)
                                    (and (stx-e #'result) #'result)))))
      arms))
+
+  ;; Attach the declaration to the local procedure binding. Its SSI property
+  ;; replays the registration with the original identifiers, independent of
+  ;; how the client names the interface or imports the procedure.
+  (defstruct interface-extension (interface method procedure receiver))
+
+  (def (register-interface-extension! interface method procedure (receiver 0))
+    ;; Reloading a module replaces its context. Distinct interactive
+    ;; contexts, on the other hand, need not have distinct ids.
+    (def (same-provider? a b)
+      (or (eq? a b)
+          (and (module-context? a) (module-context? b)
+               (expander-context-id a)
+               (eq? (expander-context-id a) (expander-context-id b)))))
+    (let* ((info (declaration-type-value interface))
+           (table (or (interface-info-extension-methods info)
+                      (let (table (make-hash-table-eq))
+                        (interface-info-extension-methods-set! info table)
+                        table)))
+           (provider (core-context-top))
+           (entries (hash-ref table method []))
+           (extension (make-interface-extension interface method procedure receiver)))
+      (hash-put! table method
+        (cons (cons provider extension)
+              (filter (lambda (entry) (not (same-provider? provider (car entry)))) entries)))
+      extension))
+
+  (defmethod {:repr interface-extension}
+    (lambda (self)
+      ['%#call ['%#ref (quote-syntax register-interface-extension!)]
+               ['%#quote-syntax (interface-extension-interface self)]
+               ['%#quote (interface-extension-method self)]
+               ['%#quote-syntax (interface-extension-procedure self)]
+               ['%#quote (interface-extension-receiver self)]]))
 
   ;; Recover the kind of procedure as well as the shape of its calls. Interface
   ;; entries additionally need their owner, name and dispatch flags.
@@ -2419,6 +2454,56 @@ package: gerbil/core
               (begin-annotation (@fn-application type ...)
                 (%%app callee checked ...))))))
 
+    ;; A single visible procedure binding proves eligibility directly.
+    ;; With competing providers, prefer the shortest runtime import path
+    ;; regardless of renaming, prefixing or the order of imports.
+    (def (interface-extensions info part)
+      (def (visible? entry ctx)
+        (let (proc (interface-extension-procedure (cdr entry)))
+          (alet (bind (resolve-identifier (stx-e proc) 0 ctx))
+            (eq? bind (resolve-identifier proc 0)))))
+      (let* ((table (interface-info-extension-methods info))
+             (entries (if table (hash-ref table part []) []))
+             (ctx (core-context-top)))
+        (cond
+         ((null? entries) [])
+         ((not (module-context? ctx)) entries)
+         ((and (null? (cdr entries)) (visible? (car entries) ctx)) entries)
+         (else
+          (let loop ((rest entries) (best #f) (nearest []))
+            (match rest
+              ([entry . rest]
+               (let (provider (car entry))
+                 (cond
+                  ((eq? provider ctx) [entry])
+                  ((core-runtime-module-distance ctx provider)
+                   => (lambda (depth)
+                        (cond
+                         ((or (not best) (fx< depth best)) (loop rest depth [entry]))
+                         ((fx= depth best) (loop rest best (cons entry nearest)))
+                         (else (loop rest best nearest)))))
+                  (else (loop rest best nearest)))))
+              (else nearest)))))))
+
+    ;; Count positional arguments only. Share the untouched tail in the usual
+    ;; case. If keywords precede the receiver, move the pairs behind the
+    ;; positionals so a checked procedure can dispatch the same call.
+    (def (extension-operands extension obj args)
+      (let loop ((i (interface-extension-receiver extension)) (args args) (keys []))
+        (cond
+         ((and i (fxzero? i))
+          (if (null? keys)
+            (cons obj args)
+            (alet (tail (loop #f args keys)) (cons obj tail))))
+         ((not (stx-pair? args)) (and (not i) (reverse! keys)))
+         ((stx-keyword? (stx-car args))
+          (let (rest (stx-cdr args))
+            (and (stx-pair? rest)
+                 (loop i (stx-cdr rest) (cons* (stx-car rest) (stx-car args) keys)))))
+         (else
+          (alet (tail (loop (and i (fx1- i)) (stx-cdr args) keys))
+            (cons (stx-car args) tail))))))
+
     ;; Interpret a final Interface::method component using the interface binding
     ;; visible at the use site.
     (def (qualified-interface id part)
@@ -2473,10 +2558,28 @@ package: gerbil/core
                                            #'(begin-annotation (@type result) call))))
                                   call))))))
                   (direct? (fail "Unknown interface method" part))
-                  ;; Extension methods are declared independently of the interface.
                   (else
-                   (let (method (stx-identifier id (interface-info-name info) "-" part))
-                     (if query? #f (cons method (cons obj args)))))))
+                   ;; Fall back per selector. A concrete extension only
+                   ;; overrides the template extension with the same name.
+                   (let* ((local (interface-extensions info part))
+                          (entries
+                           (if (and (null? local) (instantiated-interface-info? info))
+                             (interface-extensions
+                              (syntax-local-value (car (interface-info-interface-mixin info))) part)
+                             local)))
+                     (match entries
+                       ([[_ . extension]]
+                        (let ((proc (interface-extension-procedure extension))
+                              (operands (extension-operands extension obj args)))
+                          (cond
+                           ((not operands) (fail "Missing argument before extension receiver" part))
+                           (query? (call-result-type stx (binding-dot-type (resolve-identifier proc)) operands))
+                           (else (cons proc operands)))))
+                       ([] (fail "Unknown interface method" part))
+                       (providers
+                        (and (not query?)
+                             (raise-syntax-error #f "Ambiguous interface extension" stx part
+                               (map (lambda (entry) (expander-context-id (car entry))) providers)))))))))
                (let loop ((parts (cdr names)) (obj root) (type type)
                           (checked? (not (binding-property bind unchecked-dots:)))
                           (guard? (or leading? (not (and (runtime-binding? bind)
@@ -2543,7 +2646,7 @@ package: gerbil/core
                      (if (not family)
                        (method-call meta part obj #f)
                        (let (sig (interface-info-method-signature meta part))
-                         (if (not sig) (fail "Unknown interface method" part)
+                         (if (not sig) (method-call meta part obj #f)
                            (let* ((locals (if (pair? (cddr sig))
                                             {:method-type-arguments meta sig args} []))
                                   (result (member-type (lambda ()
@@ -4373,7 +4476,7 @@ package: gerbil/core
   ;; An extension method adds a procedure over an existing interface without
   ;; adding a field to its wrappers. It can therefore live in a different module
   ;; from the interface declaration.
-  (defsyntax-case definterface-extension-method (=>)
+  (defsyntax-case define-interface-extension (=>)
     ((_ Interface (method self . signature) => return body ...)
      (syntax-local-interface-info? #'Interface)
      (let* ((info           (syntax-local-value #'Interface))
@@ -4412,6 +4515,8 @@ package: gerbil/core
                          (with-interface-checked-method-signature self (Interface signature return unchecked-method)
                            body ...))
                        macro: checked-macro type: checked-decl
+                       extension: (register-interface-extension!
+                                    (quote-syntax Interface) 'method (quote-syntax checked-method))
                        unchecked-entry: (quote-syntax unchecked-method)))
                  (with-syntax (((out ... tail-out) #'(out ...)))
                    #'(begin
@@ -4432,9 +4537,13 @@ package: gerbil/core
                            (with-interface-checked-method-signature self (Interface signature return unchecked-method)
                              body ...))
                          macro: checked-macro type: checked-decl
+                         extension: (register-interface-extension!
+                                      (quote-syntax Interface) 'method (quote-syntax checked-method))
                          unchecked-entry: (quote-syntax unchecked-method)))))))))))
+    ((_ Interface (method self . signature) => return body ...)
+     (raise-syntax-error #f "Expected an interface" stx #'Interface))
     ((_ Interface (method self . signature) body ...)
-     #'(definterface-extension-method Interface (method self . signature) => #f body ...)))
+     #'(define-interface-extension Interface (method self . signature) => #f body ...)))
 
   ;; Remember the complete predicate expression on the formal. The compiler
   ;; can check its nominal component independently, but must retain the
@@ -4855,6 +4964,47 @@ package: gerbil/core
          (core-quote-syntax
           [#'%#call (core-expand #'(%#ref proc) #t) (stx-map expand-operand args) ...]
           (stx-source stx))))))
+
+  ;; A template extension is an ordinary quantified definition. Use the
+  ;; same binding for a direct call and a dotted call, including when a library
+  ;; already provides a named procedure with a different argument order.
+  (defsyntax (definterface-extension-method stx)
+    (syntax-case stx ()
+      ((_ Interface method proc)
+       (and (identifier? #'method) (identifier? #'proc))
+       #'(definterface-extension-method Interface method proc receiver: 0))
+      ((_ Interface method proc receiver: index)
+       (and (identifier? #'method) (identifier? #'proc))
+       (let* ((type (syntax-local-value #'Interface false))
+              (owner (if (template-info? type) (template-info-backing type) #'Interface)))
+         (unless (and (fixnum? (stx-e #'index)) (fx>= (stx-e #'index) 0))
+           (raise-syntax-error #f "Expected a nonnegative receiver position" stx #'index))
+         (unless (syntax-local-interface-info? owner)
+           (raise-syntax-error #f "Expected an interface or interface template" stx #'Interface))
+         (unless (runtime-binding? (core-resolve-identifier #'proc))
+           (raise-syntax-error #f "Expected a local procedure binding" stx #'proc))
+         (with-syntax ((owner owner))
+           #'(%#bind-runtime-properties! (proc)
+               (extension: (register-interface-extension!
+                             (quote-syntax owner) 'method (quote-syntax proc) index))))))
+      ((_ (Template param ...) (method self . args) . body)
+       (and (identifier? #'Template) (identifier-list? #'(param ...)))
+       (let (type (syntax-local-value #'Template false))
+         (unless (and (template-info? type)
+                      (syntax-local-interface-info? (template-info-backing type))
+                      (= (type-constructor-info-arity type) (stx-length #'(param ...))))
+           (raise-syntax-error #f "Expected an interface template and its parameters" stx #'Template))
+         (for-each
+          (lambda (id)
+            (when (or (type-identifier? id) (string-prefix? ":" (symbol->string (stx-e id))))
+              (raise-syntax-error #f "Expected a fresh type parameter, not a concrete type" stx id)))
+          #'(param ...))
+         (with-syntax ((proc (stx-identifier #'method (type-constructor-info-name type) "-" #'method)))
+           #'(begin
+               (def/c {param ...} (proc (self : (Template param ...)) . args) . body)
+               (definterface-extension-method Template method proc)))))
+      ((_ Interface . rest)
+       #'(define-interface-extension Interface . rest))))
 
   ;; A specializer is a lexical declaration. Only a compiler which has proved
   ;; its input signature may enter its implementation.
@@ -5972,6 +6122,25 @@ package: gerbil/core
                (syntax-error! "missing tail argument" tail)))
             (_ (syntax-error! "unexpected formal in lambda" rest-args)))))
 
+      ;; A class with constructor: :init! gets a constructor that applies
+      ;; {:init! self arg ...} to its arguments, so the class's constructor
+      ;; method gives the constructor its signature, without self. The
+      ;; method may come after the class, so declare it here, when the
+      ;; constructor is defined in this module.
+      (def (constructor-declaration method-id type-id args)
+        (let (klass (syntax-local-value type-id false))
+          (if (and (class-type-info? klass)
+                   (eq? (stx-e method-id) (!class-type-constructor-method klass))
+                   (!class-type-constructor klass)
+                   ;; the class is defined here, and so its constructor, if its
+                   ;; name doesn't resolve to an import: core-resolve-identifier
+                   ;; doesn't follow imports
+                   (not (import-binding? (core-resolve-identifier type-id))))
+            (with-syntax ((make (!class-type-constructor klass))
+                          (decl (procedure-type-repr args type-id #f)))
+              [#'(%#bind-runtime-properties! (make) (type: decl))])
+            [])))
+
       (def (generate-class-method method-id type-id impl rest)
         (syntax-case impl ()
           ((form (self . args) body ...)
@@ -5988,9 +6157,13 @@ package: gerbil/core
                              (lambda/c (self . args) body ...)))
                           ((rest ...) rest)
                           (method method-id)
-                          (Type type-id))
-             #'(defmethod (@method~ method Type)
-                 procedure rest ...)))
+                          (Type type-id)
+                          ((constructor-decl ...)
+                           (constructor-declaration method-id type-id #'args)))
+             #'(begin
+                 (defmethod (@method~ method Type)
+                   procedure rest ...)
+                 constructor-decl ...)))
           ((form ((self . args) body ...) ...)
            (and (identifier? #'form)
                 (or (free-identifier=? #'form #'case-lambda/c)
@@ -6140,9 +6313,10 @@ package: gerbil/core
       ;; Collect each logical slot once and compare declarations reached through
       ;; different parents. Keep the predicate's defining scope when a subclass
       ;; reuses its check.
+      ;; Slot tables are serialized into the class metadata in iteration order.
       (def (collect-slots id slots super)
-        (def types (make-hash-table-eq))
-        (def contracts (make-hash-table-eq))
+        (def types (make-hash-table-eq seed: 0))
+        (def contracts (make-hash-table-eq seed: 0))
         (def inherited [])
         (def guards [])
         (def (record! slot type contract)
@@ -6187,7 +6361,7 @@ package: gerbil/core
         (values (reverse! inherited) types contracts (reverse! guards)))
 
       (def (get-slot-table slots mixin-slots super contract-e getf mixf)
-        (def tab (make-hash-table-eq))
+        (def tab (make-hash-table-eq seed: 0))
         (for-each
           (lambda (slot)
             (for-each

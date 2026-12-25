@@ -56,7 +56,7 @@ Drive the server side of the TLS handshake for an accepted socket.
 
 ```scheme def
 (def (ssl-server-upgrade (clisock : StreamSocket)
-                         (ctx      :~ SSL_CTX? :- :foreign)
+                         ctx
                          timeout: (timeo : IOTimeout := default-connect-timeout))
   => StreamSocket)
 ```

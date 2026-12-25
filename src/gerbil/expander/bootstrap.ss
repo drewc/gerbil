@@ -113,6 +113,30 @@ namespace: #f
              (if (##values? obj) (##values->list obj) obj)
              k))))
 
+;; Values for rest formals (x ... . rest): the k fixed values, then a list of the rest.
+(def (__values-rest obj
+                    (k : :fixnum))
+  (let (lst (values->list obj))
+    (if (< (length lst) k)
+      (error "Too few values for context" lst k)
+      (let lp ((i 0) (rest lst) (fixed '()))
+        (if (fx< i k)
+          (lp (fx+ i 1) (cdr rest) (cons (car rest) fixed))
+          (##list->values (foldl cons [rest] fixed)))))))
+
+;; Rewrite rest formals (x ... . rest) to (x ... rest), wrapping the expression
+;; with __values-rest; proper formals and a single identifier are left as is.
+(def (__compile-values-rest hd expr stx)
+  (let lp ((rest hd) (fixed '()))
+    (cond
+     ((pair? rest)
+      (lp (cdr rest) (cons (car rest) fixed)))
+     ((or (null? rest) (null? fixed))
+      (values hd expr))
+     (else
+      (values (foldl cons [rest] fixed)
+              (__SRC `(__values-rest ,expr ,(length fixed)) stx))))))
+
 (def (__compile stx)
   (core-ast-case stx ()
     ((form . _)
@@ -269,9 +293,18 @@ namespace: #f
                               ((_ expr) (__compile expr))))
                           hd))
              (body   (__compile body)))
-        (if (andmap simple-bind? hd-ids)
-          (compile-simple (map car-e hd-ids) exprs body)
-          (compile-values hd-ids exprs body))))))
+        (cond
+         ((andmap simple-bind? hd-ids)
+          (compile-simple (map car-e hd-ids) exprs body))
+         ((ormap (lambda (ids) (and (pair? ids) (not (list? ids)))) hd-ids)
+          (let (bindings
+                (map (lambda (ids expr)
+                       (let ((values ids expr) (__compile-values-rest ids expr stx))
+                         (cons ids expr)))
+                     hd-ids exprs))
+            (compile-values (map car bindings) (map cdr bindings) body)))
+         (else
+          (compile-values hd-ids exprs body)))))))
 
 
 (def (__compile-let-values% stx)

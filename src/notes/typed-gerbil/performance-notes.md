@@ -1,5 +1,8 @@
 # Typed Gerbil Performance Notes
 
+See [the GVM C backend experiments](../gvm-c-backend.md#holding-instruction-selection-fixed)
+for the alignment measurements and the decision to keep the v0.19 defaults.
+
 ## Hybrid fixed calls and direct linking
 
 Gambit `5c31db7c` passes the address of the INTRO record immediately

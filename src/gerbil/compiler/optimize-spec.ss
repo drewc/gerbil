@@ -135,9 +135,10 @@ namespace: gxc
     ((_ (id) expr)
      (optimizer-top-level-method? (identifier-symbol #'id))
      (let ((rich-body (rich-lambda-body #'expr))
-           (method-calls (make-hash-table-eq))
-           (slot-refs (make-hash-table-eq))
-           (required-classes (make-hash-table-eq)))
+           ;; Enumeration determines the generated bindings and their names.
+           (method-calls (make-hash-table-eq seed: 0))
+           (slot-refs (make-hash-table-eq seed: 0))
+           (required-classes (make-hash-table-eq seed: 0)))
        (def (specialize-body body receiver klass)
          (map (cut apply-subst-object-refs <> receiver: receiver klass: klass
                    methods: method-calls slots: slot-refs classes: required-classes)

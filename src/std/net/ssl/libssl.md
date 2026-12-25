@@ -137,7 +137,7 @@ Allocate storage for the diagnostics of a native TLS operation.
 #### ssl-context-add-server-name!
 
 ```scheme def
-(def (ssl-context-add-server-name! ctx name named))
+(def (ssl-context-add-server-name! (ctx :~ SSL_CTX?) name (named :~ SSL_CTX?)))
 ```
 
 See [`ssl-context-add-server-name!`](../ssl.md#ssl-context-add-server-name) in the SSL/TLS Sockets reference.
@@ -145,7 +145,7 @@ See [`ssl-context-add-server-name!`](../ssl.md#ssl-context-add-server-name) in t
 #### ssl-context-certificate-names
 
 ```scheme def
-(def (ssl-context-certificate-names ctx))
+(def (ssl-context-certificate-names (ctx :~ SSL_CTX?)))
 ```
 
 See [`ssl-context-certificate-names`](../ssl.md#ssl-context-certificate-names) in the SSL/TLS Sockets reference.

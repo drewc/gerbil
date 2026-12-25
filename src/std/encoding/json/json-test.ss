@@ -6,6 +6,7 @@
         :std/hash/misc
         :std/list/walist
         :std/io/bio/api
+        :std/io/delimited
         ./env
         ./api)
 (export json-test)
@@ -156,6 +157,60 @@
     ;;
     ;; Numbers
     ;;
+    (test-case "buffered and streaming tokens agree across refills"
+      (let* ((text " \t\r\n [ -123456789, 0.125e+2, \"plain\", \"λ\\n\\u2603\", [] ] true 42")
+             (values '(-123456789 12.5 "plain" "λ\n☃" ())))
+        (def (check-stream reader)
+          (check (read-json reader) => values)
+          (check (read-json reader) => #t)
+          (check (read-json reader) => 42)
+          (check (read-json reader) => #!eof))
+        (check-stream (open-buffered-reader text))
+        (check-stream (open-buffered-reader (open-input-u8vector (string->utf8 text))))
+        (for-each
+          (lambda (size)
+            (check-stream
+             (open-string-port-buffered-reader (open-input-string text) (make-u8vector size))))
+          [4 8 12 16 24 32])))
+
+    (test-case "a frame can end anywhere in JSON whitespace"
+      (let (padding "\r\n        \t    ")
+        (let loop ((limit 0))
+          (when (<= limit (string-length padding))
+            (let* ((source (open-buffered-reader (string-append padding "42")))
+                   (frame (delimit-buffered-reader source limit)))
+              (check (read-json frame) => #!eof)
+              (check (delimited-remaining frame) => 0)
+              (check (read-json source) => 42))
+            (loop (1+ limit))))))
+
+    (test-case "a buffered token cannot borrow bytes from the next frame"
+      (let* ((source (open-buffered-reader "1234 "))
+             (frame (delimit-buffered-reader source 3)))
+        (check (read-json frame) => 123)
+        (check (delimited-remaining frame) => 0)
+        (check (read-json source) => 4))
+      (let* ((source (open-buffered-reader "[\"abc\"]"))
+             (outer (delimit-buffered-reader source 5))
+             (inner (delimit-buffered-reader outer 7)))
+        (check-exception (read-json inner) io-error?)
+        (check (delimited-remaining outer) => 0)
+        (check (delimited-remaining inner) => 2)))
+
+    (test-case "integer overflow and numeric delimiters"
+      (let* ((max (##greatest-fixnum))
+             (min (##least-fixnum))
+             (ints [max (+ max 1) min (- min 1) (expt 10 100)]))
+        (check (string->json (json->string ints)) => ints))
+      (check (string->json "[0,-0,12\t,34\r,56\n,78 ]") => '(0 0 12 34 56 78))
+      (check-function string->json
+        "[-]" =>! true
+        "[12xyz]" =>! true
+        "[1e+]" =>! true
+        "[1" =>! true
+        "[1," =>! true
+        "[\"unfinished" =>! true))
+
     (test-case "integers"
       (check-encoding ()
         0    <=> "0"
@@ -166,6 +221,18 @@
         42   <=> "42"
         -42  <=> "-42"
         101  <=> "101"))
+
+    (test-case "decimal precision inside a buffered array"
+      ;; 16 digits would lengthen 0.009 and lose the last bit of 1.0000000000000002.
+      (check-encoding ()
+        [0.009 0.1234567890123456 1.0000000000000002 -0.0]
+        <=> "[0.009,0.1234567890123456,1.0000000000000002,-0.0]")
+      (for-each
+        (lambda (token)
+          (check (string->json (string-append "[" token "]")) => [(string->number token)]))
+        ["2.2250738585072014e-308" "5e-324" "1.7976931348623157e308"
+         "1.23456789012345678901234567890123456789012345678901234567890123456789"
+         "123456789012345678901234567890" "-1.25E+2"]))
 
     (test-case "floats: Gambit and JSON agree on notation"
       ;; Gambit prints these with digits on both sides of the decimal, matching JSON.
@@ -297,6 +364,27 @@
       (check (write-json #f '(1 2 3)) => "[1,2,3]")
       (check (read-json "[1,2,3]") => '(1 2 3)))
 
+    (test-case "buffered and port writers agree on bytes and counts"
+      (def obj
+        (walist [(cons "numbers" [(##least-fixnum) -10 0 101 (##greatest-fixnum)])
+                 (cons "decimals" [0.009 1.0000000000000002 -0.0 0.001 1e-4])
+                 (cons "strings" #("plain" "" "quote\"" "slash\\" "λ" "\x01;" "\x7f;"))]))
+      (for-each
+       (lambda (style)
+         (def (emit writer)
+           (write-json-object writer obj (json-write-context (JSONWriteOptions pretty: style))))
+         (let* ((port (open-output-u8vector))
+                (count (emit (open-output-port-buffered-writer port)))
+                (bytes (get-output-u8vector port)))
+           (check count => (u8vector-length bytes))
+           (for-each
+            (lambda (size)
+              (let (writer (open-memory-buffered-writer (make-u8vector size) #f))
+                (check (emit writer) => count)
+                (check (get-memory-output-u8vector writer) => bytes)))
+            [1 4 19 20 21 32 1024])))
+       [#f 'standard 'lisp]))
+
     (test-case "buffered write-json / read-json: nested hash-table"
       (let* ((obj  (hash ("a" 1) ("b" 2) ("c" (hash ("d" 3) ("e" 4) ("f" 5)))))
              (ctx  (json-write-context (JSONWriteOptions sort-keys: #t)))
@@ -323,16 +411,31 @@
       (check-exception (string->json "1 2")       true)
       (check-exception (string->json "\"ok\" trailing") true))
 
-    (test-case "duplicate keys rejected"
-      (check-exception (string->json "{\"a\":1,\"a\":2}") true)
-      ;; A false value still counts as a previous occurrence of the key.
+    (test-case "repeated names preserve all members in walists and the last in tables"
+      (let (text "{\"a\":1,\"b\":2,\"\\u0061\":3}")
+        (for-each
+          (lambda (symbols?)
+            (let* ((a (if symbols? 'a "a"))
+                   (b (if symbols? 'b "b"))
+                   (lst (read-json text key-as-symbol: symbols?))
+                   (tab (read-json text key-as-symbol: symbols? object-as-hash: #t)))
+              (check (walist->list lst) => [(cons a 1) (cons b 2) (cons a 3)])
+              (check (waget lst a) => 1)
+              (check (hash-ref tab a) => 3)
+              (check (hash-ref tab b) => 2)))
+          [#f #t])))
+
+    (test-case "reject-duplicates checks decoded names in each object"
+      (check-exception (read-json "{\"k\":1,\"k\":2}" reject-duplicates: #t) io-error?)
       (for-each
-       (lambda (options)
-         (check-exception (read-json "{\"a\":false,\"a\":2}" options) io-error?))
-       [(JSONReadOptions)
-        (JSONReadOptions key-as-symbol: #t)
-        (JSONReadOptions object-as-hash: #t)
-        (JSONReadOptions object-as-hash: #t key-as-symbol: #t)]))
+        (lambda (options)
+          (check-exception
+           (string->json "[{\"a\":false,\"\\u0061\":2}]" options) io-error?)
+          (check (length (string->json "[{\"a\":1},{\"a\":2}]" options)) => 2))
+        [(JSONReadOptions reject-duplicates: #t)
+         (JSONReadOptions reject-duplicates: #t key-as-symbol: #t)
+         (JSONReadOptions reject-duplicates: #t object-as-hash: #t)
+         (JSONReadOptions reject-duplicates: #t object-as-hash: #t key-as-symbol: #t)]))
 
     (test-case "malformed JSON rejected"
       (check-exception (string->json "{")              true)

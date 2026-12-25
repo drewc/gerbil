@@ -128,6 +128,25 @@
       (check (rx-match (compile-rx "\\bb") "abc" 1) => #(1 2))
       (check (rx-groups (compile-rx "(a)(?:b)(?<c>d)")) => 2))
 
+    (test-case "cached capture steps preserve priority and local offsets"
+      ;; The second alternative wins provisionally. A higher-priority
+      ;; thread can still displace it, or fail after consuming more input.
+      (let (re (compile-rx "(a+b)|(a)"))
+        (check (rx-match re "aaa!") => #(0 1 #f #f 0 1))
+        (check (rx-match re "xaaab") => #(1 5 1 5 #f #f))
+        (check (rx-match re "xaaab" 2 4) => #(2 3 #f #f 2 3))
+        (check (rx-match-octets re "aaab") => #(0 4 0 4 #f #f))
+        (check (rx-match re "aaa!") => #(0 1 #f #f 0 1)))
+      ;; Same transition index, different capture actions.
+      (let (re (compile-rx "(Ā)|(ƀ)"))
+        (check (rx-match re "Ā") => #(0 2 0 2 #f #f))
+        (check (rx-match re "ƀ") => #(0 2 #f #f 0 2))
+        (check (rx-match re "Ā") => #(0 2 0 2 #f #f)))
+      (let (re (compile-rx "([a-z]*)(.*)"))
+        (check (rx-search re "ab12") => ["ab12" "ab" "12"])
+        (check (rx-search re "abc") => ["abc" "abc" ""])
+        (check (rx-match re "") => #(0 0 0 0 0 0))))
+
     (test-case "octet strings, and patterns of bytes"
       (def (octets str) (list->string (map integer->char (u8vector->list (string->utf8 str)))))
       (def (bytes . codes) (list->string (map integer->char codes)))

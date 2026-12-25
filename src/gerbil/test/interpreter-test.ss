@@ -4,6 +4,32 @@
 
 (def interpreter-test
   (test-suite "source interpretation"
+    (test-case "dotted extensions in a module entered at the REPL"
+      (check
+       (run-process
+        ["gxi" "-e" "(import :gerbil/base)"
+         "-e" "(module example (export lookup) (def (lookup (h : HashTable)) (h.get 'x)))"
+         "-e" "(import example)"
+         "-e" "(let (h (make-hash-table)) (hash-put! h 'x 42) (display (lookup h)))"])
+       => "42"))
+
+    (test-case "reloading an extension provider replaces the old context"
+      (call-with-temporary-directory "reload"
+        (lambda (dir)
+          (def path (path-expand "provider.ss" dir))
+          (call-with-output-file path
+            (lambda (out)
+              (display "package: test\n(import :gerbil/base)\n(export #t)\n" out)
+              (write '(definterface-extension-method HashTable (answer self) 42) out)))
+          (check
+           (run-process
+            ["gxi" "-e" "(import :gerbil/base :gerbil/expander)"
+             "-e" (object->string
+                   `(begin (import-module ,path #t #t) (import-module ,path #t #t) (void)))
+             "-e" "(def (lookup (h : HashTable)) (h.answer))"
+             "-e" "(display (lookup (make-hash-table)))"])
+           => "42"))))
+
     (test-case "read-syntax and expansion use the same AST"
       (run-process
        ["gxi" "-e" "(import :gerbil/expander)"
@@ -112,6 +138,23 @@
           (run-process ["gxi" "-e" (object->string `(add-load-path! ,dir))
                         "-e" "(import :loops)" "-e" "(test)"]))))
 
+    (test-case "values forms bind rest formals"
+      (check (run-process
+              ["gxi" "-e"
+               (object->string
+                '(write
+                  [(let-values (((a . b) (values 1 2 3)) ((c . d) 4)) [a b c d])
+                   (let-values (((a b . c) (values 1 2)) ((_ . e) (values 5 6))) [a b c e])
+                   (letrec-values (((a . b) (values 1 2 3))) [a b])
+                   (letrec*-values (((a . b) (values 1 2 3)) ((c) (length b))) [a b c])]))])
+             => "((1 (2 3) 4 ()) (1 2 () (6)) (1 (2 3)) (1 (2 3) 2))")
+      (check (run-process
+              ["gxi" "-e"
+               (object->string
+                '(display (with-catch error-message
+                            (lambda () (let-values (((a b . c) (values 1))) c)))))])
+             => "Too few values for context"))
+
     (test-case "source module honors a user-defined operation with a nonleading receiver"
       (call-with-temporary-directory "interpret"
         (lambda (dir)
@@ -153,4 +196,28 @@
       ;; the first error opens the nested prompt
       (check (and (string-contains output "1> ") #t) => #t)
       (check (string-contains output "Ill-formed") => #f)
-      (check (and (string-contains output "(result 42)") #t) => #t))))
+      (check (and (string-contains output "(result 42)") #t) => #t))
+
+    (test-case "a string import without an extension finds .scm like a library path"
+      (call-with-temporary-directory "string-import"
+        (lambda (dir)
+          (def (write-module! name forms)
+            (call-with-output-file (path-expand name dir)
+              (lambda (port)
+                (for-each (lambda (form) (write form port) (newline port)) forms))))
+          (write-module! "a.scm" '((export which) (define (which) "scm")))
+          (write-module! "b.ss" '((export which) (def (which) "ss")))
+          (write-module! "c.scm" '((export which) (define (which) "c.scm")))
+          (write-module! "c.ss" '((export which) (def (which) "c.ss")))
+          (def (run-import path)
+            (run-process ["gxi" "-e" (object->string `(import ,path))
+                          "-e" "(display (which))"]
+                         directory: dir))
+          (check (run-import "a") => "scm")
+          (check (run-import "./a") => "scm")
+          (check (run-import "b") => "ss")
+          ;; .ss wins when both exist
+          (check (run-import "c") => "c.ss"))))
+
+    (test-case "an empty import is a no-op, as in a compiled module"
+      (check (run-process ["gxi" "-e" "(import)" "-e" "(display 'ok)"]) => "ok"))))

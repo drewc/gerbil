@@ -12,6 +12,15 @@
 (def (bytes . codes)
   (list->string (map integer->char codes)))
 
+;; n copies of a string, as one
+(def (copies n (s : :string))
+  (let* ((k (string-length s)) (out (make-string (* n k))))
+    (let loop ((i 0))
+      (when (< i n)
+        (string-copy! out (* i k) s)
+        (loop (+ i 1))))
+    out))
+
 (def transform-test
   (test-suite "test :std/net/waf/transform"
     (test-case "names, in any case"
@@ -58,6 +67,11 @@
       (check (t "normalizePath" "a/../..") => "..")
       (check (t "normalizePath" "./") => "")
       (check (t "normalizePathWin" "C:\\x\\y. .\\z::$DATA") => "C:/x/y/z"))
+
+    ;; more segments than a procedure takes arguments (8192)
+    (test-case "a path of very many segments"
+      (check (equal? (t "normalizePath" (copies 20000 "a//")) (copies 20000 "a/")) => #t)
+      (check (equal? (t "normalizePathWin" (copies 20000 "a.\\")) (copies 20000 "a/")) => #t))
 
     (test-case "encodings and digests"
       (check (t "base64Decode" "YWJjZA") => "abcd")

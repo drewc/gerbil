@@ -1,6 +1,6 @@
 (declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
 (begin
-  (define |gerbil/core/contract~TypeCast[1]#_g158689_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161585_|
     (##structure
      gx#syntax-quote::t
      ':
@@ -8,7 +8,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158690_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161586_|
     (##structure
      gx#syntax-quote::t
      ':~
@@ -16,7 +16,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158703_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161599_|
     (##structure
      gx#syntax-quote::t
      '@method
@@ -24,7 +24,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158704_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161600_|
     (##structure
      gx#syntax-quote::t
      ':~
@@ -32,7 +32,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158705_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161601_|
     (##structure
      gx#syntax-quote::t
      ':
@@ -40,7 +40,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158706_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161602_|
     (##structure
      gx#syntax-quote::t
      ':
@@ -48,7 +48,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158707_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161603_|
     (##structure
      gx#syntax-quote::t
      ':~
@@ -56,7 +56,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158708_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161604_|
     (##structure
      gx#syntax-quote::t
      ':?
@@ -64,7 +64,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158709_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161605_|
     (##structure
      gx#syntax-quote::t
      ':?
@@ -72,7 +72,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158710_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161606_|
     (##structure
      gx#syntax-quote::t
      ':-
@@ -80,7 +80,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158711_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161607_|
     (##structure
      gx#syntax-quote::t
      ':
@@ -88,7 +88,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158712_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161608_|
     (##structure
      gx#syntax-quote::t
      ':~
@@ -96,7 +96,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158713_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161609_|
     (##structure
      gx#syntax-quote::t
      ':^
@@ -104,7 +104,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158714_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161610_|
     (##structure
      gx#syntax-quote::t
      ':-
@@ -112,7 +112,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158715_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161611_|
     (##structure
      gx#syntax-quote::t
      ':~
@@ -120,7 +120,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158716_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161612_|
     (##structure
      gx#syntax-quote::t
      ':~
@@ -128,7 +128,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158717_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161613_|
     (##structure
      gx#syntax-quote::t
      ':-
@@ -136,7 +136,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158718_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161614_|
     (##structure
      gx#syntax-quote::t
      ':~
@@ -144,7 +144,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158719_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161615_|
     (##structure
      gx#syntax-quote::t
      ':^
@@ -152,7 +152,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158725_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161621_|
     (##structure
      gx#syntax-quote::t
      ':^
@@ -160,7 +160,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158727_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161623_|
     (##structure
      gx#syntax-quote::t
      ':~
@@ -168,7 +168,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158730_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161626_|
     (##structure
      gx#syntax-quote::t
      ':
@@ -176,7 +176,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158731_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161627_|
     (##structure
      gx#syntax-quote::t
      ':~
@@ -184,7 +184,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158732_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161628_|
     (##structure
      gx#syntax-quote::t
      ':
@@ -192,7 +192,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158762_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161658_|
     (##structure
      gx#syntax-quote::t
      'begin-annotation
@@ -200,7 +200,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158763_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161659_|
     (##structure
      gx#syntax-quote::t
      'quote
@@ -208,7 +208,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158768_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161664_|
     (##structure
      gx#syntax-quote::t
      ':-
@@ -216,7 +216,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158769_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161665_|
     (##structure
      gx#syntax-quote::t
      ':~
@@ -224,7 +224,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158770_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161666_|
     (##structure
      gx#syntax-quote::t
      ':
@@ -232,7 +232,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158771_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161667_|
     (##structure
      gx#syntax-quote::t
      ':^
@@ -240,7 +240,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158772_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161668_|
     (##structure
      gx#syntax-quote::t
      ':-
@@ -248,7 +248,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158774_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161670_|
     (##structure
      gx#syntax-quote::t
      ':~
@@ -256,7 +256,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158775_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161671_|
     (##structure
      gx#syntax-quote::t
      ':-
@@ -264,7 +264,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158787_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161683_|
     (##structure
      gx#syntax-quote::t
      ':
@@ -272,7 +272,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158789_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161685_|
     (##structure
      gx#syntax-quote::t
      ':-
@@ -280,7 +280,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/contract~TypeCast[1]#_g158790_|
+  (define |gerbil/core/contract~TypeCast[1]#_g161686_|
     (##structure
      gx#syntax-quote::t
      ':-
@@ -290,2411 +290,2411 @@
      #f))
   (begin
     (define |gerbil/core/contract~TypeCast[1]#fixed-fn-domain|
-      (lambda (_%fn72002%_)
+      (lambda (_%fn72703%_)
         (if (let ()
               (declare (not safe))
               (class-instance?
                gerbil/core/contract~TypeInfo#fn-type-info::t
-               _%fn72002%_))
-            (let* ((_%arm72005%_
-                    (car (let ((__obj157713 _%fn72002%_))
+               _%fn72703%_))
+            (let* ((_%arm72706%_
+                    (car (let ((__obj160558 _%fn72703%_))
                            (if (##structure-direct-instance-of?
-                                __obj157713
+                                __obj160558
                                 'gerbil/core/contract~TypeInfo#lambda-type-info::t)
                                (##unchecked-structure-ref
-                                __obj157713
+                                __obj160558
                                 '1
                                 '#f
                                 '#f)
-                               (unchecked-slot-ref __obj157713 'arms)))))
-                   (_%formals72008%_
+                               (unchecked-slot-ref __obj160558 'arms)))))
+                   (_%formals72709%_
                     (##structure-ref
-                     _%arm72005%_
+                     _%arm72706%_
                      '1
                      gerbil/core/contract~TypeInfo#procedure-arm-info::t
                      '#f))
-                   (_%types72092%_
-                    (map (lambda (_%formal72011%_)
+                   (_%types72793%_
+                    (map (lambda (_%formal72712%_)
                            (if (eq? (##structure-ref
-                                     _%formal72011%_
+                                     _%formal72712%_
                                      '2
                                      gerbil/core/contract~TypeInfo#procedure-formal-info::t
                                      '#f)
                                     'required)
                                (if (##structure-ref
-                                    _%formal72011%_
+                                    _%formal72712%_
                                     '3
                                     gerbil/core/contract~TypeInfo#procedure-formal-info::t
                                     '#f)
                                    '#f
-                                   (let* ((_%__stx146623146625%_
+                                   (let* ((_%__stx149189149191%_
                                            (##structure-ref
-                                            _%formal72011%_
+                                            _%formal72712%_
                                             '4
                                             gerbil/core/contract~TypeInfo#procedure-formal-info::t
                                             '#f))
-                                          (_%$%g7201572029%_
+                                          (_%$%g7271672730%_
                                            (lambda ()
                                              (gx#raise-syntax-error
                                               '#f
                                               '"Bad syntax; invalid match target"
-                                              _%__stx146623146625%_))))
-                                     (let ((_%__kont146626146627%_
-                                            (lambda (_%$%g7201772067%_)
-                                              (let ((_%meta72085%_
+                                              _%__stx149189149191%_))))
+                                     (let ((_%__kont149192149193%_
+                                            (lambda (_%$%g7271872768%_)
+                                              (let ((_%meta72786%_
                                                      (let ()
                                                        (declare (not safe))
                                                        (|gerbil/core/contract~TypeReference[1]#resolve-type-expression|
-                                                        _%$%g7201772067%_
-                                                        _%$%g7201772067%_
+                                                        _%$%g7271872768%_
+                                                        _%$%g7271872768%_
                                                         '#t))))
                                                 (if (let ()
                                                       (declare (not safe))
                                                       (class-instance?
                                                        gerbil/core/mop~MOP-2#class-type-info::t
-                                                       _%meta72085%_))
-                                                    _%meta72085%_
+                                                       _%meta72786%_))
+                                                    _%meta72786%_
                                                     '#f))))
-                                           (_%__kont146628146629%_
+                                           (_%__kont149194149195%_
                                             (lambda () '#f)))
-                                       (let ((_%__match146648146649%_
-                                              (lambda (_%$%e7201872047%_
-                                                       _%$%hd7201972051%_
-                                                       _%$%tl7202072054%_
-                                                       _%$%e7202172057%_
-                                                       _%$%hd7202272061%_
-                                                       _%$%tl7202372064%_)
-                                                (let ((_%$%g7201772067%_
-                                                       _%$%hd7202272061%_))
+                                       (let ((_%__match149214149215%_
+                                              (lambda (_%$%e7271972748%_
+                                                       _%$%hd7272072752%_
+                                                       _%$%tl7272172755%_
+                                                       _%$%e7272272758%_
+                                                       _%$%hd7272372762%_
+                                                       _%$%tl7272472765%_)
+                                                (let ((_%$%g7271872768%_
+                                                       _%$%hd7272372762%_))
                                                   (if (gx#identifier?
-                                                       _%$%g7201772067%_)
-                                                      (_%__kont146626146627%_
-                                                       _%$%g7201772067%_)
-                                                      (_%__kont146628146629%_))))))
+                                                       _%$%g7271872768%_)
+                                                      (_%__kont149192149193%_
+                                                       _%$%g7271872768%_)
+                                                      (_%__kont149194149195%_))))))
                                          (if (gx#stx-pair?
-                                              _%__stx146623146625%_)
-                                             (let ((_%$%e7201872047%_
+                                              _%__stx149189149191%_)
+                                             (let ((_%$%e7271972748%_
                                                     (gx#syntax-e
-                                                     _%__stx146623146625%_)))
-                                               (let ((_%$%tl7202072054%_
-                                                      (##cdr _%$%e7201872047%_))
-                                                     (_%$%hd7201972051%_
-                                                      (##car _%$%e7201872047%_)))
+                                                     _%__stx149189149191%_)))
+                                               (let ((_%$%tl7272172755%_
+                                                      (##cdr _%$%e7271972748%_))
+                                                     (_%$%hd7272072752%_
+                                                      (##car _%$%e7271972748%_)))
                                                  (if (gx#identifier?
-                                                      _%$%hd7201972051%_)
+                                                      _%$%hd7272072752%_)
                                                      (if (gx#free-identifier=?
-                                                          |gerbil/core/contract~TypeCast[1]#_g158689_|
-                                                          _%$%hd7201972051%_)
+                                                          |gerbil/core/contract~TypeCast[1]#_g161585_|
+                                                          _%$%hd7272072752%_)
                                                          (if (gx#stx-pair?
-                                                              _%$%tl7202072054%_)
-                                                             (let ((_%$%e7202172057%_
+                                                              _%$%tl7272172755%_)
+                                                             (let ((_%$%e7272272758%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                            (gx#syntax-e _%$%tl7202072054%_)))
-                       (let ((_%$%tl7202372064%_ (##cdr _%$%e7202172057%_))
-                             (_%$%hd7202272061%_ (##car _%$%e7202172057%_)))
-                         (if (gx#stx-null? _%$%tl7202372064%_)
-                             (_%__match146648146649%_
-                              _%$%e7201872047%_
-                              _%$%hd7201972051%_
-                              _%$%tl7202072054%_
-                              _%$%e7202172057%_
-                              _%$%hd7202272061%_
-                              _%$%tl7202372064%_)
-                             (_%__kont146628146629%_))))
-                     (_%__kont146628146629%_))
-                 (_%__kont146628146629%_))
+                            (gx#syntax-e _%$%tl7272172755%_)))
+                       (let ((_%$%tl7272472765%_ (##cdr _%$%e7272272758%_))
+                             (_%$%hd7272372762%_ (##car _%$%e7272272758%_)))
+                         (if (gx#stx-null? _%$%tl7272472765%_)
+                             (_%__match149214149215%_
+                              _%$%e7271972748%_
+                              _%$%hd7272072752%_
+                              _%$%tl7272172755%_
+                              _%$%e7272272758%_
+                              _%$%hd7272372762%_
+                              _%$%tl7272472765%_)
+                             (_%__kont149194149195%_))))
+                     (_%__kont149194149195%_))
+                 (_%__kont149194149195%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                     (_%__kont146628146629%_))))
-                                             (_%__kont146628146629%_))))))
+                                                     (_%__kont149194149195%_))))
+                                             (_%__kont149194149195%_))))))
                                '#f))
-                         _%formals72008%_)))
-              (if (andmap identity _%types72092%_) _%types72092%_ '#f))
+                         _%formals72709%_)))
+              (if (andmap identity _%types72793%_) _%types72793%_ '#f))
             '#f)))
     (define |gerbil/core/contract~TypeCast[1]#expand-fn|
-      (lambda (_%stx71106%_)
-        (letrec ((_%check-type!71109%_
-                  (lambda (_%type71999%_)
+      (lambda (_%stx71807%_)
+        (letrec ((_%check-type!71810%_
+                  (lambda (_%type72700%_)
                     (if (let ()
                           (declare (not safe))
                           (|gerbil/core/contract~TypeReference[1]#type-identifier?|
-                           _%type71999%_))
+                           _%type72700%_))
                         '#!void
                         (let ()
                           (declare (not safe))
                           (|gerbil/core/contract~TypeReference[1]#resolve-type__%|
-                           _%stx71106%_
-                           _%type71999%_)))))
-                 (_%formal71111%_
-                  (lambda (_%kind71734%_ _%key71736%_ _%arg71737%_)
-                    (letrec ((_%type-sigil?71739%_
-                              (lambda (_%id71996%_)
-                                (if (gx#identifier? _%id71996%_)
-                                    (member _%id71996%_
+                           _%stx71807%_
+                           _%type72700%_)))))
+                 (_%formal71812%_
+                  (lambda (_%kind72435%_ _%key72437%_ _%arg72438%_)
+                    (letrec ((_%type-sigil?72440%_
+                              (lambda (_%id72697%_)
+                                (if (gx#identifier? _%id72697%_)
+                                    (member _%id72697%_
                                             '(: :? :- ::-)
                                             gx#free-identifier=?)
                                     '#f))))
-                      (let* ((_%__stx146679146681%_ _%arg71737%_)
-                             (_%$%g7174471775%_
+                      (let* ((_%__stx149245149247%_ _%arg72438%_)
+                             (_%$%g7244572476%_
                               (lambda ()
                                 (gx#raise-syntax-error
                                  '#f
                                  '"Bad syntax; invalid match target"
-                                 _%__stx146679146681%_))))
-                        (let ((_%__kont146682146683%_
-                               (lambda (_%$%g7174671886%_
-                                        _%$%g7174771888%_
-                                        _%$%g7174871889%_)
-                                 (let* ((_%__stx146651146653%_
-                                         _%$%g7174671886%_)
-                                        (_%$%g7190771922%_
+                                 _%__stx149245149247%_))))
+                        (let ((_%__kont149248149249%_
+                               (lambda (_%$%g7244772587%_
+                                        _%$%g7244872589%_
+                                        _%$%g7244972590%_)
+                                 (let* ((_%__stx149217149219%_
+                                         _%$%g7244772587%_)
+                                        (_%$%g7260872623%_
                                          (lambda ()
                                            (gx#raise-syntax-error
                                             '#f
                                             '"Bad syntax; invalid match target"
-                                            _%__stx146651146653%_))))
-                                   (let ((_%__kont146654146655%_
+                                            _%__stx149217149219%_))))
+                                   (let ((_%__kont149220149221%_
                                           (lambda () (void)))
-                                         (_%__kont146656146657%_
-                                          (lambda (_%$%g7190971960%_
-                                                   _%$%g7191071962%_)
+                                         (_%__kont149222149223%_
+                                          (lambda (_%$%g7261072661%_
+                                                   _%$%g7261172663%_)
                                             (let ()
                                               (declare (not safe))
-                                              (_%check-type!71109%_
-                                               _%$%g7190971960%_))))
-                                         (_%__kont146658146659%_
+                                              (_%check-type!71810%_
+                                               _%$%g7261072661%_))))
+                                         (_%__kont149224149225%_
                                           (lambda ()
                                             (gx#raise-syntax-error
                                              '#f
                                              '"Expected a type after the Fn predicate"
-                                             _%stx71106%_
-                                             _%arg71737%_))))
-                                     (let* ((_%__match146676146677%_
-                                             (lambda (_%$%e7191171940%_
-                                                      _%$%hd7191271944%_
-                                                      _%$%tl7191371947%_
-                                                      _%$%e7191471950%_
-                                                      _%$%hd7191571954%_
-                                                      _%$%tl7191671957%_)
-                                               (let ((_%$%g7190971960%_
-                                                      _%$%hd7191571954%_)
-                                                     (_%$%g7191071962%_
-                                                      _%$%hd7191271944%_))
+                                             _%stx71807%_
+                                             _%arg72438%_))))
+                                     (let* ((_%__match149242149243%_
+                                             (lambda (_%$%e7261272641%_
+                                                      _%$%hd7261372645%_
+                                                      _%$%tl7261472648%_
+                                                      _%$%e7261572651%_
+                                                      _%$%hd7261672655%_
+                                                      _%$%tl7261772658%_)
+                                               (let ((_%$%g7261072661%_
+                                                      _%$%hd7261672655%_)
+                                                     (_%$%g7261172663%_
+                                                      _%$%hd7261372645%_))
                                                  (if (let ()
                                                        (declare (not safe))
-                                                       (_%type-sigil?71739%_
-                                                        _%$%g7191071962%_))
-                                                     (_%__kont146656146657%_
-                                                      _%$%g7190971960%_
-                                                      _%$%g7191071962%_)
-                                                     (_%__kont146658146659%_)))))
-                                            (_%$%g7190571977%_
+                                                       (_%type-sigil?72440%_
+                                                        _%$%g7261172663%_))
+                                                     (_%__kont149222149223%_
+                                                      _%$%g7261072661%_
+                                                      _%$%g7261172663%_)
+                                                     (_%__kont149224149225%_)))))
+                                            (_%$%g7260672678%_
                                              (lambda ()
                                                (if (gx#stx-pair?
-                                                    _%__stx146651146653%_)
-                                                   (let ((_%$%e7191171940%_
+                                                    _%__stx149217149219%_)
+                                                   (let ((_%$%e7261272641%_
                                                           (gx#syntax-e
-                                                           _%__stx146651146653%_)))
-                                                     (let ((_%$%tl7191371947%_
-                                                            (##cdr _%$%e7191171940%_))
-                                                           (_%$%hd7191271944%_
-                                                            (##car _%$%e7191171940%_)))
+                                                           _%__stx149217149219%_)))
+                                                     (let ((_%$%tl7261472648%_
+                                                            (##cdr _%$%e7261272641%_))
+                                                           (_%$%hd7261372645%_
+                                                            (##car _%$%e7261272641%_)))
                                                        (if (gx#stx-pair?
-                                                            _%$%tl7191371947%_)
-                                                           (let ((_%$%e7191471950%_
+                                                            _%$%tl7261472648%_)
+                                                           (let ((_%$%e7261572651%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                          (gx#syntax-e _%$%tl7191371947%_)))
-                     (let ((_%$%tl7191671957%_ (##cdr _%$%e7191471950%_))
-                           (_%$%hd7191571954%_ (##car _%$%e7191471950%_)))
-                       (if (gx#stx-null? _%$%tl7191671957%_)
-                           (_%__match146676146677%_
-                            _%$%e7191171940%_
-                            _%$%hd7191271944%_
-                            _%$%tl7191371947%_
-                            _%$%e7191471950%_
-                            _%$%hd7191571954%_
-                            _%$%tl7191671957%_)
-                           (_%__kont146658146659%_))))
-                   (_%__kont146658146659%_))))
+                          (gx#syntax-e _%$%tl7261472648%_)))
+                     (let ((_%$%tl7261772658%_ (##cdr _%$%e7261572651%_))
+                           (_%$%hd7261672655%_ (##car _%$%e7261572651%_)))
+                       (if (gx#stx-null? _%$%tl7261772658%_)
+                           (_%__match149242149243%_
+                            _%$%e7261272641%_
+                            _%$%hd7261372645%_
+                            _%$%tl7261472648%_
+                            _%$%e7261572651%_
+                            _%$%hd7261672655%_
+                            _%$%tl7261772658%_)
+                           (_%__kont149224149225%_))))
+                   (_%__kont149224149225%_))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                   (_%__kont146658146659%_)))))
-                                       (if (gx#stx-null? _%__stx146651146653%_)
-                                           (_%__kont146654146655%_)
+                                                   (_%__kont149224149225%_)))))
+                                       (if (gx#stx-null? _%__stx149217149219%_)
+                                           (_%__kont149220149221%_)
                                            (let ()
                                              (declare (not safe))
-                                             (_%$%g7190571977%_))))))
+                                             (_%$%g7260672678%_))))))
                                  (##structure
                                   gerbil/core/contract~TypeInfo#procedure-formal-info::t
-                                  _%$%g7174871889%_
-                                  _%kind71734%_
-                                  _%key71736%_
-                                  (gx#stx-cdr _%arg71737%_))))
-                              (_%__kont146684146685%_
-                               (lambda (_%$%g7175871823%_
-                                        _%$%g7175971825%_
-                                        _%$%g7176071826%_)
+                                  _%$%g7244972590%_
+                                  _%kind72435%_
+                                  _%key72437%_
+                                  (gx#stx-cdr _%arg72438%_))))
+                              (_%__kont149250149251%_
+                               (lambda (_%$%g7245972524%_
+                                        _%$%g7246072526%_
+                                        _%$%g7246172527%_)
                                  (let ()
                                    (declare (not safe))
-                                   (_%check-type!71109%_ _%$%g7175871823%_))
+                                   (_%check-type!71810%_ _%$%g7245972524%_))
                                  (##structure
                                   gerbil/core/contract~TypeInfo#procedure-formal-info::t
-                                  _%$%g7176071826%_
-                                  _%kind71734%_
-                                  _%key71736%_
-                                  (gx#stx-cdr _%arg71737%_))))
-                              (_%__kont146686146687%_
+                                  _%$%g7246172527%_
+                                  _%kind72435%_
+                                  _%key72437%_
+                                  (gx#stx-cdr _%arg72438%_))))
+                              (_%__kont149252149253%_
                                (lambda ()
                                  (let ()
                                    (declare (not safe))
-                                   (_%check-type!71109%_ _%arg71737%_))
+                                   (_%check-type!71810%_ _%arg72438%_))
                                  (##structure
                                   gerbil/core/contract~TypeInfo#procedure-formal-info::t
                                   '#f
-                                  _%kind71734%_
-                                  _%key71736%_
+                                  _%kind72435%_
+                                  _%key72437%_
                                   (cons (gx#datum->syntax '#f ':)
-                                        (cons _%arg71737%_ '()))))))
-                          (let* ((_%__match146730146731%_
-                                  (lambda (_%$%e7176171793%_
-                                           _%$%hd7176271797%_
-                                           _%$%tl7176371800%_
-                                           _%$%e7176471803%_
-                                           _%$%hd7176571807%_
-                                           _%$%tl7176671810%_
-                                           _%$%e7176771813%_
-                                           _%$%hd7176871817%_
-                                           _%$%tl7176971820%_)
-                                    (let ((_%$%g7175871823%_
-                                           _%$%hd7176871817%_)
-                                          (_%$%g7175971825%_
-                                           _%$%hd7176571807%_)
-                                          (_%$%g7176071826%_
-                                           _%$%hd7176271797%_))
+                                        (cons _%arg72438%_ '()))))))
+                          (let* ((_%__match149296149297%_
+                                  (lambda (_%$%e7246272494%_
+                                           _%$%hd7246372498%_
+                                           _%$%tl7246472501%_
+                                           _%$%e7246572504%_
+                                           _%$%hd7246672508%_
+                                           _%$%tl7246772511%_
+                                           _%$%e7246872514%_
+                                           _%$%hd7246972518%_
+                                           _%$%tl7247072521%_)
+                                    (let ((_%$%g7245972524%_
+                                           _%$%hd7246972518%_)
+                                          (_%$%g7246072526%_
+                                           _%$%hd7246672508%_)
+                                          (_%$%g7246172527%_
+                                           _%$%hd7246372498%_))
                                       (if (and (gx#identifier?
-                                                _%$%g7176071826%_)
+                                                _%$%g7246172527%_)
                                                (gx#identifier?
-                                                _%$%g7175971825%_)
+                                                _%$%g7246072526%_)
                                                (or (let ()
                                                      (declare (not safe))
-                                                     (_%type-sigil?71739%_
-                                                      _%$%g7175971825%_))
+                                                     (_%type-sigil?72440%_
+                                                      _%$%g7246072526%_))
                                                    (gx#free-identifier=?
-                                                    _%$%g7175971825%_
+                                                    _%$%g7246072526%_
                                                     (gx#datum->syntax
                                                      '#f
                                                      ':^))))
-                                          (_%__kont146684146685%_
-                                           _%$%g7175871823%_
-                                           _%$%g7175971825%_
-                                           _%$%g7176071826%_)
-                                          (_%__kont146686146687%_)))))
-                                 (_%__match146728146729%_
-                                  (lambda (_%$%e7176171793%_
-                                           _%$%hd7176271797%_
-                                           _%$%tl7176371800%_
-                                           _%$%e7176471803%_
-                                           _%$%hd7176571807%_
-                                           _%$%tl7176671810%_
-                                           _%$%e7176771813%_
-                                           _%$%hd7176871817%_
-                                           _%$%tl7176971820%_)
-                                    (if (gx#stx-null? _%$%tl7176971820%_)
-                                        (_%__match146730146731%_
-                                         _%$%e7176171793%_
-                                         _%$%hd7176271797%_
-                                         _%$%tl7176371800%_
-                                         _%$%e7176471803%_
-                                         _%$%hd7176571807%_
-                                         _%$%tl7176671810%_
-                                         _%$%e7176771813%_
-                                         _%$%hd7176871817%_
-                                         _%$%tl7176971820%_)
-                                        (_%__kont146686146687%_))))
-                                 (_%__match146722146723%_
-                                  (lambda (_%$%e7176171793%_
-                                           _%$%hd7176271797%_
-                                           _%$%tl7176371800%_
-                                           _%$%e7176471803%_
-                                           _%$%hd7176571807%_
-                                           _%$%tl7176671810%_)
-                                    (if (gx#stx-pair? _%$%tl7176671810%_)
-                                        (let ((_%$%e7176771813%_
+                                          (_%__kont149250149251%_
+                                           _%$%g7245972524%_
+                                           _%$%g7246072526%_
+                                           _%$%g7246172527%_)
+                                          (_%__kont149252149253%_)))))
+                                 (_%__match149294149295%_
+                                  (lambda (_%$%e7246272494%_
+                                           _%$%hd7246372498%_
+                                           _%$%tl7246472501%_
+                                           _%$%e7246572504%_
+                                           _%$%hd7246672508%_
+                                           _%$%tl7246772511%_
+                                           _%$%e7246872514%_
+                                           _%$%hd7246972518%_
+                                           _%$%tl7247072521%_)
+                                    (if (gx#stx-null? _%$%tl7247072521%_)
+                                        (_%__match149296149297%_
+                                         _%$%e7246272494%_
+                                         _%$%hd7246372498%_
+                                         _%$%tl7246472501%_
+                                         _%$%e7246572504%_
+                                         _%$%hd7246672508%_
+                                         _%$%tl7246772511%_
+                                         _%$%e7246872514%_
+                                         _%$%hd7246972518%_
+                                         _%$%tl7247072521%_)
+                                        (_%__kont149252149253%_))))
+                                 (_%__match149288149289%_
+                                  (lambda (_%$%e7246272494%_
+                                           _%$%hd7246372498%_
+                                           _%$%tl7246472501%_
+                                           _%$%e7246572504%_
+                                           _%$%hd7246672508%_
+                                           _%$%tl7246772511%_)
+                                    (if (gx#stx-pair? _%$%tl7246772511%_)
+                                        (let ((_%$%e7246872514%_
                                                (gx#syntax-e
-                                                _%$%tl7176671810%_)))
-                                          (let ((_%$%tl7176971820%_
-                                                 (##cdr _%$%e7176771813%_))
-                                                (_%$%hd7176871817%_
-                                                 (##car _%$%e7176771813%_)))
+                                                _%$%tl7246772511%_)))
+                                          (let ((_%$%tl7247072521%_
+                                                 (##cdr _%$%e7246872514%_))
+                                                (_%$%hd7246972518%_
+                                                 (##car _%$%e7246872514%_)))
                                             (if (gx#stx-null?
-                                                 _%$%tl7176971820%_)
-                                                (_%__match146730146731%_
-                                                 _%$%e7176171793%_
-                                                 _%$%hd7176271797%_
-                                                 _%$%tl7176371800%_
-                                                 _%$%e7176471803%_
-                                                 _%$%hd7176571807%_
-                                                 _%$%tl7176671810%_
-                                                 _%$%e7176771813%_
-                                                 _%$%hd7176871817%_
-                                                 _%$%tl7176971820%_)
-                                                (_%__kont146686146687%_))))
-                                        (_%__kont146686146687%_))))
-                                 (_%__match146710146711%_
-                                  (lambda (_%$%e7174971856%_
-                                           _%$%hd7175071860%_
-                                           _%$%tl7175171863%_
-                                           _%$%e7175271866%_
-                                           _%$%hd7175371870%_
-                                           _%$%tl7175471873%_
-                                           _%$%e7175571876%_
-                                           _%$%hd7175671880%_
-                                           _%$%tl7175771883%_)
-                                    (let ((_%$%g7174671886%_
-                                           _%$%tl7175771883%_)
-                                          (_%$%g7174771888%_
-                                           _%$%hd7175671880%_)
-                                          (_%$%g7174871889%_
-                                           _%$%hd7175071860%_))
-                                      (if (gx#identifier? _%$%g7174871889%_)
-                                          (_%__kont146682146683%_
-                                           _%$%g7174671886%_
-                                           _%$%g7174771888%_
-                                           _%$%g7174871889%_)
-                                          (_%__match146728146729%_
-                                           _%$%e7174971856%_
-                                           _%$%hd7175071860%_
-                                           _%$%tl7175171863%_
-                                           _%$%e7175271866%_
-                                           _%$%hd7175371870%_
-                                           _%$%tl7175471873%_
-                                           _%$%e7175571876%_
-                                           _%$%hd7175671880%_
-                                           _%$%tl7175771883%_))))))
-                            (if (gx#stx-pair? _%__stx146679146681%_)
-                                (let ((_%$%e7174971856%_
-                                       (gx#syntax-e _%__stx146679146681%_)))
-                                  (let ((_%$%tl7175171863%_
-                                         (##cdr _%$%e7174971856%_))
-                                        (_%$%hd7175071860%_
-                                         (##car _%$%e7174971856%_)))
-                                    (if (gx#stx-pair? _%$%tl7175171863%_)
-                                        (let ((_%$%e7175271866%_
+                                                 _%$%tl7247072521%_)
+                                                (_%__match149296149297%_
+                                                 _%$%e7246272494%_
+                                                 _%$%hd7246372498%_
+                                                 _%$%tl7246472501%_
+                                                 _%$%e7246572504%_
+                                                 _%$%hd7246672508%_
+                                                 _%$%tl7246772511%_
+                                                 _%$%e7246872514%_
+                                                 _%$%hd7246972518%_
+                                                 _%$%tl7247072521%_)
+                                                (_%__kont149252149253%_))))
+                                        (_%__kont149252149253%_))))
+                                 (_%__match149276149277%_
+                                  (lambda (_%$%e7245072557%_
+                                           _%$%hd7245172561%_
+                                           _%$%tl7245272564%_
+                                           _%$%e7245372567%_
+                                           _%$%hd7245472571%_
+                                           _%$%tl7245572574%_
+                                           _%$%e7245672577%_
+                                           _%$%hd7245772581%_
+                                           _%$%tl7245872584%_)
+                                    (let ((_%$%g7244772587%_
+                                           _%$%tl7245872584%_)
+                                          (_%$%g7244872589%_
+                                           _%$%hd7245772581%_)
+                                          (_%$%g7244972590%_
+                                           _%$%hd7245172561%_))
+                                      (if (gx#identifier? _%$%g7244972590%_)
+                                          (_%__kont149248149249%_
+                                           _%$%g7244772587%_
+                                           _%$%g7244872589%_
+                                           _%$%g7244972590%_)
+                                          (_%__match149294149295%_
+                                           _%$%e7245072557%_
+                                           _%$%hd7245172561%_
+                                           _%$%tl7245272564%_
+                                           _%$%e7245372567%_
+                                           _%$%hd7245472571%_
+                                           _%$%tl7245572574%_
+                                           _%$%e7245672577%_
+                                           _%$%hd7245772581%_
+                                           _%$%tl7245872584%_))))))
+                            (if (gx#stx-pair? _%__stx149245149247%_)
+                                (let ((_%$%e7245072557%_
+                                       (gx#syntax-e _%__stx149245149247%_)))
+                                  (let ((_%$%tl7245272564%_
+                                         (##cdr _%$%e7245072557%_))
+                                        (_%$%hd7245172561%_
+                                         (##car _%$%e7245072557%_)))
+                                    (if (gx#stx-pair? _%$%tl7245272564%_)
+                                        (let ((_%$%e7245372567%_
                                                (gx#syntax-e
-                                                _%$%tl7175171863%_)))
-                                          (let ((_%$%tl7175471873%_
-                                                 (##cdr _%$%e7175271866%_))
-                                                (_%$%hd7175371870%_
-                                                 (##car _%$%e7175271866%_)))
+                                                _%$%tl7245272564%_)))
+                                          (let ((_%$%tl7245572574%_
+                                                 (##cdr _%$%e7245372567%_))
+                                                (_%$%hd7245472571%_
+                                                 (##car _%$%e7245372567%_)))
                                             (if (gx#identifier?
-                                                 _%$%hd7175371870%_)
+                                                 _%$%hd7245472571%_)
                                                 (if (gx#free-identifier=?
-                                                     |gerbil/core/contract~TypeCast[1]#_g158690_|
-                                                     _%$%hd7175371870%_)
+                                                     |gerbil/core/contract~TypeCast[1]#_g161586_|
+                                                     _%$%hd7245472571%_)
                                                     (if (gx#stx-pair?
-                                                         _%$%tl7175471873%_)
-                                                        (let ((_%$%e7175571876%_
+                                                         _%$%tl7245572574%_)
+                                                        (let ((_%$%e7245672577%_
                                                                (gx#syntax-e
-                                                                _%$%tl7175471873%_)))
-                                                          (let ((_%$%tl7175771883%_
+                                                                _%$%tl7245572574%_)))
+                                                          (let ((_%$%tl7245872584%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         (##cdr _%$%e7175571876%_))
-                        (_%$%hd7175671880%_ (##car _%$%e7175571876%_)))
-                    (_%__match146710146711%_
-                     _%$%e7174971856%_
-                     _%$%hd7175071860%_
-                     _%$%tl7175171863%_
-                     _%$%e7175271866%_
-                     _%$%hd7175371870%_
-                     _%$%tl7175471873%_
-                     _%$%e7175571876%_
-                     _%$%hd7175671880%_
-                     _%$%tl7175771883%_)))
-                (_%__kont146686146687%_))
+                         (##cdr _%$%e7245672577%_))
+                        (_%$%hd7245772581%_ (##car _%$%e7245672577%_)))
+                    (_%__match149276149277%_
+                     _%$%e7245072557%_
+                     _%$%hd7245172561%_
+                     _%$%tl7245272564%_
+                     _%$%e7245372567%_
+                     _%$%hd7245472571%_
+                     _%$%tl7245572574%_
+                     _%$%e7245672577%_
+                     _%$%hd7245772581%_
+                     _%$%tl7245872584%_)))
+                (_%__kont149252149253%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                    (_%__match146722146723%_
-                                                     _%$%e7174971856%_
-                                                     _%$%hd7175071860%_
-                                                     _%$%tl7175171863%_
-                                                     _%$%e7175271866%_
-                                                     _%$%hd7175371870%_
-                                                     _%$%tl7175471873%_))
-                                                (_%__match146722146723%_
-                                                 _%$%e7174971856%_
-                                                 _%$%hd7175071860%_
-                                                 _%$%tl7175171863%_
-                                                 _%$%e7175271866%_
-                                                 _%$%hd7175371870%_
-                                                 _%$%tl7175471873%_))))
-                                        (_%__kont146686146687%_))))
-                                (_%__kont146686146687%_))))))))
-                 (_%parse-formals71112%_
-                  (lambda (_%args71431%_)
-                    (let _%loop71434%_ ((_%tail71437%_ _%args71431%_)
-                                        (_%optional?71439%_ '#f)
-                                        (_%keys71440%_ '())
-                                        (_%result71441%_ '()))
-                      (letrec ((_%next71443%_
-                                (lambda (_%arg71647%_
-                                         _%key71649%_
-                                         _%tail71650%_)
-                                  (if (and _%key71649%_
-                                           (memq _%key71649%_ _%keys71440%_))
+                                                    (_%__match149288149289%_
+                                                     _%$%e7245072557%_
+                                                     _%$%hd7245172561%_
+                                                     _%$%tl7245272564%_
+                                                     _%$%e7245372567%_
+                                                     _%$%hd7245472571%_
+                                                     _%$%tl7245572574%_))
+                                                (_%__match149288149289%_
+                                                 _%$%e7245072557%_
+                                                 _%$%hd7245172561%_
+                                                 _%$%tl7245272564%_
+                                                 _%$%e7245372567%_
+                                                 _%$%hd7245472571%_
+                                                 _%$%tl7245572574%_))))
+                                        (_%__kont149252149253%_))))
+                                (_%__kont149252149253%_))))))))
+                 (_%parse-formals71813%_
+                  (lambda (_%args72132%_)
+                    (let _%loop72135%_ ((_%tail72138%_ _%args72132%_)
+                                        (_%optional?72140%_ '#f)
+                                        (_%keys72141%_ '())
+                                        (_%result72142%_ '()))
+                      (letrec ((_%next72144%_
+                                (lambda (_%arg72348%_
+                                         _%key72350%_
+                                         _%tail72351%_)
+                                  (if (and _%key72350%_
+                                           (memq _%key72350%_ _%keys72141%_))
                                       (gx#raise-syntax-error
                                        '#f
                                        '"Duplicate Fn keyword"
-                                       _%stx71106%_
-                                       _%key71649%_)
+                                       _%stx71807%_
+                                       _%key72350%_)
                                       '#!void)
-                                  (if (if _%key71649%_
+                                  (if (if _%key72350%_
                                           '#f
-                                          (pair? _%keys71440%_))
+                                          (pair? _%keys72141%_))
                                       (gx#raise-syntax-error
                                        '#f
                                        '"Fn positional arguments must precede keywords"
-                                       _%stx71106%_
-                                       _%arg71647%_)
+                                       _%stx71807%_
+                                       _%arg72348%_)
                                       '#!void)
-                                  (let* ((_%__stx146733146735%_ _%arg71647%_)
-                                         (_%$%g7165371668%_
+                                  (let* ((_%__stx149299149301%_ _%arg72348%_)
+                                         (_%$%g7235472369%_
                                           (lambda ()
                                             (gx#raise-syntax-error
                                              '#f
                                              '"Bad syntax; invalid match target"
-                                             _%__stx146733146735%_))))
-                                    (let ((_%__kont146736146737%_
-                                           (lambda (_%$%g7165571710%_)
-                                             (let ((__tmp158693
-                                                    (let ((_%$e71726%_
-                                                           _%optional?71439%_))
-                                                      (if _%$e71726%_
-                                                          _%$e71726%_
-                                                          (not _%key71649%_))))
-                                                   (__tmp158692
-                                                    (if _%key71649%_
-                                                        (cons _%key71649%_
-                                                              _%keys71440%_)
-                                                        _%keys71440%_))
-                                                   (__tmp158691
+                                             _%__stx149299149301%_))))
+                                    (let ((_%__kont149302149303%_
+                                           (lambda (_%$%g7235672411%_)
+                                             (let ((__tmp161589
+                                                    (let ((_%$e72427%_
+                                                           _%optional?72140%_))
+                                                      (if _%$e72427%_
+                                                          _%$e72427%_
+                                                          (not _%key72350%_))))
+                                                   (__tmp161588
+                                                    (if _%key72350%_
+                                                        (cons _%key72350%_
+                                                              _%keys72141%_)
+                                                        _%keys72141%_))
+                                                   (__tmp161587
                                                     (cons (let ()
                                                             (declare
                                                               (not safe))
-                                                            (_%formal71111%_
+                                                            (_%formal71812%_
                                                              'optional
-                                                             _%key71649%_
-                                                             _%$%g7165571710%_))
-                                                          _%result71441%_)))
+                                                             _%key72350%_
+                                                             _%$%g7235672411%_))
+                                                          _%result72142%_)))
                                                (declare (not safe))
-                                               (_%loop71434%_
-                                                _%tail71650%_
-                                                __tmp158693
-                                                __tmp158692
-                                                __tmp158691))))
-                                          (_%__kont146738146739%_
+                                               (_%loop72135%_
+                                                _%tail72351%_
+                                                __tmp161589
+                                                __tmp161588
+                                                __tmp161587))))
+                                          (_%__kont149304149305%_
                                            (lambda ()
-                                             (if (and _%optional?71439%_
-                                                      (not _%key71649%_))
+                                             (if (and _%optional?72140%_
+                                                      (not _%key72350%_))
                                                  (gx#raise-syntax-error
                                                   '#f
                                                   '"Required Fn argument follows an optional"
-                                                  _%stx71106%_
-                                                  _%arg71647%_)
+                                                  _%stx71807%_
+                                                  _%arg72348%_)
                                                  '#!void)
-                                             (let ((__tmp158695
-                                                    (if _%key71649%_
-                                                        (cons _%key71649%_
-                                                              _%keys71440%_)
-                                                        _%keys71440%_))
-                                                   (__tmp158694
+                                             (let ((__tmp161591
+                                                    (if _%key72350%_
+                                                        (cons _%key72350%_
+                                                              _%keys72141%_)
+                                                        _%keys72141%_))
+                                                   (__tmp161590
                                                     (cons (let ()
                                                             (declare
                                                               (not safe))
-                                                            (_%formal71111%_
+                                                            (_%formal71812%_
                                                              'required
-                                                             _%key71649%_
-                                                             _%arg71647%_))
-                                                          _%result71441%_)))
+                                                             _%key72350%_
+                                                             _%arg72348%_))
+                                                          _%result72142%_)))
                                                (declare (not safe))
-                                               (_%loop71434%_
-                                                _%tail71650%_
-                                                _%optional?71439%_
-                                                __tmp158695
-                                                __tmp158694)))))
-                                      (if (gx#stx-pair? _%__stx146733146735%_)
-                                          (let ((_%$%e7165671686%_
+                                               (_%loop72135%_
+                                                _%tail72351%_
+                                                _%optional?72140%_
+                                                __tmp161591
+                                                __tmp161590)))))
+                                      (if (gx#stx-pair? _%__stx149299149301%_)
+                                          (let ((_%$%e7235772387%_
                                                  (gx#syntax-e
-                                                  _%__stx146733146735%_)))
-                                            (let ((_%$%tl7165871693%_
-                                                   (##cdr _%$%e7165671686%_))
-                                                  (_%$%hd7165771690%_
-                                                   (##car _%$%e7165671686%_)))
+                                                  _%__stx149299149301%_)))
+                                            (let ((_%$%tl7235972394%_
+                                                   (##cdr _%$%e7235772387%_))
+                                                  (_%$%hd7235872391%_
+                                                   (##car _%$%e7235772387%_)))
                                               (if (gx#stx-datum?
-                                                   _%$%hd7165771690%_)
-                                                  (let ((_%$%e7165971696%_
+                                                   _%$%hd7235872391%_)
+                                                  (let ((_%$%e7236072397%_
                                                          (gx#stx-e
-                                                          _%$%hd7165771690%_)))
-                                                    (if (equal? _%$%e7165971696%_
+                                                          _%$%hd7235872391%_)))
+                                                    (if (equal? _%$%e7236072397%_
                                                                 'optional:)
                                                         (if (gx#stx-pair?
-                                                             _%$%tl7165871693%_)
-                                                            (let ((_%$%e7166071700%_
+                                                             _%$%tl7235972394%_)
+                                                            (let ((_%$%e7236172401%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                           (gx#syntax-e _%$%tl7165871693%_)))
-                      (let ((_%$%tl7166271707%_ (##cdr _%$%e7166071700%_))
-                            (_%$%hd7166171704%_ (##car _%$%e7166071700%_)))
-                        (if (gx#stx-null? _%$%tl7166271707%_)
-                            (_%__kont146736146737%_ _%$%hd7166171704%_)
-                            (_%__kont146738146739%_))))
-                    (_%__kont146738146739%_))
-                (_%__kont146738146739%_)))
+                           (gx#syntax-e _%$%tl7235972394%_)))
+                      (let ((_%$%tl7236372408%_ (##cdr _%$%e7236172401%_))
+                            (_%$%hd7236272405%_ (##car _%$%e7236172401%_)))
+                        (if (gx#stx-null? _%$%tl7236372408%_)
+                            (_%__kont149302149303%_ _%$%hd7236272405%_)
+                            (_%__kont149304149305%_))))
+                    (_%__kont149304149305%_))
+                (_%__kont149304149305%_)))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                  (_%__kont146738146739%_))))
-                                          (_%__kont146738146739%_)))))))
-                        (let* ((_%__stx146763146765%_ _%tail71437%_)
-                               (_%$%g7145171482%_
+                                                  (_%__kont149304149305%_))))
+                                          (_%__kont149304149305%_)))))))
+                        (let* ((_%__stx149329149331%_ _%tail72138%_)
+                               (_%$%g7215272183%_
                                 (lambda ()
                                   (gx#raise-syntax-error
                                    '#f
                                    '"Bad syntax; invalid match target"
-                                   _%__stx146763146765%_))))
-                          (let ((_%__kont146766146767%_
-                                 (lambda () (reverse! _%result71441%_)))
-                                (_%__kont146768146769%_
-                                 (lambda (_%$%g7145371615%_
-                                          _%$%g7145471617%_
-                                          _%$%g7145571618%_)
-                                   (let ((__tmp158696
-                                          (gx#stx-e _%$%g7145571618%_)))
+                                   _%__stx149329149331%_))))
+                          (let ((_%__kont149332149333%_
+                                 (lambda () (reverse! _%result72142%_)))
+                                (_%__kont149334149335%_
+                                 (lambda (_%$%g7215472316%_
+                                          _%$%g7215572318%_
+                                          _%$%g7215672319%_)
+                                   (let ((__tmp161592
+                                          (gx#stx-e _%$%g7215672319%_)))
                                      (declare (not safe))
-                                     (_%next71443%_
-                                      _%$%g7145471617%_
-                                      __tmp158696
-                                      _%$%g7145371615%_))))
-                                (_%__kont146770146771%_
-                                 (lambda (_%$%g7146271571%_
-                                          _%$%g7146371573%_
-                                          _%$%g7146471574%_)
-                                   (if (and (let ((__tmp158697
+                                     (_%next72144%_
+                                      _%$%g7215572318%_
+                                      __tmp161592
+                                      _%$%g7215472316%_))))
+                                (_%__kont149336149337%_
+                                 (lambda (_%$%g7216372272%_
+                                          _%$%g7216472274%_
+                                          _%$%g7216572275%_)
+                                   (if (and (let ((__tmp161593
                                                    (let ()
                                                      (declare (not safe))
                                                      (gerbil/core/contract~TypeInfo#current-type-bindings))))
                                               (declare (not safe))
                                               (gerbil/core/contract~TypeInfo#variadic-binding
-                                               __tmp158697))
-                                            (if _%optional?71439%_
+                                               __tmp161593))
+                                            (if _%optional?72140%_
                                                 '#f
-                                                (and (null? _%keys71440%_)
+                                                (and (null? _%keys72141%_)
                                                      (not (find gerbil/core/contract~TypeInfo#repeated-formal?
-                                                                _%result71441%_)))))
+                                                                _%result72142%_)))))
                                        '#!void
                                        (gx#raise-syntax-error
                                         '#f
                                         '"Expected a single positional repetition with a variadic parameter"
-                                        _%stx71106%_))
-                                   (let ((__tmp158698
+                                        _%stx71807%_))
+                                   (let ((__tmp161594
                                           (cons (let ()
                                                   (declare (not safe))
-                                                  (_%formal71111%_
+                                                  (_%formal71812%_
                                                    'repeat
                                                    '#f
-                                                   _%$%g7146471574%_))
-                                                _%result71441%_)))
+                                                   _%$%g7216572275%_))
+                                                _%result72142%_)))
                                      (declare (not safe))
-                                     (_%loop71434%_
-                                      _%$%g7146271571%_
+                                     (_%loop72135%_
+                                      _%$%g7216372272%_
                                       '#f
                                       '()
-                                      __tmp158698))))
-                                (_%__kont146772146773%_
-                                 (lambda (_%$%g7147171531%_ _%$%g7147271533%_)
+                                      __tmp161594))))
+                                (_%__kont149338149339%_
+                                 (lambda (_%$%g7217272232%_ _%$%g7217372234%_)
                                    (let ()
                                      (declare (not safe))
-                                     (_%next71443%_
-                                      _%$%g7147271533%_
+                                     (_%next72144%_
+                                      _%$%g7217372234%_
                                       '#f
-                                      _%$%g7147171531%_))))
-                                (_%__kont146774146775%_
-                                 (lambda (_%$%g7147671500%_)
+                                      _%$%g7217272232%_))))
+                                (_%__kont149340149341%_
+                                 (lambda (_%$%g7217772201%_)
                                    (reverse!
                                     (cons (let ()
                                             (declare (not safe))
-                                            (_%formal71111%_
+                                            (_%formal71812%_
                                              'rest
                                              '#f
-                                             _%$%g7147671500%_))
-                                          _%result71441%_))))
-                                (_%__kont146776146777%_
+                                             _%$%g7217772201%_))
+                                          _%result72142%_))))
+                                (_%__kont149342149343%_
                                  (lambda ()
                                    (gx#raise-syntax-error
                                     '#f
                                     '"Invalid Fn argument list"
-                                    _%stx71106%_
-                                    _%tail71437%_))))
-                            (let* ((_%$%g7144971514%_
+                                    _%stx71807%_
+                                    _%tail72138%_))))
+                            (let* ((_%$%g7215072215%_
                                     (lambda ()
-                                      (let ((_%$%g7147671500%_
-                                             _%__stx146763146765%_))
-                                        (if (gx#identifier? _%$%g7147671500%_)
-                                            (_%__kont146774146775%_
-                                             _%$%g7147671500%_)
-                                            (_%__kont146776146777%_)))))
-                                   (_%__match146804146805%_
-                                    (lambda (_%$%e7146571551%_
-                                             _%$%hd7146671555%_
-                                             _%$%tl7146771558%_
-                                             _%$%e7146871561%_
-                                             _%$%hd7146971565%_
-                                             _%$%tl7147071568%_)
-                                      (let ((_%$%g7146271571%_
-                                             _%$%tl7147071568%_)
-                                            (_%$%g7146371573%_
-                                             _%$%hd7146971565%_)
-                                            (_%$%g7146471574%_
-                                             _%$%hd7146671555%_))
-                                        (if (gx#ellipsis? _%$%g7146371573%_)
-                                            (_%__kont146770146771%_
-                                             _%$%g7146271571%_
-                                             _%$%g7146371573%_
-                                             _%$%g7146471574%_)
-                                            (_%__kont146772146773%_
-                                             _%$%tl7146771558%_
-                                             _%$%hd7146671555%_)))))
-                                   (_%__match146792146793%_
-                                    (lambda (_%$%e7145671595%_
-                                             _%$%hd7145771599%_
-                                             _%$%tl7145871602%_
-                                             _%$%e7145971605%_
-                                             _%$%hd7146071609%_
-                                             _%$%tl7146171612%_)
-                                      (let ((_%$%g7145371615%_
-                                             _%$%tl7146171612%_)
-                                            (_%$%g7145471617%_
-                                             _%$%hd7146071609%_)
-                                            (_%$%g7145571618%_
-                                             _%$%hd7145771599%_))
-                                        (if (gx#stx-keyword? _%$%g7145571618%_)
-                                            (_%__kont146768146769%_
-                                             _%$%g7145371615%_
-                                             _%$%g7145471617%_
-                                             _%$%g7145571618%_)
-                                            (_%__match146804146805%_
-                                             _%$%e7145671595%_
-                                             _%$%hd7145771599%_
-                                             _%$%tl7145871602%_
-                                             _%$%e7145971605%_
-                                             _%$%hd7146071609%_
-                                             _%$%tl7146171612%_)))))
-                                   (_%$%g7144671632%_
+                                      (let ((_%$%g7217772201%_
+                                             _%__stx149329149331%_))
+                                        (if (gx#identifier? _%$%g7217772201%_)
+                                            (_%__kont149340149341%_
+                                             _%$%g7217772201%_)
+                                            (_%__kont149342149343%_)))))
+                                   (_%__match149370149371%_
+                                    (lambda (_%$%e7216672252%_
+                                             _%$%hd7216772256%_
+                                             _%$%tl7216872259%_
+                                             _%$%e7216972262%_
+                                             _%$%hd7217072266%_
+                                             _%$%tl7217172269%_)
+                                      (let ((_%$%g7216372272%_
+                                             _%$%tl7217172269%_)
+                                            (_%$%g7216472274%_
+                                             _%$%hd7217072266%_)
+                                            (_%$%g7216572275%_
+                                             _%$%hd7216772256%_))
+                                        (if (gx#ellipsis? _%$%g7216472274%_)
+                                            (_%__kont149336149337%_
+                                             _%$%g7216372272%_
+                                             _%$%g7216472274%_
+                                             _%$%g7216572275%_)
+                                            (_%__kont149338149339%_
+                                             _%$%tl7216872259%_
+                                             _%$%hd7216772256%_)))))
+                                   (_%__match149358149359%_
+                                    (lambda (_%$%e7215772296%_
+                                             _%$%hd7215872300%_
+                                             _%$%tl7215972303%_
+                                             _%$%e7216072306%_
+                                             _%$%hd7216172310%_
+                                             _%$%tl7216272313%_)
+                                      (let ((_%$%g7215472316%_
+                                             _%$%tl7216272313%_)
+                                            (_%$%g7215572318%_
+                                             _%$%hd7216172310%_)
+                                            (_%$%g7215672319%_
+                                             _%$%hd7215872300%_))
+                                        (if (gx#stx-keyword? _%$%g7215672319%_)
+                                            (_%__kont149334149335%_
+                                             _%$%g7215472316%_
+                                             _%$%g7215572318%_
+                                             _%$%g7215672319%_)
+                                            (_%__match149370149371%_
+                                             _%$%e7215772296%_
+                                             _%$%hd7215872300%_
+                                             _%$%tl7215972303%_
+                                             _%$%e7216072306%_
+                                             _%$%hd7216172310%_
+                                             _%$%tl7216272313%_)))))
+                                   (_%$%g7214772333%_
                                     (lambda ()
-                                      (if (gx#stx-pair? _%__stx146763146765%_)
-                                          (let ((_%$%e7145671595%_
+                                      (if (gx#stx-pair? _%__stx149329149331%_)
+                                          (let ((_%$%e7215772296%_
                                                  (gx#syntax-e
-                                                  _%__stx146763146765%_)))
-                                            (let ((_%$%tl7145871602%_
-                                                   (##cdr _%$%e7145671595%_))
-                                                  (_%$%hd7145771599%_
-                                                   (##car _%$%e7145671595%_)))
+                                                  _%__stx149329149331%_)))
+                                            (let ((_%$%tl7215972303%_
+                                                   (##cdr _%$%e7215772296%_))
+                                                  (_%$%hd7215872300%_
+                                                   (##car _%$%e7215772296%_)))
                                               (if (gx#stx-pair?
-                                                   _%$%tl7145871602%_)
-                                                  (let ((_%$%e7145971605%_
+                                                   _%$%tl7215972303%_)
+                                                  (let ((_%$%e7216072306%_
                                                          (gx#syntax-e
-                                                          _%$%tl7145871602%_)))
-                                                    (let ((_%$%tl7146171612%_
-                                                           (##cdr _%$%e7145971605%_))
-                                                          (_%$%hd7146071609%_
-                                                           (##car _%$%e7145971605%_)))
-                                                      (_%__match146792146793%_
-                                                       _%$%e7145671595%_
-                                                       _%$%hd7145771599%_
-                                                       _%$%tl7145871602%_
-                                                       _%$%e7145971605%_
-                                                       _%$%hd7146071609%_
-                                                       _%$%tl7146171612%_)))
-                                                  (_%__kont146772146773%_
-                                                   _%$%tl7145871602%_
-                                                   _%$%hd7145771599%_))))
+                                                          _%$%tl7215972303%_)))
+                                                    (let ((_%$%tl7216272313%_
+                                                           (##cdr _%$%e7216072306%_))
+                                                          (_%$%hd7216172310%_
+                                                           (##car _%$%e7216072306%_)))
+                                                      (_%__match149358149359%_
+                                                       _%$%e7215772296%_
+                                                       _%$%hd7215872300%_
+                                                       _%$%tl7215972303%_
+                                                       _%$%e7216072306%_
+                                                       _%$%hd7216172310%_
+                                                       _%$%tl7216272313%_)))
+                                                  (_%__kont149338149339%_
+                                                   _%$%tl7215972303%_
+                                                   _%$%hd7215872300%_))))
                                           (let ()
                                             (declare (not safe))
-                                            (_%$%g7144971514%_))))))
-                              (if (gx#stx-null? _%__stx146763146765%_)
-                                  (_%__kont146766146767%_)
+                                            (_%$%g7215072215%_))))))
+                              (if (gx#stx-null? _%__stx149329149331%_)
+                                  (_%__kont149332149333%_)
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%g7144671632%_)))))))))))
-          (let* ((_%__stx146813146815%_ _%stx71106%_)
-                 (_%$%g7111671162%_
+                                    (_%$%g7214772333%_)))))))))))
+          (let* ((_%__stx149379149381%_ _%stx71807%_)
+                 (_%$%g7181771863%_
                   (lambda ()
                     (gx#raise-syntax-error
                      '#f
                      '"Bad syntax; invalid match target"
-                     _%__stx146813146815%_))))
-            (let ((_%__kont146816146817%_
-                   (lambda (_%$%g7111871348%_
-                            _%$%g7111971350%_
-                            _%$%g7112071351%_
-                            _%$%g7112171352%_)
+                     _%__stx149379149381%_))))
+            (let ((_%__kont149382149383%_
+                   (lambda (_%$%g7181972049%_
+                            _%$%g7182072051%_
+                            _%$%g7182172052%_
+                            _%$%g7182272053%_)
                      (if (and (gx#stx-pair?
-                               (foldr (lambda (_%$%g7137671379%_
-                                               _%$%g7137771382%_)
-                                        (cons _%$%g7137671379%_
-                                              _%$%g7137771382%_))
+                               (foldr (lambda (_%$%g7207772080%_
+                                               _%$%g7207872083%_)
+                                        (cons _%$%g7207772080%_
+                                              _%$%g7207872083%_))
                                       '()
-                                      _%$%g7112071351%_))
+                                      _%$%g7182172052%_))
                               (gx#identifier-list?
-                               (foldr (lambda (_%$%g7138471387%_
-                                               _%$%g7138571390%_)
-                                        (cons _%$%g7138471387%_
-                                              _%$%g7138571390%_))
+                               (foldr (lambda (_%$%g7208572088%_
+                                               _%$%g7208672091%_)
+                                        (cons _%$%g7208572088%_
+                                              _%$%g7208672091%_))
                                       '()
-                                      _%$%g7112071351%_)))
+                                      _%$%g7182172052%_)))
                          '#!void
                          (gx#raise-syntax-error
                           '#f
                           '"Expected type parameter names in braces"
-                          _%stx71106%_))
+                          _%stx71807%_))
                      (gx#check-duplicate-identifiers
-                      (foldr (lambda (_%$%g7139271395%_ _%$%g7139371398%_)
-                               (cons _%$%g7139271395%_ _%$%g7139371398%_))
+                      (foldr (lambda (_%$%g7209372096%_ _%$%g7209472099%_)
+                               (cons _%$%g7209372096%_ _%$%g7209472099%_))
                              '()
-                             _%$%g7112071351%_)
-                      _%stx71106%_)
-                     (let ((_%bindings71409%_
-                            (let ((__tmp158699
+                             _%$%g7182172052%_)
+                      _%stx71807%_)
+                     (let ((_%bindings72110%_
+                            (let ((__tmp161595
                                    (gx#stx-map
                                     gx#core-quote-syntax
-                                    (foldr (lambda (_%$%g7140071403%_
-                                                    _%$%g7140171406%_)
-                                             (cons _%$%g7140071403%_
-                                                   _%$%g7140171406%_))
+                                    (foldr (lambda (_%$%g7210172104%_
+                                                    _%$%g7210272107%_)
+                                             (cons _%$%g7210172104%_
+                                                   _%$%g7210272107%_))
                                            '()
-                                           _%$%g7112071351%_))))
+                                           _%$%g7182172052%_))))
                               (declare (not safe))
                               (gerbil/core/contract~TypeInfo#type-parameter-bindings
-                               __tmp158699))))
+                               __tmp161595))))
                        (call-with-parameters
                         (lambda ()
-                          (let ((_%signature71414%_
+                          (let ((_%signature72115%_
                                  (|gerbil/core/contract~TypeCast[1]#expand-fn|
-                                  (cons _%$%g7112171352%_
-                                        (cons _%$%g7111971350%_
-                                              (cons _%$%g7111871348%_ '()))))))
-                            (let ((_%$%pack7141671418%_
+                                  (cons _%$%g7182272053%_
+                                        (cons _%$%g7182072051%_
+                                              (cons _%$%g7181972049%_ '()))))))
+                            (let ((_%$%pack7211772119%_
                                    (let ()
                                      (declare (not safe))
                                      (gerbil/core/contract~TypeInfo#variadic-binding
-                                      _%bindings71409%_))))
-                              (if _%$%pack7141671418%_
-                                  (let* ((_%pack71421%_ _%$%pack7141671418%_)
-                                         (_%arm71424%_
-                                          (car (let ((__obj157714
-                                                      _%signature71414%_))
+                                      _%bindings72110%_))))
+                              (if _%$%pack7211772119%_
+                                  (let* ((_%pack72122%_ _%$%pack7211772119%_)
+                                         (_%arm72125%_
+                                          (car (let ((__obj160559
+                                                      _%signature72115%_))
                                                  (if (##structure-direct-instance-of?
-                                                      __obj157714
+                                                      __obj160559
                                                       'gerbil/core/contract~TypeInfo#lambda-type-info::t)
                                                      (##unchecked-structure-ref
-                                                      __obj157714
+                                                      __obj160559
                                                       '1
                                                       '#f
                                                       '#f)
                                                      (class-slot-ref
                                                       gerbil/core/contract~TypeInfo#lambda-type-info::t
-                                                      __obj157714
+                                                      __obj160559
                                                       'arms))))))
                                     (if (let ()
                                           (declare (not safe))
                                           (gerbil/core/contract~TypeInfo#repeated-arm?
-                                           _%arm71424%_))
+                                           _%arm72125%_))
                                         '#!void
                                         (gx#raise-syntax-error
                                          '#f
                                          '"Missing repeated argument for variadic type parameter"
-                                         _%stx71106%_))
-                                    (let ((__tmp158700 (car _%pack71421%_)))
+                                         _%stx71807%_))
+                                    (let ((__tmp161596 (car _%pack72122%_)))
                                       (declare (not safe))
                                       (gerbil/core/contract~TypeInfo#check-variadic-arm!
-                                       _%stx71106%_
-                                       _%arm71424%_
-                                       __tmp158700)))
+                                       _%stx71807%_
+                                       _%arm72125%_
+                                       __tmp161596)))
                                   '#f))
-                            (let ((__obj157715
+                            (let ((__obj160560
                                    (##structure
                                     gerbil/core/contract~TypeInfo#quantified-type-info::t
                                     '#f
                                     '#f)))
                               (##unchecked-structure-set!
-                               __obj157715
-                               _%bindings71409%_
+                               __obj160560
+                               _%bindings72110%_
                                '1
                                '#f
                                '#f)
                               (##unchecked-structure-set!
-                               __obj157715
-                               _%signature71414%_
+                               __obj160560
+                               _%signature72115%_
                                '2
                                '#f
                                '#f)
-                              __obj157715)))
+                              __obj160560)))
                         gerbil/core/contract~TypeInfo#current-type-bindings
-                        (append _%bindings71409%_
+                        (append _%bindings72110%_
                                 (let ()
                                   (declare (not safe))
                                   (gerbil/core/contract~TypeInfo#current-type-bindings)))))))
-                  (_%__kont146820146821%_
-                   (lambda (_%$%g7114671210%_ _%$%g7114771212%_)
-                     (let ((_%$%type7122971231%_
+                  (_%__kont149386149387%_
+                   (lambda (_%$%g7184771911%_ _%$%g7184871913%_)
+                     (let ((_%$%type7193071932%_
                             (|gerbil/core/contract~TypeCast[1]#result-domain|
-                             _%$%g7114671210%_)))
-                       (if _%$%type7122971231%_
-                           (let ((_%type71234%_ _%$%type7122971231%_))
+                             _%$%g7184771911%_)))
+                       (if _%$%type7193071932%_
+                           (let ((_%type71935%_ _%$%type7193071932%_))
                              (declare (not safe))
-                             (_%check-type!71109%_ _%type71234%_))
+                             (_%check-type!71810%_ _%type71935%_))
                            '#f))
-                     (let ((_%formals71237%_
+                     (let ((_%formals71938%_
                             (let ()
                               (declare (not safe))
-                              (_%parse-formals71112%_ _%$%g7114771212%_))))
+                              (_%parse-formals71813%_ _%$%g7184871913%_))))
                        (gx#check-duplicate-identifiers
                         (filter-map
                          gerbil/core/contract~TypeInfo#procedure-formal-info-name
-                         _%formals71237%_)
-                        _%stx71106%_)
-                       (let* ((_%result71240%_
+                         _%formals71938%_)
+                        _%stx71807%_)
+                       (let* ((_%result71941%_
                                (let ()
                                  (declare (not safe))
                                  (gerbil/core/contract~TypeInfo#capture-signature-syntax
-                                  _%$%g7114671210%_)))
-                              (_%arms71243%_
-                               (cons (let ((__tmp158701
+                                  _%$%g7184771911%_)))
+                              (_%arms71944%_
+                               (cons (let ((__tmp161597
                                             (gx#datum->syntax '#f ':~)))
                                        (declare (not safe))
                                        (gerbil/core/contract~TypeInfo#declared-procedure-arm__%
-                                        _%formals71237%_
-                                        _%result71240%_
-                                        __tmp158701
+                                        _%formals71938%_
+                                        _%result71941%_
+                                        __tmp161597
                                         '#f
                                         '#t))
                                      '())))
-                         (if (ormap (lambda (_%formal71248%_)
-                                      (let ((_%contract71251%_
+                         (if (ormap (lambda (_%formal71949%_)
+                                      (let ((_%contract71952%_
                                              (##structure-ref
-                                              _%formal71248%_
+                                              _%formal71949%_
                                               '4
                                               gerbil/core/contract~TypeInfo#procedure-formal-info::t
                                               '#f)))
-                                        (and (gx#stx-pair? _%contract71251%_)
+                                        (and (gx#stx-pair? _%contract71952%_)
                                              (gx#free-identifier=?
-                                              (gx#stx-car _%contract71251%_)
+                                              (gx#stx-car _%contract71952%_)
                                               (gx#datum->syntax '#f ':~)))))
-                                    _%formals71237%_)
-                             (let ((_%marks71254%_ (gx#current-expander-marks))
-                                   (_%sigil71256%_ (gx#datum->syntax '#f ':~)))
-                               (let ((__obj157718
+                                    _%formals71938%_)
+                             (let ((_%marks71955%_ (gx#current-expander-marks))
+                                   (_%sigil71957%_ (gx#datum->syntax '#f ':~)))
+                               (let ((__obj160563
                                       (##structure
                                        gerbil/core/contract~TypeInfo#source-fn-type-info::t
                                        '#f
                                        '#f)))
                                  (##unchecked-structure-set!
-                                  __obj157718
-                                  _%arms71243%_
+                                  __obj160563
+                                  _%arms71944%_
                                   '1
                                   '#f
                                   '#f)
                                  (##unchecked-structure-set!
-                                  __obj157718
-                                  (lambda (_%lift71258%_)
+                                  __obj160563
+                                  (lambda (_%lift71959%_)
                                     (call-with-parameters
                                      (lambda ()
-                                       (let ((__obj157717
+                                       (let ((__obj160562
                                               (##structure
                                                gerbil/core/contract~TypeInfo#fn-type-info::t
                                                '#f)))
                                          (##unchecked-structure-set!
-                                          __obj157717
+                                          __obj160562
                                           (cons (let ()
                                                   (declare (not safe))
                                                   (gerbil/core/contract~TypeInfo#declared-procedure-arm__%
-                                                   _%formals71237%_
-                                                   _%result71240%_
-                                                   _%sigil71256%_
-                                                   _%lift71258%_
+                                                   _%formals71938%_
+                                                   _%result71941%_
+                                                   _%sigil71957%_
+                                                   _%lift71959%_
                                                    '#t))
                                                 '())
                                           '1
                                           '#f
                                           '#f)
-                                         __obj157717))
+                                         __obj160562))
                                      gx#current-expander-marks
-                                     _%marks71254%_))
+                                     _%marks71955%_))
                                   '2
                                   '#f
                                   '#f)
-                                 __obj157718))
-                             (let ((__obj157716
+                                 __obj160563))
+                             (let ((__obj160561
                                     (##structure
                                      gerbil/core/contract~TypeInfo#fn-type-info::t
                                      '#f)))
                                (##unchecked-structure-set!
-                                __obj157716
-                                _%arms71243%_
+                                __obj160561
+                                _%arms71944%_
                                 '1
                                 '#f
                                 '#f)
-                               __obj157716))))))
-                  (_%__kont146822146823%_
+                               __obj160561))))))
+                  (_%__kont149388149389%_
                    (lambda ()
                      (gx#raise-syntax-error
                       '#f
                       '"Expected (Fn (argument ...) result)"
-                      _%stx71106%_))))
-              (let* ((_%__match146872146873%_
-                      (lambda (_%$%e7114871180%_
-                               _%$%hd7114971184%_
-                               _%$%tl7115071187%_
-                               _%$%e7115171190%_
-                               _%$%hd7115271194%_
-                               _%$%tl7115371197%_
-                               _%$%e7115471200%_
-                               _%$%hd7115571204%_
-                               _%$%tl7115671207%_)
-                        (if (gx#stx-null? _%$%tl7115671207%_)
-                            (_%__kont146820146821%_
-                             _%$%hd7115571204%_
-                             _%$%hd7115271194%_)
-                            (_%__kont146822146823%_))))
-                     (_%__match146866146867%_
-                      (lambda (_%$%e7114871180%_
-                               _%$%hd7114971184%_
-                               _%$%tl7115071187%_
-                               _%$%e7115171190%_
-                               _%$%hd7115271194%_
-                               _%$%tl7115371197%_)
-                        (if (gx#stx-pair? _%$%tl7115371197%_)
-                            (let ((_%$%e7115471200%_
-                                   (gx#syntax-e _%$%tl7115371197%_)))
-                              (let ((_%$%tl7115671207%_
-                                     (##cdr _%$%e7115471200%_))
-                                    (_%$%hd7115571204%_
-                                     (##car _%$%e7115471200%_)))
-                                (if (gx#stx-null? _%$%tl7115671207%_)
-                                    (_%__kont146820146821%_
-                                     _%$%hd7115571204%_
-                                     _%$%hd7115271194%_)
-                                    (_%__kont146822146823%_))))
-                            (_%__kont146822146823%_))))
-                     (_%__match146854146855%_
-                      (lambda (_%$%e7112271270%_
-                               _%$%hd7112371274%_
-                               _%$%tl7112471277%_
-                               _%$%e7112571280%_
-                               _%$%hd7112671284%_
-                               _%$%tl7112771287%_
-                               _%$%e7112871290%_
-                               _%$%hd7112971294%_
-                               _%$%tl7113071297%_
-                               _%__splice146818146819%_
-                               _%$%target7113171300%_
-                               _%$%tl7113371303%_)
-                        (letrec ((_%$%loop7113471306%_
-                                  (lambda (_%$%hd7113271310%_
-                                           _%$%param7113871313%_)
-                                    (if (gx#stx-pair? _%$%hd7113271310%_)
-                                        (let ((_%$%e7113571315%_
+                      _%stx71807%_))))
+              (let* ((_%__match149438149439%_
+                      (lambda (_%$%e7184971881%_
+                               _%$%hd7185071885%_
+                               _%$%tl7185171888%_
+                               _%$%e7185271891%_
+                               _%$%hd7185371895%_
+                               _%$%tl7185471898%_
+                               _%$%e7185571901%_
+                               _%$%hd7185671905%_
+                               _%$%tl7185771908%_)
+                        (if (gx#stx-null? _%$%tl7185771908%_)
+                            (_%__kont149386149387%_
+                             _%$%hd7185671905%_
+                             _%$%hd7185371895%_)
+                            (_%__kont149388149389%_))))
+                     (_%__match149432149433%_
+                      (lambda (_%$%e7184971881%_
+                               _%$%hd7185071885%_
+                               _%$%tl7185171888%_
+                               _%$%e7185271891%_
+                               _%$%hd7185371895%_
+                               _%$%tl7185471898%_)
+                        (if (gx#stx-pair? _%$%tl7185471898%_)
+                            (let ((_%$%e7185571901%_
+                                   (gx#syntax-e _%$%tl7185471898%_)))
+                              (let ((_%$%tl7185771908%_
+                                     (##cdr _%$%e7185571901%_))
+                                    (_%$%hd7185671905%_
+                                     (##car _%$%e7185571901%_)))
+                                (if (gx#stx-null? _%$%tl7185771908%_)
+                                    (_%__kont149386149387%_
+                                     _%$%hd7185671905%_
+                                     _%$%hd7185371895%_)
+                                    (_%__kont149388149389%_))))
+                            (_%__kont149388149389%_))))
+                     (_%__match149420149421%_
+                      (lambda (_%$%e7182371971%_
+                               _%$%hd7182471975%_
+                               _%$%tl7182571978%_
+                               _%$%e7182671981%_
+                               _%$%hd7182771985%_
+                               _%$%tl7182871988%_
+                               _%$%e7182971991%_
+                               _%$%hd7183071995%_
+                               _%$%tl7183171998%_
+                               _%__splice149384149385%_
+                               _%$%target7183272001%_
+                               _%$%tl7183472004%_)
+                        (letrec ((_%$%loop7183572007%_
+                                  (lambda (_%$%hd7183372011%_
+                                           _%$%param7183972014%_)
+                                    (if (gx#stx-pair? _%$%hd7183372011%_)
+                                        (let ((_%$%e7183672016%_
                                                (gx#syntax-e
-                                                _%$%hd7113271310%_)))
-                                          (let ((_%$%lp-tl7113771322%_
-                                                 (##cdr _%$%e7113571315%_))
-                                                (_%$%lp-hd7113671319%_
-                                                 (##car _%$%e7113571315%_)))
-                                            (let ((__tmp158702
-                                                   (cons _%$%lp-hd7113671319%_
-                                                         _%$%param7113871313%_)))
+                                                _%$%hd7183372011%_)))
+                                          (let ((_%$%lp-tl7183872023%_
+                                                 (##cdr _%$%e7183672016%_))
+                                                (_%$%lp-hd7183772020%_
+                                                 (##car _%$%e7183672016%_)))
+                                            (let ((__tmp161598
+                                                   (cons _%$%lp-hd7183772020%_
+                                                         _%$%param7183972014%_)))
                                               (declare (not safe))
-                                              (_%$%loop7113471306%_
-                                               _%$%lp-tl7113771322%_
-                                               __tmp158702))))
-                                        (let ((_%$%param7113971325%_
-                                               (reverse _%$%param7113871313%_)))
-                                          (if (gx#stx-pair? _%$%tl7112771287%_)
-                                              (let ((_%$%e7114071328%_
+                                              (_%$%loop7183572007%_
+                                               _%$%lp-tl7183872023%_
+                                               __tmp161598))))
+                                        (let ((_%$%param7184072026%_
+                                               (reverse _%$%param7183972014%_)))
+                                          (if (gx#stx-pair? _%$%tl7182871988%_)
+                                              (let ((_%$%e7184172029%_
                                                      (gx#syntax-e
-                                                      _%$%tl7112771287%_)))
-                                                (let ((_%$%tl7114271335%_
-                                                       (##cdr _%$%e7114071328%_))
-                                                      (_%$%hd7114171332%_
-                                                       (##car _%$%e7114071328%_)))
+                                                      _%$%tl7182871988%_)))
+                                                (let ((_%$%tl7184372036%_
+                                                       (##cdr _%$%e7184172029%_))
+                                                      (_%$%hd7184272033%_
+                                                       (##car _%$%e7184172029%_)))
                                                   (if (gx#stx-pair?
-                                                       _%$%tl7114271335%_)
-                                                      (let ((_%$%e7114371338%_
+                                                       _%$%tl7184372036%_)
+                                                      (let ((_%$%e7184472039%_
                                                              (gx#syntax-e
-                                                              _%$%tl7114271335%_)))
-                                                        (let ((_%$%tl7114571345%_
-                                                               (##cdr _%$%e7114371338%_))
-                                                              (_%$%hd7114471342%_
-                                                               (##car _%$%e7114371338%_)))
+                                                              _%$%tl7184372036%_)))
+                                                        (let ((_%$%tl7184672046%_
+                                                               (##cdr _%$%e7184472039%_))
+                                                              (_%$%hd7184572043%_
+                                                               (##car _%$%e7184472039%_)))
                                                           (if (gx#stx-null?
-                                                               _%$%tl7114571345%_)
-                                                              (_%__kont146816146817%_
-                                                               _%$%hd7114471342%_
-                                                               _%$%hd7114171332%_
-                                                               _%$%param7113971325%_
-                                                               _%$%hd7112371274%_)
-                                                              (_%__kont146822146823%_))))
-                                                      (_%__match146872146873%_
-                                                       _%$%e7112271270%_
-                                                       _%$%hd7112371274%_
-                                                       _%$%tl7112471277%_
-                                                       _%$%e7112571280%_
-                                                       _%$%hd7112671284%_
-                                                       _%$%tl7112771287%_
-                                                       _%$%e7114071328%_
-                                                       _%$%hd7114171332%_
-                                                       _%$%tl7114271335%_))))
-                                              (_%__kont146822146823%_)))))))
+                                                               _%$%tl7184672046%_)
+                                                              (_%__kont149382149383%_
+                                                               _%$%hd7184572043%_
+                                                               _%$%hd7184272033%_
+                                                               _%$%param7184072026%_
+                                                               _%$%hd7182471975%_)
+                                                              (_%__kont149388149389%_))))
+                                                      (_%__match149438149439%_
+                                                       _%$%e7182371971%_
+                                                       _%$%hd7182471975%_
+                                                       _%$%tl7182571978%_
+                                                       _%$%e7182671981%_
+                                                       _%$%hd7182771985%_
+                                                       _%$%tl7182871988%_
+                                                       _%$%e7184172029%_
+                                                       _%$%hd7184272033%_
+                                                       _%$%tl7184372036%_))))
+                                              (_%__kont149388149389%_)))))))
                           (let ()
                             (declare (not safe))
-                            (_%$%loop7113471306%_
-                             _%$%target7113171300%_
+                            (_%$%loop7183572007%_
+                             _%$%target7183272001%_
                              '()))))))
-                (if (gx#stx-pair? _%__stx146813146815%_)
-                    (let ((_%$%e7112271270%_
-                           (gx#syntax-e _%__stx146813146815%_)))
-                      (let ((_%$%tl7112471277%_ (##cdr _%$%e7112271270%_))
-                            (_%$%hd7112371274%_ (##car _%$%e7112271270%_)))
-                        (if (gx#stx-pair? _%$%tl7112471277%_)
-                            (let ((_%$%e7112571280%_
-                                   (gx#syntax-e _%$%tl7112471277%_)))
-                              (let ((_%$%tl7112771287%_
-                                     (##cdr _%$%e7112571280%_))
-                                    (_%$%hd7112671284%_
-                                     (##car _%$%e7112571280%_)))
-                                (if (gx#stx-pair? _%$%hd7112671284%_)
-                                    (let ((_%$%e7112871290%_
-                                           (gx#syntax-e _%$%hd7112671284%_)))
-                                      (let ((_%$%tl7113071297%_
-                                             (##cdr _%$%e7112871290%_))
-                                            (_%$%hd7112971294%_
-                                             (##car _%$%e7112871290%_)))
-                                        (if (gx#identifier? _%$%hd7112971294%_)
+                (if (gx#stx-pair? _%__stx149379149381%_)
+                    (let ((_%$%e7182371971%_
+                           (gx#syntax-e _%__stx149379149381%_)))
+                      (let ((_%$%tl7182571978%_ (##cdr _%$%e7182371971%_))
+                            (_%$%hd7182471975%_ (##car _%$%e7182371971%_)))
+                        (if (gx#stx-pair? _%$%tl7182571978%_)
+                            (let ((_%$%e7182671981%_
+                                   (gx#syntax-e _%$%tl7182571978%_)))
+                              (let ((_%$%tl7182871988%_
+                                     (##cdr _%$%e7182671981%_))
+                                    (_%$%hd7182771985%_
+                                     (##car _%$%e7182671981%_)))
+                                (if (gx#stx-pair? _%$%hd7182771985%_)
+                                    (let ((_%$%e7182971991%_
+                                           (gx#syntax-e _%$%hd7182771985%_)))
+                                      (let ((_%$%tl7183171998%_
+                                             (##cdr _%$%e7182971991%_))
+                                            (_%$%hd7183071995%_
+                                             (##car _%$%e7182971991%_)))
+                                        (if (gx#identifier? _%$%hd7183071995%_)
                                             (if (gx#free-identifier=?
-                                                 |gerbil/core/contract~TypeCast[1]#_g158703_|
-                                                 _%$%hd7112971294%_)
+                                                 |gerbil/core/contract~TypeCast[1]#_g161599_|
+                                                 _%$%hd7183071995%_)
                                                 (if (gx#stx-pair/null?
-                                                     _%$%tl7113071297%_)
-                                                    (let ((_%__splice146818146819%_
+                                                     _%$%tl7183171998%_)
+                                                    (let ((_%__splice149384149385%_
                                                            (gx#syntax-split-splice->vector
-                                                            _%$%tl7113071297%_
+                                                            _%$%tl7183171998%_
                                                             '0)))
-                                                      (let ((_%$%tl7113371303%_
+                                                      (let ((_%$%tl7183472004%_
                                                              (##vector-ref
-                                                              _%__splice146818146819%_
+                                                              _%__splice149384149385%_
                                                               '1))
-                                                            (_%$%target7113171300%_
+                                                            (_%$%target7183272001%_
                                                              (##vector-ref
-                                                              _%__splice146818146819%_
+                                                              _%__splice149384149385%_
                                                               '0)))
                                                         (if (gx#stx-null?
-                                                             _%$%tl7113371303%_)
-                                                            (_%__match146854146855%_
-                                                             _%$%e7112271270%_
-                                                             _%$%hd7112371274%_
-                                                             _%$%tl7112471277%_
-                                                             _%$%e7112571280%_
-                                                             _%$%hd7112671284%_
-                                                             _%$%tl7112771287%_
-                                                             _%$%e7112871290%_
-                                                             _%$%hd7112971294%_
-                                                             _%$%tl7113071297%_
-                                                             _%__splice146818146819%_
-                                                             _%$%target7113171300%_
-                                                             _%$%tl7113371303%_)
-                                                            (_%__match146866146867%_
-                                                             _%$%e7112271270%_
-                                                             _%$%hd7112371274%_
-                                                             _%$%tl7112471277%_
-                                                             _%$%e7112571280%_
-                                                             _%$%hd7112671284%_
-                                                             _%$%tl7112771287%_))))
-                                                    (_%__match146866146867%_
-                                                     _%$%e7112271270%_
-                                                     _%$%hd7112371274%_
-                                                     _%$%tl7112471277%_
-                                                     _%$%e7112571280%_
-                                                     _%$%hd7112671284%_
-                                                     _%$%tl7112771287%_))
-                                                (_%__match146866146867%_
-                                                 _%$%e7112271270%_
-                                                 _%$%hd7112371274%_
-                                                 _%$%tl7112471277%_
-                                                 _%$%e7112571280%_
-                                                 _%$%hd7112671284%_
-                                                 _%$%tl7112771287%_))
-                                            (_%__match146866146867%_
-                                             _%$%e7112271270%_
-                                             _%$%hd7112371274%_
-                                             _%$%tl7112471277%_
-                                             _%$%e7112571280%_
-                                             _%$%hd7112671284%_
-                                             _%$%tl7112771287%_))))
-                                    (_%__match146866146867%_
-                                     _%$%e7112271270%_
-                                     _%$%hd7112371274%_
-                                     _%$%tl7112471277%_
-                                     _%$%e7112571280%_
-                                     _%$%hd7112671284%_
-                                     _%$%tl7112771287%_))))
-                            (_%__kont146822146823%_))))
-                    (_%__kont146822146823%_))))))))
+                                                             _%$%tl7183472004%_)
+                                                            (_%__match149420149421%_
+                                                             _%$%e7182371971%_
+                                                             _%$%hd7182471975%_
+                                                             _%$%tl7182571978%_
+                                                             _%$%e7182671981%_
+                                                             _%$%hd7182771985%_
+                                                             _%$%tl7182871988%_
+                                                             _%$%e7182971991%_
+                                                             _%$%hd7183071995%_
+                                                             _%$%tl7183171998%_
+                                                             _%__splice149384149385%_
+                                                             _%$%target7183272001%_
+                                                             _%$%tl7183472004%_)
+                                                            (_%__match149432149433%_
+                                                             _%$%e7182371971%_
+                                                             _%$%hd7182471975%_
+                                                             _%$%tl7182571978%_
+                                                             _%$%e7182671981%_
+                                                             _%$%hd7182771985%_
+                                                             _%$%tl7182871988%_))))
+                                                    (_%__match149432149433%_
+                                                     _%$%e7182371971%_
+                                                     _%$%hd7182471975%_
+                                                     _%$%tl7182571978%_
+                                                     _%$%e7182671981%_
+                                                     _%$%hd7182771985%_
+                                                     _%$%tl7182871988%_))
+                                                (_%__match149432149433%_
+                                                 _%$%e7182371971%_
+                                                 _%$%hd7182471975%_
+                                                 _%$%tl7182571978%_
+                                                 _%$%e7182671981%_
+                                                 _%$%hd7182771985%_
+                                                 _%$%tl7182871988%_))
+                                            (_%__match149432149433%_
+                                             _%$%e7182371971%_
+                                             _%$%hd7182471975%_
+                                             _%$%tl7182571978%_
+                                             _%$%e7182671981%_
+                                             _%$%hd7182771985%_
+                                             _%$%tl7182871988%_))))
+                                    (_%__match149432149433%_
+                                     _%$%e7182371971%_
+                                     _%$%hd7182471975%_
+                                     _%$%tl7182571978%_
+                                     _%$%e7182671981%_
+                                     _%$%hd7182771985%_
+                                     _%$%tl7182871988%_))))
+                            (_%__kont149388149389%_))))
+                    (_%__kont149388149389%_))))))))
     (define |gerbil/core/contract~TypeCast[1]#unqualified-volatile-contract|
-      (lambda (_%contract70902%_)
-        (let* ((_%__stx146877146879%_ _%contract70902%_)
-               (_%$%g7090770945%_
+      (lambda (_%contract71603%_)
+        (let* ((_%__stx149443149445%_ _%contract71603%_)
+               (_%$%g7160871646%_
                 (lambda ()
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%__stx146877146879%_))))
-          (let ((_%__kont146880146881%_
-                 (lambda (_%$%g7090971084%_ _%$%g7091071086%_)
+                   _%__stx149443149445%_))))
+          (let ((_%__kont149446149447%_
+                 (lambda (_%$%g7161071785%_ _%$%g7161171787%_)
                    (cons (gx#datum->syntax '#f ':)
-                         (cons _%$%g7091071086%_ _%$%g7090971084%_))))
-                (_%__kont146882146883%_
-                 (lambda (_%$%g7092171017%_
-                          _%$%g7092271019%_
-                          _%$%g7092371020%_)
+                         (cons _%$%g7161171787%_ _%$%g7161071785%_))))
+                (_%__kont149448149449%_
+                 (lambda (_%$%g7162271718%_
+                          _%$%g7162371720%_
+                          _%$%g7162471721%_)
                    (cons (gx#datum->syntax '#f ':~)
-                         (cons _%$%g7092371020%_
+                         (cons _%$%g7162471721%_
                                (cons (gx#datum->syntax '#f ':)
-                                     (cons _%$%g7092271019%_
-                                           _%$%g7092171017%_))))))
-                (_%__kont146884146885%_ (lambda () '#f)))
-            (let ((_%__match146922146923%_
-                   (lambda (_%$%e7092470963%_
-                            _%$%hd7092570967%_
-                            _%$%tl7092670970%_)
+                                     (cons _%$%g7162371720%_
+                                           _%$%g7162271718%_))))))
+                (_%__kont149450149451%_ (lambda () '#f)))
+            (let ((_%__match149488149489%_
+                   (lambda (_%$%e7162571664%_
+                            _%$%hd7162671668%_
+                            _%$%tl7162771671%_)
                      (if (gx#free-identifier=?
-                          |gerbil/core/contract~TypeCast[1]#_g158704_|
-                          _%$%hd7092570967%_)
-                         (if (gx#stx-pair? _%$%tl7092670970%_)
-                             (let ((_%$%e7092770973%_
-                                    (gx#syntax-e _%$%tl7092670970%_)))
-                               (let ((_%$%tl7092970980%_
-                                      (##cdr _%$%e7092770973%_))
-                                     (_%$%hd7092870977%_
-                                      (##car _%$%e7092770973%_)))
-                                 (if (gx#stx-pair? _%$%tl7092970980%_)
-                                     (let ((_%$%e7093070983%_
-                                            (gx#syntax-e _%$%tl7092970980%_)))
-                                       (let ((_%$%tl7093270990%_
-                                              (##cdr _%$%e7093070983%_))
-                                             (_%$%hd7093170987%_
-                                              (##car _%$%e7093070983%_)))
+                          |gerbil/core/contract~TypeCast[1]#_g161600_|
+                          _%$%hd7162671668%_)
+                         (if (gx#stx-pair? _%$%tl7162771671%_)
+                             (let ((_%$%e7162871674%_
+                                    (gx#syntax-e _%$%tl7162771671%_)))
+                               (let ((_%$%tl7163071681%_
+                                      (##cdr _%$%e7162871674%_))
+                                     (_%$%hd7162971678%_
+                                      (##car _%$%e7162871674%_)))
+                                 (if (gx#stx-pair? _%$%tl7163071681%_)
+                                     (let ((_%$%e7163171684%_
+                                            (gx#syntax-e _%$%tl7163071681%_)))
+                                       (let ((_%$%tl7163371691%_
+                                              (##cdr _%$%e7163171684%_))
+                                             (_%$%hd7163271688%_
+                                              (##car _%$%e7163171684%_)))
                                          (if (gx#identifier?
-                                              _%$%hd7093170987%_)
+                                              _%$%hd7163271688%_)
                                              (if (gx#free-identifier=?
-                                                  |gerbil/core/contract~TypeCast[1]#_g158705_|
-                                                  _%$%hd7093170987%_)
+                                                  |gerbil/core/contract~TypeCast[1]#_g161601_|
+                                                  _%$%hd7163271688%_)
                                                  (if (gx#stx-pair?
-                                                      _%$%tl7093270990%_)
-                                                     (let ((_%$%e7093370993%_
+                                                      _%$%tl7163371691%_)
+                                                     (let ((_%$%e7163471694%_
                                                             (gx#syntax-e
-                                                             _%$%tl7093270990%_)))
-                                                       (let ((_%$%tl7093571000%_
-                                                              (##cdr _%$%e7093370993%_))
-                                                             (_%$%hd7093470997%_
-                                                              (##car _%$%e7093370993%_)))
+                                                             _%$%tl7163371691%_)))
+                                                       (let ((_%$%tl7163671701%_
+                                                              (##cdr _%$%e7163471694%_))
+                                                             (_%$%hd7163571698%_
+                                                              (##car _%$%e7163471694%_)))
                                                          (if (gx#stx-datum?
-                                                              _%$%hd7093470997%_)
-                                                             (let ((_%$%e7093671003%_
+                                                              _%$%hd7163571698%_)
+                                                             (let ((_%$%e7163771704%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                            (gx#stx-e _%$%hd7093470997%_)))
-                       (if (equal? _%$%e7093671003%_ 'volatile:)
-                           (if (gx#stx-pair? _%$%tl7093571000%_)
-                               (let ((_%$%e7093771007%_
-                                      (gx#syntax-e _%$%tl7093571000%_)))
-                                 (let ((_%$%tl7093971014%_
-                                        (##cdr _%$%e7093771007%_))
-                                       (_%$%hd7093871011%_
-                                        (##car _%$%e7093771007%_)))
-                                   (_%__kont146882146883%_
-                                    _%$%tl7093971014%_
-                                    _%$%hd7093871011%_
-                                    _%$%hd7092870977%_)))
-                               (_%__kont146884146885%_))
-                           (_%__kont146884146885%_)))
-                     (_%__kont146884146885%_))))
+                            (gx#stx-e _%$%hd7163571698%_)))
+                       (if (equal? _%$%e7163771704%_ 'volatile:)
+                           (if (gx#stx-pair? _%$%tl7163671701%_)
+                               (let ((_%$%e7163871708%_
+                                      (gx#syntax-e _%$%tl7163671701%_)))
+                                 (let ((_%$%tl7164071715%_
+                                        (##cdr _%$%e7163871708%_))
+                                       (_%$%hd7163971712%_
+                                        (##car _%$%e7163871708%_)))
+                                   (_%__kont149448149449%_
+                                    _%$%tl7164071715%_
+                                    _%$%hd7163971712%_
+                                    _%$%hd7162971678%_)))
+                               (_%__kont149450149451%_))
+                           (_%__kont149450149451%_)))
+                     (_%__kont149450149451%_))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                     (_%__kont146884146885%_))
-                                                 (_%__kont146884146885%_))
-                                             (_%__kont146884146885%_))))
-                                     (_%__kont146884146885%_))))
-                             (_%__kont146884146885%_))
-                         (_%__kont146884146885%_)))))
-              (if (gx#stx-pair? _%__stx146877146879%_)
-                  (let ((_%$%e7091171050%_
-                         (gx#syntax-e _%__stx146877146879%_)))
-                    (let ((_%$%tl7091371057%_ (##cdr _%$%e7091171050%_))
-                          (_%$%hd7091271054%_ (##car _%$%e7091171050%_)))
-                      (if (gx#identifier? _%$%hd7091271054%_)
+                                                     (_%__kont149450149451%_))
+                                                 (_%__kont149450149451%_))
+                                             (_%__kont149450149451%_))))
+                                     (_%__kont149450149451%_))))
+                             (_%__kont149450149451%_))
+                         (_%__kont149450149451%_)))))
+              (if (gx#stx-pair? _%__stx149443149445%_)
+                  (let ((_%$%e7161271751%_
+                         (gx#syntax-e _%__stx149443149445%_)))
+                    (let ((_%$%tl7161471758%_ (##cdr _%$%e7161271751%_))
+                          (_%$%hd7161371755%_ (##car _%$%e7161271751%_)))
+                      (if (gx#identifier? _%$%hd7161371755%_)
                           (if (gx#free-identifier=?
-                               |gerbil/core/contract~TypeCast[1]#_g158706_|
-                               _%$%hd7091271054%_)
-                              (if (gx#stx-pair? _%$%tl7091371057%_)
-                                  (let ((_%$%e7091471060%_
-                                         (gx#syntax-e _%$%tl7091371057%_)))
-                                    (let ((_%$%tl7091671067%_
-                                           (##cdr _%$%e7091471060%_))
-                                          (_%$%hd7091571064%_
-                                           (##car _%$%e7091471060%_)))
-                                      (if (gx#stx-datum? _%$%hd7091571064%_)
-                                          (let ((_%$%e7091771070%_
+                               |gerbil/core/contract~TypeCast[1]#_g161602_|
+                               _%$%hd7161371755%_)
+                              (if (gx#stx-pair? _%$%tl7161471758%_)
+                                  (let ((_%$%e7161571761%_
+                                         (gx#syntax-e _%$%tl7161471758%_)))
+                                    (let ((_%$%tl7161771768%_
+                                           (##cdr _%$%e7161571761%_))
+                                          (_%$%hd7161671765%_
+                                           (##car _%$%e7161571761%_)))
+                                      (if (gx#stx-datum? _%$%hd7161671765%_)
+                                          (let ((_%$%e7161871771%_
                                                  (gx#stx-e
-                                                  _%$%hd7091571064%_)))
-                                            (if (equal? _%$%e7091771070%_
+                                                  _%$%hd7161671765%_)))
+                                            (if (equal? _%$%e7161871771%_
                                                         'volatile:)
                                                 (if (gx#stx-pair?
-                                                     _%$%tl7091671067%_)
-                                                    (let ((_%$%e7091871074%_
+                                                     _%$%tl7161771768%_)
+                                                    (let ((_%$%e7161971775%_
                                                            (gx#syntax-e
-                                                            _%$%tl7091671067%_)))
-                                                      (let ((_%$%tl7092071081%_
-                                                             (##cdr _%$%e7091871074%_))
-                                                            (_%$%hd7091971078%_
-                                                             (##car _%$%e7091871074%_)))
-                                                        (_%__kont146880146881%_
-                                                         _%$%tl7092071081%_
-                                                         _%$%hd7091971078%_)))
-                                                    (_%__kont146884146885%_))
-                                                (_%__kont146884146885%_)))
-                                          (_%__kont146884146885%_))))
-                                  (_%__kont146884146885%_))
-                              (_%__match146922146923%_
-                               _%$%e7091171050%_
-                               _%$%hd7091271054%_
-                               _%$%tl7091371057%_))
-                          (_%__kont146884146885%_))))
-                  (_%__kont146884146885%_)))))))
+                                                            _%$%tl7161771768%_)))
+                                                      (let ((_%$%tl7162171782%_
+                                                             (##cdr _%$%e7161971775%_))
+                                                            (_%$%hd7162071779%_
+                                                             (##car _%$%e7161971775%_)))
+                                                        (_%__kont149446149447%_
+                                                         _%$%tl7162171782%_
+                                                         _%$%hd7162071779%_)))
+                                                    (_%__kont149450149451%_))
+                                                (_%__kont149450149451%_)))
+                                          (_%__kont149450149451%_))))
+                                  (_%__kont149450149451%_))
+                              (_%__match149488149489%_
+                               _%$%e7161271751%_
+                               _%$%hd7161371755%_
+                               _%$%tl7161471758%_))
+                          (_%__kont149450149451%_))))
+                  (_%__kont149450149451%_)))))))
     (define |gerbil/core/contract~TypeCast[1]#normalized-formal-contract|
-      (lambda (_%contract70736%_)
-        (let* ((_%__stx146961146963%_ _%contract70736%_)
-               (_%$%g7074170771%_
+      (lambda (_%contract71437%_)
+        (let* ((_%__stx149527149529%_ _%contract71437%_)
+               (_%$%g7144271472%_
                 (lambda ()
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%__stx146961146963%_))))
-          (let ((_%__kont146964146965%_
-                 (lambda (_%$%g7074370883%_ _%$%g7074470885%_)
+                   _%__stx149527149529%_))))
+          (let ((_%__kont149530149531%_
+                 (lambda (_%$%g7144471584%_ _%$%g7144571586%_)
                    (cons (gx#datum->syntax '#f ':)
                          (cons (cons (gx#datum->syntax '#f 'Maybe)
-                                     (cons _%$%g7074470885%_ '()))
-                               _%$%g7074370883%_))))
-                (_%__kont146966146967%_
-                 (lambda (_%$%g7075170833%_
-                          _%$%g7075270835%_
-                          _%$%g7075370836%_)
+                                     (cons _%$%g7144571586%_ '()))
+                               _%$%g7144471584%_))))
+                (_%__kont149532149533%_
+                 (lambda (_%$%g7145271534%_
+                          _%$%g7145371536%_
+                          _%$%g7145471537%_)
                    (cons (gx#datum->syntax '#f ':~)
-                         (cons _%$%g7075370836%_
+                         (cons _%$%g7145471537%_
                                (cons (gx#datum->syntax '#f ':)
                                      (cons (cons (gx#datum->syntax '#f 'Maybe)
-                                                 (cons _%$%g7075270835%_ '()))
-                                           _%$%g7075170833%_))))))
-                (_%__kont146968146969%_
+                                                 (cons _%$%g7145371536%_ '()))
+                                           _%$%g7145271534%_))))))
+                (_%__kont149534149535%_
                  (lambda ()
-                   (let ((_%$e70782%_
+                   (let ((_%$e71483%_
                           (|gerbil/core/contract~TypeCast[1]#unqualified-volatile-contract|
-                           _%contract70736%_)))
-                     (if _%$e70782%_ _%$e70782%_ _%contract70736%_)))))
-            (let ((_%__match146994146995%_
-                   (lambda (_%$%e7075470793%_
-                            _%$%hd7075570797%_
-                            _%$%tl7075670800%_)
+                           _%contract71437%_)))
+                     (if _%$e71483%_ _%$e71483%_ _%contract71437%_)))))
+            (let ((_%__match149560149561%_
+                   (lambda (_%$%e7145571494%_
+                            _%$%hd7145671498%_
+                            _%$%tl7145771501%_)
                      (if (gx#free-identifier=?
-                          |gerbil/core/contract~TypeCast[1]#_g158707_|
-                          _%$%hd7075570797%_)
-                         (if (gx#stx-pair? _%$%tl7075670800%_)
-                             (let ((_%$%e7075770803%_
-                                    (gx#syntax-e _%$%tl7075670800%_)))
-                               (let ((_%$%tl7075970810%_
-                                      (##cdr _%$%e7075770803%_))
-                                     (_%$%hd7075870807%_
-                                      (##car _%$%e7075770803%_)))
-                                 (if (gx#stx-pair? _%$%tl7075970810%_)
-                                     (let ((_%$%e7076070813%_
-                                            (gx#syntax-e _%$%tl7075970810%_)))
-                                       (let ((_%$%tl7076270820%_
-                                              (##cdr _%$%e7076070813%_))
-                                             (_%$%hd7076170817%_
-                                              (##car _%$%e7076070813%_)))
+                          |gerbil/core/contract~TypeCast[1]#_g161603_|
+                          _%$%hd7145671498%_)
+                         (if (gx#stx-pair? _%$%tl7145771501%_)
+                             (let ((_%$%e7145871504%_
+                                    (gx#syntax-e _%$%tl7145771501%_)))
+                               (let ((_%$%tl7146071511%_
+                                      (##cdr _%$%e7145871504%_))
+                                     (_%$%hd7145971508%_
+                                      (##car _%$%e7145871504%_)))
+                                 (if (gx#stx-pair? _%$%tl7146071511%_)
+                                     (let ((_%$%e7146171514%_
+                                            (gx#syntax-e _%$%tl7146071511%_)))
+                                       (let ((_%$%tl7146371521%_
+                                              (##cdr _%$%e7146171514%_))
+                                             (_%$%hd7146271518%_
+                                              (##car _%$%e7146171514%_)))
                                          (if (gx#identifier?
-                                              _%$%hd7076170817%_)
+                                              _%$%hd7146271518%_)
                                              (if (gx#free-identifier=?
-                                                  |gerbil/core/contract~TypeCast[1]#_g158708_|
-                                                  _%$%hd7076170817%_)
+                                                  |gerbil/core/contract~TypeCast[1]#_g161604_|
+                                                  _%$%hd7146271518%_)
                                                  (if (gx#stx-pair?
-                                                      _%$%tl7076270820%_)
-                                                     (let ((_%$%e7076370823%_
+                                                      _%$%tl7146371521%_)
+                                                     (let ((_%$%e7146471524%_
                                                             (gx#syntax-e
-                                                             _%$%tl7076270820%_)))
-                                                       (let ((_%$%tl7076570830%_
-                                                              (##cdr _%$%e7076370823%_))
-                                                             (_%$%hd7076470827%_
-                                                              (##car _%$%e7076370823%_)))
-                                                         (_%__kont146966146967%_
-                                                          _%$%tl7076570830%_
-                                                          _%$%hd7076470827%_
-                                                          _%$%hd7075870807%_)))
-                                                     (_%__kont146968146969%_))
-                                                 (_%__kont146968146969%_))
-                                             (_%__kont146968146969%_))))
-                                     (_%__kont146968146969%_))))
-                             (_%__kont146968146969%_))
-                         (_%__kont146968146969%_)))))
-              (if (gx#stx-pair? _%__stx146961146963%_)
-                  (let ((_%$%e7074570863%_
-                         (gx#syntax-e _%__stx146961146963%_)))
-                    (let ((_%$%tl7074770870%_ (##cdr _%$%e7074570863%_))
-                          (_%$%hd7074670867%_ (##car _%$%e7074570863%_)))
-                      (if (gx#identifier? _%$%hd7074670867%_)
+                                                             _%$%tl7146371521%_)))
+                                                       (let ((_%$%tl7146671531%_
+                                                              (##cdr _%$%e7146471524%_))
+                                                             (_%$%hd7146571528%_
+                                                              (##car _%$%e7146471524%_)))
+                                                         (_%__kont149532149533%_
+                                                          _%$%tl7146671531%_
+                                                          _%$%hd7146571528%_
+                                                          _%$%hd7145971508%_)))
+                                                     (_%__kont149534149535%_))
+                                                 (_%__kont149534149535%_))
+                                             (_%__kont149534149535%_))))
+                                     (_%__kont149534149535%_))))
+                             (_%__kont149534149535%_))
+                         (_%__kont149534149535%_)))))
+              (if (gx#stx-pair? _%__stx149527149529%_)
+                  (let ((_%$%e7144671564%_
+                         (gx#syntax-e _%__stx149527149529%_)))
+                    (let ((_%$%tl7144871571%_ (##cdr _%$%e7144671564%_))
+                          (_%$%hd7144771568%_ (##car _%$%e7144671564%_)))
+                      (if (gx#identifier? _%$%hd7144771568%_)
                           (if (gx#free-identifier=?
-                               |gerbil/core/contract~TypeCast[1]#_g158709_|
-                               _%$%hd7074670867%_)
-                              (if (gx#stx-pair? _%$%tl7074770870%_)
-                                  (let ((_%$%e7074870873%_
-                                         (gx#syntax-e _%$%tl7074770870%_)))
-                                    (let ((_%$%tl7075070880%_
-                                           (##cdr _%$%e7074870873%_))
-                                          (_%$%hd7074970877%_
-                                           (##car _%$%e7074870873%_)))
-                                      (_%__kont146964146965%_
-                                       _%$%tl7075070880%_
-                                       _%$%hd7074970877%_)))
-                                  (_%__kont146968146969%_))
-                              (_%__match146994146995%_
-                               _%$%e7074570863%_
-                               _%$%hd7074670867%_
-                               _%$%tl7074770870%_))
-                          (_%__kont146968146969%_))))
-                  (_%__kont146968146969%_)))))))
+                               |gerbil/core/contract~TypeCast[1]#_g161605_|
+                               _%$%hd7144771568%_)
+                              (if (gx#stx-pair? _%$%tl7144871571%_)
+                                  (let ((_%$%e7144971574%_
+                                         (gx#syntax-e _%$%tl7144871571%_)))
+                                    (let ((_%$%tl7145171581%_
+                                           (##cdr _%$%e7144971574%_))
+                                          (_%$%hd7145071578%_
+                                           (##car _%$%e7144971574%_)))
+                                      (_%__kont149530149531%_
+                                       _%$%tl7145171581%_
+                                       _%$%hd7145071578%_)))
+                                  (_%__kont149534149535%_))
+                              (_%__match149560149561%_
+                               _%$%e7144671564%_
+                               _%$%hd7144771568%_
+                               _%$%tl7144871571%_))
+                          (_%__kont149534149535%_))))
+                  (_%__kont149534149535%_)))))))
     (define |gerbil/core/contract~TypeCast[1]#result-domain|
-      (lambda (_%result70386%_)
-        (let* ((_%__stx147021147023%_ _%result70386%_)
-               (_%$%g7039570453%_
+      (lambda (_%result71087%_)
+        (let* ((_%__stx149587149589%_ _%result71087%_)
+               (_%$%g7109671154%_
                 (lambda ()
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%__stx147021147023%_))))
-          (let ((_%__kont147024147025%_
-                 (lambda (_%$%g7039770718%_) _%$%g7039770718%_))
-                (_%__kont147026147027%_ (lambda () '#f))
-                (_%__kont147028147029%_ (lambda (_%$%g7041070647%_) '#f))
-                (_%__kont147030147031%_
-                 (lambda (_%$%g7041770601%_ _%$%g7041870603%_)
-                   _%$%g7041770601%_))
-                (_%__kont147032147033%_
-                 (lambda (_%$%g7043170532%_ _%$%g7043270534%_)
-                   _%$%g7043170532%_))
-                (_%__kont147034147035%_
+                   _%__stx149587149589%_))))
+          (let ((_%__kont149590149591%_
+                 (lambda (_%$%g7109871419%_) _%$%g7109871419%_))
+                (_%__kont149592149593%_ (lambda () '#f))
+                (_%__kont149594149595%_ (lambda (_%$%g7111171348%_) '#f))
+                (_%__kont149596149597%_
+                 (lambda (_%$%g7111871302%_ _%$%g7111971304%_)
+                   _%$%g7111871302%_))
+                (_%__kont149598149599%_
+                 (lambda (_%$%g7113271233%_ _%$%g7113371235%_)
+                   _%$%g7113271233%_))
+                (_%__kont149600149601%_
                  (lambda ()
                    (gx#raise-syntax-error
                     '#f
                     '"Expected (:~ predicate [ : or :- Type ])"
-                    _%result70386%_)))
-                (_%__kont147036147037%_
+                    _%result71087%_)))
+                (_%__kont149602149603%_
                  (lambda ()
-                   (if (gx#stx-e _%result70386%_) _%result70386%_ '#f))))
-            (let* ((_%__match147150147151%_
-                    (lambda (_%$%e7043370492%_
-                             _%$%hd7043470496%_
-                             _%$%tl7043570499%_
-                             _%$%e7043670502%_
-                             _%$%hd7043770506%_
-                             _%$%tl7043870509%_
-                             _%$%e7043970512%_
-                             _%$%hd7044070516%_
-                             _%$%tl7044170519%_)
+                   (if (gx#stx-e _%result71087%_) _%result71087%_ '#f))))
+            (let* ((_%__match149716149717%_
+                    (lambda (_%$%e7113471193%_
+                             _%$%hd7113571197%_
+                             _%$%tl7113671200%_
+                             _%$%e7113771203%_
+                             _%$%hd7113871207%_
+                             _%$%tl7113971210%_
+                             _%$%e7114071213%_
+                             _%$%hd7114171217%_
+                             _%$%tl7114271220%_)
                       (if (gx#free-identifier=?
-                           |gerbil/core/contract~TypeCast[1]#_g158710_|
-                           _%$%hd7044070516%_)
-                          (if (gx#stx-pair? _%$%tl7044170519%_)
-                              (let ((_%$%e7044270522%_
-                                     (gx#syntax-e _%$%tl7044170519%_)))
-                                (let ((_%$%tl7044470529%_
-                                       (##cdr _%$%e7044270522%_))
-                                      (_%$%hd7044370526%_
-                                       (##car _%$%e7044270522%_)))
-                                  (if (gx#stx-null? _%$%tl7044470529%_)
-                                      (_%__kont147032147033%_
-                                       _%$%hd7044370526%_
-                                       _%$%hd7043770506%_)
-                                      (_%__kont147034147035%_))))
-                              (_%__kont147034147035%_))
-                          (_%__kont147034147035%_))))
-                   (_%__match147108147109%_
-                    (lambda (_%$%e7041970561%_
-                             _%$%hd7042070565%_
-                             _%$%tl7042170568%_
-                             _%$%e7042270571%_
-                             _%$%hd7042370575%_
-                             _%$%tl7042470578%_)
-                      (if (gx#stx-pair? _%$%tl7042470578%_)
-                          (let ((_%$%e7042570581%_
-                                 (gx#syntax-e _%$%tl7042470578%_)))
-                            (let ((_%$%tl7042770588%_
-                                   (##cdr _%$%e7042570581%_))
-                                  (_%$%hd7042670585%_
-                                   (##car _%$%e7042570581%_)))
-                              (if (gx#identifier? _%$%hd7042670585%_)
+                           |gerbil/core/contract~TypeCast[1]#_g161606_|
+                           _%$%hd7114171217%_)
+                          (if (gx#stx-pair? _%$%tl7114271220%_)
+                              (let ((_%$%e7114371223%_
+                                     (gx#syntax-e _%$%tl7114271220%_)))
+                                (let ((_%$%tl7114571230%_
+                                       (##cdr _%$%e7114371223%_))
+                                      (_%$%hd7114471227%_
+                                       (##car _%$%e7114371223%_)))
+                                  (if (gx#stx-null? _%$%tl7114571230%_)
+                                      (_%__kont149598149599%_
+                                       _%$%hd7114471227%_
+                                       _%$%hd7113871207%_)
+                                      (_%__kont149600149601%_))))
+                              (_%__kont149600149601%_))
+                          (_%__kont149600149601%_))))
+                   (_%__match149674149675%_
+                    (lambda (_%$%e7112071262%_
+                             _%$%hd7112171266%_
+                             _%$%tl7112271269%_
+                             _%$%e7112371272%_
+                             _%$%hd7112471276%_
+                             _%$%tl7112571279%_)
+                      (if (gx#stx-pair? _%$%tl7112571279%_)
+                          (let ((_%$%e7112671282%_
+                                 (gx#syntax-e _%$%tl7112571279%_)))
+                            (let ((_%$%tl7112871289%_
+                                   (##cdr _%$%e7112671282%_))
+                                  (_%$%hd7112771286%_
+                                   (##car _%$%e7112671282%_)))
+                              (if (gx#identifier? _%$%hd7112771286%_)
                                   (if (gx#free-identifier=?
-                                       |gerbil/core/contract~TypeCast[1]#_g158711_|
-                                       _%$%hd7042670585%_)
-                                      (if (gx#stx-pair? _%$%tl7042770588%_)
-                                          (let ((_%$%e7042870591%_
+                                       |gerbil/core/contract~TypeCast[1]#_g161607_|
+                                       _%$%hd7112771286%_)
+                                      (if (gx#stx-pair? _%$%tl7112871289%_)
+                                          (let ((_%$%e7112971292%_
                                                  (gx#syntax-e
-                                                  _%$%tl7042770588%_)))
-                                            (let ((_%$%tl7043070598%_
-                                                   (##cdr _%$%e7042870591%_))
-                                                  (_%$%hd7042970595%_
-                                                   (##car _%$%e7042870591%_)))
+                                                  _%$%tl7112871289%_)))
+                                            (let ((_%$%tl7113171299%_
+                                                   (##cdr _%$%e7112971292%_))
+                                                  (_%$%hd7113071296%_
+                                                   (##car _%$%e7112971292%_)))
                                               (if (gx#stx-null?
-                                                   _%$%tl7043070598%_)
-                                                  (_%__kont147030147031%_
-                                                   _%$%hd7042970595%_
-                                                   _%$%hd7042370575%_)
-                                                  (_%__kont147034147035%_))))
-                                          (_%__kont147034147035%_))
-                                      (_%__match147150147151%_
-                                       _%$%e7041970561%_
-                                       _%$%hd7042070565%_
-                                       _%$%tl7042170568%_
-                                       _%$%e7042270571%_
-                                       _%$%hd7042370575%_
-                                       _%$%tl7042470578%_
-                                       _%$%e7042570581%_
-                                       _%$%hd7042670585%_
-                                       _%$%tl7042770588%_))
-                                  (_%__kont147034147035%_))))
-                          (_%__kont147034147035%_))))
-                   (_%__match147082147083%_
-                    (lambda (_%$%e7041170627%_
-                             _%$%hd7041270631%_
-                             _%$%tl7041370634%_)
+                                                   _%$%tl7113171299%_)
+                                                  (_%__kont149596149597%_
+                                                   _%$%hd7113071296%_
+                                                   _%$%hd7112471276%_)
+                                                  (_%__kont149600149601%_))))
+                                          (_%__kont149600149601%_))
+                                      (_%__match149716149717%_
+                                       _%$%e7112071262%_
+                                       _%$%hd7112171266%_
+                                       _%$%tl7112271269%_
+                                       _%$%e7112371272%_
+                                       _%$%hd7112471276%_
+                                       _%$%tl7112571279%_
+                                       _%$%e7112671282%_
+                                       _%$%hd7112771286%_
+                                       _%$%tl7112871289%_))
+                                  (_%__kont149600149601%_))))
+                          (_%__kont149600149601%_))))
+                   (_%__match149648149649%_
+                    (lambda (_%$%e7111271328%_
+                             _%$%hd7111371332%_
+                             _%$%tl7111471335%_)
                       (if (gx#free-identifier=?
-                           |gerbil/core/contract~TypeCast[1]#_g158712_|
-                           _%$%hd7041270631%_)
-                          (if (gx#stx-pair? _%$%tl7041370634%_)
-                              (let ((_%$%e7041470637%_
-                                     (gx#syntax-e _%$%tl7041370634%_)))
-                                (let ((_%$%tl7041670644%_
-                                       (##cdr _%$%e7041470637%_))
-                                      (_%$%hd7041570641%_
-                                       (##car _%$%e7041470637%_)))
-                                  (if (gx#stx-null? _%$%tl7041670644%_)
-                                      (_%__kont147028147029%_
-                                       _%$%hd7041570641%_)
-                                      (_%__match147108147109%_
-                                       _%$%e7041170627%_
-                                       _%$%hd7041270631%_
-                                       _%$%tl7041370634%_
-                                       _%$%e7041470637%_
-                                       _%$%hd7041570641%_
-                                       _%$%tl7041670644%_))))
-                              (_%__kont147034147035%_))
-                          (_%__kont147036147037%_))))
-                   (_%__match147064147065%_
-                    (lambda (_%$%e7040470667%_
-                             _%$%hd7040570671%_
-                             _%$%tl7040670674%_)
+                           |gerbil/core/contract~TypeCast[1]#_g161608_|
+                           _%$%hd7111371332%_)
+                          (if (gx#stx-pair? _%$%tl7111471335%_)
+                              (let ((_%$%e7111571338%_
+                                     (gx#syntax-e _%$%tl7111471335%_)))
+                                (let ((_%$%tl7111771345%_
+                                       (##cdr _%$%e7111571338%_))
+                                      (_%$%hd7111671342%_
+                                       (##car _%$%e7111571338%_)))
+                                  (if (gx#stx-null? _%$%tl7111771345%_)
+                                      (_%__kont149594149595%_
+                                       _%$%hd7111671342%_)
+                                      (_%__match149674149675%_
+                                       _%$%e7111271328%_
+                                       _%$%hd7111371332%_
+                                       _%$%tl7111471335%_
+                                       _%$%e7111571338%_
+                                       _%$%hd7111671342%_
+                                       _%$%tl7111771345%_))))
+                              (_%__kont149600149601%_))
+                          (_%__kont149602149603%_))))
+                   (_%__match149630149631%_
+                    (lambda (_%$%e7110571368%_
+                             _%$%hd7110671372%_
+                             _%$%tl7110771375%_)
                       (if (gx#free-identifier=?
-                           |gerbil/core/contract~TypeCast[1]#_g158713_|
-                           _%$%hd7040570671%_)
-                          (if (gx#stx-pair? _%$%tl7040670674%_)
-                              (let ((_%$%e7040770677%_
-                                     (gx#syntax-e _%$%tl7040670674%_)))
-                                (let ((_%$%tl7040970684%_
-                                       (##cdr _%$%e7040770677%_))
-                                      (_%$%hd7040870681%_
-                                       (##car _%$%e7040770677%_)))
-                                  (if (gx#stx-null? _%$%tl7040970684%_)
-                                      (_%__kont147026147027%_)
-                                      (_%__kont147036147037%_))))
-                              (_%__kont147036147037%_))
-                          (_%__match147082147083%_
-                           _%$%e7040470667%_
-                           _%$%hd7040570671%_
-                           _%$%tl7040670674%_)))))
-              (if (gx#stx-pair? _%__stx147021147023%_)
-                  (let ((_%$%e7039870698%_
-                         (gx#syntax-e _%__stx147021147023%_)))
-                    (let ((_%$%tl7040070705%_ (##cdr _%$%e7039870698%_))
-                          (_%$%hd7039970702%_ (##car _%$%e7039870698%_)))
-                      (if (gx#identifier? _%$%hd7039970702%_)
+                           |gerbil/core/contract~TypeCast[1]#_g161609_|
+                           _%$%hd7110671372%_)
+                          (if (gx#stx-pair? _%$%tl7110771375%_)
+                              (let ((_%$%e7110871378%_
+                                     (gx#syntax-e _%$%tl7110771375%_)))
+                                (let ((_%$%tl7111071385%_
+                                       (##cdr _%$%e7110871378%_))
+                                      (_%$%hd7110971382%_
+                                       (##car _%$%e7110871378%_)))
+                                  (if (gx#stx-null? _%$%tl7111071385%_)
+                                      (_%__kont149592149593%_)
+                                      (_%__kont149602149603%_))))
+                              (_%__kont149602149603%_))
+                          (_%__match149648149649%_
+                           _%$%e7110571368%_
+                           _%$%hd7110671372%_
+                           _%$%tl7110771375%_)))))
+              (if (gx#stx-pair? _%__stx149587149589%_)
+                  (let ((_%$%e7109971399%_
+                         (gx#syntax-e _%__stx149587149589%_)))
+                    (let ((_%$%tl7110171406%_ (##cdr _%$%e7109971399%_))
+                          (_%$%hd7110071403%_ (##car _%$%e7109971399%_)))
+                      (if (gx#identifier? _%$%hd7110071403%_)
                           (if (gx#free-identifier=?
-                               |gerbil/core/contract~TypeCast[1]#_g158714_|
-                               _%$%hd7039970702%_)
-                              (if (gx#stx-pair? _%$%tl7040070705%_)
-                                  (let ((_%$%e7040170708%_
-                                         (gx#syntax-e _%$%tl7040070705%_)))
-                                    (let ((_%$%tl7040370715%_
-                                           (##cdr _%$%e7040170708%_))
-                                          (_%$%hd7040270712%_
-                                           (##car _%$%e7040170708%_)))
-                                      (if (gx#stx-null? _%$%tl7040370715%_)
-                                          (_%__kont147024147025%_
-                                           _%$%hd7040270712%_)
-                                          (_%__kont147036147037%_))))
-                                  (_%__kont147036147037%_))
-                              (_%__match147064147065%_
-                               _%$%e7039870698%_
-                               _%$%hd7039970702%_
-                               _%$%tl7040070705%_))
-                          (_%__kont147036147037%_))))
-                  (_%__kont147036147037%_)))))))
+                               |gerbil/core/contract~TypeCast[1]#_g161610_|
+                               _%$%hd7110071403%_)
+                              (if (gx#stx-pair? _%$%tl7110171406%_)
+                                  (let ((_%$%e7110271409%_
+                                         (gx#syntax-e _%$%tl7110171406%_)))
+                                    (let ((_%$%tl7110471416%_
+                                           (##cdr _%$%e7110271409%_))
+                                          (_%$%hd7110371413%_
+                                           (##car _%$%e7110271409%_)))
+                                      (if (gx#stx-null? _%$%tl7110471416%_)
+                                          (_%__kont149590149591%_
+                                           _%$%hd7110371413%_)
+                                          (_%__kont149602149603%_))))
+                                  (_%__kont149602149603%_))
+                              (_%__match149630149631%_
+                               _%$%e7109971399%_
+                               _%$%hd7110071403%_
+                               _%$%tl7110171406%_))
+                          (_%__kont149602149603%_))))
+                  (_%__kont149602149603%_)))))))
     (define |gerbil/core/contract~TypeCast[1]#result-predicate|
-      (lambda (_%result70311%_)
-        (let* ((_%__stx147173147175%_ _%result70311%_)
-               (_%$%g7031570329%_
+      (lambda (_%result71012%_)
+        (let* ((_%__stx149739149741%_ _%result71012%_)
+               (_%$%g7101671030%_
                 (lambda ()
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%__stx147173147175%_))))
-          (let ((_%__kont147176147177%_
-                 (lambda (_%$%g7031770367%_) _%$%g7031770367%_))
-                (_%__kont147178147179%_ (lambda () '#f)))
-            (if (gx#stx-pair? _%__stx147173147175%_)
-                (let ((_%$%e7031870347%_ (gx#syntax-e _%__stx147173147175%_)))
-                  (let ((_%$%tl7032070354%_ (##cdr _%$%e7031870347%_))
-                        (_%$%hd7031970351%_ (##car _%$%e7031870347%_)))
-                    (if (gx#identifier? _%$%hd7031970351%_)
+                   _%__stx149739149741%_))))
+          (let ((_%__kont149742149743%_
+                 (lambda (_%$%g7101871068%_) _%$%g7101871068%_))
+                (_%__kont149744149745%_ (lambda () '#f)))
+            (if (gx#stx-pair? _%__stx149739149741%_)
+                (let ((_%$%e7101971048%_ (gx#syntax-e _%__stx149739149741%_)))
+                  (let ((_%$%tl7102171055%_ (##cdr _%$%e7101971048%_))
+                        (_%$%hd7102071052%_ (##car _%$%e7101971048%_)))
+                    (if (gx#identifier? _%$%hd7102071052%_)
                         (if (gx#free-identifier=?
-                             |gerbil/core/contract~TypeCast[1]#_g158715_|
-                             _%$%hd7031970351%_)
-                            (if (gx#stx-pair? _%$%tl7032070354%_)
-                                (let ((_%$%e7032170357%_
-                                       (gx#syntax-e _%$%tl7032070354%_)))
-                                  (let ((_%$%tl7032370364%_
-                                         (##cdr _%$%e7032170357%_))
-                                        (_%$%hd7032270361%_
-                                         (##car _%$%e7032170357%_)))
-                                    (_%__kont147176147177%_
-                                     _%$%hd7032270361%_)))
-                                (_%__kont147178147179%_))
-                            (_%__kont147178147179%_))
-                        (_%__kont147178147179%_))))
-                (_%__kont147178147179%_))))))
+                             |gerbil/core/contract~TypeCast[1]#_g161611_|
+                             _%$%hd7102071052%_)
+                            (if (gx#stx-pair? _%$%tl7102171055%_)
+                                (let ((_%$%e7102271058%_
+                                       (gx#syntax-e _%$%tl7102171055%_)))
+                                  (let ((_%$%tl7102471065%_
+                                         (##cdr _%$%e7102271058%_))
+                                        (_%$%hd7102371062%_
+                                         (##car _%$%e7102271058%_)))
+                                    (_%__kont149742149743%_
+                                     _%$%hd7102371062%_)))
+                                (_%__kont149744149745%_))
+                            (_%__kont149744149745%_))
+                        (_%__kont149744149745%_))))
+                (_%__kont149744149745%_))))))
     (define |gerbil/core/contract~TypeCast[1]#resolve-return-type->type-descriptor|
-      (lambda (_%stx70206%_ _%result70208%_)
-        (let ((_%$%type7020970211%_
+      (lambda (_%stx70907%_ _%result70909%_)
+        (let ((_%$%type7091070912%_
                (|gerbil/core/contract~TypeCast[1]#result-domain|
-                _%result70208%_)))
-          (if _%$%type7020970211%_
-              (let* ((_%type70214%_ _%$%type7020970211%_)
-                     (_%meta70217%_
+                _%result70909%_)))
+          (if _%$%type7091070912%_
+              (let* ((_%type70915%_ _%$%type7091070912%_)
+                     (_%meta70918%_
                       (let ()
                         (declare (not safe))
                         (|gerbil/core/contract~TypeReference[1]#resolve-type__%|
-                         _%stx70206%_
-                         _%type70214%_))))
+                         _%stx70907%_
+                         _%type70915%_))))
                 (if (let ()
                       (declare (not safe))
                       (class-instance?
                        gerbil/core/mop~MOP-2#runtime-type-info::t
-                       _%meta70217%_))
+                       _%meta70918%_))
                     (if (gx#current-expander-compiling?)
-                        (let ((__obj157721 _%meta70217%_))
+                        (let ((__obj160566 _%meta70918%_))
                           (if (##structure-direct-instance-of?
-                               __obj157721
+                               __obj160566
                                'gerbil/core#runtime-type-info::t)
                               (##unchecked-structure-ref
-                               __obj157721
+                               __obj160566
                                '3
                                '#f
                                '#f)
                               (unchecked-slot-ref
-                               __obj157721
+                               __obj160566
                                'type-descriptor)))
-                        (let* ((_%__stx147199147201%_ _%result70208%_)
-                               (_%$%g7022870244%_
+                        (let* ((_%__stx149765149767%_ _%result70909%_)
+                               (_%$%g7092970945%_
                                 (lambda ()
                                   (gx#raise-syntax-error
                                    '#f
                                    '"Bad syntax; invalid match target"
-                                   _%__stx147199147201%_))))
-                          (let ((_%__kont147202147203%_
+                                   _%__stx149765149767%_))))
+                          (let ((_%__kont149768149769%_
                                  (lambda ()
-                                   (let ((__obj157719 _%meta70217%_))
+                                   (let ((__obj160564 _%meta70918%_))
                                      (if (##structure-direct-instance-of?
-                                          __obj157719
+                                          __obj160564
                                           'gerbil/core#runtime-type-info::t)
                                          (##unchecked-structure-ref
-                                          __obj157719
+                                          __obj160564
                                           '3
                                           '#f
                                           '#f)
                                          (unchecked-slot-ref
-                                          __obj157719
+                                          __obj160564
                                           'type-descriptor)))))
-                                (_%__kont147204147205%_
+                                (_%__kont149770149771%_
                                  (lambda ()
-                                   (let ((__obj157720 _%meta70217%_))
+                                   (let ((__obj160565 _%meta70918%_))
                                      (if (##structure-direct-instance-of?
-                                          __obj157720
+                                          __obj160565
                                           'gerbil/core#runtime-type-info::t)
                                          (##unchecked-structure-ref
-                                          __obj157720
+                                          __obj160565
                                           '3
                                           '#f
                                           '#f)
                                          (unchecked-slot-ref
-                                          __obj157720
+                                          __obj160565
                                           'type-descriptor)))))
-                                (_%__kont147206147207%_
-                                 (lambda () _%meta70217%_)))
-                            (let ((_%__match147234147235%_
-                                   (lambda (_%$%e7023670262%_
-                                            _%$%hd7023770266%_
-                                            _%$%tl7023870269%_)
+                                (_%__kont149772149773%_
+                                 (lambda () _%meta70918%_)))
+                            (let ((_%__match149800149801%_
+                                   (lambda (_%$%e7093770963%_
+                                            _%$%hd7093870967%_
+                                            _%$%tl7093970970%_)
                                      (if (gx#free-identifier=?
-                                          |gerbil/core/contract~TypeCast[1]#_g158716_|
-                                          _%$%hd7023770266%_)
-                                         (_%__kont147204147205%_)
-                                         (_%__kont147206147207%_)))))
-                              (if (gx#stx-pair? _%__stx147199147201%_)
-                                  (let ((_%$%e7023070283%_
-                                         (gx#syntax-e _%__stx147199147201%_)))
-                                    (let ((_%$%tl7023270290%_
-                                           (##cdr _%$%e7023070283%_))
-                                          (_%$%hd7023170287%_
-                                           (##car _%$%e7023070283%_)))
-                                      (if (gx#identifier? _%$%hd7023170287%_)
+                                          |gerbil/core/contract~TypeCast[1]#_g161612_|
+                                          _%$%hd7093870967%_)
+                                         (_%__kont149770149771%_)
+                                         (_%__kont149772149773%_)))))
+                              (if (gx#stx-pair? _%__stx149765149767%_)
+                                  (let ((_%$%e7093170984%_
+                                         (gx#syntax-e _%__stx149765149767%_)))
+                                    (let ((_%$%tl7093370991%_
+                                           (##cdr _%$%e7093170984%_))
+                                          (_%$%hd7093270988%_
+                                           (##car _%$%e7093170984%_)))
+                                      (if (gx#identifier? _%$%hd7093270988%_)
                                           (if (gx#free-identifier=?
-                                               |gerbil/core/contract~TypeCast[1]#_g158717_|
-                                               _%$%hd7023170287%_)
+                                               |gerbil/core/contract~TypeCast[1]#_g161613_|
+                                               _%$%hd7093270988%_)
                                               (if (gx#stx-pair?
-                                                   _%$%tl7023270290%_)
-                                                  (let ((_%$%e7023370293%_
+                                                   _%$%tl7093370991%_)
+                                                  (let ((_%$%e7093470994%_
                                                          (gx#syntax-e
-                                                          _%$%tl7023270290%_)))
-                                                    (let ((_%$%tl7023570300%_
-                                                           (##cdr _%$%e7023370293%_))
-                                                          (_%$%hd7023470297%_
-                                                           (##car _%$%e7023370293%_)))
+                                                          _%$%tl7093370991%_)))
+                                                    (let ((_%$%tl7093671001%_
+                                                           (##cdr _%$%e7093470994%_))
+                                                          (_%$%hd7093570998%_
+                                                           (##car _%$%e7093470994%_)))
                                                       (if (gx#stx-null?
-                                                           _%$%tl7023570300%_)
-                                                          (_%__kont147202147203%_)
-                                                          (_%__kont147206147207%_))))
-                                                  (_%__kont147206147207%_))
-                                              (_%__match147234147235%_
-                                               _%$%e7023070283%_
-                                               _%$%hd7023170287%_
-                                               _%$%tl7023270290%_))
-                                          (_%__kont147206147207%_))))
-                                  (_%__kont147206147207%_))))))
-                    _%meta70217%_))
+                                                           _%$%tl7093671001%_)
+                                                          (_%__kont149768149769%_)
+                                                          (_%__kont149772149773%_))))
+                                                  (_%__kont149772149773%_))
+                                              (_%__match149800149801%_
+                                               _%$%e7093170984%_
+                                               _%$%hd7093270988%_
+                                               _%$%tl7093370991%_))
+                                          (_%__kont149772149773%_))))
+                                  (_%__kont149772149773%_))))))
+                    _%meta70918%_))
               '#f))))
     (define |gerbil/core/contract~TypeCast[1]#cast-signature|
-      (lambda (_%sig69836%_ _%project69838%_)
-        (letrec ((_%type-e69840%_
-                  (lambda (_%t70203%_)
-                    (_%project69838%_
+      (lambda (_%sig70537%_ _%project70539%_)
+        (letrec ((_%type-e70541%_
+                  (lambda (_%t70904%_)
+                    (_%project70539%_
                      (let ()
                        (declare (not safe))
                        (|gerbil/core/contract~TypeReference[1]#resolve-type__0|
-                        _%t70203%_)))))
-                 (_%contract-e69842%_
-                  (lambda (_%contract70025%_)
-                    (let* ((_%__stx147239147241%_
+                        _%t70904%_)))))
+                 (_%contract-e70543%_
+                  (lambda (_%contract70726%_)
+                    (let* ((_%__stx149805149807%_
                             (|gerbil/core/contract~TypeCast[1]#normalized-formal-contract|
-                             _%contract70025%_))
-                           (_%$%g7003170060%_
+                             _%contract70726%_))
+                           (_%$%g7073270761%_
                             (lambda ()
                               (gx#raise-syntax-error
                                '#f
                                '"Bad syntax; invalid match target"
-                               _%__stx147239147241%_))))
-                      (let ((_%__kont147242147243%_
-                             (lambda (_%$%g7003370186%_)
+                               _%__stx149805149807%_))))
+                      (let ((_%__kont149808149809%_
+                             (lambda (_%$%g7073470887%_)
                                (cons 'soft
                                      (cons (let ()
                                              (declare (not safe))
-                                             (_%type-e69840%_
-                                              _%$%g7003370186%_))
+                                             (_%type-e70541%_
+                                              _%$%g7073470887%_))
                                            '()))))
-                            (_%__kont147244147245%_
-                             (lambda (_%$%g7004070140%_ _%$%g7004170142%_)
+                            (_%__kont149810149811%_
+                             (lambda (_%$%g7074170841%_ _%$%g7074270843%_)
                                (cons 'refined
                                      (cons (if (or (gx#stx-null?
-                                                    _%$%g7004070140%_)
+                                                    _%$%g7074170841%_)
                                                    (gx#free-identifier=?
                                                     (gx#stx-car
-                                                     _%$%g7004070140%_)
+                                                     _%$%g7074170841%_)
                                                     (gx#datum->syntax
                                                      '#f
                                                      ':=)))
                                                't::t
                                                (let ()
                                                  (declare (not safe))
-                                                 (_%contract-e69842%_
-                                                  _%$%g7004070140%_)))
+                                                 (_%contract-e70543%_
+                                                  _%$%g7074170841%_)))
                                            '()))))
-                            (_%__kont147246147247%_
-                             (lambda (_%$%g7004870098%_)
+                            (_%__kont149812149813%_
+                             (lambda (_%$%g7074970799%_)
                                (let ()
                                  (declare (not safe))
-                                 (_%type-e69840%_ _%$%g7004870098%_))))
-                            (_%__kont147248147249%_ (lambda () 't::t)))
-                        (let* ((_%__match147290147291%_
-                                (lambda (_%$%e7004970078%_
-                                         _%$%hd7005070082%_
-                                         _%$%tl7005170085%_)
-                                  (if (gx#stx-pair? _%$%tl7005170085%_)
-                                      (let ((_%$%e7005270088%_
-                                             (gx#syntax-e _%$%tl7005170085%_)))
-                                        (let ((_%$%tl7005470095%_
-                                               (##cdr _%$%e7005270088%_))
-                                              (_%$%hd7005370092%_
-                                               (##car _%$%e7005270088%_)))
-                                          (_%__kont147246147247%_
-                                           _%$%hd7005370092%_)))
-                                      (_%__kont147248147249%_))))
-                               (_%__match147276147277%_
-                                (lambda (_%$%e7004270120%_
-                                         _%$%hd7004370124%_
-                                         _%$%tl7004470127%_)
+                                 (_%type-e70541%_ _%$%g7074970799%_))))
+                            (_%__kont149814149815%_ (lambda () 't::t)))
+                        (let* ((_%__match149856149857%_
+                                (lambda (_%$%e7075070779%_
+                                         _%$%hd7075170783%_
+                                         _%$%tl7075270786%_)
+                                  (if (gx#stx-pair? _%$%tl7075270786%_)
+                                      (let ((_%$%e7075370789%_
+                                             (gx#syntax-e _%$%tl7075270786%_)))
+                                        (let ((_%$%tl7075570796%_
+                                               (##cdr _%$%e7075370789%_))
+                                              (_%$%hd7075470793%_
+                                               (##car _%$%e7075370789%_)))
+                                          (_%__kont149812149813%_
+                                           _%$%hd7075470793%_)))
+                                      (_%__kont149814149815%_))))
+                               (_%__match149842149843%_
+                                (lambda (_%$%e7074370821%_
+                                         _%$%hd7074470825%_
+                                         _%$%tl7074570828%_)
                                   (if (gx#free-identifier=?
-                                       |gerbil/core/contract~TypeCast[1]#_g158718_|
-                                       _%$%hd7004370124%_)
-                                      (if (gx#stx-pair? _%$%tl7004470127%_)
-                                          (let ((_%$%e7004570130%_
+                                       |gerbil/core/contract~TypeCast[1]#_g161614_|
+                                       _%$%hd7074470825%_)
+                                      (if (gx#stx-pair? _%$%tl7074570828%_)
+                                          (let ((_%$%e7074670831%_
                                                  (gx#syntax-e
-                                                  _%$%tl7004470127%_)))
-                                            (let ((_%$%tl7004770137%_
-                                                   (##cdr _%$%e7004570130%_))
-                                                  (_%$%hd7004670134%_
-                                                   (##car _%$%e7004570130%_)))
-                                              (_%__kont147244147245%_
-                                               _%$%tl7004770137%_
-                                               _%$%hd7004670134%_)))
-                                          (_%__kont147248147249%_))
-                                      (_%__match147290147291%_
-                                       _%$%e7004270120%_
-                                       _%$%hd7004370124%_
-                                       _%$%tl7004470127%_)))))
-                          (if (gx#stx-pair? _%__stx147239147241%_)
-                              (let ((_%$%e7003470166%_
-                                     (gx#syntax-e _%__stx147239147241%_)))
-                                (let ((_%$%tl7003670173%_
-                                       (##cdr _%$%e7003470166%_))
-                                      (_%$%hd7003570170%_
-                                       (##car _%$%e7003470166%_)))
-                                  (if (gx#identifier? _%$%hd7003570170%_)
+                                                  _%$%tl7074570828%_)))
+                                            (let ((_%$%tl7074870838%_
+                                                   (##cdr _%$%e7074670831%_))
+                                                  (_%$%hd7074770835%_
+                                                   (##car _%$%e7074670831%_)))
+                                              (_%__kont149810149811%_
+                                               _%$%tl7074870838%_
+                                               _%$%hd7074770835%_)))
+                                          (_%__kont149814149815%_))
+                                      (_%__match149856149857%_
+                                       _%$%e7074370821%_
+                                       _%$%hd7074470825%_
+                                       _%$%tl7074570828%_)))))
+                          (if (gx#stx-pair? _%__stx149805149807%_)
+                              (let ((_%$%e7073570867%_
+                                     (gx#syntax-e _%__stx149805149807%_)))
+                                (let ((_%$%tl7073770874%_
+                                       (##cdr _%$%e7073570867%_))
+                                      (_%$%hd7073670871%_
+                                       (##car _%$%e7073570867%_)))
+                                  (if (gx#identifier? _%$%hd7073670871%_)
                                       (if (gx#free-identifier=?
-                                           |gerbil/core/contract~TypeCast[1]#_g158719_|
-                                           _%$%hd7003570170%_)
-                                          (if (gx#stx-pair? _%$%tl7003670173%_)
-                                              (let ((_%$%e7003770176%_
+                                           |gerbil/core/contract~TypeCast[1]#_g161615_|
+                                           _%$%hd7073670871%_)
+                                          (if (gx#stx-pair? _%$%tl7073770874%_)
+                                              (let ((_%$%e7073870877%_
                                                      (gx#syntax-e
-                                                      _%$%tl7003670173%_)))
-                                                (let ((_%$%tl7003970183%_
-                                                       (##cdr _%$%e7003770176%_))
-                                                      (_%$%hd7003870180%_
-                                                       (##car _%$%e7003770176%_)))
+                                                      _%$%tl7073770874%_)))
+                                                (let ((_%$%tl7074070884%_
+                                                       (##cdr _%$%e7073870877%_))
+                                                      (_%$%hd7073970881%_
+                                                       (##car _%$%e7073870877%_)))
                                                   (if (gx#stx-null?
-                                                       _%$%tl7003970183%_)
-                                                      (_%__kont147242147243%_
-                                                       _%$%hd7003870180%_)
-                                                      (_%__kont147246147247%_
-                                                       _%$%hd7003870180%_))))
-                                              (_%__kont147248147249%_))
-                                          (_%__match147276147277%_
-                                           _%$%e7003470166%_
-                                           _%$%hd7003570170%_
-                                           _%$%tl7003670173%_))
-                                      (_%__match147290147291%_
-                                       _%$%e7003470166%_
-                                       _%$%hd7003570170%_
-                                       _%$%tl7003670173%_))))
-                              (_%__kont147248147249%_)))))))
-                 (_%arm-e69843%_
-                  (lambda (_%arm69845%_)
-                    (let _%loop69848%_ ((_%args69851%_
+                                                       _%$%tl7074070884%_)
+                                                      (_%__kont149808149809%_
+                                                       _%$%hd7073970881%_)
+                                                      (_%__kont149812149813%_
+                                                       _%$%hd7073970881%_))))
+                                              (_%__kont149814149815%_))
+                                          (_%__match149842149843%_
+                                           _%$%e7073570867%_
+                                           _%$%hd7073670871%_
+                                           _%$%tl7073770874%_))
+                                      (_%__match149856149857%_
+                                       _%$%e7073570867%_
+                                       _%$%hd7073670871%_
+                                       _%$%tl7073770874%_))))
+                              (_%__kont149814149815%_)))))))
+                 (_%arm-e70544%_
+                  (lambda (_%arm70546%_)
+                    (let _%loop70549%_ ((_%args70552%_
                                          (##structure-ref
-                                          _%arm69845%_
+                                          _%arm70546%_
                                           '1
                                           gerbil/core/contract~TypeInfo#procedure-arm-info::t
                                           '#f))
-                                        (_%minimum69853%_ '0)
-                                        (_%positional69854%_ '())
-                                        (_%rest69855%_ '#f)
-                                        (_%keywords69856%_ '())
-                                        (_%other-keys?69857%_ '#f))
-                      (let* ((_%$%args6985869867%_ _%args69851%_)
-                             (_%$%E6986169873%_
+                                        (_%minimum70554%_ '0)
+                                        (_%positional70555%_ '())
+                                        (_%rest70556%_ '#f)
+                                        (_%keywords70557%_ '())
+                                        (_%other-keys?70558%_ '#f))
+                      (let* ((_%$%args7055970568%_ _%args70552%_)
+                             (_%$%E7056270574%_
                               (lambda ()
                                 (error '"No clause matching"
-                                       _%$%args6985869867%_
+                                       _%$%args7055970568%_
                                        '([arg . tail])
                                        '([]))
                                 (void))))
-                        (let ((_%$%K6986370009%_
-                               (lambda (_%tail69981%_ _%arg69983%_)
-                                 (let* ((_%kind69985%_
+                        (let ((_%$%K7056470710%_
+                               (lambda (_%tail70682%_ _%arg70684%_)
+                                 (let* ((_%kind70686%_
                                          (##structure-ref
-                                          _%arg69983%_
+                                          _%arg70684%_
                                           '2
                                           gerbil/core/contract~TypeInfo#procedure-formal-info::t
                                           '#f))
-                                        (_%key69988%_
+                                        (_%key70689%_
                                          (##structure-ref
-                                          _%arg69983%_
+                                          _%arg70684%_
                                           '3
                                           gerbil/core/contract~TypeInfo#procedure-formal-info::t
                                           '#f))
-                                        (_%required?69991%_
-                                         (eq? _%kind69985%_ 'required))
-                                        (_%type69994%_
-                                         (let ((__tmp158720
+                                        (_%required?70692%_
+                                         (eq? _%kind70686%_ 'required))
+                                        (_%type70695%_
+                                         (let ((__tmp161616
                                                 (##structure-ref
-                                                 _%arg69983%_
+                                                 _%arg70684%_
                                                  '4
                                                  gerbil/core/contract~TypeInfo#procedure-formal-info::t
                                                  '#f)))
                                            (declare (not safe))
-                                           (_%contract-e69842%_ __tmp158720))))
-                                   (if _%key69988%_
-                                       (let ((__tmp158721
-                                              (cons (cons _%key69988%_
-                                                          (cons _%required?69991%_
-                                                                (cons _%type69994%_
+                                           (_%contract-e70543%_ __tmp161616))))
+                                   (if _%key70689%_
+                                       (let ((__tmp161617
+                                              (cons (cons _%key70689%_
+                                                          (cons _%required?70692%_
+                                                                (cons _%type70695%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                               '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                    _%keywords69856%_)))
+                                                    _%keywords70557%_)))
                                          (declare (not safe))
-                                         (_%loop69848%_
-                                          _%tail69981%_
-                                          _%minimum69853%_
-                                          _%positional69854%_
-                                          _%rest69855%_
-                                          __tmp158721
-                                          _%other-keys?69857%_))
-                                       (if (eq? _%kind69985%_ 'keywords)
+                                         (_%loop70549%_
+                                          _%tail70682%_
+                                          _%minimum70554%_
+                                          _%positional70555%_
+                                          _%rest70556%_
+                                          __tmp161617
+                                          _%other-keys?70558%_))
+                                       (if (eq? _%kind70686%_ 'keywords)
                                            (let ()
                                              (declare (not safe))
-                                             (_%loop69848%_
-                                              _%tail69981%_
-                                              _%minimum69853%_
-                                              _%positional69854%_
-                                              _%rest69855%_
-                                              _%keywords69856%_
+                                             (_%loop70549%_
+                                              _%tail70682%_
+                                              _%minimum70554%_
+                                              _%positional70555%_
+                                              _%rest70556%_
+                                              _%keywords70557%_
                                               '#t))
-                                           (if (eq? _%kind69985%_ 'rest)
+                                           (if (eq? _%kind70686%_ 'rest)
                                                (let ()
                                                  (declare (not safe))
-                                                 (_%loop69848%_
-                                                  _%tail69981%_
-                                                  _%minimum69853%_
-                                                  _%positional69854%_
-                                                  _%type69994%_
-                                                  _%keywords69856%_
-                                                  _%other-keys?69857%_))
-                                               (if (eq? _%kind69985%_ 'repeat)
-                                                   (let ((__tmp158722
+                                                 (_%loop70549%_
+                                                  _%tail70682%_
+                                                  _%minimum70554%_
+                                                  _%positional70555%_
+                                                  _%type70695%_
+                                                  _%keywords70557%_
+                                                  _%other-keys?70558%_))
+                                               (if (eq? _%kind70686%_ 'repeat)
+                                                   (let ((__tmp161618
                                                           (cons (cons 'repeat
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                              (cons _%type69994%_ '()))
-                        _%positional69854%_)))
+                              (cons _%type70695%_ '()))
+                        _%positional70555%_)))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                      (declare (not safe))
-                                                     (_%loop69848%_
-                                                      _%tail69981%_
-                                                      _%minimum69853%_
-                                                      __tmp158722
-                                                      _%rest69855%_
-                                                      _%keywords69856%_
-                                                      _%other-keys?69857%_))
-                                                   (let ((__tmp158724
-                                                          (if _%required?69991%_
-                                                              (fx1+ _%minimum69853%_)
-                                                              _%minimum69853%_))
-                                                         (__tmp158723
-                                                          (cons _%type69994%_
-                                                                _%positional69854%_)))
+                                                     (_%loop70549%_
+                                                      _%tail70682%_
+                                                      _%minimum70554%_
+                                                      __tmp161618
+                                                      _%rest70556%_
+                                                      _%keywords70557%_
+                                                      _%other-keys?70558%_))
+                                                   (let ((__tmp161620
+                                                          (if _%required?70692%_
+                                                              (fx1+ _%minimum70554%_)
+                                                              _%minimum70554%_))
+                                                         (__tmp161619
+                                                          (cons _%type70695%_
+                                                                _%positional70555%_)))
                                                      (declare (not safe))
-                                                     (_%loop69848%_
-                                                      _%tail69981%_
-                                                      __tmp158724
-                                                      __tmp158723
-                                                      _%rest69855%_
-                                                      _%keywords69856%_
-                                                      _%other-keys?69857%_)))))))))
-                              (_%$%K6986269973%_
+                                                     (_%loop70549%_
+                                                      _%tail70682%_
+                                                      __tmp161620
+                                                      __tmp161619
+                                                      _%rest70556%_
+                                                      _%keywords70557%_
+                                                      _%other-keys?70558%_)))))))))
+                              (_%$%K7056370674%_
                                (lambda ()
-                                 (cons _%minimum69853%_
-                                       (cons (reverse! _%positional69854%_)
-                                             (cons _%rest69855%_
+                                 (cons _%minimum70554%_
+                                       (cons (reverse! _%positional70555%_)
+                                             (cons _%rest70556%_
                                                    (cons (reverse!
-                                                          _%keywords69856%_)
-                                                         (cons _%other-keys?69857%_
-                                                               (cons (let* ((_%__stx147299147301%_
+                                                          _%keywords70557%_)
+                                                         (cons _%other-keys?70558%_
+                                                               (cons (let* ((_%__stx149865149867%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                                      (##structure-ref
-                                      _%arm69845%_
+                                      _%arm70546%_
                                       '2
                                       gerbil/core/contract~TypeInfo#procedure-arm-info::t
                                       '#f))
-                                    (_%$%g6988269897%_
+                                    (_%$%g7058370598%_
                                      (lambda ()
                                        (gx#raise-syntax-error
                                         '#f
                                         '"Bad syntax; invalid match target"
-                                        _%__stx147299147301%_))))
-                               (let ((_%__kont147302147303%_
-                                      (lambda (_%$%g6988469956%_)
+                                        _%__stx149865149867%_))))
+                               (let ((_%__kont149868149869%_
+                                      (lambda (_%$%g7058570657%_)
                                         (cons 'soft
                                               (cons (let ()
                                                       (declare (not safe))
-                                                      (_%type-e69840%_
-                                                       _%$%g6988469956%_))
+                                                      (_%type-e70541%_
+                                                       _%$%g7058570657%_))
                                                     '()))))
-                                     (_%__kont147304147305%_
-                                      (lambda (_%$%g6989169904%_)
-                                        (let ((_%$%t6992169923%_
+                                     (_%__kont149870149871%_
+                                      (lambda (_%$%g7059270605%_)
+                                        (let ((_%$%t7062270624%_
                                                (|gerbil/core/contract~TypeCast[1]#result-domain|
-                                                _%$%g6989169904%_)))
-                                          (if _%$%t6992169923%_
-                                              (let ((_%t69926%_
-                                                     _%$%t6992169923%_))
+                                                _%$%g7059270605%_)))
+                                          (if _%$%t7062270624%_
+                                              (let ((_%t70627%_
+                                                     _%$%t7062270624%_))
                                                 (declare (not safe))
-                                                (_%type-e69840%_ _%t69926%_))
+                                                (_%type-e70541%_ _%t70627%_))
                                               '#f)))))
-                                 (if (gx#stx-pair? _%__stx147299147301%_)
-                                     (let ((_%$%e6988569936%_
+                                 (if (gx#stx-pair? _%__stx149865149867%_)
+                                     (let ((_%$%e7058670637%_
                                             (gx#syntax-e
-                                             _%__stx147299147301%_)))
-                                       (let ((_%$%tl6988769943%_
-                                              (##cdr _%$%e6988569936%_))
-                                             (_%$%hd6988669940%_
-                                              (##car _%$%e6988569936%_)))
+                                             _%__stx149865149867%_)))
+                                       (let ((_%$%tl7058870644%_
+                                              (##cdr _%$%e7058670637%_))
+                                             (_%$%hd7058770641%_
+                                              (##car _%$%e7058670637%_)))
                                          (if (gx#identifier?
-                                              _%$%hd6988669940%_)
+                                              _%$%hd7058770641%_)
                                              (if (gx#free-identifier=?
-                                                  |gerbil/core/contract~TypeCast[1]#_g158725_|
-                                                  _%$%hd6988669940%_)
+                                                  |gerbil/core/contract~TypeCast[1]#_g161621_|
+                                                  _%$%hd7058770641%_)
                                                  (if (gx#stx-pair?
-                                                      _%$%tl6988769943%_)
-                                                     (let ((_%$%e6988869946%_
+                                                      _%$%tl7058870644%_)
+                                                     (let ((_%$%e7058970647%_
                                                             (gx#syntax-e
-                                                             _%$%tl6988769943%_)))
-                                                       (let ((_%$%tl6989069953%_
-                                                              (##cdr _%$%e6988869946%_))
-                                                             (_%$%hd6988969950%_
-                                                              (##car _%$%e6988869946%_)))
+                                                             _%$%tl7058870644%_)))
+                                                       (let ((_%$%tl7059170654%_
+                                                              (##cdr _%$%e7058970647%_))
+                                                             (_%$%hd7059070651%_
+                                                              (##car _%$%e7058970647%_)))
                                                          (if (gx#stx-null?
-                                                              _%$%tl6989069953%_)
-                                                             (_%__kont147302147303%_
-                                                              _%$%hd6988969950%_)
-                                                             (_%__kont147304147305%_
-                                                              _%__stx147299147301%_))))
-                                                     (_%__kont147304147305%_
-                                                      _%__stx147299147301%_))
-                                                 (_%__kont147304147305%_
-                                                  _%__stx147299147301%_))
-                                             (_%__kont147304147305%_
-                                              _%__stx147299147301%_))))
-                                     (_%__kont147304147305%_
-                                      _%__stx147299147301%_))))
+                                                              _%$%tl7059170654%_)
+                                                             (_%__kont149868149869%_
+                                                              _%$%hd7059070651%_)
+                                                             (_%__kont149870149871%_
+                                                              _%__stx149865149867%_))))
+                                                     (_%__kont149870149871%_
+                                                      _%__stx149865149867%_))
+                                                 (_%__kont149870149871%_
+                                                  _%__stx149865149867%_))
+                                             (_%__kont149870149871%_
+                                              _%__stx149865149867%_))))
+                                     (_%__kont149870149871%_
+                                      _%__stx149865149867%_))))
                              '())))))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                          (let ((_%$%try-match6986069977%_
+                          (let ((_%$%try-match7056170678%_
                                  (lambda ()
-                                   (if (null? _%$%args6985869867%_)
+                                   (if (null? _%$%args7055970568%_)
                                        (let ()
                                          (declare (not safe))
-                                         (_%$%K6986269973%_))
+                                         (_%$%K7056370674%_))
                                        (let ()
                                          (declare (not safe))
-                                         (_%$%E6986169873%_))))))
-                            (if (pair? _%$%args6985869867%_)
-                                (let ((_%$%tl6986570016%_
-                                       (##cdr _%$%args6985869867%_))
-                                      (_%$%hd6986470013%_
-                                       (##car _%$%args6985869867%_)))
-                                  (let ((_%arg70019%_ _%$%hd6986470013%_)
-                                        (_%tail70022%_ _%$%tl6986570016%_))
+                                         (_%$%E7056270574%_))))))
+                            (if (pair? _%$%args7055970568%_)
+                                (let ((_%$%tl7056670717%_
+                                       (##cdr _%$%args7055970568%_))
+                                      (_%$%hd7056570714%_
+                                       (##car _%$%args7055970568%_)))
+                                  (let ((_%arg70720%_ _%$%hd7056570714%_)
+                                        (_%tail70723%_ _%$%tl7056670717%_))
                                     (let ()
                                       (declare (not safe))
-                                      (_%$%K6986370009%_
-                                       _%tail70022%_
-                                       _%arg70019%_))))
+                                      (_%$%K7056470710%_
+                                       _%tail70723%_
+                                       _%arg70720%_))))
                                 (let ()
                                   (declare (not safe))
-                                  (_%$%try-match6986069977%_))))))))))
-          (map _%arm-e69843%_
-               (let ((__obj157722 _%sig69836%_))
+                                  (_%$%try-match7056170678%_))))))))))
+          (map _%arm-e70544%_
+               (let ((__obj160567 _%sig70537%_))
                  (if (##structure-direct-instance-of?
-                      __obj157722
+                      __obj160567
                       'gerbil/core/contract~TypeInfo#lambda-type-info::t)
-                     (##unchecked-structure-ref __obj157722 '1 '#f '#f)
+                     (##unchecked-structure-ref __obj160567 '1 '#f '#f)
                      (class-slot-ref
                       gerbil/core/contract~TypeInfo#lambda-type-info::t
-                      __obj157722
+                      __obj160567
                       'arms)))))))
     (define |gerbil/core/contract~TypeCast[1]#entry-predicates__%|
-      (lambda (_%sig69430%_ _%describe69432%_)
-        (letrec ((_%application69434%_
-                  (lambda (_%contract69650%_ _%formals69652%_)
-                    (let* ((_%__stx147337147339%_ _%contract69650%_)
-                           (_%$%g6965569682%_
+      (lambda (_%sig70131%_ _%describe70133%_)
+        (letrec ((_%application70135%_
+                  (lambda (_%contract70351%_ _%formals70353%_)
+                    (let* ((_%__stx149903149905%_ _%contract70351%_)
+                           (_%$%g7035670383%_
                             (lambda ()
                               (gx#raise-syntax-error
                                '#f
                                '"Bad syntax; invalid match target"
-                               _%__stx147337147339%_))))
-                      (let ((_%__kont147340147341%_
-                             (lambda (_%$%g6965769758%_ _%$%g6965869760%_)
-                               (if _%describe69432%_
+                               _%__stx149903149905%_))))
+                      (let ((_%__kont149906149907%_
+                             (lambda (_%$%g7035870459%_ _%$%g7035970461%_)
+                               (if _%describe70133%_
                                    (if (andmap gx#identifier?
-                                               (cons _%$%g6965869760%_
-                                                     (foldr (lambda (_%$%g6978069783%_
+                                               (cons _%$%g7035970461%_
+                                                     (foldr (lambda (_%$%g7048170484%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                             _%$%g6978169786%_)
-                      (cons _%$%g6978069783%_ _%$%g6978169786%_))
+                             _%$%g7048270487%_)
+                      (cons _%$%g7048170484%_ _%$%g7048270487%_))
                     '()
-                    _%$%g6965769758%_)))
+                    _%$%g7035870459%_)))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                       (if (ormap (lambda (_%id69789%_)
-                                                    (ormap (lambda (_%formal69792%_)
-                                                             (let ((_%$%name6979469796%_
+                                       (if (ormap (lambda (_%id70490%_)
+                                                    (ormap (lambda (_%formal70493%_)
+                                                             (let ((_%$%name7049570497%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                             (##structure-ref
-                             _%formal69792%_
+                             _%formal70493%_
                              '1
                              gerbil/core/contract~TypeInfo#procedure-formal-info::t
                              '#f)))
-                       (and _%$%name6979469796%_
-                            (let ((_%name69799%_ _%$%name6979469796%_))
+                       (and _%$%name7049570497%_
+                            (let ((_%name70500%_ _%$%name7049570497%_))
                               (gx#bound-identifier=?
-                               _%name69799%_
-                               _%id69789%_)))))
-                   _%formals69652%_))
+                               _%name70500%_
+                               _%id70490%_)))))
+                   _%formals70353%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                  (cons _%$%g6965869760%_
-                                                        (foldr (lambda (_%$%g6980169804%_
+                                                  (cons _%$%g7035970461%_
+                                                        (foldr (lambda (_%$%g7050270505%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                                _%$%g6980269807%_)
-                         (cons _%$%g6980169804%_ _%$%g6980269807%_))
+                                _%$%g7050370508%_)
+                         (cons _%$%g7050270505%_ _%$%g7050370508%_))
                        '()
-                       _%$%g6965769758%_)))
+                       _%$%g7035870459%_)))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                            '#f
-                                           (_%describe69432%_
+                                           (_%describe70133%_
                                             (gx#core-quote-syntax
-                                             _%$%g6965869760%_)
+                                             _%$%g7035970461%_)
                                             (map gx#core-quote-syntax
-                                                 (foldr (lambda (_%$%g6980969812%_
+                                                 (foldr (lambda (_%$%g7051070513%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         _%$%g6981069815%_)
-                  (cons _%$%g6980969812%_ _%$%g6981069815%_))
+                         _%$%g7051170516%_)
+                  (cons _%$%g7051070513%_ _%$%g7051170516%_))
                 '()
-                _%$%g6965769758%_))))
+                _%$%g7035870459%_))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                        '#f)
                                    '#f)))
-                            (_%__kont147344147345%_ (lambda () '#f)))
-                        (let ((_%__match147376147377%_
-                               (lambda (_%$%e6965969700%_
-                                        _%$%hd6966069704%_
-                                        _%$%tl6966169707%_
-                                        _%$%e6966269710%_
-                                        _%$%hd6966369714%_
-                                        _%$%tl6966469717%_
-                                        _%$%e6966569720%_
-                                        _%$%hd6966669724%_
-                                        _%$%tl6966769727%_
-                                        _%__splice147342147343%_
-                                        _%$%target6966869730%_
-                                        _%$%tl6967069733%_)
-                                 (letrec ((_%$%loop6967169736%_
-                                           (lambda (_%$%hd6966969740%_
-                                                    _%$%arg6967569743%_)
+                            (_%__kont149910149911%_ (lambda () '#f)))
+                        (let ((_%__match149942149943%_
+                               (lambda (_%$%e7036070401%_
+                                        _%$%hd7036170405%_
+                                        _%$%tl7036270408%_
+                                        _%$%e7036370411%_
+                                        _%$%hd7036470415%_
+                                        _%$%tl7036570418%_
+                                        _%$%e7036670421%_
+                                        _%$%hd7036770425%_
+                                        _%$%tl7036870428%_
+                                        _%__splice149908149909%_
+                                        _%$%target7036970431%_
+                                        _%$%tl7037170434%_)
+                                 (letrec ((_%$%loop7037270437%_
+                                           (lambda (_%$%hd7037070441%_
+                                                    _%$%arg7037670444%_)
                                              (if (gx#stx-pair?
-                                                  _%$%hd6966969740%_)
-                                                 (let ((_%$%e6967269745%_
+                                                  _%$%hd7037070441%_)
+                                                 (let ((_%$%e7037370446%_
                                                         (gx#syntax-e
-                                                         _%$%hd6966969740%_)))
-                                                   (let ((_%$%lp-tl6967469752%_
-                                                          (##cdr _%$%e6967269745%_))
-                                                         (_%$%lp-hd6967369749%_
-                                                          (##car _%$%e6967269745%_)))
-                                                     (let ((__tmp158726
-                                                            (cons _%$%lp-hd6967369749%_
+                                                         _%$%hd7037070441%_)))
+                                                   (let ((_%$%lp-tl7037570453%_
+                                                          (##cdr _%$%e7037370446%_))
+                                                         (_%$%lp-hd7037470450%_
+                                                          (##car _%$%e7037370446%_)))
+                                                     (let ((__tmp161622
+                                                            (cons _%$%lp-hd7037470450%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                          _%$%arg6967569743%_)))
+                          _%$%arg7037670444%_)))
                (declare (not safe))
-               (_%$%loop6967169736%_ _%$%lp-tl6967469752%_ __tmp158726))))
+               (_%$%loop7037270437%_ _%$%lp-tl7037570453%_ __tmp161622))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                 (let ((_%$%arg6967669755%_
-                                                        (reverse _%$%arg6967569743%_)))
-                                                   (_%__kont147340147341%_
-                                                    _%$%arg6967669755%_
-                                                    _%$%hd6966669724%_))))))
+                                                 (let ((_%$%arg7037770456%_
+                                                        (reverse _%$%arg7037670444%_)))
+                                                   (_%__kont149906149907%_
+                                                    _%$%arg7037770456%_
+                                                    _%$%hd7036770425%_))))))
                                    (let ()
                                      (declare (not safe))
-                                     (_%$%loop6967169736%_
-                                      _%$%target6966869730%_
+                                     (_%$%loop7037270437%_
+                                      _%$%target7036970431%_
                                       '()))))))
-                          (if (gx#stx-pair? _%__stx147337147339%_)
-                              (let ((_%$%e6965969700%_
-                                     (gx#syntax-e _%__stx147337147339%_)))
-                                (let ((_%$%tl6966169707%_
-                                       (##cdr _%$%e6965969700%_))
-                                      (_%$%hd6966069704%_
-                                       (##car _%$%e6965969700%_)))
-                                  (if (gx#identifier? _%$%hd6966069704%_)
+                          (if (gx#stx-pair? _%__stx149903149905%_)
+                              (let ((_%$%e7036070401%_
+                                     (gx#syntax-e _%__stx149903149905%_)))
+                                (let ((_%$%tl7036270408%_
+                                       (##cdr _%$%e7036070401%_))
+                                      (_%$%hd7036170405%_
+                                       (##car _%$%e7036070401%_)))
+                                  (if (gx#identifier? _%$%hd7036170405%_)
                                       (if (gx#free-identifier=?
-                                           |gerbil/core/contract~TypeCast[1]#_g158727_|
-                                           _%$%hd6966069704%_)
-                                          (if (gx#stx-pair? _%$%tl6966169707%_)
-                                              (let ((_%$%e6966269710%_
+                                           |gerbil/core/contract~TypeCast[1]#_g161623_|
+                                           _%$%hd7036170405%_)
+                                          (if (gx#stx-pair? _%$%tl7036270408%_)
+                                              (let ((_%$%e7036370411%_
                                                      (gx#syntax-e
-                                                      _%$%tl6966169707%_)))
-                                                (let ((_%$%tl6966469717%_
-                                                       (##cdr _%$%e6966269710%_))
-                                                      (_%$%hd6966369714%_
-                                                       (##car _%$%e6966269710%_)))
+                                                      _%$%tl7036270408%_)))
+                                                (let ((_%$%tl7036570418%_
+                                                       (##cdr _%$%e7036370411%_))
+                                                      (_%$%hd7036470415%_
+                                                       (##car _%$%e7036370411%_)))
                                                   (if (gx#stx-pair?
-                                                       _%$%hd6966369714%_)
-                                                      (let ((_%$%e6966569720%_
+                                                       _%$%hd7036470415%_)
+                                                      (let ((_%$%e7036670421%_
                                                              (gx#syntax-e
-                                                              _%$%hd6966369714%_)))
-                                                        (let ((_%$%tl6966769727%_
-                                                               (##cdr _%$%e6966569720%_))
-                                                              (_%$%hd6966669724%_
-                                                               (##car _%$%e6966569720%_)))
+                                                              _%$%hd7036470415%_)))
+                                                        (let ((_%$%tl7036870428%_
+                                                               (##cdr _%$%e7036670421%_))
+                                                              (_%$%hd7036770425%_
+                                                               (##car _%$%e7036670421%_)))
                                                           (if (gx#stx-pair/null?
-                                                               _%$%tl6966769727%_)
-                                                              (let ((_%__splice147342147343%_
+                                                               _%$%tl7036870428%_)
+                                                              (let ((_%__splice149908149909%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                              (gx#syntax-split-splice->vector
-                              _%$%tl6966769727%_
+                              _%$%tl7036870428%_
                               '0)))
-                        (let ((_%$%tl6967069733%_
-                               (##vector-ref _%__splice147342147343%_ '1))
-                              (_%$%target6966869730%_
-                               (##vector-ref _%__splice147342147343%_ '0)))
-                          (if (gx#stx-null? _%$%tl6967069733%_)
-                              (_%__match147376147377%_
-                               _%$%e6965969700%_
-                               _%$%hd6966069704%_
-                               _%$%tl6966169707%_
-                               _%$%e6966269710%_
-                               _%$%hd6966369714%_
-                               _%$%tl6966469717%_
-                               _%$%e6966569720%_
-                               _%$%hd6966669724%_
-                               _%$%tl6966769727%_
-                               _%__splice147342147343%_
-                               _%$%target6966869730%_
-                               _%$%tl6967069733%_)
-                              (_%__kont147344147345%_))))
-                      (_%__kont147344147345%_))))
-              (_%__kont147344147345%_))))
+                        (let ((_%$%tl7037170434%_
+                               (##vector-ref _%__splice149908149909%_ '1))
+                              (_%$%target7036970431%_
+                               (##vector-ref _%__splice149908149909%_ '0)))
+                          (if (gx#stx-null? _%$%tl7037170434%_)
+                              (_%__match149942149943%_
+                               _%$%e7036070401%_
+                               _%$%hd7036170405%_
+                               _%$%tl7036270408%_
+                               _%$%e7036370411%_
+                               _%$%hd7036470415%_
+                               _%$%tl7036570418%_
+                               _%$%e7036670421%_
+                               _%$%hd7036770425%_
+                               _%$%tl7036870428%_
+                               _%__splice149908149909%_
+                               _%$%target7036970431%_
+                               _%$%tl7037170434%_)
+                              (_%__kont149910149911%_))))
+                      (_%__kont149910149911%_))))
+              (_%__kont149910149911%_))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                              (_%__kont147344147345%_))
-                                          (_%__kont147344147345%_))
-                                      (_%__kont147344147345%_))))
-                              (_%__kont147344147345%_))))))))
-          (let ((_%arms69437%_
-                 (let ((__obj157723 _%sig69430%_))
+                                              (_%__kont149910149911%_))
+                                          (_%__kont149910149911%_))
+                                      (_%__kont149910149911%_))))
+                              (_%__kont149910149911%_))))))))
+          (let ((_%arms70138%_
+                 (let ((__obj160568 _%sig70131%_))
                    (if (##structure-direct-instance-of?
-                        __obj157723
+                        __obj160568
                         'gerbil/core/contract~TypeInfo#lambda-type-info::t)
-                       (##unchecked-structure-ref __obj157723 '1 '#f '#f)
+                       (##unchecked-structure-ref __obj160568 '1 '#f '#f)
                        (class-slot-ref
                         gerbil/core/contract~TypeInfo#lambda-type-info::t
-                        __obj157723
+                        __obj160568
                         'arms)))))
-            (if (null? (cdr _%arms69437%_))
-                (let _%loop69440%_ ((_%rest69443%_
+            (if (null? (cdr _%arms70138%_))
+                (let _%loop70141%_ ((_%rest70144%_
                                      (##structure-ref
-                                      (car _%arms69437%_)
+                                      (car _%arms70138%_)
                                       '1
                                       gerbil/core/contract~TypeInfo#procedure-arm-info::t
                                       '#f))
-                                    (_%prior69445%_ '())
-                                    (_%entries69446%_ '()))
-                  (if (null? _%rest69443%_)
-                      (reverse! _%entries69446%_)
-                      (let* ((_%formal69448%_ (car _%rest69443%_))
-                             (_%contract69451%_
+                                    (_%prior70146%_ '())
+                                    (_%entries70147%_ '()))
+                  (if (null? _%rest70144%_)
+                      (reverse! _%entries70147%_)
+                      (let* ((_%formal70149%_ (car _%rest70144%_))
+                             (_%contract70152%_
                               (|gerbil/core/contract~TypeCast[1]#normalized-formal-contract|
                                (##structure-ref
-                                _%formal69448%_
+                                _%formal70149%_
                                 '4
                                 gerbil/core/contract~TypeInfo#procedure-formal-info::t
                                 '#f)))
-                             (_%helper69454%_
+                             (_%helper70155%_
                               (let ()
                                 (declare (not safe))
                                 (gerbil/core/contract~TypeInfo#procedure-formal-helper
-                                 _%formal69448%_))))
-                        (if (let* ((_%__stx147379147381%_ _%contract69451%_)
-                                   (_%$%g6946269492%_
+                                 _%formal70149%_))))
+                        (if (let* ((_%__stx149945149947%_ _%contract70152%_)
+                                   (_%$%g7016370193%_
                                     (lambda ()
                                       (gx#raise-syntax-error
                                        '#f
                                        '"Bad syntax; invalid match target"
-                                       _%__stx147379147381%_))))
-                              (let ((_%__kont147382147383%_
-                                     (lambda (_%$%g6946469625%_)
-                                       (and _%helper69454%_
-                                            (not (let ((__tmp158728
+                                       _%__stx149945149947%_))))
+                              (let ((_%__kont149948149949%_
+                                     (lambda (_%$%g7016570326%_)
+                                       (and _%helper70155%_
+                                            (not (let ((__tmp161624
                                                         (let ()
                                                           (declare (not safe))
                                                           (|gerbil/core/contract~TypeReference[1]#resolve-type__0|
-                                                           _%$%g6946469625%_))))
+                                                           _%$%g7016570326%_))))
                                                    (declare (not safe))
                                                    (class-instance?
                                                     gerbil/core/contract~TypeInfo#interface-info::t
-                                                    __tmp158728))))))
-                                    (_%__kont147384147385%_
-                                     (lambda () _%helper69454%_))
-                                    (_%__kont147386147387%_
-                                     (lambda (_%$%g6948069530%_)
-                                       (or (null? _%entries69446%_)
-                                           (not (let ((__tmp158729
+                                                    __tmp161624))))))
+                                    (_%__kont149950149951%_
+                                     (lambda () _%helper70155%_))
+                                    (_%__kont149952149953%_
+                                     (lambda (_%$%g7018170231%_)
+                                       (or (null? _%entries70147%_)
+                                           (not (let ((__tmp161625
                                                        (let ()
                                                          (declare (not safe))
                                                          (|gerbil/core/contract~TypeReference[1]#resolve-type__0|
-                                                          _%$%g6948069530%_))))
+                                                          _%$%g7018170231%_))))
                                                   (declare (not safe))
                                                   (class-instance?
                                                    gerbil/core/contract~TypeInfo#interface-info::t
-                                                   __tmp158729))))))
-                                    (_%__kont147388147389%_ (lambda () '#t)))
-                                (let ((_%__match147440147441%_
-                                       (lambda (_%$%e6948169510%_
-                                                _%$%hd6948269514%_
-                                                _%$%tl6948369517%_)
+                                                   __tmp161625))))))
+                                    (_%__kont149954149955%_ (lambda () '#t)))
+                                (let ((_%__match150006150007%_
+                                       (lambda (_%$%e7018270211%_
+                                                _%$%hd7018370215%_
+                                                _%$%tl7018470218%_)
                                          (if (gx#free-identifier=?
-                                              |gerbil/core/contract~TypeCast[1]#_g158730_|
-                                              _%$%hd6948269514%_)
+                                              |gerbil/core/contract~TypeCast[1]#_g161626_|
+                                              _%$%hd7018370215%_)
                                              (if (gx#stx-pair?
-                                                  _%$%tl6948369517%_)
-                                                 (let ((_%$%e6948469520%_
+                                                  _%$%tl7018470218%_)
+                                                 (let ((_%$%e7018570221%_
                                                         (gx#syntax-e
-                                                         _%$%tl6948369517%_)))
-                                                   (let ((_%$%tl6948669527%_
-                                                          (##cdr _%$%e6948469520%_))
-                                                         (_%$%hd6948569524%_
-                                                          (##car _%$%e6948469520%_)))
-                                                     (_%__kont147386147387%_
-                                                      _%$%hd6948569524%_)))
-                                                 (_%__kont147388147389%_))
-                                             (_%__kont147388147389%_)))))
-                                  (if (gx#stx-pair? _%__stx147379147381%_)
-                                      (let ((_%$%e6946569585%_
+                                                         _%$%tl7018470218%_)))
+                                                   (let ((_%$%tl7018770228%_
+                                                          (##cdr _%$%e7018570221%_))
+                                                         (_%$%hd7018670225%_
+                                                          (##car _%$%e7018570221%_)))
+                                                     (_%__kont149952149953%_
+                                                      _%$%hd7018670225%_)))
+                                                 (_%__kont149954149955%_))
+                                             (_%__kont149954149955%_)))))
+                                  (if (gx#stx-pair? _%__stx149945149947%_)
+                                      (let ((_%$%e7016670286%_
                                              (gx#syntax-e
-                                              _%__stx147379147381%_)))
-                                        (let ((_%$%tl6946769592%_
-                                               (##cdr _%$%e6946569585%_))
-                                              (_%$%hd6946669589%_
-                                               (##car _%$%e6946569585%_)))
+                                              _%__stx149945149947%_)))
+                                        (let ((_%$%tl7016870293%_
+                                               (##cdr _%$%e7016670286%_))
+                                              (_%$%hd7016770290%_
+                                               (##car _%$%e7016670286%_)))
                                           (if (gx#identifier?
-                                               _%$%hd6946669589%_)
+                                               _%$%hd7016770290%_)
                                               (if (gx#free-identifier=?
-                                                   |gerbil/core/contract~TypeCast[1]#_g158731_|
-                                                   _%$%hd6946669589%_)
+                                                   |gerbil/core/contract~TypeCast[1]#_g161627_|
+                                                   _%$%hd7016770290%_)
                                                   (if (gx#stx-pair?
-                                                       _%$%tl6946769592%_)
-                                                      (let ((_%$%e6946869595%_
+                                                       _%$%tl7016870293%_)
+                                                      (let ((_%$%e7016970296%_
                                                              (gx#syntax-e
-                                                              _%$%tl6946769592%_)))
-                                                        (let ((_%$%tl6947069602%_
-                                                               (##cdr _%$%e6946869595%_))
-                                                              (_%$%hd6946969599%_
-                                                               (##car _%$%e6946869595%_)))
+                                                              _%$%tl7016870293%_)))
+                                                        (let ((_%$%tl7017170303%_
+                                                               (##cdr _%$%e7016970296%_))
+                                                              (_%$%hd7017070300%_
+                                                               (##car _%$%e7016970296%_)))
                                                           (if (gx#stx-pair?
-                                                               _%$%tl6947069602%_)
-                                                              (let ((_%$%e6947169605%_
+                                                               _%$%tl7017170303%_)
+                                                              (let ((_%$%e7017270306%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                             (gx#syntax-e _%$%tl6947069602%_)))
-                        (let ((_%$%tl6947369612%_ (##cdr _%$%e6947169605%_))
-                              (_%$%hd6947269609%_ (##car _%$%e6947169605%_)))
-                          (if (gx#identifier? _%$%hd6947269609%_)
+                             (gx#syntax-e _%$%tl7017170303%_)))
+                        (let ((_%$%tl7017470313%_ (##cdr _%$%e7017270306%_))
+                              (_%$%hd7017370310%_ (##car _%$%e7017270306%_)))
+                          (if (gx#identifier? _%$%hd7017370310%_)
                               (if (gx#free-identifier=?
-                                   |gerbil/core/contract~TypeCast[1]#_g158732_|
-                                   _%$%hd6947269609%_)
-                                  (if (gx#stx-pair? _%$%tl6947369612%_)
-                                      (let ((_%$%e6947469615%_
-                                             (gx#syntax-e _%$%tl6947369612%_)))
-                                        (let ((_%$%tl6947669622%_
-                                               (##cdr _%$%e6947469615%_))
-                                              (_%$%hd6947569619%_
-                                               (##car _%$%e6947469615%_)))
-                                          (_%__kont147382147383%_
-                                           _%$%hd6947569619%_)))
-                                      (_%__kont147384147385%_))
-                                  (_%__kont147384147385%_))
-                              (_%__kont147384147385%_))))
-                      (_%__kont147384147385%_))))
-              (_%__kont147384147385%_))
+                                   |gerbil/core/contract~TypeCast[1]#_g161628_|
+                                   _%$%hd7017370310%_)
+                                  (if (gx#stx-pair? _%$%tl7017470313%_)
+                                      (let ((_%$%e7017570316%_
+                                             (gx#syntax-e _%$%tl7017470313%_)))
+                                        (let ((_%$%tl7017770323%_
+                                               (##cdr _%$%e7017570316%_))
+                                              (_%$%hd7017670320%_
+                                               (##car _%$%e7017570316%_)))
+                                          (_%__kont149948149949%_
+                                           _%$%hd7017670320%_)))
+                                      (_%__kont149950149951%_))
+                                  (_%__kont149950149951%_))
+                              (_%__kont149950149951%_))))
+                      (_%__kont149950149951%_))))
+              (_%__kont149950149951%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                  (_%__match147440147441%_
-                                                   _%$%e6946569585%_
-                                                   _%$%hd6946669589%_
-                                                   _%$%tl6946769592%_))
-                                              (_%__kont147388147389%_))))
-                                      (_%__kont147388147389%_)))))
-                            (let ((_%prefix69647%_
-                                   (cons _%formal69448%_ _%prior69445%_)))
-                              (let ((__tmp158734 (cdr _%rest69443%_))
-                                    (__tmp158733
-                                     (cons (if _%describe69432%_
+                                                  (_%__match150006150007%_
+                                                   _%$%e7016670286%_
+                                                   _%$%hd7016770290%_
+                                                   _%$%tl7016870293%_))
+                                              (_%__kont149954149955%_))))
+                                      (_%__kont149954149955%_)))))
+                            (let ((_%prefix70348%_
+                                   (cons _%formal70149%_ _%prior70146%_)))
+                              (let ((__tmp161630 (cdr _%rest70144%_))
+                                    (__tmp161629
+                                     (cons (if _%describe70133%_
                                                (cons (##structure-ref
-                                                      _%formal69448%_
+                                                      _%formal70149%_
                                                       '3
                                                       gerbil/core/contract~TypeInfo#procedure-formal-info::t
                                                       '#f)
-                                                     (cons _%helper69454%_
+                                                     (cons _%helper70155%_
                                                            (cons (let ()
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                            (declare (not safe))
-                           (_%application69434%_
-                            _%contract69451%_
-                            _%prefix69647%_))
+                           (_%application70135%_
+                            _%contract70152%_
+                            _%prefix70348%_))
                          '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                (cons (##structure-ref
-                                                      _%formal69448%_
+                                                      _%formal70149%_
                                                       '3
                                                       gerbil/core/contract~TypeInfo#procedure-formal-info::t
                                                       '#f)
-                                                     (cons _%helper69454%_
+                                                     (cons _%helper70155%_
                                                            '())))
-                                           _%entries69446%_)))
+                                           _%entries70147%_)))
                                 (declare (not safe))
-                                (_%loop69440%_
-                                 __tmp158734
-                                 _%prefix69647%_
-                                 __tmp158733)))
+                                (_%loop70141%_
+                                 __tmp161630
+                                 _%prefix70348%_
+                                 __tmp161629)))
                             '#f))))
                 '#f)))))
     (define |gerbil/core/contract~TypeCast[1]#entry-predicates__0|
-      (lambda (_%sig69826%_)
-        (let ((_%describe69829%_ '#f))
+      (lambda (_%sig70527%_)
+        (let ((_%describe70530%_ '#f))
           (|gerbil/core/contract~TypeCast[1]#entry-predicates__%|
-           _%sig69826%_
-           _%describe69829%_))))
+           _%sig70527%_
+           _%describe70530%_))))
     (define |gerbil/core/contract~TypeCast[1]#entry-predicates|
-      (lambda (_g158735_ #!optional (_g158736_ '#!missing-argument))
-        (cond ((##eq? _g158736_ '#!missing-argument)
+      (lambda (_g161631_ #!optional (_g161632_ '#!missing-argument))
+        (cond ((##eq? _g161632_ '#!missing-argument)
                (|gerbil/core/contract~TypeCast[1]#entry-predicates__0|
-                _g158735_))
+                _g161631_))
               (else
                (|gerbil/core/contract~TypeCast[1]#entry-predicates__%|
-                _g158735_
-                _g158736_)))))
+                _g161631_
+                _g161632_)))))
     (define |gerbil/core/contract~TypeCast[1]#lambda-type-info:::entry-predicates|
       |gerbil/core/contract~TypeCast[1]#entry-predicates|)
     (bind-method!
@@ -2710,135 +2710,135 @@
      |gerbil/core/contract~TypeCast[1]#lambda-type-info:::entry-contracts|
      '#f)
     (define |gerbil/core/contract~TypeCast[1]#lambda-type-info:::result-predicate|
-      (lambda (_%sig69113%_)
-        (let* ((_%arms69116%_
-                (let ((__obj157724 _%sig69113%_))
+      (lambda (_%sig69814%_)
+        (let* ((_%arms69817%_
+                (let ((__obj160569 _%sig69814%_))
                   (if (##structure-direct-instance-of?
-                       __obj157724
+                       __obj160569
                        'gerbil/core/contract~TypeInfo#lambda-type-info::t)
-                      (##unchecked-structure-ref __obj157724 '1 '#f '#f)
+                      (##unchecked-structure-ref __obj160569 '1 '#f '#f)
                       (class-slot-ref
                        gerbil/core/contract~TypeInfo#lambda-type-info::t
-                       __obj157724
+                       __obj160569
                        'arms))))
-               (_%pred69119%_
+               (_%pred69820%_
                 (|gerbil/core/contract~TypeCast[1]#result-predicate|
                  (##structure-ref
-                  (car _%arms69116%_)
+                  (car _%arms69817%_)
                   '2
                   gerbil/core/contract~TypeInfo#procedure-arm-info::t
                   '#f))))
-          (if _%pred69119%_
-              (if (and (gx#identifier? _%pred69119%_)
-                       (ormap (lambda (_%arm69124%_)
-                                (ormap (lambda (_%formal69127%_)
-                                         (let ((_%$%name6912969131%_
+          (if _%pred69820%_
+              (if (and (gx#identifier? _%pred69820%_)
+                       (ormap (lambda (_%arm69825%_)
+                                (ormap (lambda (_%formal69828%_)
+                                         (let ((_%$%name6983069832%_
                                                 (##structure-ref
-                                                 _%formal69127%_
+                                                 _%formal69828%_
                                                  '1
                                                  gerbil/core/contract~TypeInfo#procedure-formal-info::t
                                                  '#f)))
-                                           (and _%$%name6912969131%_
-                                                (let ((_%name69134%_
-                                                       _%$%name6912969131%_))
+                                           (and _%$%name6983069832%_
+                                                (let ((_%name69835%_
+                                                       _%$%name6983069832%_))
                                                   (gx#bound-identifier=?
-                                                   _%name69134%_
-                                                   _%pred69119%_)))))
+                                                   _%name69835%_
+                                                   _%pred69820%_)))))
                                        (##structure-ref
-                                        _%arm69124%_
+                                        _%arm69825%_
                                         '1
                                         gerbil/core/contract~TypeInfo#procedure-arm-info::t
                                         '#f)))
-                              _%arms69116%_))
+                              _%arms69817%_))
                   '#f
-                  (if (andmap (lambda (_%arm69137%_)
-                                (let ((_%other69140%_
+                  (if (andmap (lambda (_%arm69838%_)
+                                (let ((_%other69841%_
                                        (|gerbil/core/contract~TypeCast[1]#result-predicate|
                                         (##structure-ref
-                                         _%arm69137%_
+                                         _%arm69838%_
                                          '2
                                          gerbil/core/contract~TypeInfo#procedure-arm-info::t
                                          '#f))))
-                                  (and _%other69140%_
-                                       (or (eq? _%arm69137%_
-                                                (car _%arms69116%_))
-                                           (and (gx#identifier? _%pred69119%_)
-                                                (gx#identifier? _%other69140%_)
+                                  (and _%other69841%_
+                                       (or (eq? _%arm69838%_
+                                                (car _%arms69817%_))
+                                           (and (gx#identifier? _%pred69820%_)
+                                                (gx#identifier? _%other69841%_)
                                                 (gx#free-identifier=?
-                                                 _%pred69119%_
-                                                 _%other69140%_))))))
-                              _%arms69116%_)
-                      _%pred69119%_
+                                                 _%pred69820%_
+                                                 _%other69841%_))))))
+                              _%arms69817%_)
+                      _%pred69820%_
                       '#f))
               '#f))))
     (define |gerbil/core/contract~TypeCast[1]#lambda-type-info:::result-predicate::specialize|
-      (lambda (__klass145492 __method-table145493)
+      (lambda (__klass147818 __method-table147819)
         (if (subclass?
-             __klass145492
+             __klass147818
              gerbil/core/contract~TypeInfo#lambda-type-info::t)
-            (let ((__arms145494
-                   (let ((__slot145495
-                          (class-slot-offset __klass145492 'arms)))
-                     (if __slot145495
-                         __slot145495
+            (let ((__arms147820
+                   (let ((__slot147821
+                          (class-slot-offset __klass147818 'arms)))
+                     (if __slot147821
+                         __slot147821
                          (error '"Unknown slot" 'arms)))))
-              (lambda (_%sig69113%_)
-                (let* ((_%arms69116%_
+              (lambda (_%sig69814%_)
+                (let* ((_%arms69817%_
                         (##unchecked-structure-ref
-                         _%sig69113%_
-                         __arms145494
+                         _%sig69814%_
+                         __arms147820
                          '#f
                          '#f))
-                       (_%pred69119%_
+                       (_%pred69820%_
                         (|gerbil/core/contract~TypeCast[1]#result-predicate|
                          (##structure-ref
-                          (car _%arms69116%_)
+                          (car _%arms69817%_)
                           '2
                           gerbil/core/contract~TypeInfo#procedure-arm-info::t
                           '#f))))
-                  (if _%pred69119%_
-                      (if (and (gx#identifier? _%pred69119%_)
-                               (ormap (lambda (_%arm69124%_)
-                                        (ormap (lambda (_%formal69127%_)
-                                                 (let ((_%$%name6912969131%_
+                  (if _%pred69820%_
+                      (if (and (gx#identifier? _%pred69820%_)
+                               (ormap (lambda (_%arm69825%_)
+                                        (ormap (lambda (_%formal69828%_)
+                                                 (let ((_%$%name6983069832%_
                                                         (##structure-ref
-                                                         _%formal69127%_
+                                                         _%formal69828%_
                                                          '1
                                                          gerbil/core/contract~TypeInfo#procedure-formal-info::t
                                                          '#f)))
-                                                   (and _%$%name6912969131%_
-                                                        (let ((_%name69134%_
-                                                               _%$%name6912969131%_))
+                                                   (and _%$%name6983069832%_
+                                                        (let ((_%name69835%_
+                                                               _%$%name6983069832%_))
                                                           (gx#bound-identifier=?
-                                                           _%name69134%_
-                                                           _%pred69119%_)))))
+                                                           _%name69835%_
+                                                           _%pred69820%_)))))
                                                (##structure-ref
-                                                _%arm69124%_
+                                                _%arm69825%_
                                                 '1
                                                 gerbil/core/contract~TypeInfo#procedure-arm-info::t
                                                 '#f)))
-                                      _%arms69116%_))
+                                      _%arms69817%_))
                           '#f
-                          (if (andmap (lambda (_%arm69137%_)
-                                        (let ((_%other69140%_
+                          (if (andmap (lambda (_%arm69838%_)
+                                        (let ((_%other69841%_
                                                (|gerbil/core/contract~TypeCast[1]#result-predicate|
                                                 (##structure-ref
-                                                 _%arm69137%_
+                                                 _%arm69838%_
                                                  '2
                                                  gerbil/core/contract~TypeInfo#procedure-arm-info::t
                                                  '#f))))
-                                          (and _%other69140%_
-                                               (or (eq? _%arm69137%_
-                                                        (car _%arms69116%_))
+                                          (and _%other69841%_
+                                               (or (eq? _%arm69838%_
+                                                        (car _%arms69817%_))
                                                    (and (gx#identifier?
-                                                         _%pred69119%_)
+                                                         _%pred69820%_)
                                                         (gx#identifier?
-                                                         _%other69140%_)
+                                                         _%other69841%_)
                                                         (gx#free-identifier=?
-                                                         _%pred69119%_
-                                                         _%other69140%_))))))
-                                      _%arms69116%_)
-                              _%pred69119%_
+                                                         _%pred69820%_
+                                                         _%other69841%_))))))
+                                      _%arms69817%_)
+                              _%pred69820%_
                               '#f))
                       '#f))))
             |gerbil/core/contract~TypeCast[1]#lambda-type-info:::result-predicate|)))
@@ -2851,7 +2851,7 @@
      |gerbil/core/contract~TypeCast[1]#lambda-type-info:::result-predicate|
      '#f)
     (define |gerbil/core/contract~TypeCast[1]#fn-type-info:::result-predicate|
-      (lambda (_%_68969%_) '#f))
+      (lambda (_%_69670%_) '#f))
     (bind-method!
      gerbil/core/contract~TypeInfo#fn-type-info::t
      ':result-predicate
@@ -2879,66 +2879,66 @@
      |gerbil/core/contract~TypeCast[1]#lambda-type-info:::implementation-signature|
      '#f)
     (define |gerbil/core/contract~TypeCast[1]#quantified-type-info:::implementation-signature|
-      (lambda (_%self68399%_ _%project68401%_)
+      (lambda (_%self69100%_ _%project69102%_)
         (call-with-parameters
          (lambda ()
            (call-method
-            (let ((__obj157725 _%self68399%_))
+            (let ((__obj160570 _%self69100%_))
               (if (##structure-direct-instance-of?
-                   __obj157725
+                   __obj160570
                    'gerbil/core/contract~TypeInfo#quantified-type-info::t)
-                  (##unchecked-structure-ref __obj157725 '2 '#f '#f)
+                  (##unchecked-structure-ref __obj160570 '2 '#f '#f)
                   (class-slot-ref
                    gerbil/core/contract~TypeInfo#quantified-type-info::t
-                   __obj157725
+                   __obj160570
                    'signature)))
             ':implementation-signature
-            _%project68401%_))
+            _%project69102%_))
          gerbil/core/contract~TypeInfo#current-type-bindings
-         (append (let ((__obj157726 _%self68399%_))
+         (append (let ((__obj160571 _%self69100%_))
                    (if (##structure-direct-instance-of?
-                        __obj157726
+                        __obj160571
                         'gerbil/core/contract~TypeInfo#quantified-type-info::t)
-                       (##unchecked-structure-ref __obj157726 '1 '#f '#f)
+                       (##unchecked-structure-ref __obj160571 '1 '#f '#f)
                        (class-slot-ref
                         gerbil/core/contract~TypeInfo#quantified-type-info::t
-                        __obj157726
+                        __obj160571
                         'bindings)))
                  (let ()
                    (declare (not safe))
                    (gerbil/core/contract~TypeInfo#current-type-bindings))))))
     (define |gerbil/core/contract~TypeCast[1]#quantified-type-info:::implementation-signature::specialize|
-      (lambda (__klass145496 __method-table145497)
+      (lambda (__klass147822 __method-table147823)
         (if (subclass?
-             __klass145496
+             __klass147822
              gerbil/core/contract~TypeInfo#quantified-type-info::t)
-            (let ((__signature145498
-                   (let ((__slot145500
-                          (class-slot-offset __klass145496 'signature)))
-                     (if __slot145500
-                         __slot145500
+            (let ((__signature147824
+                   (let ((__slot147826
+                          (class-slot-offset __klass147822 'signature)))
+                     (if __slot147826
+                         __slot147826
                          (error '"Unknown slot" 'signature))))
-                  (__bindings145499
-                   (let ((__slot145501
-                          (class-slot-offset __klass145496 'bindings)))
-                     (if __slot145501
-                         __slot145501
+                  (__bindings147825
+                   (let ((__slot147827
+                          (class-slot-offset __klass147822 'bindings)))
+                     (if __slot147827
+                         __slot147827
                          (error '"Unknown slot" 'bindings)))))
-              (lambda (_%self68399%_ _%project68401%_)
+              (lambda (_%self69100%_ _%project69102%_)
                 (call-with-parameters
                  (lambda ()
                    (call-method
                     (##unchecked-structure-ref
-                     _%self68399%_
-                     __signature145498
+                     _%self69100%_
+                     __signature147824
                      '#f
                      '#f)
                     ':implementation-signature
-                    _%project68401%_))
+                    _%project69102%_))
                  gerbil/core/contract~TypeInfo#current-type-bindings
                  (append (##unchecked-structure-ref
-                          _%self68399%_
-                          __bindings145499
+                          _%self69100%_
+                          __bindings147825
                           '#f
                           '#f)
                          (let ()
@@ -2954,121 +2954,121 @@
      |gerbil/core/contract~TypeCast[1]#quantified-type-info:::implementation-signature|
      '#f)
     (define |gerbil/core/contract~TypeCast[1]#fn-type-info:::implementation-signature|
-      (lambda (_%sig68254%_ _%project68256%_) '#f))
+      (lambda (_%sig68955%_ _%project68957%_) '#f))
     (bind-method!
      gerbil/core/contract~TypeInfo#fn-type-info::t
      ':implementation-signature
      |gerbil/core/contract~TypeCast[1]#fn-type-info:::implementation-signature|
      '#f)
     (define |gerbil/core/contract~TypeCast[1]#runtime-type-info:::check-assignment|
-      (lambda (_%self68043%_ _%id68045%_ _%expr68046%_)
-        (let* ((_%$%g6804868063%_
-                (lambda (_%$%g6804968059%_)
+      (lambda (_%self68744%_ _%id68746%_ _%expr68747%_)
+        (let* ((_%$%g6874968764%_
+                (lambda (_%$%g6875068760%_)
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%$%g6804968059%_)))
-               (_%$%g6804768109%_
-                (lambda (_%$%g6804968067%_)
-                  (if (gx#stx-pair? _%$%g6804968067%_)
-                      (let ((_%$%e6805268070%_
-                             (gx#syntax-e _%$%g6804968067%_)))
-                        (let ((_%$%hd6805368074%_ (##car _%$%e6805268070%_))
-                              (_%$%tl6805468077%_ (##cdr _%$%e6805268070%_)))
-                          (if (gx#stx-pair? _%$%tl6805468077%_)
-                              (let ((_%$%e6805568080%_
-                                     (gx#syntax-e _%$%tl6805468077%_)))
-                                (let ((_%$%hd6805668084%_
-                                       (##car _%$%e6805568080%_))
-                                      (_%$%tl6805768087%_
-                                       (##cdr _%$%e6805568080%_)))
-                                  (if (gx#stx-null? _%$%tl6805768087%_)
+                   _%$%g6875068760%_)))
+               (_%$%g6874868810%_
+                (lambda (_%$%g6875068768%_)
+                  (if (gx#stx-pair? _%$%g6875068768%_)
+                      (let ((_%$%e6875368771%_
+                             (gx#syntax-e _%$%g6875068768%_)))
+                        (let ((_%$%hd6875468775%_ (##car _%$%e6875368771%_))
+                              (_%$%tl6875568778%_ (##cdr _%$%e6875368771%_)))
+                          (if (gx#stx-pair? _%$%tl6875568778%_)
+                              (let ((_%$%e6875668781%_
+                                     (gx#syntax-e _%$%tl6875568778%_)))
+                                (let ((_%$%hd6875768785%_
+                                       (##car _%$%e6875668781%_))
+                                      (_%$%tl6875868788%_
+                                       (##cdr _%$%e6875668781%_)))
+                                  (if (gx#stx-null? _%$%tl6875868788%_)
                                       (cons (gx#datum->syntax '#f ':)
-                                            (cons _%$%hd6805368074%_
-                                                  (cons _%$%hd6805668084%_
+                                            (cons _%$%hd6875468775%_
+                                                  (cons _%$%hd6875768785%_
                                                         '())))
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g6804868063%_
-                                         _%$%g6804968067%_)))))
+                                        (_%$%g6874968764%_
+                                         _%$%g6875068768%_)))))
                               (let ()
                                 (declare (not safe))
-                                (_%$%g6804868063%_ _%$%g6804968067%_)))))
+                                (_%$%g6874968764%_ _%$%g6875068768%_)))))
                       (let ()
                         (declare (not safe))
-                        (_%$%g6804868063%_ _%$%g6804968067%_)))))
-               (__tmp158737
-                (list _%expr68046%_
-                      (let ((__obj157727 _%self68043%_))
+                        (_%$%g6874968764%_ _%$%g6875068768%_)))))
+               (__tmp161633
+                (list _%expr68747%_
+                      (let ((__obj160572 _%self68744%_))
                         (if (##structure-direct-instance-of?
-                             __obj157727
+                             __obj160572
                              'gerbil/core#runtime-type-info::t)
-                            (##unchecked-structure-ref __obj157727 '4 '#f '#f)
+                            (##unchecked-structure-ref __obj160572 '4 '#f '#f)
                             (class-slot-ref
                              gerbil/core/mop~MOP-2#runtime-type-info::t
-                             __obj157727
+                             __obj160572
                              'type-identifier))))))
           (declare (not safe))
-          (_%$%g6804768109%_ __tmp158737))))
+          (_%$%g6874868810%_ __tmp161633))))
     (define |gerbil/core/contract~TypeCast[1]#runtime-type-info:::check-assignment::specialize|
-      (lambda (__klass145502 __method-table145503)
+      (lambda (__klass147828 __method-table147829)
         (if (subclass?
-             __klass145502
+             __klass147828
              gerbil/core/mop~MOP-2#runtime-type-info::t)
-            (let ((__type-identifier145504
-                   (let ((__slot145505
-                          (class-slot-offset __klass145502 'type-identifier)))
-                     (if __slot145505
-                         __slot145505
+            (let ((__type-identifier147830
+                   (let ((__slot147831
+                          (class-slot-offset __klass147828 'type-identifier)))
+                     (if __slot147831
+                         __slot147831
                          (error '"Unknown slot" 'type-identifier)))))
-              (lambda (_%self68043%_ _%id68045%_ _%expr68046%_)
-                (let* ((_%$%g6804868063%_
-                        (lambda (_%$%g6804968059%_)
+              (lambda (_%self68744%_ _%id68746%_ _%expr68747%_)
+                (let* ((_%$%g6874968764%_
+                        (lambda (_%$%g6875068760%_)
                           (gx#raise-syntax-error
                            '#f
                            '"Bad syntax; invalid match target"
-                           _%$%g6804968059%_)))
-                       (_%$%g6804768109%_
-                        (lambda (_%$%g6804968067%_)
-                          (if (gx#stx-pair? _%$%g6804968067%_)
-                              (let ((_%$%e6805268070%_
-                                     (gx#syntax-e _%$%g6804968067%_)))
-                                (let ((_%$%hd6805368074%_
-                                       (##car _%$%e6805268070%_))
-                                      (_%$%tl6805468077%_
-                                       (##cdr _%$%e6805268070%_)))
-                                  (if (gx#stx-pair? _%$%tl6805468077%_)
-                                      (let ((_%$%e6805568080%_
-                                             (gx#syntax-e _%$%tl6805468077%_)))
-                                        (let ((_%$%hd6805668084%_
-                                               (##car _%$%e6805568080%_))
-                                              (_%$%tl6805768087%_
-                                               (##cdr _%$%e6805568080%_)))
-                                          (if (gx#stx-null? _%$%tl6805768087%_)
+                           _%$%g6875068760%_)))
+                       (_%$%g6874868810%_
+                        (lambda (_%$%g6875068768%_)
+                          (if (gx#stx-pair? _%$%g6875068768%_)
+                              (let ((_%$%e6875368771%_
+                                     (gx#syntax-e _%$%g6875068768%_)))
+                                (let ((_%$%hd6875468775%_
+                                       (##car _%$%e6875368771%_))
+                                      (_%$%tl6875568778%_
+                                       (##cdr _%$%e6875368771%_)))
+                                  (if (gx#stx-pair? _%$%tl6875568778%_)
+                                      (let ((_%$%e6875668781%_
+                                             (gx#syntax-e _%$%tl6875568778%_)))
+                                        (let ((_%$%hd6875768785%_
+                                               (##car _%$%e6875668781%_))
+                                              (_%$%tl6875868788%_
+                                               (##cdr _%$%e6875668781%_)))
+                                          (if (gx#stx-null? _%$%tl6875868788%_)
                                               (cons (gx#datum->syntax '#f ':)
-                                                    (cons _%$%hd6805368074%_
-                                                          (cons _%$%hd6805668084%_
+                                                    (cons _%$%hd6875468775%_
+                                                          (cons _%$%hd6875768785%_
                                                                 '())))
                                               (let ()
                                                 (declare (not safe))
-                                                (_%$%g6804868063%_
-                                                 _%$%g6804968067%_)))))
+                                                (_%$%g6874968764%_
+                                                 _%$%g6875068768%_)))))
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g6804868063%_
-                                         _%$%g6804968067%_)))))
+                                        (_%$%g6874968764%_
+                                         _%$%g6875068768%_)))))
                               (let ()
                                 (declare (not safe))
-                                (_%$%g6804868063%_ _%$%g6804968067%_)))))
-                       (__tmp158738
-                        (list _%expr68046%_
+                                (_%$%g6874968764%_ _%$%g6875068768%_)))))
+                       (__tmp161634
+                        (list _%expr68747%_
                               (##unchecked-structure-ref
-                               _%self68043%_
-                               __type-identifier145504
+                               _%self68744%_
+                               __type-identifier147830
                                '#f
                                '#f))))
                   (declare (not safe))
-                  (_%$%g6804768109%_ __tmp158738))))
+                  (_%$%g6874868810%_ __tmp161634))))
             |gerbil/core/contract~TypeCast[1]#runtime-type-info:::check-assignment|)))
     (bind-specializer!
      |gerbil/core/contract~TypeCast[1]#runtime-type-info:::check-assignment|
@@ -3079,45 +3079,45 @@
      |gerbil/core/contract~TypeCast[1]#runtime-type-info:::check-assignment|
      '#f)
     (define |gerbil/core/contract~TypeCast[1]#check-synthetic-assignment|
-      (lambda (_%self67832%_ _%id67834%_ _%expr67835%_)
-        (let* ((_%$%g6783767852%_
-                (lambda (_%$%g6783867848%_)
+      (lambda (_%self68534%_ _%id68536%_ _%expr68537%_)
+        (let* ((_%$%g6853968554%_
+                (lambda (_%$%g6854068550%_)
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%$%g6783867848%_)))
-               (_%$%g6783667897%_
-                (lambda (_%$%g6783867856%_)
-                  (if (gx#stx-pair? _%$%g6783867856%_)
-                      (let ((_%$%e6784167859%_
-                             (gx#syntax-e _%$%g6783867856%_)))
-                        (let ((_%$%hd6784267863%_ (##car _%$%e6784167859%_))
-                              (_%$%tl6784367866%_ (##cdr _%$%e6784167859%_)))
-                          (if (gx#stx-pair? _%$%tl6784367866%_)
-                              (let ((_%$%e6784467869%_
-                                     (gx#syntax-e _%$%tl6784367866%_)))
-                                (let ((_%$%hd6784567873%_
-                                       (##car _%$%e6784467869%_))
-                                      (_%$%tl6784667876%_
-                                       (##cdr _%$%e6784467869%_)))
-                                  (if (gx#stx-null? _%$%tl6784667876%_)
+                   _%$%g6854068550%_)))
+               (_%$%g6853868599%_
+                (lambda (_%$%g6854068558%_)
+                  (if (gx#stx-pair? _%$%g6854068558%_)
+                      (let ((_%$%e6854368561%_
+                             (gx#syntax-e _%$%g6854068558%_)))
+                        (let ((_%$%hd6854468565%_ (##car _%$%e6854368561%_))
+                              (_%$%tl6854568568%_ (##cdr _%$%e6854368561%_)))
+                          (if (gx#stx-pair? _%$%tl6854568568%_)
+                              (let ((_%$%e6854668571%_
+                                     (gx#syntax-e _%$%tl6854568568%_)))
+                                (let ((_%$%hd6854768575%_
+                                       (##car _%$%e6854668571%_))
+                                      (_%$%tl6854868578%_
+                                       (##cdr _%$%e6854668571%_)))
+                                  (if (gx#stx-null? _%$%tl6854868578%_)
                                       (cons (gx#datum->syntax '#f ':)
-                                            (cons _%$%hd6784267863%_
-                                                  (cons _%$%hd6784567873%_
+                                            (cons _%$%hd6854468565%_
+                                                  (cons _%$%hd6854768575%_
                                                         '())))
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g6783767852%_
-                                         _%$%g6783867856%_)))))
+                                        (_%$%g6853968554%_
+                                         _%$%g6854068558%_)))))
                               (let ()
                                 (declare (not safe))
-                                (_%$%g6783767852%_ _%$%g6783867856%_)))))
+                                (_%$%g6853968554%_ _%$%g6854068558%_)))))
                       (let ()
                         (declare (not safe))
-                        (_%$%g6783767852%_ _%$%g6783867856%_)))))
-               (__tmp158739 (list _%expr67835%_ _%self67832%_)))
+                        (_%$%g6853968554%_ _%$%g6854068558%_)))))
+               (__tmp161635 (list _%expr68537%_ _%self68534%_)))
           (declare (not safe))
-          (_%$%g6783667897%_ __tmp158739))))
+          (_%$%g6853868599%_ __tmp161635))))
     (define |gerbil/core/contract~TypeCast[1]#fn-type-info:::check-assignment|
       |gerbil/core/contract~TypeCast[1]#check-synthetic-assignment|)
     (bind-method!
@@ -3161,242 +3161,242 @@
      |gerbil/core/contract~TypeCast[1]#union-type-info:::check-assignment|
      '#f)
     (define |gerbil/core/contract~TypeCast[1]#mop-procedure-type-info:::check-assignment|
-      (lambda (_%self66981%_ _%id66983%_ _%expr66984%_)
+      (lambda (_%self67683%_ _%id67685%_ _%expr67686%_)
         (gx#raise-syntax-error
          '#f
          '"Cannot replace a declared MOP operation; bind a separate procedure"
-         _%id66983%_)))
+         _%id67685%_)))
     (bind-method!
      gerbil/core/contract~TypeInfo#mop-procedure-type-info::t
      ':check-assignment
      |gerbil/core/contract~TypeCast[1]#mop-procedure-type-info:::check-assignment|
      '#f)
     (define |gerbil/core/contract~TypeCast[:0:]#Fn|
-      (let ((__obj157728
+      (let ((__obj160573
              (##structure gerbil/core/contract~TypeInfo#type-macro::t '#f)))
         (##unchecked-structure-set!
-         __obj157728
+         __obj160573
          |gerbil/core/contract~TypeCast[1]#expand-fn|
          '1
          '#f
          '#f)
-        __obj157728))
+        __obj160573))
     (define |gerbil/core/contract~TypeCast[1]#single-fn-member|
-      (lambda (_%stx72972%_ _%type72974%_)
-        (letrec ((_%procedure-alternative?72976%_
-                  (lambda (_%t72989%_)
+      (lambda (_%stx73673%_ _%type73675%_)
+        (letrec ((_%procedure-alternative?73677%_
+                  (lambda (_%t73690%_)
                     (if (##structure-instance-of?
-                         _%t72989%_
+                         _%t73690%_
                          'gerbil/core/contract~TypeInfo#type-application-info::t)
-                        (let ((__tmp158740
+                        (let ((__tmp161636
                                (##unchecked-structure-ref
-                                _%t72989%_
+                                _%t73690%_
                                 '3
                                 '#f
                                 '#f)))
                           (declare (not safe))
-                          (_%procedure-alternative?72976%_ __tmp158740))
+                          (_%procedure-alternative?73677%_ __tmp161636))
                         (if (let ()
                               (declare (not safe))
                               (class-instance?
                                gerbil/core/mop~MOP-2#class-type-info::t
-                               _%t72989%_))
-                            (let ((_%$e72996%_
-                                   (eq? (let ((__obj157729 _%t72989%_))
+                               _%t73690%_))
+                            (let ((_%$e73697%_
+                                   (eq? (let ((__obj160574 _%t73690%_))
                                           (if (##structure-direct-instance-of?
-                                               __obj157729
+                                               __obj160574
                                                'gerbil/core#class-type-info::t)
                                               (##unchecked-structure-ref
-                                               __obj157729
+                                               __obj160574
                                                '2
                                                '#f
                                                '#f)
                                               (unchecked-slot-ref
-                                               __obj157729
+                                               __obj160574
                                                'id)))
                                         'procedure)))
-                              (if _%$e72996%_
-                                  _%$e72996%_
-                                  (member (let ((__obj157730 _%t72989%_))
+                              (if _%$e73697%_
+                                  _%$e73697%_
+                                  (member (let ((__obj160575 _%t73690%_))
                                             (if (##structure-direct-instance-of?
-                                                 __obj157730
+                                                 __obj160575
                                                  'gerbil/core#runtime-type-info::t)
                                                 (##unchecked-structure-ref
-                                                 __obj157730
+                                                 __obj160575
                                                  '4
                                                  '#f
                                                  '#f)
                                                 (unchecked-slot-ref
-                                                 __obj157730
+                                                 __obj160575
                                                  'type-identifier)))
                                           (call-method
-                                           (let ((__tmp158741
+                                           (let ((__tmp161637
                                                   (gx#datum->syntax
                                                    '#f
                                                    ':procedure)))
                                              (declare (not safe))
                                              (|gerbil/core/contract~TypeReference[1]#resolve-type__%|
-                                              _%stx72972%_
-                                              __tmp158741))
+                                              _%stx73673%_
+                                              __tmp161637))
                                            'precedence-list)
                                           gx#free-identifier=?)))
-                            (let ((_%$e73002%_
+                            (let ((_%$e73703%_
                                    (let ()
                                      (declare (not safe))
                                      (class-instance?
                                       gerbil/core/contract~TypeInfo#fn-type-info::t
-                                      _%t72989%_))))
-                              (if _%$e73002%_
-                                  _%$e73002%_
-                                  (let ((_%$e73006%_
+                                      _%t73690%_))))
+                              (if _%$e73703%_
+                                  _%$e73703%_
+                                  (let ((_%$e73707%_
                                          (let ()
                                            (declare (not safe))
                                            (class-instance?
                                             gerbil/core/contract~TypeInfo#type-parameter-info::t
-                                            _%t72989%_))))
-                                    (if _%$e73006%_
-                                        _%$e73006%_
+                                            _%t73690%_))))
+                                    (if _%$e73707%_
+                                        _%$e73707%_
                                         (let ()
                                           (declare (not safe))
                                           (class-instance?
                                            gerbil/core/contract~TypeInfo#quantified-type-info::t
-                                           _%t72989%_)))))))))))
+                                           _%t73690%_)))))))))))
           (if (let ()
                 (declare (not safe))
                 (class-instance?
                  gerbil/core/contract~TypeInfo#union-type-info::t
-                 _%type72974%_))
-              (let* ((_%members72979%_
-                      (let ((__obj157731 _%type72974%_))
+                 _%type73675%_))
+              (let* ((_%members73680%_
+                      (let ((__obj160576 _%type73675%_))
                         (if (##structure-direct-instance-of?
-                             __obj157731
+                             __obj160576
                              'gerbil/core/contract~TypeInfo#union-type-info::t)
-                            (##unchecked-structure-ref __obj157731 '1 '#f '#f)
-                            (unchecked-slot-ref __obj157731 'members))))
-                     (_%$%fn7298172983%_
+                            (##unchecked-structure-ref __obj160576 '1 '#f '#f)
+                            (unchecked-slot-ref __obj160576 'members))))
+                     (_%$%fn7368273684%_
                       (find gerbil/core/contract~TypeInfo#fn-type-info?
-                            _%members72979%_)))
-                (if _%$%fn7298172983%_
-                    (let ((_%fn72986%_ _%$%fn7298172983%_))
-                      (if (ormap _%procedure-alternative?72976%_
-                                 (remq _%fn72986%_ _%members72979%_))
+                            _%members73680%_)))
+                (if _%$%fn7368273684%_
+                    (let ((_%fn73687%_ _%$%fn7368273684%_))
+                      (if (ormap _%procedure-alternative?73677%_
+                                 (remq _%fn73687%_ _%members73680%_))
                           '#f
-                          _%fn72986%_))
+                          _%fn73687%_))
                     '#f))
               '#f))))
     (define |gerbil/core/contract~TypeCast[1]#erased-member?|
-      (lambda (_%type72927%_)
+      (lambda (_%type73628%_)
         (if (##structure-instance-of?
-             _%type72927%_
+             _%type73628%_
              'gerbil/core/contract~TypeInfo#type-application-info::t)
-            (let* ((_%args72932%_
-                    (##unchecked-structure-ref _%type72927%_ '4 '#f '#f))
-                   (_%constructor72935%_
-                    (##unchecked-structure-ref _%type72927%_ '2 '#f '#f))
-                   (_%pred72938%_
+            (let* ((_%args73633%_
+                    (##unchecked-structure-ref _%type73628%_ '4 '#f '#f))
+                   (_%constructor73636%_
+                    (##unchecked-structure-ref _%type73628%_ '2 '#f '#f))
+                   (_%pred73639%_
                     (##structure-ref
-                     _%constructor72935%_
+                     _%constructor73636%_
                      '4
                      gerbil/core/contract~TypeInfo#type-constructor-info::t
                      '#f))
-                   (_%indices72941%_
-                    (if (pair? _%pred72938%_) (##cdr _%pred72938%_) '()))
-                   (_%$e72946%_
+                   (_%indices73642%_
+                    (if (pair? _%pred73639%_) (##cdr _%pred73639%_) '()))
+                   (_%$e73647%_
                     (##structure-instance-of?
-                     _%constructor72935%_
+                     _%constructor73636%_
                      'gerbil/core/contract~TypeInfo#template-info::t)))
-              (if _%$e72946%_
-                  _%$e72946%_
-                  (ormap (lambda (_%arg72950%_ _%i72952%_)
-                           (let ((_%$e72954%_
+              (if _%$e73647%_
+                  _%$e73647%_
+                  (ormap (lambda (_%arg73651%_ _%i73653%_)
+                           (let ((_%$e73655%_
                                   (|gerbil/core/contract~TypeCast[1]#erased-member?|
-                                   _%arg72950%_)))
-                             (if _%$e72954%_
-                                 _%$e72954%_
-                                 (if (memv _%i72952%_ _%indices72941%_)
+                                   _%arg73651%_)))
+                             (if _%$e73655%_
+                                 _%$e73655%_
+                                 (if (memv _%i73653%_ _%indices73642%_)
                                      '#f
                                      (not (if (let ()
                                                 (declare (not safe))
                                                 (class-instance?
                                                  gerbil/core/mop~MOP-2#class-type-info::t
-                                                 _%arg72950%_))
-                                              (eq? (let ((__obj157734
-                                                          _%arg72950%_))
+                                                 _%arg73651%_))
+                                              (eq? (let ((__obj160579
+                                                          _%arg73651%_))
                                                      (if (##structure-direct-instance-of?
-                                                          __obj157734
+                                                          __obj160579
                                                           'gerbil/core#class-type-info::t)
                                                          (##unchecked-structure-ref
-                                                          __obj157734
+                                                          __obj160579
                                                           '2
                                                           '#f
                                                           '#f)
                                                          (unchecked-slot-ref
-                                                          __obj157734
+                                                          __obj160579
                                                           'id)))
                                                    't)
                                               '#f))))))
-                         _%args72932%_
-                         (##iota (length _%args72932%_)))))
+                         _%args73633%_
+                         (##iota (length _%args73633%_)))))
             (if (let ()
                   (declare (not safe))
                   (class-instance?
                    gerbil/core/contract~TypeInfo#values-type-info::t
-                   _%type72927%_))
+                   _%type73628%_))
                 (ormap |gerbil/core/contract~TypeCast[1]#erased-member?|
-                       (let ((__obj157733 _%type72927%_))
+                       (let ((__obj160578 _%type73628%_))
                          (if (##structure-direct-instance-of?
-                              __obj157733
+                              __obj160578
                               'gerbil/core/contract~TypeInfo#values-type-info::t)
-                             (##unchecked-structure-ref __obj157733 '1 '#f '#f)
-                             (unchecked-slot-ref __obj157733 'components))))
+                             (##unchecked-structure-ref __obj160578 '1 '#f '#f)
+                             (unchecked-slot-ref __obj160578 'components))))
                 (if (let ()
                       (declare (not safe))
                       (class-instance?
                        gerbil/core/contract~TypeInfo#union-type-info::t
-                       _%type72927%_))
+                       _%type73628%_))
                     (ormap |gerbil/core/contract~TypeCast[1]#erased-member?|
-                           (let ((__obj157732 _%type72927%_))
+                           (let ((__obj160577 _%type73628%_))
                              (if (##structure-direct-instance-of?
-                                  __obj157732
+                                  __obj160577
                                   'gerbil/core/contract~TypeInfo#union-type-info::t)
                                  (##unchecked-structure-ref
-                                  __obj157732
+                                  __obj160577
                                   '1
                                   '#f
                                   '#f)
-                                 (unchecked-slot-ref __obj157732 'members))))
-                    (let ((_%$e72964%_
+                                 (unchecked-slot-ref __obj160577 'members))))
+                    (let ((_%$e73665%_
                            (let ()
                              (declare (not safe))
                              (class-instance?
                               gerbil/core/contract~TypeInfo#fn-type-info::t
-                              _%type72927%_))))
-                      (if _%$e72964%_
-                          _%$e72964%_
-                          (let ((_%$e72968%_
+                              _%type73628%_))))
+                      (if _%$e73665%_
+                          _%$e73665%_
+                          (let ((_%$e73669%_
                                  (let ()
                                    (declare (not safe))
                                    (class-instance?
                                     gerbil/core/contract~TypeInfo#quantified-type-info::t
-                                    _%type72927%_))))
-                            (if _%$e72968%_
-                                _%$e72968%_
+                                    _%type73628%_))))
+                            (if _%$e73669%_
+                                _%$e73669%_
                                 (let ()
                                   (declare (not safe))
                                   (class-instance?
                                    gerbil/core/contract~TypeInfo#type-parameter-info::t
-                                   _%type72927%_)))))))))))
+                                   _%type73628%_)))))))))))
     (define |gerbil/core/contract~TypeCast[1]#value-contract|
-      (lambda (_%type72890%_)
+      (lambda (_%type73591%_)
         (lambda ()
-          (let* ((_%$%g7289572903%_
-                  (lambda (_%$%g7289672899%_)
+          (let* ((_%$%g7359673604%_
+                  (lambda (_%$%g7359773600%_)
                     (gx#raise-syntax-error
                      '#f
                      '"Bad syntax; invalid match target"
-                     _%$%g7289672899%_)))
-                 (_%$%g7289472923%_
-                  (lambda (_%$%g7289672907%_)
+                     _%$%g7359773600%_)))
+                 (_%$%g7359573624%_
+                  (lambda (_%$%g7359773608%_)
                     (gx#core-expand
                      (cons (gx#datum->syntax '#f 'lambda)
                            (cons (cons (gx#datum->syntax '#f 'value) '())
@@ -3404,47 +3404,47 @@
                                              (cons (gx#datum->syntax
                                                     '#f
                                                     'value)
-                                                   (cons _%$%g7289672907%_
+                                                   (cons _%$%g7359773608%_
                                                          '())))
                                        '())))
                      '#t))))
             (declare (not safe))
-            (_%$%g7289472923%_ _%type72890%_)))))
+            (_%$%g7359573624%_ _%type73591%_)))))
     (define |gerbil/core/contract~TypeCast[1]#runtime-type-info:::return-contract|
-      (lambda (_%self72887%_)
-        (if (memq (let ((__obj157735 _%self72887%_))
+      (lambda (_%self73588%_)
+        (if (memq (let ((__obj160580 _%self73588%_))
                     (if (##structure-direct-instance-of?
-                         __obj157735
+                         __obj160580
                          'gerbil/core#runtime-type-info::t)
-                        (##unchecked-structure-ref __obj157735 '1 '#f '#f)
+                        (##unchecked-structure-ref __obj160580 '1 '#f '#f)
                         (class-slot-ref
                          gerbil/core/mop~MOP-2#runtime-type-info::t
-                         __obj157735
+                         __obj160580
                          'id)))
                   '(t void))
             '#f
             (|gerbil/core/contract~TypeCast[1]#value-contract|
-             _%self72887%_))))
+             _%self73588%_))))
     (define |gerbil/core/contract~TypeCast[1]#runtime-type-info:::return-contract::specialize|
-      (lambda (__klass145506 __method-table145507)
+      (lambda (__klass147832 __method-table147833)
         (if (subclass?
-             __klass145506
+             __klass147832
              gerbil/core/mop~MOP-2#runtime-type-info::t)
-            (let ((__id145508
-                   (let ((__slot145509 (class-slot-offset __klass145506 'id)))
-                     (if __slot145509
-                         __slot145509
+            (let ((__id147834
+                   (let ((__slot147835 (class-slot-offset __klass147832 'id)))
+                     (if __slot147835
+                         __slot147835
                          (error '"Unknown slot" 'id)))))
-              (lambda (_%self72887%_)
+              (lambda (_%self73588%_)
                 (if (memq (##unchecked-structure-ref
-                           _%self72887%_
-                           __id145508
+                           _%self73588%_
+                           __id147834
                            '#f
                            '#f)
                           '(t void))
                     '#f
                     (|gerbil/core/contract~TypeCast[1]#value-contract|
-                     _%self72887%_))))
+                     _%self73588%_))))
             |gerbil/core/contract~TypeCast[1]#runtime-type-info:::return-contract|)))
     (bind-specializer!
      |gerbil/core/contract~TypeCast[1]#runtime-type-info:::return-contract|
@@ -3455,46 +3455,46 @@
      |gerbil/core/contract~TypeCast[1]#runtime-type-info:::return-contract|
      '#f)
     (define |gerbil/core/contract~TypeCast[1]#type-application-info:::component-contract|
-      (lambda (_%self72739%_ _%index72741%_)
-        (let ((_%type72743%_
+      (lambda (_%self73440%_ _%index73442%_)
+        (let ((_%type73444%_
                (list-ref
                 (##structure-ref
-                 _%self72739%_
+                 _%self73440%_
                  '4
                  gerbil/core/contract~TypeInfo#type-application-info::t
                  '#f)
-                _%index72741%_)))
-          (if (|gerbil/core/contract~TypeCast[1]#erased-member?| _%type72743%_)
+                _%index73442%_)))
+          (if (|gerbil/core/contract~TypeCast[1]#erased-member?| _%type73444%_)
               '#f
-              (cons _%type72743%_
+              (cons _%type73444%_
                     (|gerbil/core/contract~TypeCast[1]#value-contract|
-                     _%type72743%_))))))
+                     _%type73444%_))))))
     (define |gerbil/core/contract~TypeCast[1]#type-application-info:::component-contract::specialize|
-      (lambda (__klass145510 __method-table145511)
+      (lambda (__klass147836 __method-table147837)
         (if (subclass?
-             __klass145510
+             __klass147836
              gerbil/core/contract~TypeInfo#type-application-info::t)
-            (let ((__arguments145512
-                   (let ((__slot145513
-                          (class-slot-offset __klass145510 'arguments)))
-                     (if __slot145513
-                         __slot145513
+            (let ((__arguments147838
+                   (let ((__slot147839
+                          (class-slot-offset __klass147836 'arguments)))
+                     (if __slot147839
+                         __slot147839
                          (error '"Unknown slot" 'arguments)))))
-              (lambda (_%self72739%_ _%index72741%_)
-                (let ((_%type72743%_
+              (lambda (_%self73440%_ _%index73442%_)
+                (let ((_%type73444%_
                        (list-ref
                         (##unchecked-structure-ref
-                         _%self72739%_
-                         __arguments145512
+                         _%self73440%_
+                         __arguments147838
                          '#f
                          '#f)
-                        _%index72741%_)))
+                        _%index73442%_)))
                   (if (|gerbil/core/contract~TypeCast[1]#erased-member?|
-                       _%type72743%_)
+                       _%type73444%_)
                       '#f
-                      (cons _%type72743%_
+                      (cons _%type73444%_
                             (|gerbil/core/contract~TypeCast[1]#value-contract|
-                             _%type72743%_))))))
+                             _%type73444%_))))))
             |gerbil/core/contract~TypeCast[1]#type-application-info:::component-contract|)))
     (bind-specializer!
      |gerbil/core/contract~TypeCast[1]#type-application-info:::component-contract|
@@ -3505,174 +3505,174 @@
      |gerbil/core/contract~TypeCast[1]#type-application-info:::component-contract|
      '#f)
     (define |gerbil/core/contract~TypeCast[1]#membership-predicate|
-      (lambda (_%stx72101%_ _%type72103%_)
+      (lambda (_%stx72802%_ _%type72804%_)
         (if (##structure-instance-of?
-             _%type72103%_
+             _%type72804%_
              'gerbil/core/contract~TypeInfo#type-application-info::t)
-            (let* ((_%constructor72107%_
-                    (##unchecked-structure-ref _%type72103%_ '2 '#f '#f))
-                   (_%test72110%_
+            (let* ((_%constructor72808%_
+                    (##unchecked-structure-ref _%type72804%_ '2 '#f '#f))
+                   (_%test72811%_
                     (##structure-ref
-                     _%constructor72107%_
+                     _%constructor72808%_
                      '4
                      gerbil/core/contract~TypeInfo#type-constructor-info::t
                      '#f))
-                   (_%args72113%_
-                    (##unchecked-structure-ref _%type72103%_ '4 '#f '#f)))
-              (letrec ((_%field-predicate72118%_
-                        (lambda (_%i72314%_)
+                   (_%args72814%_
+                    (##unchecked-structure-ref _%type72804%_ '4 '#f '#f)))
+              (letrec ((_%field-predicate72819%_
+                        (lambda (_%i73015%_)
                           (|gerbil/core/contract~TypeCast[1]#membership-predicate|
-                           _%stx72101%_
-                           (list-ref _%args72113%_ _%i72314%_)))))
-                (let* ((_%$%g7212172160%_
-                        (lambda (_%$%g7212272156%_)
+                           _%stx72802%_
+                           (list-ref _%args72814%_ _%i73015%_)))))
+                (let* ((_%$%g7282272861%_
+                        (lambda (_%$%g7282372857%_)
                           (gx#raise-syntax-error
                            '#f
                            '"Bad syntax; invalid match target"
-                           _%$%g7212272156%_)))
-                       (_%$%g7212072304%_
-                        (lambda (_%$%g7212272164%_)
-                          (if (gx#stx-pair? _%$%g7212272164%_)
-                              (let ((_%$%e7212672167%_
-                                     (gx#syntax-e _%$%g7212272164%_)))
-                                (let ((_%$%hd7212772171%_
-                                       (##car _%$%e7212672167%_))
-                                      (_%$%tl7212872174%_
-                                       (##cdr _%$%e7212672167%_)))
-                                  (if (gx#stx-pair? _%$%tl7212872174%_)
-                                      (let ((_%$%e7212972177%_
-                                             (gx#syntax-e _%$%tl7212872174%_)))
-                                        (let ((_%$%hd7213072181%_
-                                               (##car _%$%e7212972177%_))
-                                              (_%$%tl7213172184%_
-                                               (##cdr _%$%e7212972177%_)))
+                           _%$%g7282372857%_)))
+                       (_%$%g7282173005%_
+                        (lambda (_%$%g7282372865%_)
+                          (if (gx#stx-pair? _%$%g7282372865%_)
+                              (let ((_%$%e7282772868%_
+                                     (gx#syntax-e _%$%g7282372865%_)))
+                                (let ((_%$%hd7282872872%_
+                                       (##car _%$%e7282772868%_))
+                                      (_%$%tl7282972875%_
+                                       (##cdr _%$%e7282772868%_)))
+                                  (if (gx#stx-pair? _%$%tl7282972875%_)
+                                      (let ((_%$%e7283072878%_
+                                             (gx#syntax-e _%$%tl7282972875%_)))
+                                        (let ((_%$%hd7283172882%_
+                                               (##car _%$%e7283072878%_))
+                                              (_%$%tl7283272885%_
+                                               (##cdr _%$%e7283072878%_)))
                                           (if (gx#stx-pair/null?
-                                               _%$%hd7213072181%_)
-                                              (let ((_g158742_
+                                               _%$%hd7283172882%_)
+                                              (let ((_g161638_
                                                      (gx#syntax-split-splice
-                                                      _%$%hd7213072181%_
+                                                      _%$%hd7283172882%_
                                                       '0)))
                                                 (begin
-                                                  (let ((_g158743_
+                                                  (let ((_g161639_
                                                          (if (##values?
-                                                              _g158742_)
+                                                              _g161638_)
                                                              (##values-length
-                                                              _g158742_)
+                                                              _g161638_)
                                                              1)))
-                                                    (if (not (##fx= _g158743_
+                                                    (if (not (##fx= _g161639_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                             2))
-                (error "Context expects 2 values" _g158743_)))
+                (error "Context expects 2 values" _g161639_)))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                  (let ((_%$%target7213272187%_
+                                                  (let ((_%$%target7283372888%_
                                                          (##values-ref
-                                                          _g158742_
+                                                          _g161638_
                                                           0))
-                                                        (_%$%tl7213472190%_
+                                                        (_%$%tl7283572891%_
                                                          (##values-ref
-                                                          _g158742_
+                                                          _g161638_
                                                           1)))
                                                     (if (gx#stx-null?
-                                                         _%$%tl7213472190%_)
-                                                        (letrec ((_%$%loop7213572193%_
+                                                         _%$%tl7283572891%_)
+                                                        (letrec ((_%$%loop7283672894%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                          (lambda (_%$%hd7213372197%_
-                                   _%$%operand7213972200%_
-                                   _%$%pred7214072201%_)
-                            (if (gx#stx-pair? _%$%hd7213372197%_)
-                                (let ((_%$%e7213672203%_
-                                       (gx#syntax-e _%$%hd7213372197%_)))
-                                  (let ((_%$%lp-hd7213772207%_
-                                         (##car _%$%e7213672203%_))
-                                        (_%$%lp-tl7213872210%_
-                                         (##cdr _%$%e7213672203%_)))
-                                    (if (gx#stx-pair? _%$%lp-hd7213772207%_)
-                                        (let ((_%$%e7214372213%_
+                          (lambda (_%$%hd7283472898%_
+                                   _%$%operand7284072901%_
+                                   _%$%pred7284172902%_)
+                            (if (gx#stx-pair? _%$%hd7283472898%_)
+                                (let ((_%$%e7283772904%_
+                                       (gx#syntax-e _%$%hd7283472898%_)))
+                                  (let ((_%$%lp-hd7283872908%_
+                                         (##car _%$%e7283772904%_))
+                                        (_%$%lp-tl7283972911%_
+                                         (##cdr _%$%e7283772904%_)))
+                                    (if (gx#stx-pair? _%$%lp-hd7283872908%_)
+                                        (let ((_%$%e7284472914%_
                                                (gx#syntax-e
-                                                _%$%lp-hd7213772207%_)))
-                                          (let ((_%$%hd7214472217%_
-                                                 (##car _%$%e7214372213%_))
-                                                (_%$%tl7214572220%_
-                                                 (##cdr _%$%e7214372213%_)))
+                                                _%$%lp-hd7283872908%_)))
+                                          (let ((_%$%hd7284572918%_
+                                                 (##car _%$%e7284472914%_))
+                                                (_%$%tl7284672921%_
+                                                 (##cdr _%$%e7284472914%_)))
                                             (if (gx#stx-pair/null?
-                                                 _%$%tl7214572220%_)
-                                                (let ((_g158744_
+                                                 _%$%tl7284672921%_)
+                                                (let ((_g161640_
                                                        (gx#syntax-split-splice
-                                                        _%$%tl7214572220%_
+                                                        _%$%tl7284672921%_
                                                         '0)))
                                                   (begin
-                                                    (let ((_g158745_
+                                                    (let ((_g161641_
                                                            (if (##values?
-                                                                _g158744_)
+                                                                _g161640_)
                                                                (##values-length
-                                                                _g158744_)
+                                                                _g161640_)
                                                                1)))
-                                                      (if (not (##fx= _g158745_
+                                                      (if (not (##fx= _g161641_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                               2))
-                  (error "Context expects 2 values" _g158745_)))
+                  (error "Context expects 2 values" _g161641_)))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                    (let ((_%$%target7214672223%_
+                                                    (let ((_%$%target7284772924%_
                                                            (##values-ref
-                                                            _g158744_
+                                                            _g161640_
                                                             0))
-                                                          (_%$%tl7214872226%_
+                                                          (_%$%tl7284972927%_
                                                            (##values-ref
-                                                            _g158744_
+                                                            _g161640_
                                                             1)))
                                                       (if (gx#stx-null?
-                                                           _%$%tl7214872226%_)
-                                                          (letrec ((_%$%loop7214972229%_
+                                                           _%$%tl7284972927%_)
+                                                          (letrec ((_%$%loop7285072930%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                            (lambda (_%$%hd7214772233%_
-                                     _%$%operand7215372236%_)
-                              (if (gx#stx-pair? _%$%hd7214772233%_)
-                                  (let ((_%$%e7215072238%_
-                                         (gx#syntax-e _%$%hd7214772233%_)))
-                                    (let ((_%$%lp-hd7215172242%_
-                                           (##car _%$%e7215072238%_))
-                                          (_%$%lp-tl7215272245%_
-                                           (##cdr _%$%e7215072238%_)))
-                                      (let ((__tmp158746
-                                             (cons _%$%lp-hd7215172242%_
-                                                   _%$%operand7215372236%_)))
+                            (lambda (_%$%hd7284872934%_
+                                     _%$%operand7285472937%_)
+                              (if (gx#stx-pair? _%$%hd7284872934%_)
+                                  (let ((_%$%e7285172939%_
+                                         (gx#syntax-e _%$%hd7284872934%_)))
+                                    (let ((_%$%lp-hd7285272943%_
+                                           (##car _%$%e7285172939%_))
+                                          (_%$%lp-tl7285372946%_
+                                           (##cdr _%$%e7285172939%_)))
+                                      (let ((__tmp161642
+                                             (cons _%$%lp-hd7285272943%_
+                                                   _%$%operand7285472937%_)))
                                         (declare (not safe))
-                                        (_%$%loop7214972229%_
-                                         _%$%lp-tl7215272245%_
-                                         __tmp158746))))
-                                  (let ((_%$%operand7215472248%_
-                                         (reverse _%$%operand7215372236%_)))
-                                    (let ((__tmp158748
-                                           (cons _%$%operand7215472248%_
-                                                 _%$%operand7213972200%_))
-                                          (__tmp158747
-                                           (cons _%$%hd7214472217%_
-                                                 _%$%pred7214072201%_)))
+                                        (_%$%loop7285072930%_
+                                         _%$%lp-tl7285372946%_
+                                         __tmp161642))))
+                                  (let ((_%$%operand7285572949%_
+                                         (reverse _%$%operand7285472937%_)))
+                                    (let ((__tmp161644
+                                           (cons _%$%operand7285572949%_
+                                                 _%$%operand7284072901%_))
+                                          (__tmp161643
+                                           (cons _%$%hd7284572918%_
+                                                 _%$%pred7284172902%_)))
                                       (declare (not safe))
-                                      (_%$%loop7213572193%_
-                                       _%$%lp-tl7213872210%_
-                                       __tmp158748
-                                       __tmp158747)))))))
+                                      (_%$%loop7283672894%_
+                                       _%$%lp-tl7283972911%_
+                                       __tmp161644
+                                       __tmp161643)))))))
                     (let ()
                       (declare (not safe))
-                      (_%$%loop7214972229%_ _%$%target7214672223%_ '())))
+                      (_%$%loop7285072930%_ _%$%target7284772924%_ '())))
                   (let ()
                     (declare (not safe))
-                    (_%$%g7212172160%_ _%$%g7212272164%_))))))
+                    (_%$%g7282272861%_ _%$%g7282372865%_))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                 (let ()
                                                   (declare (not safe))
-                                                  (_%$%g7212172160%_
-                                                   _%$%g7212272164%_)))))
+                                                  (_%$%g7282272861%_
+                                                   _%$%g7282372865%_)))))
                                         (let ()
                                           (declare (not safe))
-                                          (_%$%g7212172160%_
-                                           _%$%g7212272164%_)))))
-                                (let ((_%$%operand7214172251%_
-                                       (reverse _%$%operand7213972200%_))
-                                      (_%$%pred7214272253%_
-                                       (reverse _%$%pred7214072201%_)))
-                                  (if (gx#stx-null? _%$%tl7213172184%_)
+                                          (_%$%g7282272861%_
+                                           _%$%g7282372865%_)))))
+                                (let ((_%$%operand7284272952%_
+                                       (reverse _%$%operand7284072901%_))
+                                      (_%$%pred7284372954%_
+                                       (reverse _%$%pred7284172902%_)))
+                                  (if (gx#stx-null? _%$%tl7283272885%_)
                                       (cons (gx#datum->syntax '#f 'lambda)
                                             (cons (cons (gx#datum->syntax
                                                          '#f
@@ -3681,332 +3681,332 @@
                                                   (cons (cons (gx#datum->syntax
                                                                '#f
                                                                'and)
-                                                              (cons (cons _%$%hd7212772171%_
+                                                              (cons (cons _%$%hd7282872872%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                                   (cons (gx#datum->syntax '#f 'val) '()))
                             (begin
                               (gx#syntax-check-splice-targets
-                               _%$%operand7214172251%_
-                               _%$%pred7214272253%_)
-                              (foldr (lambda (_%$%g7228472290%_
-                                              _%$%g7228572293%_
-                                              _%$%g7228672295%_)
-                                       (cons (cons _%$%g7228572293%_
-                                                   (foldr (lambda (_%$%g7228772298%_
+                               _%$%operand7284272952%_
+                               _%$%pred7284372954%_)
+                              (foldr (lambda (_%$%g7298572991%_
+                                              _%$%g7298672994%_
+                                              _%$%g7298772996%_)
+                                       (cons (cons _%$%g7298672994%_
+                                                   (foldr (lambda (_%$%g7298872999%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                           _%$%g7228872301%_)
-                    (cons _%$%g7228772298%_ _%$%g7228872301%_))
+                           _%$%g7298973002%_)
+                    (cons _%$%g7298872999%_ _%$%g7298973002%_))
                   (cons (gx#datum->syntax '#f 'val) '())
-                  _%$%g7228472290%_))
+                  _%$%g7298572991%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                             _%$%g7228672295%_))
+                                             _%$%g7298772996%_))
                                      '()
-                                     _%$%operand7214172251%_
-                                     _%$%pred7214272253%_))))
+                                     _%$%operand7284272952%_
+                                     _%$%pred7284372954%_))))
                 '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g7212172160%_
-                                         _%$%g7212272164%_))))))))
+                                        (_%$%g7282272861%_
+                                         _%$%g7282372865%_))))))))
                   (let ()
                     (declare (not safe))
-                    (_%$%loop7213572193%_ _%$%target7213272187%_ '() '())))
+                    (_%$%loop7283672894%_ _%$%target7283372888%_ '() '())))
                 (let ()
                   (declare (not safe))
-                  (_%$%g7212172160%_ _%$%g7212272164%_))))))
+                  (_%$%g7282272861%_ _%$%g7282372865%_))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                               (let ()
                                                 (declare (not safe))
-                                                (_%$%g7212172160%_
-                                                 _%$%g7212272164%_)))))
+                                                (_%$%g7282272861%_
+                                                 _%$%g7282372865%_)))))
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g7212172160%_
-                                         _%$%g7212272164%_)))))
+                                        (_%$%g7282272861%_
+                                         _%$%g7282372865%_)))))
                               (let ()
                                 (declare (not safe))
-                                (_%$%g7212172160%_ _%$%g7212272164%_)))))
-                       (__tmp158749
+                                (_%$%g7282272861%_ _%$%g7282372865%_)))))
+                       (__tmp161645
                         (list (|gerbil/core/contract~TypeCast[1]#membership-predicate|
-                               _%stx72101%_
+                               _%stx72802%_
                                (##unchecked-structure-ref
-                                _%type72103%_
+                                _%type72804%_
                                 '3
                                 '#f
                                 '#f))
-                              (if (pair? _%test72110%_)
-                                  (cons (cons (##car _%test72110%_)
-                                              (map _%field-predicate72118%_
-                                                   (##cdr _%test72110%_)))
+                              (if (pair? _%test72811%_)
+                                  (cons (cons (##car _%test72811%_)
+                                              (map _%field-predicate72819%_
+                                                   (##cdr _%test72811%_)))
                                         '())
-                                  (if _%test72110%_
-                                      (cons (cons _%test72110%_ '()) '())
+                                  (if _%test72811%_
+                                      (cons (cons _%test72811%_ '()) '())
                                       '())))))
                   (declare (not safe))
-                  (_%$%g7212072304%_ __tmp158749))))
+                  (_%$%g7282173005%_ __tmp161645))))
             (if (let ()
                   (declare (not safe))
                   (class-instance?
                    gerbil/core/contract~TypeInfo#interface-info::t
-                   _%type72103%_))
-                (let ((__obj157739 _%type72103%_))
+                   _%type72804%_))
+                (let ((__obj160584 _%type72804%_))
                   (if (##structure-direct-instance-of?
-                       __obj157739
+                       __obj160584
                        'gerbil/core/contract~TypeInfo#interface-info::t)
-                      (##unchecked-structure-ref __obj157739 '12 '#f '#f)
-                      (unchecked-slot-ref __obj157739 'instance-predicate)))
+                      (##unchecked-structure-ref __obj160584 '12 '#f '#f)
+                      (unchecked-slot-ref __obj160584 'instance-predicate)))
                 (if (let ()
                       (declare (not safe))
                       (class-instance?
                        gerbil/core/mop~MOP-2#class-type-info::t
-                       _%type72103%_))
-                    (let ((__obj157738 _%type72103%_))
+                       _%type72804%_))
+                    (let ((__obj160583 _%type72804%_))
                       (if (##structure-direct-instance-of?
-                           __obj157738
+                           __obj160583
                            'gerbil/core#class-type-info::t)
-                          (##unchecked-structure-ref __obj157738 '16 '#f '#f)
-                          (unchecked-slot-ref __obj157738 'predicate)))
+                          (##unchecked-structure-ref __obj160583 '16 '#f '#f)
+                          (unchecked-slot-ref __obj160583 'predicate)))
                     (if (let ()
                           (declare (not safe))
                           (class-instance?
                            gerbil/core/contract~TypeInfo#fn-type-info::t
-                           _%type72103%_))
+                           _%type72804%_))
                         (gx#datum->syntax '#f 'procedure?)
                         (if (let ()
                               (declare (not safe))
                               (class-instance?
                                gerbil/core/contract~TypeInfo#union-type-info::t
-                               _%type72103%_))
-                            (let* ((_%$%g7232572342%_
-                                    (lambda (_%$%g7232672338%_)
+                               _%type72804%_))
+                            (let* ((_%$%g7302673043%_
+                                    (lambda (_%$%g7302773039%_)
                                       (gx#raise-syntax-error
                                        '#f
                                        '"Bad syntax; invalid match target"
-                                       _%$%g7232672338%_)))
-                                   (_%$%g7232472401%_
-                                    (lambda (_%$%g7232672346%_)
-                                      (if (gx#stx-pair/null? _%$%g7232672346%_)
-                                          (let ((_g158750_
+                                       _%$%g7302773039%_)))
+                                   (_%$%g7302573102%_
+                                    (lambda (_%$%g7302773047%_)
+                                      (if (gx#stx-pair/null? _%$%g7302773047%_)
+                                          (let ((_g161646_
                                                  (gx#syntax-split-splice
-                                                  _%$%g7232672346%_
+                                                  _%$%g7302773047%_
                                                   '0)))
                                             (begin
-                                              (let ((_g158751_
-                                                     (if (##values? _g158750_)
+                                              (let ((_g161647_
+                                                     (if (##values? _g161646_)
                                                          (##values-length
-                                                          _g158750_)
+                                                          _g161646_)
                                                          1)))
-                                                (if (not (##fx= _g158751_ 2))
+                                                (if (not (##fx= _g161647_ 2))
                                                     (error "Context expects 2 values"
-                                                           _g158751_)))
-                                              (let ((_%$%target7232872349%_
+                                                           _g161647_)))
+                                              (let ((_%$%target7302973050%_
                                                      (##values-ref
-                                                      _g158750_
+                                                      _g161646_
                                                       0))
-                                                    (_%$%tl7233072352%_
+                                                    (_%$%tl7303173053%_
                                                      (##values-ref
-                                                      _g158750_
+                                                      _g161646_
                                                       1)))
                                                 (if (gx#stx-null?
-                                                     _%$%tl7233072352%_)
-                                                    (letrec ((_%$%loop7233172355%_
-                                                              (lambda (_%$%hd7232972359%_
+                                                     _%$%tl7303173053%_)
+                                                    (letrec ((_%$%loop7303273056%_
+                                                              (lambda (_%$%hd7303073060%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                               _%$%pred7233572362%_)
-                        (if (gx#stx-pair? _%$%hd7232972359%_)
-                            (let ((_%$%e7233272364%_
-                                   (gx#syntax-e _%$%hd7232972359%_)))
-                              (let ((_%$%lp-hd7233372368%_
-                                     (##car _%$%e7233272364%_))
-                                    (_%$%lp-tl7233472371%_
-                                     (##cdr _%$%e7233272364%_)))
-                                (let ((__tmp158752
-                                       (cons _%$%lp-hd7233372368%_
-                                             _%$%pred7233572362%_)))
+                               _%$%pred7303673063%_)
+                        (if (gx#stx-pair? _%$%hd7303073060%_)
+                            (let ((_%$%e7303373065%_
+                                   (gx#syntax-e _%$%hd7303073060%_)))
+                              (let ((_%$%lp-hd7303473069%_
+                                     (##car _%$%e7303373065%_))
+                                    (_%$%lp-tl7303573072%_
+                                     (##cdr _%$%e7303373065%_)))
+                                (let ((__tmp161648
+                                       (cons _%$%lp-hd7303473069%_
+                                             _%$%pred7303673063%_)))
                                   (declare (not safe))
-                                  (_%$%loop7233172355%_
-                                   _%$%lp-tl7233472371%_
-                                   __tmp158752))))
-                            (let ((_%$%pred7233672374%_
-                                   (reverse _%$%pred7233572362%_)))
+                                  (_%$%loop7303273056%_
+                                   _%$%lp-tl7303573072%_
+                                   __tmp161648))))
+                            (let ((_%$%pred7303773075%_
+                                   (reverse _%$%pred7303673063%_)))
                               (cons (gx#datum->syntax '#f 'lambda)
                                     (cons (cons (gx#datum->syntax '#f 'val)
                                                 '())
                                           (cons (cons (gx#datum->syntax
                                                        '#f
                                                        'or)
-                                                      (foldr (lambda (_%$%g7239272395%_
+                                                      (foldr (lambda (_%$%g7309373096%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                              _%$%g7239372398%_)
-                       (cons (cons _%$%g7239272395%_
+                              _%$%g7309473099%_)
+                       (cons (cons _%$%g7309373096%_
                                    (cons (gx#datum->syntax '#f 'val) '()))
-                             _%$%g7239372398%_))
+                             _%$%g7309473099%_))
                      '()
-                     _%$%pred7233672374%_))
+                     _%$%pred7303773075%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                 '()))))))))
               (let ()
                 (declare (not safe))
-                (_%$%loop7233172355%_ _%$%target7232872349%_ '())))
+                (_%$%loop7303273056%_ _%$%target7302973050%_ '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                     (let ()
                                                       (declare (not safe))
-                                                      (_%$%g7232572342%_
-                                                       _%$%g7232672346%_))))))
+                                                      (_%$%g7302673043%_
+                                                       _%$%g7302773047%_))))))
                                           (let ()
                                             (declare (not safe))
-                                            (_%$%g7232572342%_
-                                             _%$%g7232672346%_)))))
-                                   (__tmp158753
-                                    (map (lambda (_%$%g7240472406%_)
+                                            (_%$%g7302673043%_
+                                             _%$%g7302773047%_)))))
+                                   (__tmp161649
+                                    (map (lambda (_%$%g7310573107%_)
                                            (|gerbil/core/contract~TypeCast[1]#membership-predicate|
-                                            _%stx72101%_
-                                            _%$%g7240472406%_))
-                                         (let ((__obj157737 _%type72103%_))
+                                            _%stx72802%_
+                                            _%$%g7310573107%_))
+                                         (let ((__obj160582 _%type72804%_))
                                            (if (##structure-direct-instance-of?
-                                                __obj157737
+                                                __obj160582
                                                 'gerbil/core/contract~TypeInfo#union-type-info::t)
                                                (##unchecked-structure-ref
-                                                __obj157737
+                                                __obj160582
                                                 '1
                                                 '#f
                                                 '#f)
                                                (unchecked-slot-ref
-                                                __obj157737
+                                                __obj160582
                                                 'members))))))
                               (declare (not safe))
-                              (_%$%g7232472401%_ __tmp158753))
+                              (_%$%g7302573102%_ __tmp161649))
                             (if (let ()
                                   (declare (not safe))
                                   (class-instance?
                                    gerbil/core/contract~TypeInfo#values-type-info::t
-                                   _%type72103%_))
-                                (let* ((_%components72412%_
-                                        (let ((__obj157736 _%type72103%_))
+                                   _%type72804%_))
+                                (let* ((_%components73113%_
+                                        (let ((__obj160581 _%type72804%_))
                                           (if (##structure-direct-instance-of?
-                                               __obj157736
+                                               __obj160581
                                                'gerbil/core/contract~TypeInfo#values-type-info::t)
                                               (##unchecked-structure-ref
-                                               __obj157736
+                                               __obj160581
                                                '1
                                                '#f
                                                '#f)
                                               (unchecked-slot-ref
-                                               __obj157736
+                                               __obj160581
                                                'components))))
-                                       (_%$%g7241572452%_
-                                        (lambda (_%$%g7241672448%_)
+                                       (_%$%g7311673153%_
+                                        (lambda (_%$%g7311773149%_)
                                           (gx#raise-syntax-error
                                            '#f
                                            '"Bad syntax; invalid match target"
-                                           _%$%g7241672448%_)))
-                                       (_%$%g7241472587%_
-                                        (lambda (_%$%g7241672456%_)
-                                          (if (gx#stx-pair? _%$%g7241672456%_)
-                                              (let ((_%$%e7242072459%_
+                                           _%$%g7311773149%_)))
+                                       (_%$%g7311573288%_
+                                        (lambda (_%$%g7311773157%_)
+                                          (if (gx#stx-pair? _%$%g7311773157%_)
+                                              (let ((_%$%e7312173160%_
                                                      (gx#syntax-e
-                                                      _%$%g7241672456%_)))
-                                                (let ((_%$%hd7242172463%_
-                                                       (##car _%$%e7242072459%_))
-                                                      (_%$%tl7242272466%_
-                                                       (##cdr _%$%e7242072459%_)))
+                                                      _%$%g7311773157%_)))
+                                                (let ((_%$%hd7312273164%_
+                                                       (##car _%$%e7312173160%_))
+                                                      (_%$%tl7312373167%_
+                                                       (##cdr _%$%e7312173160%_)))
                                                   (if (gx#stx-pair?
-                                                       _%$%tl7242272466%_)
-                                                      (let ((_%$%e7242372469%_
+                                                       _%$%tl7312373167%_)
+                                                      (let ((_%$%e7312473170%_
                                                              (gx#syntax-e
-                                                              _%$%tl7242272466%_)))
-                                                        (let ((_%$%hd7242472473%_
-                                                               (##car _%$%e7242372469%_))
-                                                              (_%$%tl7242572476%_
-                                                               (##cdr _%$%e7242372469%_)))
+                                                              _%$%tl7312373167%_)))
+                                                        (let ((_%$%hd7312573174%_
+                                                               (##car _%$%e7312473170%_))
+                                                              (_%$%tl7312673177%_
+                                                               (##cdr _%$%e7312473170%_)))
                                                           (if (gx#stx-pair/null?
-                                                               _%$%hd7242472473%_)
-                                                              (let ((_g158754_
+                                                               _%$%hd7312573174%_)
+                                                              (let ((_g161650_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                             (gx#syntax-split-splice _%$%hd7242472473%_ '0)))
+                             (gx#syntax-split-splice _%$%hd7312573174%_ '0)))
                         (begin
-                          (let ((_g158755_
-                                 (if (##values? _g158754_)
-                                     (##values-length _g158754_)
+                          (let ((_g161651_
+                                 (if (##values? _g161650_)
+                                     (##values-length _g161650_)
                                      1)))
-                            (if (not (##fx= _g158755_ 2))
-                                (error "Context expects 2 values" _g158755_)))
-                          (let ((_%$%target7242672479%_
-                                 (##values-ref _g158754_ 0))
-                                (_%$%tl7242872482%_
-                                 (##values-ref _g158754_ 1)))
-                            (if (gx#stx-null? _%$%tl7242872482%_)
-                                (letrec ((_%$%loop7242972485%_
-                                          (lambda (_%$%hd7242772489%_
-                                                   _%$%pred7243372492%_)
+                            (if (not (##fx= _g161651_ 2))
+                                (error "Context expects 2 values" _g161651_)))
+                          (let ((_%$%target7312773180%_
+                                 (##values-ref _g161650_ 0))
+                                (_%$%tl7312973183%_
+                                 (##values-ref _g161650_ 1)))
+                            (if (gx#stx-null? _%$%tl7312973183%_)
+                                (letrec ((_%$%loop7313073186%_
+                                          (lambda (_%$%hd7312873190%_
+                                                   _%$%pred7313473193%_)
                                             (if (gx#stx-pair?
-                                                 _%$%hd7242772489%_)
-                                                (let ((_%$%e7243072494%_
+                                                 _%$%hd7312873190%_)
+                                                (let ((_%$%e7313173195%_
                                                        (gx#syntax-e
-                                                        _%$%hd7242772489%_)))
-                                                  (let ((_%$%lp-hd7243172498%_
-                                                         (##car _%$%e7243072494%_))
-                                                        (_%$%lp-tl7243272501%_
-                                                         (##cdr _%$%e7243072494%_)))
-                                                    (let ((__tmp158756
-                                                           (cons _%$%lp-hd7243172498%_
+                                                        _%$%hd7312873190%_)))
+                                                  (let ((_%$%lp-hd7313273199%_
+                                                         (##car _%$%e7313173195%_))
+                                                        (_%$%lp-tl7313373202%_
+                                                         (##cdr _%$%e7313173195%_)))
+                                                    (let ((__tmp161652
+                                                           (cons _%$%lp-hd7313273199%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         _%$%pred7243372492%_)))
+                         _%$%pred7313473193%_)))
               (declare (not safe))
-              (_%$%loop7242972485%_ _%$%lp-tl7243272501%_ __tmp158756))))
+              (_%$%loop7313073186%_ _%$%lp-tl7313373202%_ __tmp161652))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                (let ((_%$%pred7243472504%_
-                                                       (reverse _%$%pred7243372492%_)))
+                                                (let ((_%$%pred7313573205%_
+                                                       (reverse _%$%pred7313473193%_)))
                                                   (if (gx#stx-pair?
-                                                       _%$%tl7242572476%_)
-                                                      (let ((_%$%e7243572507%_
+                                                       _%$%tl7312673177%_)
+                                                      (let ((_%$%e7313673208%_
                                                              (gx#syntax-e
-                                                              _%$%tl7242572476%_)))
-                                                        (let ((_%$%hd7243672511%_
-                                                               (##car _%$%e7243572507%_))
-                                                              (_%$%tl7243772514%_
-                                                               (##cdr _%$%e7243572507%_)))
+                                                              _%$%tl7312673177%_)))
+                                                        (let ((_%$%hd7313773212%_
+                                                               (##car _%$%e7313673208%_))
+                                                              (_%$%tl7313873215%_
+                                                               (##cdr _%$%e7313673208%_)))
                                                           (if (gx#stx-pair/null?
-                                                               _%$%hd7243672511%_)
-                                                              (let ((_g158757_
+                                                               _%$%hd7313773212%_)
+                                                              (let ((_g161653_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                             (gx#syntax-split-splice _%$%hd7243672511%_ '0)))
+                             (gx#syntax-split-splice _%$%hd7313773212%_ '0)))
                         (begin
-                          (let ((_g158758_
-                                 (if (##values? _g158757_)
-                                     (##values-length _g158757_)
+                          (let ((_g161654_
+                                 (if (##values? _g161653_)
+                                     (##values-length _g161653_)
                                      1)))
-                            (if (not (##fx= _g158758_ 2))
-                                (error "Context expects 2 values" _g158758_)))
-                          (let ((_%$%target7243872517%_
-                                 (##values-ref _g158757_ 0))
-                                (_%$%tl7244072520%_
-                                 (##values-ref _g158757_ 1)))
-                            (if (gx#stx-null? _%$%tl7244072520%_)
-                                (letrec ((_%$%loop7244172523%_
-                                          (lambda (_%$%hd7243972527%_
-                                                   _%$%index7244572530%_)
+                            (if (not (##fx= _g161654_ 2))
+                                (error "Context expects 2 values" _g161654_)))
+                          (let ((_%$%target7313973218%_
+                                 (##values-ref _g161653_ 0))
+                                (_%$%tl7314173221%_
+                                 (##values-ref _g161653_ 1)))
+                            (if (gx#stx-null? _%$%tl7314173221%_)
+                                (letrec ((_%$%loop7314273224%_
+                                          (lambda (_%$%hd7314073228%_
+                                                   _%$%index7314673231%_)
                                             (if (gx#stx-pair?
-                                                 _%$%hd7243972527%_)
-                                                (let ((_%$%e7244272532%_
+                                                 _%$%hd7314073228%_)
+                                                (let ((_%$%e7314373233%_
                                                        (gx#syntax-e
-                                                        _%$%hd7243972527%_)))
-                                                  (let ((_%$%lp-hd7244372536%_
-                                                         (##car _%$%e7244272532%_))
-                                                        (_%$%lp-tl7244472539%_
-                                                         (##cdr _%$%e7244272532%_)))
-                                                    (let ((__tmp158759
-                                                           (cons _%$%lp-hd7244372536%_
+                                                        _%$%hd7314073228%_)))
+                                                  (let ((_%$%lp-hd7314473237%_
+                                                         (##car _%$%e7314373233%_))
+                                                        (_%$%lp-tl7314573240%_
+                                                         (##cdr _%$%e7314373233%_)))
+                                                    (let ((__tmp161655
+                                                           (cons _%$%lp-hd7314473237%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         _%$%index7244572530%_)))
+                         _%$%index7314673231%_)))
               (declare (not safe))
-              (_%$%loop7244172523%_ _%$%lp-tl7244472539%_ __tmp158759))))
+              (_%$%loop7314273224%_ _%$%lp-tl7314573240%_ __tmp161655))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                (let ((_%$%index7244672542%_
-                                                       (reverse _%$%index7244572530%_)))
+                                                (let ((_%$%index7314773243%_
+                                                       (reverse _%$%index7314673231%_)))
                                                   (if (gx#stx-null?
-                                                       _%$%tl7243772514%_)
+                                                       _%$%tl7313873215%_)
                                                       (cons (gx#datum->syntax
                                                              '#f
                                                              'lambda)
@@ -4025,138 +4025,138 @@
                              '#f
                              'val)
                             '()))
-                (cons _%$%hd7242172463%_ '())))
+                (cons _%$%hd7312273164%_ '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                             (begin
                                               (gx#syntax-check-splice-targets
-                                               _%$%index7244672542%_
-                                               _%$%pred7243472504%_)
-                                              (foldr (lambda (_%$%g7257572579%_
-                                                              _%$%g7257672582%_
-                                                              _%$%g7257772584%_)
-                                                       (cons (cons _%$%g7257672582%_
+                                               _%$%index7314773243%_
+                                               _%$%pred7313573205%_)
+                                              (foldr (lambda (_%$%g7327673280%_
+                                                              _%$%g7327773283%_
+                                                              _%$%g7327873285%_)
+                                                       (cons (cons _%$%g7327773283%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                            (cons (cons (gx#datum->syntax '#f 'values-ref)
                                        (cons (gx#datum->syntax '#f 'val)
-                                             (cons _%$%g7257572579%_ '())))
+                                             (cons _%$%g7327673280%_ '())))
                                  '()))
-                     _%$%g7257772584%_))
+                     _%$%g7327873285%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                      '()
-                                                     _%$%index7244672542%_
-                                                     _%$%pred7243472504%_))))
+                                                     _%$%index7314773243%_
+                                                     _%$%pred7313573205%_))))
                                 '())))
               (let ()
                 (declare (not safe))
-                (_%$%g7241572452%_ _%$%g7241672456%_))))))))
+                (_%$%g7311673153%_ _%$%g7311773157%_))))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%loop7244172523%_
-                                     _%$%target7243872517%_
+                                    (_%$%loop7314273224%_
+                                     _%$%target7313973218%_
                                      '())))
                                 (let ()
                                   (declare (not safe))
-                                  (_%$%g7241572452%_ _%$%g7241672456%_))))))
+                                  (_%$%g7311673153%_ _%$%g7311773157%_))))))
                       (let ()
                         (declare (not safe))
-                        (_%$%g7241572452%_ _%$%g7241672456%_)))))
+                        (_%$%g7311673153%_ _%$%g7311773157%_)))))
               (let ()
                 (declare (not safe))
-                (_%$%g7241572452%_ _%$%g7241672456%_))))))))
+                (_%$%g7311673153%_ _%$%g7311773157%_))))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%loop7242972485%_
-                                     _%$%target7242672479%_
+                                    (_%$%loop7313073186%_
+                                     _%$%target7312773180%_
                                      '())))
                                 (let ()
                                   (declare (not safe))
-                                  (_%$%g7241572452%_ _%$%g7241672456%_))))))
+                                  (_%$%g7311673153%_ _%$%g7311773157%_))))))
                       (let ()
                         (declare (not safe))
-                        (_%$%g7241572452%_ _%$%g7241672456%_)))))
+                        (_%$%g7311673153%_ _%$%g7311773157%_)))))
               (let ()
                 (declare (not safe))
-                (_%$%g7241572452%_ _%$%g7241672456%_)))))
+                (_%$%g7311673153%_ _%$%g7311773157%_)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                               (let ()
                                                 (declare (not safe))
-                                                (_%$%g7241572452%_
-                                                 _%$%g7241672456%_)))))
-                                       (__tmp158760
-                                        (list (length _%components72412%_)
-                                              (map (lambda (_%$%g7259072592%_)
+                                                (_%$%g7311673153%_
+                                                 _%$%g7311773157%_)))))
+                                       (__tmp161656
+                                        (list (length _%components73113%_)
+                                              (map (lambda (_%$%g7329173293%_)
                                                      (|gerbil/core/contract~TypeCast[1]#membership-predicate|
-                                                      _%stx72101%_
-                                                      _%$%g7259072592%_))
-                                                   _%components72412%_)
-                                              (##iota (length _%components72412%_)))))
+                                                      _%stx72802%_
+                                                      _%$%g7329173293%_))
+                                                   _%components73113%_)
+                                              (##iota (length _%components73113%_)))))
                                   (declare (not safe))
-                                  (_%$%g7241472587%_ __tmp158760))
+                                  (_%$%g7311573288%_ __tmp161656))
                                 (gx#raise-syntax-error
                                  '#f
                                  '"Type has no runtime membership predicate"
-                                 _%stx72101%_
-                                 _%type72103%_)))))))))
+                                 _%stx72802%_
+                                 _%type72804%_)))))))))
     (define |gerbil/core/contract~TypeCast[:0:]#check-structural-type|
-      (lambda (_%stx73015%_)
-        (let* ((_%$%g7301873040%_
-                (lambda (_%$%g7301973036%_)
+      (lambda (_%stx73716%_)
+        (let* ((_%$%g7371973741%_
+                (lambda (_%$%g7372073737%_)
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%$%g7301973036%_)))
-               (_%$%g7301773144%_
-                (lambda (_%$%g7301973044%_)
-                  (if (gx#stx-pair? _%$%g7301973044%_)
-                      (let ((_%$%e7302373047%_
-                             (gx#syntax-e _%$%g7301973044%_)))
-                        (let ((_%$%hd7302473051%_ (##car _%$%e7302373047%_))
-                              (_%$%tl7302573054%_ (##cdr _%$%e7302373047%_)))
-                          (if (gx#stx-pair? _%$%tl7302573054%_)
-                              (let ((_%$%e7302673057%_
-                                     (gx#syntax-e _%$%tl7302573054%_)))
-                                (let ((_%$%hd7302773061%_
-                                       (##car _%$%e7302673057%_))
-                                      (_%$%tl7302873064%_
-                                       (##cdr _%$%e7302673057%_)))
-                                  (if (gx#stx-pair? _%$%tl7302873064%_)
-                                      (let ((_%$%e7302973067%_
-                                             (gx#syntax-e _%$%tl7302873064%_)))
-                                        (let ((_%$%hd7303073071%_
-                                               (##car _%$%e7302973067%_))
-                                              (_%$%tl7303173074%_
-                                               (##cdr _%$%e7302973067%_)))
-                                          (if (gx#stx-pair? _%$%tl7303173074%_)
-                                              (let ((_%$%e7303273077%_
+                   _%$%g7372073737%_)))
+               (_%$%g7371873845%_
+                (lambda (_%$%g7372073745%_)
+                  (if (gx#stx-pair? _%$%g7372073745%_)
+                      (let ((_%$%e7372473748%_
+                             (gx#syntax-e _%$%g7372073745%_)))
+                        (let ((_%$%hd7372573752%_ (##car _%$%e7372473748%_))
+                              (_%$%tl7372673755%_ (##cdr _%$%e7372473748%_)))
+                          (if (gx#stx-pair? _%$%tl7372673755%_)
+                              (let ((_%$%e7372773758%_
+                                     (gx#syntax-e _%$%tl7372673755%_)))
+                                (let ((_%$%hd7372873762%_
+                                       (##car _%$%e7372773758%_))
+                                      (_%$%tl7372973765%_
+                                       (##cdr _%$%e7372773758%_)))
+                                  (if (gx#stx-pair? _%$%tl7372973765%_)
+                                      (let ((_%$%e7373073768%_
+                                             (gx#syntax-e _%$%tl7372973765%_)))
+                                        (let ((_%$%hd7373173772%_
+                                               (##car _%$%e7373073768%_))
+                                              (_%$%tl7373273775%_
+                                               (##cdr _%$%e7373073768%_)))
+                                          (if (gx#stx-pair? _%$%tl7373273775%_)
+                                              (let ((_%$%e7373373778%_
                                                      (gx#syntax-e
-                                                      _%$%tl7303173074%_)))
-                                                (let ((_%$%hd7303373081%_
-                                                       (##car _%$%e7303273077%_))
-                                                      (_%$%tl7303473084%_
-                                                       (##cdr _%$%e7303273077%_)))
+                                                      _%$%tl7373273775%_)))
+                                                (let ((_%$%hd7373473782%_
+                                                       (##car _%$%e7373373778%_))
+                                                      (_%$%tl7373573785%_
+                                                       (##cdr _%$%e7373373778%_)))
                                                   (if (gx#stx-null?
-                                                       _%$%tl7303473084%_)
-                                                      (let ((_%meta73109%_
+                                                       _%$%tl7373573785%_)
+                                                      (let ((_%meta73810%_
                                                              (gx#stx-e
-                                                              _%$%hd7303073071%_)))
+                                                              _%$%hd7373173772%_)))
                                                         (if (|gerbil/core/contract~TypeCast[1]#erased-member?|
-                                                             _%meta73109%_)
+                                                             _%meta73810%_)
                                                             (cons (gx#datum->syntax
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                            '#f
                            'checked-erased-type)
-                          (cons _%$%hd7303073071%_
-                                (cons _%$%hd7302773061%_ '())))
-                    (let* ((_%$%g7311273120%_
-                            (lambda (_%$%g7311373116%_)
+                          (cons _%$%hd7373173772%_
+                                (cons _%$%hd7372873762%_ '())))
+                    (let* ((_%$%g7381373821%_
+                            (lambda (_%$%g7381473817%_)
                               (gx#raise-syntax-error
                                '#f
                                '"Bad syntax; invalid match target"
-                               _%$%g7311373116%_)))
-                           (_%$%g7311173140%_
-                            (lambda (_%$%g7311373124%_)
+                               _%$%g7381473817%_)))
+                           (_%$%g7381273841%_
+                            (lambda (_%$%g7381473825%_)
                               (cons (gx#datum->syntax '#f 'begin-annotation)
                                     (cons (cons (gx#datum->syntax
                                                  '#f
@@ -4169,21 +4169,21 @@
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                            '#f
                            '@type)
-                          (cons _%$%hd7303073071%_ '()))
+                          (cons _%$%hd7373173772%_ '()))
                     (cons (cons (gx#datum->syntax '#f 'let)
                                 (cons (cons (gx#datum->syntax '#f 'val)
-                                            (cons _%$%hd7302773061%_ '()))
+                                            (cons _%$%hd7372873762%_ '()))
                                       (cons (cons (gx#datum->syntax '#f 'if)
-                                                  (cons (cons _%$%g7311373124%_
+                                                  (cons (cons _%$%g7381473825%_
                                                               (cons (gx#datum->syntax
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                              '#f
                              'val)
                             '()))
                 (cons (gx#datum->syntax '#f 'val)
-                      (cons (cons _%$%hd7303373081%_
-                                  (cons _%$%hd7302773061%_
-                                        (cons (cons _%$%g7311373124%_
+                      (cons (cons _%$%hd7373473782%_
+                                  (cons _%$%hd7372873762%_
+                                        (cons (cons _%$%g7381473825%_
                                                     (cons (gx#datum->syntax
                                                            '#f
                                                            'val)
@@ -4196,271 +4196,271 @@
                           '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                 '())))))
-                           (__tmp158761
+                           (__tmp161657
                             (|gerbil/core/contract~TypeCast[1]#membership-predicate|
-                             _%stx73015%_
-                             _%meta73109%_)))
+                             _%stx73716%_
+                             _%meta73810%_)))
                       (declare (not safe))
-                      (_%$%g7311173140%_ __tmp158761))))
+                      (_%$%g7381273841%_ __tmp161657))))
               (let ()
                 (declare (not safe))
-                (_%$%g7301873040%_ _%$%g7301973044%_)))))
+                (_%$%g7371973741%_ _%$%g7372073745%_)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                               (let ()
                                                 (declare (not safe))
-                                                (_%$%g7301873040%_
-                                                 _%$%g7301973044%_)))))
+                                                (_%$%g7371973741%_
+                                                 _%$%g7372073745%_)))))
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g7301873040%_
-                                         _%$%g7301973044%_)))))
+                                        (_%$%g7371973741%_
+                                         _%$%g7372073745%_)))))
                               (let ()
                                 (declare (not safe))
-                                (_%$%g7301873040%_ _%$%g7301973044%_)))))
+                                (_%$%g7371973741%_ _%$%g7372073745%_)))))
                       (let ()
                         (declare (not safe))
-                        (_%$%g7301873040%_ _%$%g7301973044%_))))))
+                        (_%$%g7371973741%_ _%$%g7372073745%_))))))
           (declare (not safe))
-          (_%$%g7301773144%_ _%stx73015%_))))
+          (_%$%g7371873845%_ _%stx73716%_))))
     (define |gerbil/core/contract~TypeCast[:0:]#check-union|
-      (lambda (_%stx73148%_)
-        (let* ((_%__stx147505147507%_ _%stx73148%_)
-               (_%$%g7315373205%_
+      (lambda (_%stx73849%_)
+        (let* ((_%__stx150071150073%_ _%stx73849%_)
+               (_%$%g7385473906%_
                 (lambda ()
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%__stx147505147507%_))))
-          (let ((_%__kont147508147509%_
-                 (lambda (_%$%g7315573695%_
-                          _%$%g7315673697%_
-                          _%$%g7315773698%_)
+                   _%__stx150071150073%_))))
+          (let ((_%__kont150074150075%_
+                 (lambda (_%$%g7385674396%_
+                          _%$%g7385774398%_
+                          _%$%g7385874399%_)
                    (cons (gx#datum->syntax '#f 'check-structural-type)
-                         (cons _%$%g7315773698%_
-                               (cons _%$%g7315673697%_
-                                     (cons _%$%g7315573695%_ '()))))))
-                (_%__kont147510147511%_
-                 (lambda (_%$%g7317073616%_
-                          _%$%g7317173618%_
-                          _%$%g7317273619%_)
+                         (cons _%$%g7385874399%_
+                               (cons _%$%g7385774398%_
+                                     (cons _%$%g7385674396%_ '()))))))
+                (_%__kont150076150077%_
+                 (lambda (_%$%g7387174317%_
+                          _%$%g7387274319%_
+                          _%$%g7387374320%_)
                    (cons (gx#datum->syntax '#f 'checked-erased-type)
-                         (cons _%$%g7317173618%_
-                               (cons _%$%g7317273619%_ '())))))
-                (_%__kont147512147513%_
-                 (lambda (_%$%g7318573252%_
-                          _%$%g7318673254%_
-                          _%$%g7318773255%_)
-                   (let ((_%members73274%_
-                          (let ((__obj157740 (gx#stx-e _%$%g7318673254%_)))
+                         (cons _%$%g7387274319%_
+                               (cons _%$%g7387374320%_ '())))))
+                (_%__kont150078150079%_
+                 (lambda (_%$%g7388673953%_
+                          _%$%g7388773955%_
+                          _%$%g7388873956%_)
+                   (let ((_%members73975%_
+                          (let ((__obj160585 (gx#stx-e _%$%g7388773955%_)))
                             (if (##structure-direct-instance-of?
-                                 __obj157740
+                                 __obj160585
                                  'gerbil/core/contract~TypeInfo#union-type-info::t)
                                 (##unchecked-structure-ref
-                                 __obj157740
+                                 __obj160585
                                  '1
                                  '#f
                                  '#f)
                                 (class-slot-ref
                                  gerbil/core/contract~TypeInfo#union-type-info::t
-                                 __obj157740
+                                 __obj160585
                                  'members)))))
-                     (letrec ((_%literal?73277%_
-                               (lambda (_%expr73431%_)
-                                 (let* ((_%__stx147451147453%_ _%expr73431%_)
-                                        (_%$%g7343673460%_
+                     (letrec ((_%literal?73978%_
+                               (lambda (_%expr74132%_)
+                                 (let* ((_%__stx150017150019%_ _%expr74132%_)
+                                        (_%$%g7413774161%_
                                          (lambda ()
                                            (gx#raise-syntax-error
                                             '#f
                                             '"Bad syntax; invalid match target"
-                                            _%__stx147451147453%_))))
-                                   (let ((_%__kont147454147455%_
-                                          (lambda (_%$%g7343873552%_)
+                                            _%__stx150017150019%_))))
+                                   (let ((_%__kont150020150021%_
+                                          (lambda (_%$%g7413974253%_)
                                             (not (procedure?
                                                   (gx#stx-e
-                                                   _%$%g7343873552%_)))))
-                                         (_%__kont147456147457%_
-                                          (lambda (_%$%g7344573508%_)
+                                                   _%$%g7413974253%_)))))
+                                         (_%__kont150022150023%_
+                                          (lambda (_%$%g7414674209%_)
                                             (let ()
                                               (declare (not safe))
-                                              (_%literal?73277%_
-                                               _%$%g7344573508%_))))
-                                         (_%__kont147458147459%_
+                                              (_%literal?73978%_
+                                               _%$%g7414674209%_))))
+                                         (_%__kont150024150025%_
                                           (lambda ()
-                                            (gx#stx-datum? _%expr73431%_))))
-                                     (let ((_%__match147486147487%_
-                                            (lambda (_%$%e7344673478%_
-                                                     _%$%hd7344773482%_
-                                                     _%$%tl7344873485%_)
+                                            (gx#stx-datum? _%expr74132%_))))
+                                     (let ((_%__match150052150053%_
+                                            (lambda (_%$%e7414774179%_
+                                                     _%$%hd7414874183%_
+                                                     _%$%tl7414974186%_)
                                               (if (gx#free-identifier=?
-                                                   |gerbil/core/contract~TypeCast[1]#_g158762_|
-                                                   _%$%hd7344773482%_)
+                                                   |gerbil/core/contract~TypeCast[1]#_g161658_|
+                                                   _%$%hd7414874183%_)
                                                   (if (gx#stx-pair?
-                                                       _%$%tl7344873485%_)
-                                                      (let ((_%$%e7344973488%_
+                                                       _%$%tl7414974186%_)
+                                                      (let ((_%$%e7415074189%_
                                                              (gx#syntax-e
-                                                              _%$%tl7344873485%_)))
-                                                        (let ((_%$%tl7345173495%_
-                                                               (##cdr _%$%e7344973488%_))
-                                                              (_%$%hd7345073492%_
-                                                               (##car _%$%e7344973488%_)))
+                                                              _%$%tl7414974186%_)))
+                                                        (let ((_%$%tl7415274196%_
+                                                               (##cdr _%$%e7415074189%_))
+                                                              (_%$%hd7415174193%_
+                                                               (##car _%$%e7415074189%_)))
                                                           (if (gx#stx-pair?
-                                                               _%$%tl7345173495%_)
-                                                              (let ((_%$%e7345273498%_
+                                                               _%$%tl7415274196%_)
+                                                              (let ((_%$%e7415374199%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                             (gx#syntax-e _%$%tl7345173495%_)))
-                        (let ((_%$%tl7345473505%_ (##cdr _%$%e7345273498%_))
-                              (_%$%hd7345373502%_ (##car _%$%e7345273498%_)))
-                          (if (gx#stx-null? _%$%tl7345473505%_)
-                              (_%__kont147456147457%_ _%$%hd7345373502%_)
-                              (_%__kont147458147459%_))))
-                      (_%__kont147458147459%_))))
-              (_%__kont147458147459%_))
+                             (gx#syntax-e _%$%tl7415274196%_)))
+                        (let ((_%$%tl7415574206%_ (##cdr _%$%e7415374199%_))
+                              (_%$%hd7415474203%_ (##car _%$%e7415374199%_)))
+                          (if (gx#stx-null? _%$%tl7415574206%_)
+                              (_%__kont150022150023%_ _%$%hd7415474203%_)
+                              (_%__kont150024150025%_))))
+                      (_%__kont150024150025%_))))
+              (_%__kont150024150025%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                  (_%__kont147458147459%_)))))
-                                       (if (gx#stx-pair? _%__stx147451147453%_)
-                                           (let ((_%$%e7343973532%_
+                                                  (_%__kont150024150025%_)))))
+                                       (if (gx#stx-pair? _%__stx150017150019%_)
+                                           (let ((_%$%e7414074233%_
                                                   (gx#syntax-e
-                                                   _%__stx147451147453%_)))
-                                             (let ((_%$%tl7344173539%_
-                                                    (##cdr _%$%e7343973532%_))
-                                                   (_%$%hd7344073536%_
-                                                    (##car _%$%e7343973532%_)))
+                                                   _%__stx150017150019%_)))
+                                             (let ((_%$%tl7414274240%_
+                                                    (##cdr _%$%e7414074233%_))
+                                                   (_%$%hd7414174237%_
+                                                    (##car _%$%e7414074233%_)))
                                                (if (gx#identifier?
-                                                    _%$%hd7344073536%_)
+                                                    _%$%hd7414174237%_)
                                                    (if (gx#free-identifier=?
-                                                        |gerbil/core/contract~TypeCast[1]#_g158763_|
-                                                        _%$%hd7344073536%_)
+                                                        |gerbil/core/contract~TypeCast[1]#_g161659_|
+                                                        _%$%hd7414174237%_)
                                                        (if (gx#stx-pair?
-                                                            _%$%tl7344173539%_)
-                                                           (let ((_%$%e7344273542%_
+                                                            _%$%tl7414274240%_)
+                                                           (let ((_%$%e7414374243%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                          (gx#syntax-e _%$%tl7344173539%_)))
-                     (let ((_%$%tl7344473549%_ (##cdr _%$%e7344273542%_))
-                           (_%$%hd7344373546%_ (##car _%$%e7344273542%_)))
-                       (if (gx#stx-null? _%$%tl7344473549%_)
-                           (_%__kont147454147455%_ _%$%hd7344373546%_)
-                           (_%__kont147458147459%_))))
-                   (_%__kont147458147459%_))
-               (_%__match147486147487%_
-                _%$%e7343973532%_
-                _%$%hd7344073536%_
-                _%$%tl7344173539%_))
+                          (gx#syntax-e _%$%tl7414274240%_)))
+                     (let ((_%$%tl7414574250%_ (##cdr _%$%e7414374243%_))
+                           (_%$%hd7414474247%_ (##car _%$%e7414374243%_)))
+                       (if (gx#stx-null? _%$%tl7414574250%_)
+                           (_%__kont150020150021%_ _%$%hd7414474247%_)
+                           (_%__kont150024150025%_))))
+                   (_%__kont150024150025%_))
+               (_%__match150052150053%_
+                _%$%e7414074233%_
+                _%$%hd7414174237%_
+                _%$%tl7414274240%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                   (_%__kont147458147459%_))))
-                                           (_%__kont147458147459%_))))))))
-                       (let* ((_%fn73280%_
+                                                   (_%__kont150024150025%_))))
+                                           (_%__kont150024150025%_))))))))
+                       (let* ((_%fn73981%_
                                (find gerbil/core/contract~TypeInfo#fn-type-info?
-                                     _%members73274%_))
-                              (_%$%g7328373307%_
-                               (lambda (_%$%g7328473303%_)
+                                     _%members73975%_))
+                              (_%$%g7398474008%_
+                               (lambda (_%$%g7398574004%_)
                                  (gx#raise-syntax-error
                                   '#f
                                   '"Bad syntax; invalid match target"
-                                  _%$%g7328473303%_)))
-                              (_%$%g7328273403%_
-                               (lambda (_%$%g7328473311%_)
-                                 (if (gx#stx-pair? _%$%g7328473311%_)
-                                     (let ((_%$%e7328773314%_
-                                            (gx#syntax-e _%$%g7328473311%_)))
-                                       (let ((_%$%hd7328873318%_
-                                              (##car _%$%e7328773314%_))
-                                             (_%$%tl7328973321%_
-                                              (##cdr _%$%e7328773314%_)))
+                                  _%$%g7398574004%_)))
+                              (_%$%g7398374104%_
+                               (lambda (_%$%g7398574012%_)
+                                 (if (gx#stx-pair? _%$%g7398574012%_)
+                                     (let ((_%$%e7398874015%_
+                                            (gx#syntax-e _%$%g7398574012%_)))
+                                       (let ((_%$%hd7398974019%_
+                                              (##car _%$%e7398874015%_))
+                                             (_%$%tl7399074022%_
+                                              (##cdr _%$%e7398874015%_)))
                                          (if (gx#stx-pair/null?
-                                              _%$%hd7328873318%_)
-                                             (let ((_g158764_
+                                              _%$%hd7398974019%_)
+                                             (let ((_g161660_
                                                     (gx#syntax-split-splice
-                                                     _%$%hd7328873318%_
+                                                     _%$%hd7398974019%_
                                                      '0)))
                                                (begin
-                                                 (let ((_g158765_
+                                                 (let ((_g161661_
                                                         (if (##values?
-                                                             _g158764_)
+                                                             _g161660_)
                                                             (##values-length
-                                                             _g158764_)
+                                                             _g161660_)
                                                             1)))
-                                                   (if (not (##fx= _g158765_
+                                                   (if (not (##fx= _g161661_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                            2))
-               (error "Context expects 2 values" _g158765_)))
+               (error "Context expects 2 values" _g161661_)))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                 (let ((_%$%target7329073324%_
+                                                 (let ((_%$%target7399174025%_
                                                         (##values-ref
-                                                         _g158764_
+                                                         _g161660_
                                                          0))
-                                                       (_%$%tl7329273327%_
+                                                       (_%$%tl7399374028%_
                                                         (##values-ref
-                                                         _g158764_
+                                                         _g161660_
                                                          1)))
                                                    (if (gx#stx-null?
-                                                        _%$%tl7329273327%_)
-                                                       (letrec ((_%$%loop7329373330%_
+                                                        _%$%tl7399374028%_)
+                                                       (letrec ((_%$%loop7399474031%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         (lambda (_%$%hd7329173334%_ _%$%pred7329773337%_)
-                           (if (gx#stx-pair? _%$%hd7329173334%_)
-                               (let ((_%$%e7329473339%_
-                                      (gx#syntax-e _%$%hd7329173334%_)))
-                                 (let ((_%$%lp-hd7329573343%_
-                                        (##car _%$%e7329473339%_))
-                                       (_%$%lp-tl7329673346%_
-                                        (##cdr _%$%e7329473339%_)))
-                                   (let ((__tmp158766
-                                          (cons _%$%lp-hd7329573343%_
-                                                _%$%pred7329773337%_)))
+                         (lambda (_%$%hd7399274035%_ _%$%pred7399874038%_)
+                           (if (gx#stx-pair? _%$%hd7399274035%_)
+                               (let ((_%$%e7399574040%_
+                                      (gx#syntax-e _%$%hd7399274035%_)))
+                                 (let ((_%$%lp-hd7399674044%_
+                                        (##car _%$%e7399574040%_))
+                                       (_%$%lp-tl7399774047%_
+                                        (##cdr _%$%e7399574040%_)))
+                                   (let ((__tmp161662
+                                          (cons _%$%lp-hd7399674044%_
+                                                _%$%pred7399874038%_)))
                                      (declare (not safe))
-                                     (_%$%loop7329373330%_
-                                      _%$%lp-tl7329673346%_
-                                      __tmp158766))))
-                               (let ((_%$%pred7329873349%_
-                                      (reverse _%$%pred7329773337%_)))
-                                 (if (gx#stx-pair? _%$%tl7328973321%_)
-                                     (let ((_%$%e7329973352%_
-                                            (gx#syntax-e _%$%tl7328973321%_)))
-                                       (let ((_%$%hd7330073356%_
-                                              (##car _%$%e7329973352%_))
-                                             (_%$%tl7330173359%_
-                                              (##cdr _%$%e7329973352%_)))
-                                         (if (gx#stx-null? _%$%tl7330173359%_)
+                                     (_%$%loop7399474031%_
+                                      _%$%lp-tl7399774047%_
+                                      __tmp161662))))
+                               (let ((_%$%pred7399974050%_
+                                      (reverse _%$%pred7399874038%_)))
+                                 (if (gx#stx-pair? _%$%tl7399074022%_)
+                                     (let ((_%$%e7400074053%_
+                                            (gx#syntax-e _%$%tl7399074022%_)))
+                                       (let ((_%$%hd7400174057%_
+                                              (##car _%$%e7400074053%_))
+                                             (_%$%tl7400274060%_
+                                              (##cdr _%$%e7400074053%_)))
+                                         (if (gx#stx-null? _%$%tl7400274060%_)
                                              (cons (gx#datum->syntax
                                                     '#f
                                                     'begin-annotation)
                                                    (cons (cons (gx#datum->syntax
                                                                 '#f
                                                                 '@type)
-                                                               (cons _%$%g7318673254%_
+                                                               (cons _%$%g7388773955%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                              '()))
                  (cons (cons (gx#datum->syntax '#f 'let)
                              (cons (cons (gx#datum->syntax '#f 'val)
-                                         (cons _%$%hd7330073356%_ '()))
+                                         (cons _%$%hd7400174057%_ '()))
                                    (cons (cons (gx#datum->syntax '#f 'if)
                                                (cons (cons (gx#datum->syntax
                                                             '#f
                                                             'or)
-                                                           (foldr (lambda (_%$%g7338673391%_
+                                                           (foldr (lambda (_%$%g7408774092%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                                   _%$%g7338773394%_)
-                            (cons (cons _%$%g7338673391%_
+                                   _%$%g7408874095%_)
+                            (cons (cons _%$%g7408774092%_
                                         (cons (gx#datum->syntax '#f 'val) '()))
-                                  _%$%g7338773394%_))
+                                  _%$%g7408874095%_))
                           '()
-                          _%$%pred7329873349%_))
+                          _%$%pred7399974050%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                      (cons (gx#datum->syntax
                                                             '#f
                                                             'val)
-                                                           (cons (cons _%$%g7318573252%_
+                                                           (cons (cons _%$%g7388673953%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                               (cons _%$%g7318773255%_
+                               (cons _%$%g7388873956%_
                                      (cons (cons (gx#datum->syntax '#f 'or)
-                                                 (foldr (lambda (_%$%g7338873397%_
+                                                 (foldr (lambda (_%$%g7408974098%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         _%$%g7338973400%_)
-                  (cons (cons _%$%g7338873397%_
+                         _%$%g7409074101%_)
+                  (cons (cons _%$%g7408974098%_
                               (cons (gx#datum->syntax '#f 'val) '()))
-                        _%$%g7338973400%_))
+                        _%$%g7409074101%_))
                 '()
-                _%$%pred7329873349%_))
+                _%$%pred7399974050%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                            (cons (gx#datum->syntax '#f 'val)
                                                  '()))))
@@ -4471,70 +4471,70 @@
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                              (let ()
                                                (declare (not safe))
-                                               (_%$%g7328373307%_
-                                                _%$%g7328473311%_)))))
+                                               (_%$%g7398474008%_
+                                                _%$%g7398574012%_)))))
                                      (let ()
                                        (declare (not safe))
-                                       (_%$%g7328373307%_
-                                        _%$%g7328473311%_))))))))
+                                       (_%$%g7398474008%_
+                                        _%$%g7398574012%_))))))))
                  (let ()
                    (declare (not safe))
-                   (_%$%loop7329373330%_ _%$%target7329073324%_ '())))
+                   (_%$%loop7399474031%_ _%$%target7399174025%_ '())))
                (let ()
                  (declare (not safe))
-                 (_%$%g7328373307%_ _%$%g7328473311%_))))))
+                 (_%$%g7398474008%_ _%$%g7398574012%_))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                              (let ()
                                                (declare (not safe))
-                                               (_%$%g7328373307%_
-                                                _%$%g7328473311%_)))))
+                                               (_%$%g7398474008%_
+                                                _%$%g7398574012%_)))))
                                      (let ()
                                        (declare (not safe))
-                                       (_%$%g7328373307%_
-                                        _%$%g7328473311%_)))))
-                              (__tmp158767
-                               (list (map (lambda (_%$%g7340673408%_)
+                                       (_%$%g7398474008%_
+                                        _%$%g7398574012%_)))))
+                              (__tmp161663
+                               (list (map (lambda (_%$%g7410774109%_)
                                             (|gerbil/core/contract~TypeCast[1]#membership-predicate|
-                                             _%stx73148%_
-                                             _%$%g7340673408%_))
-                                          _%members73274%_)
-                                     (if (or (not _%fn73280%_)
+                                             _%stx73849%_
+                                             _%$%g7410774109%_))
+                                          _%members73975%_)
+                                     (if (or (not _%fn73981%_)
                                              (let ()
                                                (declare (not safe))
-                                               (_%literal?73277%_
-                                                _%$%g7318773255%_))
-                                             (find (lambda (_%t73420%_)
+                                               (_%literal?73978%_
+                                                _%$%g7388873956%_))
+                                             (find (lambda (_%t74121%_)
                                                      (and (let ()
                                                             (declare
                                                               (not safe))
                                                             (class-instance?
                                                              gerbil/core/mop~MOP-2#class-type-info::t
-                                                             _%t73420%_))
-                                                          (eq? (let ((__obj157741
+                                                             _%t74121%_))
+                                                          (eq? (let ((__obj160586
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                              _%t73420%_))
+                              _%t74121%_))
                          (if (##structure-direct-instance-of?
-                              __obj157741
+                              __obj160586
                               'gerbil/core#class-type-info::t)
-                             (##unchecked-structure-ref __obj157741 '2 '#f '#f)
-                             (unchecked-slot-ref __obj157741 'id)))
+                             (##unchecked-structure-ref __obj160586 '2 '#f '#f)
+                             (unchecked-slot-ref __obj160586 'id)))
                        'procedure)))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                   _%members73274%_))
-                                         _%$%g7318773255%_
+                                                   _%members73975%_))
+                                         _%$%g7388873956%_
                                          (if (|gerbil/core/contract~TypeCast[1]#single-fn-member|
-                                              _%stx73148%_
-                                              (gx#stx-e _%$%g7318673254%_))
+                                              _%stx73849%_
+                                              (gx#stx-e _%$%g7388773955%_))
                                              (cons (gx#datum->syntax
                                                     '#f
                                                     'begin-annotation)
                                                    (cons (cons (gx#datum->syntax
                                                                 '#f
                                                                 '@checked-cast)
-                                                               (cons _%$%g7318673254%_
+                                                               (cons _%$%g7388773955%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                              '()))
-                 (cons _%$%g7318773255%_ '())))
+                 (cons _%$%g7388873956%_ '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                              (if (gx#current-expander-compiling?)
                                                  (cons (gx#datum->syntax
@@ -4544,249 +4544,249 @@
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                             '#f
                             '@fn-union-proof)
-                           (cons _%$%g7318673254%_ '()))
-                     (cons _%$%g7318773255%_ '())))
+                           (cons _%$%g7388773955%_ '()))
+                     (cons _%$%g7388873956%_ '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                  (gx#raise-syntax-error
                                                   '#f
                                                   '"Erased union member needs a statically verified procedure signature"
-                                                  _%stx73148%_
-                                                  _%$%g7318773255%_)))))))
+                                                  _%stx73849%_
+                                                  _%$%g7388873956%_)))))))
                          (declare (not safe))
-                         (_%$%g7328273403%_ __tmp158767)))))))
-            (let* ((_%__match147566147567%_
-                    (lambda (_%$%e7317373576%_
-                             _%$%hd7317473580%_
-                             _%$%tl7317573583%_
-                             _%$%e7317673586%_
-                             _%$%hd7317773590%_
-                             _%$%tl7317873593%_
-                             _%$%e7317973596%_
-                             _%$%hd7318073600%_
-                             _%$%tl7318173603%_
-                             _%$%e7318273606%_
-                             _%$%hd7318373610%_
-                             _%$%tl7318473613%_)
-                      (let ((_%$%g7317073616%_ _%$%hd7318373610%_)
-                            (_%$%g7317173618%_ _%$%hd7318073600%_)
-                            (_%$%g7317273619%_ _%$%hd7317773590%_))
-                        (if (find (lambda (_%member73637%_)
+                         (_%$%g7398374104%_ __tmp161663)))))))
+            (let* ((_%__match150132150133%_
+                    (lambda (_%$%e7387474277%_
+                             _%$%hd7387574281%_
+                             _%$%tl7387674284%_
+                             _%$%e7387774287%_
+                             _%$%hd7387874291%_
+                             _%$%tl7387974294%_
+                             _%$%e7388074297%_
+                             _%$%hd7388174301%_
+                             _%$%tl7388274304%_
+                             _%$%e7388374307%_
+                             _%$%hd7388474311%_
+                             _%$%tl7388574314%_)
+                      (let ((_%$%g7387174317%_ _%$%hd7388474311%_)
+                            (_%$%g7387274319%_ _%$%hd7388174301%_)
+                            (_%$%g7387374320%_ _%$%hd7387874291%_))
+                        (if (find (lambda (_%member74338%_)
                                     (or (let ()
                                           (declare (not safe))
                                           (class-instance?
                                            gerbil/core/contract~TypeInfo#type-parameter-info::t
-                                           _%member73637%_))
+                                           _%member74338%_))
                                         (and (or (let ()
                                                    (declare (not safe))
                                                    (class-instance?
                                                     gerbil/core/contract~TypeInfo#values-type-info::t
-                                                    _%member73637%_))
+                                                    _%member74338%_))
                                                  (##structure-instance-of?
-                                                  _%member73637%_
+                                                  _%member74338%_
                                                   'gerbil/core/contract~TypeInfo#type-application-info::t))
                                              (|gerbil/core/contract~TypeCast[1]#erased-member?|
-                                              _%member73637%_))))
-                                  (let ((__obj157742
-                                         (gx#stx-e _%$%g7317173618%_)))
+                                              _%member74338%_))))
+                                  (let ((__obj160587
+                                         (gx#stx-e _%$%g7387274319%_)))
                                     (if (##structure-direct-instance-of?
-                                         __obj157742
+                                         __obj160587
                                          'gerbil/core/contract~TypeInfo#union-type-info::t)
                                         (##unchecked-structure-ref
-                                         __obj157742
+                                         __obj160587
                                          '1
                                          '#f
                                          '#f)
                                         (class-slot-ref
                                          gerbil/core/contract~TypeInfo#union-type-info::t
-                                         __obj157742
+                                         __obj160587
                                          'members))))
-                            (_%__kont147510147511%_
-                             _%$%g7317073616%_
-                             _%$%g7317173618%_
-                             _%$%g7317273619%_)
-                            (_%__kont147512147513%_
-                             _%$%hd7318373610%_
-                             _%$%hd7318073600%_
-                             _%$%hd7317773590%_)))))
-                   (_%__match147540147541%_
-                    (lambda (_%$%e7315873655%_
-                             _%$%hd7315973659%_
-                             _%$%tl7316073662%_
-                             _%$%e7316173665%_
-                             _%$%hd7316273669%_
-                             _%$%tl7316373672%_
-                             _%$%e7316473675%_
-                             _%$%hd7316573679%_
-                             _%$%tl7316673682%_
-                             _%$%e7316773685%_
-                             _%$%hd7316873689%_
-                             _%$%tl7316973692%_)
-                      (let ((_%$%g7315573695%_ _%$%hd7316873689%_)
-                            (_%$%g7315673697%_ _%$%hd7316573679%_)
-                            (_%$%g7315773698%_ _%$%hd7316273669%_))
+                            (_%__kont150076150077%_
+                             _%$%g7387174317%_
+                             _%$%g7387274319%_
+                             _%$%g7387374320%_)
+                            (_%__kont150078150079%_
+                             _%$%hd7388474311%_
+                             _%$%hd7388174301%_
+                             _%$%hd7387874291%_)))))
+                   (_%__match150106150107%_
+                    (lambda (_%$%e7385974356%_
+                             _%$%hd7386074360%_
+                             _%$%tl7386174363%_
+                             _%$%e7386274366%_
+                             _%$%hd7386374370%_
+                             _%$%tl7386474373%_
+                             _%$%e7386574376%_
+                             _%$%hd7386674380%_
+                             _%$%tl7386774383%_
+                             _%$%e7386874386%_
+                             _%$%hd7386974390%_
+                             _%$%tl7387074393%_)
+                      (let ((_%$%g7385674396%_ _%$%hd7386974390%_)
+                            (_%$%g7385774398%_ _%$%hd7386674380%_)
+                            (_%$%g7385874399%_ _%$%hd7386374370%_))
                         (if (|gerbil/core/contract~TypeCast[1]#erased-member?|
-                             (gx#stx-e _%$%g7315673697%_))
-                            (_%__match147566147567%_
-                             _%$%e7315873655%_
-                             _%$%hd7315973659%_
-                             _%$%tl7316073662%_
-                             _%$%e7316173665%_
-                             _%$%hd7316273669%_
-                             _%$%tl7316373672%_
-                             _%$%e7316473675%_
-                             _%$%hd7316573679%_
-                             _%$%tl7316673682%_
-                             _%$%e7316773685%_
-                             _%$%hd7316873689%_
-                             _%$%tl7316973692%_)
-                            (_%__kont147508147509%_
-                             _%$%g7315573695%_
-                             _%$%g7315673697%_
-                             _%$%g7315773698%_))))))
-              (if (gx#stx-pair? _%__stx147505147507%_)
-                  (let ((_%$%e7315873655%_
-                         (gx#syntax-e _%__stx147505147507%_)))
-                    (let ((_%$%tl7316073662%_ (##cdr _%$%e7315873655%_))
-                          (_%$%hd7315973659%_ (##car _%$%e7315873655%_)))
-                      (if (gx#stx-pair? _%$%tl7316073662%_)
-                          (let ((_%$%e7316173665%_
-                                 (gx#syntax-e _%$%tl7316073662%_)))
-                            (let ((_%$%tl7316373672%_
-                                   (##cdr _%$%e7316173665%_))
-                                  (_%$%hd7316273669%_
-                                   (##car _%$%e7316173665%_)))
-                              (if (gx#stx-pair? _%$%tl7316373672%_)
-                                  (let ((_%$%e7316473675%_
-                                         (gx#syntax-e _%$%tl7316373672%_)))
-                                    (let ((_%$%tl7316673682%_
-                                           (##cdr _%$%e7316473675%_))
-                                          (_%$%hd7316573679%_
-                                           (##car _%$%e7316473675%_)))
-                                      (if (gx#stx-pair? _%$%tl7316673682%_)
-                                          (let ((_%$%e7316773685%_
+                             (gx#stx-e _%$%g7385774398%_))
+                            (_%__match150132150133%_
+                             _%$%e7385974356%_
+                             _%$%hd7386074360%_
+                             _%$%tl7386174363%_
+                             _%$%e7386274366%_
+                             _%$%hd7386374370%_
+                             _%$%tl7386474373%_
+                             _%$%e7386574376%_
+                             _%$%hd7386674380%_
+                             _%$%tl7386774383%_
+                             _%$%e7386874386%_
+                             _%$%hd7386974390%_
+                             _%$%tl7387074393%_)
+                            (_%__kont150074150075%_
+                             _%$%g7385674396%_
+                             _%$%g7385774398%_
+                             _%$%g7385874399%_))))))
+              (if (gx#stx-pair? _%__stx150071150073%_)
+                  (let ((_%$%e7385974356%_
+                         (gx#syntax-e _%__stx150071150073%_)))
+                    (let ((_%$%tl7386174363%_ (##cdr _%$%e7385974356%_))
+                          (_%$%hd7386074360%_ (##car _%$%e7385974356%_)))
+                      (if (gx#stx-pair? _%$%tl7386174363%_)
+                          (let ((_%$%e7386274366%_
+                                 (gx#syntax-e _%$%tl7386174363%_)))
+                            (let ((_%$%tl7386474373%_
+                                   (##cdr _%$%e7386274366%_))
+                                  (_%$%hd7386374370%_
+                                   (##car _%$%e7386274366%_)))
+                              (if (gx#stx-pair? _%$%tl7386474373%_)
+                                  (let ((_%$%e7386574376%_
+                                         (gx#syntax-e _%$%tl7386474373%_)))
+                                    (let ((_%$%tl7386774383%_
+                                           (##cdr _%$%e7386574376%_))
+                                          (_%$%hd7386674380%_
+                                           (##car _%$%e7386574376%_)))
+                                      (if (gx#stx-pair? _%$%tl7386774383%_)
+                                          (let ((_%$%e7386874386%_
                                                  (gx#syntax-e
-                                                  _%$%tl7316673682%_)))
-                                            (let ((_%$%tl7316973692%_
-                                                   (##cdr _%$%e7316773685%_))
-                                                  (_%$%hd7316873689%_
-                                                   (##car _%$%e7316773685%_)))
+                                                  _%$%tl7386774383%_)))
+                                            (let ((_%$%tl7387074393%_
+                                                   (##cdr _%$%e7386874386%_))
+                                                  (_%$%hd7386974390%_
+                                                   (##car _%$%e7386874386%_)))
                                               (if (gx#stx-null?
-                                                   _%$%tl7316973692%_)
-                                                  (_%__match147540147541%_
-                                                   _%$%e7315873655%_
-                                                   _%$%hd7315973659%_
-                                                   _%$%tl7316073662%_
-                                                   _%$%e7316173665%_
-                                                   _%$%hd7316273669%_
-                                                   _%$%tl7316373672%_
-                                                   _%$%e7316473675%_
-                                                   _%$%hd7316573679%_
-                                                   _%$%tl7316673682%_
-                                                   _%$%e7316773685%_
-                                                   _%$%hd7316873689%_
-                                                   _%$%tl7316973692%_)
+                                                   _%$%tl7387074393%_)
+                                                  (_%__match150106150107%_
+                                                   _%$%e7385974356%_
+                                                   _%$%hd7386074360%_
+                                                   _%$%tl7386174363%_
+                                                   _%$%e7386274366%_
+                                                   _%$%hd7386374370%_
+                                                   _%$%tl7386474373%_
+                                                   _%$%e7386574376%_
+                                                   _%$%hd7386674380%_
+                                                   _%$%tl7386774383%_
+                                                   _%$%e7386874386%_
+                                                   _%$%hd7386974390%_
+                                                   _%$%tl7387074393%_)
                                                   (let ()
                                                     (declare (not safe))
-                                                    (_%$%g7315373205%_)))))
+                                                    (_%$%g7385473906%_)))))
                                           (let ()
                                             (declare (not safe))
-                                            (_%$%g7315373205%_)))))
+                                            (_%$%g7385473906%_)))))
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%g7315373205%_)))))
-                          (let () (declare (not safe)) (_%$%g7315373205%_)))))
-                  (let () (declare (not safe)) (_%$%g7315373205%_))))))))
+                                    (_%$%g7385473906%_)))))
+                          (let () (declare (not safe)) (_%$%g7385473906%_)))))
+                  (let () (declare (not safe)) (_%$%g7385473906%_))))))))
     (define |gerbil/core/contract~TypeCast[:0:]#return-contract|
-      (lambda (_%stx73721%_)
-        (let* ((_%__stx147595147597%_ _%stx73721%_)
-               (_%$%g7373073859%_
+      (lambda (_%stx74422%_)
+        (let* ((_%__stx150161150163%_ _%stx74422%_)
+               (_%$%g7443174560%_
                 (lambda ()
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%__stx147595147597%_))))
-          (let ((_%__kont147598147599%_
-                 (lambda (_%$%g7373274441%_ _%$%g7373374443%_)
+                   _%__stx150161150163%_))))
+          (let ((_%__kont150164150165%_
+                 (lambda (_%$%g7443375142%_ _%$%g7443475144%_)
                    (cons (gx#datum->syntax '#f ':-)
-                         (cons _%$%g7373374443%_
-                               (cons _%$%g7373274441%_ '())))))
-                (_%__kont147600147601%_
-                 (lambda (_%$%g7374974363%_ _%$%g7375074365%_)
-                   _%$%g7375074365%_))
-                (_%__kont147602147603%_
-                 (lambda (_%$%g7376674279%_
-                          _%$%g7376774281%_
-                          _%$%g7376874282%_)
+                         (cons _%$%g7443475144%_
+                               (cons _%$%g7443375142%_ '())))))
+                (_%__kont150166150167%_
+                 (lambda (_%$%g7445075064%_ _%$%g7445175066%_)
+                   _%$%g7445175066%_))
+                (_%__kont150168150169%_
+                 (lambda (_%$%g7446774980%_
+                          _%$%g7446874982%_
+                          _%$%g7446974983%_)
                    (cons (gx#datum->syntax '#f 'return-contract)
                          (cons (cons (gx#datum->syntax '#f ':)
-                                     (cons _%$%g7376874282%_
-                                           (cons _%$%g7376674279%_ '())))
+                                     (cons _%$%g7446974983%_
+                                           (cons _%$%g7446774980%_ '())))
                                (cons (cons (gx#datum->syntax '#f ':~)
-                                           (cons _%$%g7376774281%_ '()))
+                                           (cons _%$%g7446874982%_ '()))
                                      '())))))
-                (_%__kont147604147605%_
-                 (lambda (_%$%g7379074175%_
-                          _%$%g7379174177%_
-                          _%$%g7379274178%_)
+                (_%__kont150170150171%_
+                 (lambda (_%$%g7449174876%_
+                          _%$%g7449274878%_
+                          _%$%g7449374879%_)
                    (cons (gx#datum->syntax '#f 'return-contract)
                          (cons (cons (gx#datum->syntax '#f ':-)
-                                     (cons _%$%g7379274178%_
-                                           (cons _%$%g7379074175%_ '())))
+                                     (cons _%$%g7449374879%_
+                                           (cons _%$%g7449174876%_ '())))
                                (cons (cons (gx#datum->syntax '#f ':~)
-                                           (cons _%$%g7379174177%_ '()))
+                                           (cons _%$%g7449274878%_ '()))
                                      '())))))
-                (_%__kont147606147607%_
-                 (lambda (_%$%g7381474077%_ _%$%g7381574079%_)
+                (_%__kont150172150173%_
+                 (lambda (_%$%g7451574778%_ _%$%g7451674780%_)
                    (cons (gx#datum->syntax '#f 'begin-annotation)
                          (cons (cons (gx#datum->syntax '#f '@result-check) '())
                                (cons (cons (gx#datum->syntax '#f ':~)
-                                           (cons _%$%g7381574079%_
-                                                 (cons _%$%g7381474077%_ '())))
+                                           (cons _%$%g7451674780%_
+                                                 (cons _%$%g7451574778%_ '())))
                                      '())))))
-                (_%__kont147608147609%_
-                 (lambda (_%$%g7383174004%_) _%$%g7383174004%_))
-                (_%__kont147610147611%_
-                 (lambda (_%$%g7384273896%_
-                          _%$%g7384373898%_
-                          _%$%g7384473899%_)
-                   (let* ((_%meta73916%_
+                (_%__kont150174150175%_
+                 (lambda (_%$%g7453274705%_) _%$%g7453274705%_))
+                (_%__kont150176150177%_
+                 (lambda (_%$%g7454374597%_
+                          _%$%g7454474599%_
+                          _%$%g7454574600%_)
+                   (let* ((_%meta74617%_
                            (let ()
                              (declare (not safe))
                              (|gerbil/core/contract~TypeReference[1]#resolve-type__%|
-                              _%stx73721%_
-                              _%$%g7384373898%_)))
-                          (_%$%g7391973927%_
-                           (lambda (_%$%g7392073923%_)
+                              _%stx74422%_
+                              _%$%g7454474599%_)))
+                          (_%$%g7462074628%_
+                           (lambda (_%$%g7462174624%_)
                              (gx#raise-syntax-error
                               '#f
                               '"Bad syntax; invalid match target"
-                              _%$%g7392073923%_)))
-                          (_%$%g7391873959%_
-                           (lambda (_%$%g7392073931%_)
+                              _%$%g7462174624%_)))
+                          (_%$%g7461974660%_
+                           (lambda (_%$%g7462174632%_)
                              (if (and (let ()
                                         (declare (not safe))
                                         (class-instance?
                                          gerbil/core/contract~TypeInfo#union-type-info::t
-                                         _%meta73916%_))
+                                         _%meta74617%_))
                                       (ormap gerbil/core/contract~TypeInfo#type-parameter-info?
-                                             (let ((__obj157743 _%meta73916%_))
+                                             (let ((__obj160588 _%meta74617%_))
                                                (if (##structure-direct-instance-of?
-                                                    __obj157743
+                                                    __obj160588
                                                     'gerbil/core/contract~TypeInfo#union-type-info::t)
                                                    (##unchecked-structure-ref
-                                                    __obj157743
+                                                    __obj160588
                                                     '1
                                                     '#f
                                                     '#f)
                                                    (unchecked-slot-ref
-                                                    __obj157743
+                                                    __obj160588
                                                     'members)))))
-                                 _%$%g7384473899%_
+                                 _%$%g7454574600%_
                                  (if (let ()
                                        (declare (not safe))
                                        (class-instance?
                                         gerbil/core/contract~TypeInfo#union-type-info::t
-                                        _%meta73916%_))
+                                        _%meta74617%_))
                                      (cons (gx#datum->syntax '#f 'check-union)
                                            (cons (cons (gx#datum->syntax
                                                         '#f
@@ -4795,20 +4795,20 @@
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                             '#f
                             '@type.return)
-                           (cons _%$%g7392073931%_ '()))
-                     (cons _%$%g7384473899%_ '())))
+                           (cons _%$%g7462174632%_ '()))
+                     (cons _%$%g7454574600%_ '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                 (cons _%$%g7392073931%_
+                                                 (cons _%$%g7462174632%_
                                                        (cons (gx#datum->syntax
                                                               '#f
                                                               'contract-violation!)
                                                              '()))))
                                      (if (##structure-instance-of?
-                                          _%meta73916%_
+                                          _%meta74617%_
                                           'gerbil/core/contract~TypeInfo#type-application-info::t)
                                          (if (if (##structure-ref
                                                   (##unchecked-structure-ref
-                                                   _%meta73916%_
+                                                   _%meta74617%_
                                                    '2
                                                    '#f
                                                    '#f)
@@ -4817,735 +4817,735 @@
                                                   '#f)
                                                  '#f
                                                  (|gerbil/core/contract~TypeCast[1]#erased-member?|
-                                                  _%meta73916%_))
-                                             _%$%g7384473899%_
+                                                  _%meta74617%_))
+                                             _%$%g7454574600%_
                                              (cons (gx#datum->syntax
                                                     '#f
                                                     'check-structural-type)
-                                                   (cons _%$%g7384473899%_
-                                                         (cons _%$%g7392073931%_
+                                                   (cons _%$%g7454574600%_
+                                                         (cons _%$%g7462174632%_
                                                                (cons (gx#datum->syntax
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                               '#f
                               'contract-violation!)
                              '())))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                         (if (gx#stx-null? _%$%g7384273896%_)
-                                             _%$%g7384473899%_
+                                         (if (gx#stx-null? _%$%g7454374597%_)
+                                             _%$%g7454574600%_
                                              (if (gx#stx-e
                                                   (gx#stx-car
-                                                   _%$%g7384273896%_))
+                                                   _%$%g7454374597%_))
                                                  (cons (gx#datum->syntax
                                                         '#f
                                                         ':)
-                                                       (cons _%$%g7384473899%_
-                                                             (cons _%$%g7392073931%_
+                                                       (cons _%$%g7454574600%_
+                                                             (cons _%$%g7462174632%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                            '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                  (cons (gx#datum->syntax
                                                         '#f
                                                         ':-)
-                                                       (cons _%$%g7384473899%_
-                                                             (cons _%$%g7392073931%_
+                                                       (cons _%$%g7454574600%_
+                                                             (cons _%$%g7462174632%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                            '())))))))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                      (declare (not safe))
-                     (_%$%g7391873959%_ _%meta73916%_)))))
-            (let* ((_%__match147842147843%_
-                    (lambda (_%$%e7383273970%_
-                             _%$%hd7383373974%_
-                             _%$%tl7383473977%_
-                             _%$%e7383573980%_
-                             _%$%hd7383673984%_
-                             _%$%tl7383773987%_
-                             _%$%e7383873990%_
-                             _%$%hd7383973994%_
-                             _%$%tl7384073997%_)
-                      (if (gx#stx-datum? _%$%hd7383973994%_)
-                          (let ((_%$%e7384174000%_
-                                 (gx#stx-e _%$%hd7383973994%_)))
-                            (if (equal? _%$%e7384174000%_ '#f)
-                                (_%__kont147608147609%_ _%$%hd7383673984%_)
-                                (_%__kont147610147611%_
-                                 _%$%tl7384073997%_
-                                 _%$%hd7383973994%_
-                                 _%$%hd7383673984%_)))
-                          (_%__kont147610147611%_
-                           _%$%tl7384073997%_
-                           _%$%hd7383973994%_
-                           _%$%hd7383673984%_))))
-                   (_%__match147822147823%_
-                    (lambda (_%$%e7381674027%_
-                             _%$%hd7381774031%_
-                             _%$%tl7381874034%_
-                             _%$%e7381974037%_
-                             _%$%hd7382074041%_
-                             _%$%tl7382174044%_
-                             _%$%e7382274047%_
-                             _%$%hd7382374051%_
-                             _%$%tl7382474054%_
-                             _%$%e7382574057%_
-                             _%$%hd7382674061%_
-                             _%$%tl7382774064%_
-                             _%$%e7382874067%_
-                             _%$%hd7382974071%_
-                             _%$%tl7383074074%_)
-                      (if (gx#stx-null? _%$%tl7383074074%_)
-                          (_%__kont147606147607%_
-                           _%$%hd7382974071%_
-                           _%$%hd7382074041%_)
-                          (_%__match147842147843%_
-                           _%$%e7381674027%_
-                           _%$%hd7381774031%_
-                           _%$%tl7381874034%_
-                           _%$%e7381974037%_
-                           _%$%hd7382074041%_
-                           _%$%tl7382174044%_
-                           _%$%e7382274047%_
-                           _%$%hd7382374051%_
-                           _%$%tl7382474054%_))))
-                   (_%__match147778147779%_
-                    (lambda (_%$%e7379374105%_
-                             _%$%hd7379474109%_
-                             _%$%tl7379574112%_
-                             _%$%e7379674115%_
-                             _%$%hd7379774119%_
-                             _%$%tl7379874122%_
-                             _%$%e7379974125%_
-                             _%$%hd7380074129%_
-                             _%$%tl7380174132%_
-                             _%$%e7380274135%_
-                             _%$%hd7380374139%_
-                             _%$%tl7380474142%_
-                             _%$%e7380574145%_
-                             _%$%hd7380674149%_
-                             _%$%tl7380774152%_
-                             _%$%e7380874155%_
-                             _%$%hd7380974159%_
-                             _%$%tl7381074162%_)
+                     (_%$%g7461974660%_ _%meta74617%_)))))
+            (let* ((_%__match150408150409%_
+                    (lambda (_%$%e7453374671%_
+                             _%$%hd7453474675%_
+                             _%$%tl7453574678%_
+                             _%$%e7453674681%_
+                             _%$%hd7453774685%_
+                             _%$%tl7453874688%_
+                             _%$%e7453974691%_
+                             _%$%hd7454074695%_
+                             _%$%tl7454174698%_)
+                      (if (gx#stx-datum? _%$%hd7454074695%_)
+                          (let ((_%$%e7454274701%_
+                                 (gx#stx-e _%$%hd7454074695%_)))
+                            (if (equal? _%$%e7454274701%_ '#f)
+                                (_%__kont150174150175%_ _%$%hd7453774685%_)
+                                (_%__kont150176150177%_
+                                 _%$%tl7454174698%_
+                                 _%$%hd7454074695%_
+                                 _%$%hd7453774685%_)))
+                          (_%__kont150176150177%_
+                           _%$%tl7454174698%_
+                           _%$%hd7454074695%_
+                           _%$%hd7453774685%_))))
+                   (_%__match150388150389%_
+                    (lambda (_%$%e7451774728%_
+                             _%$%hd7451874732%_
+                             _%$%tl7451974735%_
+                             _%$%e7452074738%_
+                             _%$%hd7452174742%_
+                             _%$%tl7452274745%_
+                             _%$%e7452374748%_
+                             _%$%hd7452474752%_
+                             _%$%tl7452574755%_
+                             _%$%e7452674758%_
+                             _%$%hd7452774762%_
+                             _%$%tl7452874765%_
+                             _%$%e7452974768%_
+                             _%$%hd7453074772%_
+                             _%$%tl7453174775%_)
+                      (if (gx#stx-null? _%$%tl7453174775%_)
+                          (_%__kont150172150173%_
+                           _%$%hd7453074772%_
+                           _%$%hd7452174742%_)
+                          (_%__match150408150409%_
+                           _%$%e7451774728%_
+                           _%$%hd7451874732%_
+                           _%$%tl7451974735%_
+                           _%$%e7452074738%_
+                           _%$%hd7452174742%_
+                           _%$%tl7452274745%_
+                           _%$%e7452374748%_
+                           _%$%hd7452474752%_
+                           _%$%tl7452574755%_))))
+                   (_%__match150344150345%_
+                    (lambda (_%$%e7449474806%_
+                             _%$%hd7449574810%_
+                             _%$%tl7449674813%_
+                             _%$%e7449774816%_
+                             _%$%hd7449874820%_
+                             _%$%tl7449974823%_
+                             _%$%e7450074826%_
+                             _%$%hd7450174830%_
+                             _%$%tl7450274833%_
+                             _%$%e7450374836%_
+                             _%$%hd7450474840%_
+                             _%$%tl7450574843%_
+                             _%$%e7450674846%_
+                             _%$%hd7450774850%_
+                             _%$%tl7450874853%_
+                             _%$%e7450974856%_
+                             _%$%hd7451074860%_
+                             _%$%tl7451174863%_)
                       (if (gx#free-identifier=?
-                           |gerbil/core/contract~TypeCast[1]#_g158768_|
-                           _%$%hd7380974159%_)
-                          (if (gx#stx-pair? _%$%tl7381074162%_)
-                              (let ((_%$%e7381174165%_
-                                     (gx#syntax-e _%$%tl7381074162%_)))
-                                (let ((_%$%tl7381374172%_
-                                       (##cdr _%$%e7381174165%_))
-                                      (_%$%hd7381274169%_
-                                       (##car _%$%e7381174165%_)))
-                                  (if (gx#stx-null? _%$%tl7381374172%_)
-                                      (_%__kont147604147605%_
-                                       _%$%hd7381274169%_
-                                       _%$%hd7380674149%_
-                                       _%$%hd7379774119%_)
-                                      (_%__match147842147843%_
-                                       _%$%e7379374105%_
-                                       _%$%hd7379474109%_
-                                       _%$%tl7379574112%_
-                                       _%$%e7379674115%_
-                                       _%$%hd7379774119%_
-                                       _%$%tl7379874122%_
-                                       _%$%e7379974125%_
-                                       _%$%hd7380074129%_
-                                       _%$%tl7380174132%_))))
-                              (_%__match147842147843%_
-                               _%$%e7379374105%_
-                               _%$%hd7379474109%_
-                               _%$%tl7379574112%_
-                               _%$%e7379674115%_
-                               _%$%hd7379774119%_
-                               _%$%tl7379874122%_
-                               _%$%e7379974125%_
-                               _%$%hd7380074129%_
-                               _%$%tl7380174132%_))
-                          (_%__match147842147843%_
-                           _%$%e7379374105%_
-                           _%$%hd7379474109%_
-                           _%$%tl7379574112%_
-                           _%$%e7379674115%_
-                           _%$%hd7379774119%_
-                           _%$%tl7379874122%_
-                           _%$%e7379974125%_
-                           _%$%hd7380074129%_
-                           _%$%tl7380174132%_))))
-                   (_%__match147710147711%_
-                    (lambda (_%$%e7376974209%_
-                             _%$%hd7377074213%_
-                             _%$%tl7377174216%_
-                             _%$%e7377274219%_
-                             _%$%hd7377374223%_
-                             _%$%tl7377474226%_
-                             _%$%e7377574229%_
-                             _%$%hd7377674233%_
-                             _%$%tl7377774236%_
-                             _%$%e7377874239%_
-                             _%$%hd7377974243%_
-                             _%$%tl7378074246%_)
+                           |gerbil/core/contract~TypeCast[1]#_g161664_|
+                           _%$%hd7451074860%_)
+                          (if (gx#stx-pair? _%$%tl7451174863%_)
+                              (let ((_%$%e7451274866%_
+                                     (gx#syntax-e _%$%tl7451174863%_)))
+                                (let ((_%$%tl7451474873%_
+                                       (##cdr _%$%e7451274866%_))
+                                      (_%$%hd7451374870%_
+                                       (##car _%$%e7451274866%_)))
+                                  (if (gx#stx-null? _%$%tl7451474873%_)
+                                      (_%__kont150170150171%_
+                                       _%$%hd7451374870%_
+                                       _%$%hd7450774850%_
+                                       _%$%hd7449874820%_)
+                                      (_%__match150408150409%_
+                                       _%$%e7449474806%_
+                                       _%$%hd7449574810%_
+                                       _%$%tl7449674813%_
+                                       _%$%e7449774816%_
+                                       _%$%hd7449874820%_
+                                       _%$%tl7449974823%_
+                                       _%$%e7450074826%_
+                                       _%$%hd7450174830%_
+                                       _%$%tl7450274833%_))))
+                              (_%__match150408150409%_
+                               _%$%e7449474806%_
+                               _%$%hd7449574810%_
+                               _%$%tl7449674813%_
+                               _%$%e7449774816%_
+                               _%$%hd7449874820%_
+                               _%$%tl7449974823%_
+                               _%$%e7450074826%_
+                               _%$%hd7450174830%_
+                               _%$%tl7450274833%_))
+                          (_%__match150408150409%_
+                           _%$%e7449474806%_
+                           _%$%hd7449574810%_
+                           _%$%tl7449674813%_
+                           _%$%e7449774816%_
+                           _%$%hd7449874820%_
+                           _%$%tl7449974823%_
+                           _%$%e7450074826%_
+                           _%$%hd7450174830%_
+                           _%$%tl7450274833%_))))
+                   (_%__match150276150277%_
+                    (lambda (_%$%e7447074910%_
+                             _%$%hd7447174914%_
+                             _%$%tl7447274917%_
+                             _%$%e7447374920%_
+                             _%$%hd7447474924%_
+                             _%$%tl7447574927%_
+                             _%$%e7447674930%_
+                             _%$%hd7447774934%_
+                             _%$%tl7447874937%_
+                             _%$%e7447974940%_
+                             _%$%hd7448074944%_
+                             _%$%tl7448174947%_)
                       (if (gx#free-identifier=?
-                           |gerbil/core/contract~TypeCast[1]#_g158769_|
-                           _%$%hd7377974243%_)
-                          (if (gx#stx-pair? _%$%tl7378074246%_)
-                              (let ((_%$%e7378174249%_
-                                     (gx#syntax-e _%$%tl7378074246%_)))
-                                (let ((_%$%tl7378374256%_
-                                       (##cdr _%$%e7378174249%_))
-                                      (_%$%hd7378274253%_
-                                       (##car _%$%e7378174249%_)))
-                                  (if (gx#stx-pair? _%$%tl7378374256%_)
-                                      (let ((_%$%e7378474259%_
-                                             (gx#syntax-e _%$%tl7378374256%_)))
-                                        (let ((_%$%tl7378674266%_
-                                               (##cdr _%$%e7378474259%_))
-                                              (_%$%hd7378574263%_
-                                               (##car _%$%e7378474259%_)))
+                           |gerbil/core/contract~TypeCast[1]#_g161665_|
+                           _%$%hd7448074944%_)
+                          (if (gx#stx-pair? _%$%tl7448174947%_)
+                              (let ((_%$%e7448274950%_
+                                     (gx#syntax-e _%$%tl7448174947%_)))
+                                (let ((_%$%tl7448474957%_
+                                       (##cdr _%$%e7448274950%_))
+                                      (_%$%hd7448374954%_
+                                       (##car _%$%e7448274950%_)))
+                                  (if (gx#stx-pair? _%$%tl7448474957%_)
+                                      (let ((_%$%e7448574960%_
+                                             (gx#syntax-e _%$%tl7448474957%_)))
+                                        (let ((_%$%tl7448774967%_
+                                               (##cdr _%$%e7448574960%_))
+                                              (_%$%hd7448674964%_
+                                               (##car _%$%e7448574960%_)))
                                           (if (gx#identifier?
-                                               _%$%hd7378574263%_)
+                                               _%$%hd7448674964%_)
                                               (if (gx#free-identifier=?
-                                                   |gerbil/core/contract~TypeCast[1]#_g158770_|
-                                                   _%$%hd7378574263%_)
+                                                   |gerbil/core/contract~TypeCast[1]#_g161666_|
+                                                   _%$%hd7448674964%_)
                                                   (if (gx#stx-pair?
-                                                       _%$%tl7378674266%_)
-                                                      (let ((_%$%e7378774269%_
+                                                       _%$%tl7448774967%_)
+                                                      (let ((_%$%e7448874970%_
                                                              (gx#syntax-e
-                                                              _%$%tl7378674266%_)))
-                                                        (let ((_%$%tl7378974276%_
-                                                               (##cdr _%$%e7378774269%_))
-                                                              (_%$%hd7378874273%_
-                                                               (##car _%$%e7378774269%_)))
+                                                              _%$%tl7448774967%_)))
+                                                        (let ((_%$%tl7449074977%_
+                                                               (##cdr _%$%e7448874970%_))
+                                                              (_%$%hd7448974974%_
+                                                               (##car _%$%e7448874970%_)))
                                                           (if (gx#stx-null?
-                                                               _%$%tl7378974276%_)
-                                                              (_%__kont147602147603%_
-                                                               _%$%hd7378874273%_
-                                                               _%$%hd7378274253%_
-                                                               _%$%hd7377374223%_)
-                                                              (_%__match147842147843%_
-                                                               _%$%e7376974209%_
-                                                               _%$%hd7377074213%_
-                                                               _%$%tl7377174216%_
-                                                               _%$%e7377274219%_
-                                                               _%$%hd7377374223%_
-                                                               _%$%tl7377474226%_
-                                                               _%$%e7377574229%_
-                                                               _%$%hd7377674233%_
-                                                               _%$%tl7377774236%_))))
-                                                      (_%__match147842147843%_
-                                                       _%$%e7376974209%_
-                                                       _%$%hd7377074213%_
-                                                       _%$%tl7377174216%_
-                                                       _%$%e7377274219%_
-                                                       _%$%hd7377374223%_
-                                                       _%$%tl7377474226%_
-                                                       _%$%e7377574229%_
-                                                       _%$%hd7377674233%_
-                                                       _%$%tl7377774236%_))
-                                                  (_%__match147778147779%_
-                                                   _%$%e7376974209%_
-                                                   _%$%hd7377074213%_
-                                                   _%$%tl7377174216%_
-                                                   _%$%e7377274219%_
-                                                   _%$%hd7377374223%_
-                                                   _%$%tl7377474226%_
-                                                   _%$%e7377574229%_
-                                                   _%$%hd7377674233%_
-                                                   _%$%tl7377774236%_
-                                                   _%$%e7377874239%_
-                                                   _%$%hd7377974243%_
-                                                   _%$%tl7378074246%_
-                                                   _%$%e7378174249%_
-                                                   _%$%hd7378274253%_
-                                                   _%$%tl7378374256%_
-                                                   _%$%e7378474259%_
-                                                   _%$%hd7378574263%_
-                                                   _%$%tl7378674266%_))
-                                              (_%__match147842147843%_
-                                               _%$%e7376974209%_
-                                               _%$%hd7377074213%_
-                                               _%$%tl7377174216%_
-                                               _%$%e7377274219%_
-                                               _%$%hd7377374223%_
-                                               _%$%tl7377474226%_
-                                               _%$%e7377574229%_
-                                               _%$%hd7377674233%_
-                                               _%$%tl7377774236%_))))
-                                      (_%__match147822147823%_
-                                       _%$%e7376974209%_
-                                       _%$%hd7377074213%_
-                                       _%$%tl7377174216%_
-                                       _%$%e7377274219%_
-                                       _%$%hd7377374223%_
-                                       _%$%tl7377474226%_
-                                       _%$%e7377574229%_
-                                       _%$%hd7377674233%_
-                                       _%$%tl7377774236%_
-                                       _%$%e7377874239%_
-                                       _%$%hd7377974243%_
-                                       _%$%tl7378074246%_
-                                       _%$%e7378174249%_
-                                       _%$%hd7378274253%_
-                                       _%$%tl7378374256%_))))
-                              (_%__match147842147843%_
-                               _%$%e7376974209%_
-                               _%$%hd7377074213%_
-                               _%$%tl7377174216%_
-                               _%$%e7377274219%_
-                               _%$%hd7377374223%_
-                               _%$%tl7377474226%_
-                               _%$%e7377574229%_
-                               _%$%hd7377674233%_
-                               _%$%tl7377774236%_))
-                          (_%__match147842147843%_
-                           _%$%e7376974209%_
-                           _%$%hd7377074213%_
-                           _%$%tl7377174216%_
-                           _%$%e7377274219%_
-                           _%$%hd7377374223%_
-                           _%$%tl7377474226%_
-                           _%$%e7377574229%_
-                           _%$%hd7377674233%_
-                           _%$%tl7377774236%_))))
-                   (_%__match147674147675%_
-                    (lambda (_%$%e7375174313%_
-                             _%$%hd7375274317%_
-                             _%$%tl7375374320%_
-                             _%$%e7375474323%_
-                             _%$%hd7375574327%_
-                             _%$%tl7375674330%_
-                             _%$%e7375774333%_
-                             _%$%hd7375874337%_
-                             _%$%tl7375974340%_
-                             _%$%e7376074343%_
-                             _%$%hd7376174347%_
-                             _%$%tl7376274350%_)
+                                                               _%$%tl7449074977%_)
+                                                              (_%__kont150168150169%_
+                                                               _%$%hd7448974974%_
+                                                               _%$%hd7448374954%_
+                                                               _%$%hd7447474924%_)
+                                                              (_%__match150408150409%_
+                                                               _%$%e7447074910%_
+                                                               _%$%hd7447174914%_
+                                                               _%$%tl7447274917%_
+                                                               _%$%e7447374920%_
+                                                               _%$%hd7447474924%_
+                                                               _%$%tl7447574927%_
+                                                               _%$%e7447674930%_
+                                                               _%$%hd7447774934%_
+                                                               _%$%tl7447874937%_))))
+                                                      (_%__match150408150409%_
+                                                       _%$%e7447074910%_
+                                                       _%$%hd7447174914%_
+                                                       _%$%tl7447274917%_
+                                                       _%$%e7447374920%_
+                                                       _%$%hd7447474924%_
+                                                       _%$%tl7447574927%_
+                                                       _%$%e7447674930%_
+                                                       _%$%hd7447774934%_
+                                                       _%$%tl7447874937%_))
+                                                  (_%__match150344150345%_
+                                                   _%$%e7447074910%_
+                                                   _%$%hd7447174914%_
+                                                   _%$%tl7447274917%_
+                                                   _%$%e7447374920%_
+                                                   _%$%hd7447474924%_
+                                                   _%$%tl7447574927%_
+                                                   _%$%e7447674930%_
+                                                   _%$%hd7447774934%_
+                                                   _%$%tl7447874937%_
+                                                   _%$%e7447974940%_
+                                                   _%$%hd7448074944%_
+                                                   _%$%tl7448174947%_
+                                                   _%$%e7448274950%_
+                                                   _%$%hd7448374954%_
+                                                   _%$%tl7448474957%_
+                                                   _%$%e7448574960%_
+                                                   _%$%hd7448674964%_
+                                                   _%$%tl7448774967%_))
+                                              (_%__match150408150409%_
+                                               _%$%e7447074910%_
+                                               _%$%hd7447174914%_
+                                               _%$%tl7447274917%_
+                                               _%$%e7447374920%_
+                                               _%$%hd7447474924%_
+                                               _%$%tl7447574927%_
+                                               _%$%e7447674930%_
+                                               _%$%hd7447774934%_
+                                               _%$%tl7447874937%_))))
+                                      (_%__match150388150389%_
+                                       _%$%e7447074910%_
+                                       _%$%hd7447174914%_
+                                       _%$%tl7447274917%_
+                                       _%$%e7447374920%_
+                                       _%$%hd7447474924%_
+                                       _%$%tl7447574927%_
+                                       _%$%e7447674930%_
+                                       _%$%hd7447774934%_
+                                       _%$%tl7447874937%_
+                                       _%$%e7447974940%_
+                                       _%$%hd7448074944%_
+                                       _%$%tl7448174947%_
+                                       _%$%e7448274950%_
+                                       _%$%hd7448374954%_
+                                       _%$%tl7448474957%_))))
+                              (_%__match150408150409%_
+                               _%$%e7447074910%_
+                               _%$%hd7447174914%_
+                               _%$%tl7447274917%_
+                               _%$%e7447374920%_
+                               _%$%hd7447474924%_
+                               _%$%tl7447574927%_
+                               _%$%e7447674930%_
+                               _%$%hd7447774934%_
+                               _%$%tl7447874937%_))
+                          (_%__match150408150409%_
+                           _%$%e7447074910%_
+                           _%$%hd7447174914%_
+                           _%$%tl7447274917%_
+                           _%$%e7447374920%_
+                           _%$%hd7447474924%_
+                           _%$%tl7447574927%_
+                           _%$%e7447674930%_
+                           _%$%hd7447774934%_
+                           _%$%tl7447874937%_))))
+                   (_%__match150240150241%_
+                    (lambda (_%$%e7445275014%_
+                             _%$%hd7445375018%_
+                             _%$%tl7445475021%_
+                             _%$%e7445575024%_
+                             _%$%hd7445675028%_
+                             _%$%tl7445775031%_
+                             _%$%e7445875034%_
+                             _%$%hd7445975038%_
+                             _%$%tl7446075041%_
+                             _%$%e7446175044%_
+                             _%$%hd7446275048%_
+                             _%$%tl7446375051%_)
                       (if (gx#free-identifier=?
-                           |gerbil/core/contract~TypeCast[1]#_g158771_|
-                           _%$%hd7376174347%_)
-                          (if (gx#stx-pair? _%$%tl7376274350%_)
-                              (let ((_%$%e7376374353%_
-                                     (gx#syntax-e _%$%tl7376274350%_)))
-                                (let ((_%$%tl7376574360%_
-                                       (##cdr _%$%e7376374353%_))
-                                      (_%$%hd7376474357%_
-                                       (##car _%$%e7376374353%_)))
-                                  (if (gx#stx-null? _%$%tl7376574360%_)
-                                      (_%__kont147600147601%_
-                                       _%$%hd7376474357%_
-                                       _%$%hd7375574327%_)
-                                      (_%__match147842147843%_
-                                       _%$%e7375174313%_
-                                       _%$%hd7375274317%_
-                                       _%$%tl7375374320%_
-                                       _%$%e7375474323%_
-                                       _%$%hd7375574327%_
-                                       _%$%tl7375674330%_
-                                       _%$%e7375774333%_
-                                       _%$%hd7375874337%_
-                                       _%$%tl7375974340%_))))
-                              (_%__match147842147843%_
-                               _%$%e7375174313%_
-                               _%$%hd7375274317%_
-                               _%$%tl7375374320%_
-                               _%$%e7375474323%_
-                               _%$%hd7375574327%_
-                               _%$%tl7375674330%_
-                               _%$%e7375774333%_
-                               _%$%hd7375874337%_
-                               _%$%tl7375974340%_))
-                          (_%__match147710147711%_
-                           _%$%e7375174313%_
-                           _%$%hd7375274317%_
-                           _%$%tl7375374320%_
-                           _%$%e7375474323%_
-                           _%$%hd7375574327%_
-                           _%$%tl7375674330%_
-                           _%$%e7375774333%_
-                           _%$%hd7375874337%_
-                           _%$%tl7375974340%_
-                           _%$%e7376074343%_
-                           _%$%hd7376174347%_
-                           _%$%tl7376274350%_)))))
-              (if (gx#stx-pair? _%__stx147595147597%_)
-                  (let ((_%$%e7373474391%_
-                         (gx#syntax-e _%__stx147595147597%_)))
-                    (let ((_%$%tl7373674398%_ (##cdr _%$%e7373474391%_))
-                          (_%$%hd7373574395%_ (##car _%$%e7373474391%_)))
-                      (if (gx#stx-pair? _%$%tl7373674398%_)
-                          (let ((_%$%e7373774401%_
-                                 (gx#syntax-e _%$%tl7373674398%_)))
-                            (let ((_%$%tl7373974408%_
-                                   (##cdr _%$%e7373774401%_))
-                                  (_%$%hd7373874405%_
-                                   (##car _%$%e7373774401%_)))
-                              (if (gx#stx-pair? _%$%tl7373974408%_)
-                                  (let ((_%$%e7374074411%_
-                                         (gx#syntax-e _%$%tl7373974408%_)))
-                                    (let ((_%$%tl7374274418%_
-                                           (##cdr _%$%e7374074411%_))
-                                          (_%$%hd7374174415%_
-                                           (##car _%$%e7374074411%_)))
-                                      (if (gx#stx-pair? _%$%hd7374174415%_)
-                                          (let ((_%$%e7374374421%_
+                           |gerbil/core/contract~TypeCast[1]#_g161667_|
+                           _%$%hd7446275048%_)
+                          (if (gx#stx-pair? _%$%tl7446375051%_)
+                              (let ((_%$%e7446475054%_
+                                     (gx#syntax-e _%$%tl7446375051%_)))
+                                (let ((_%$%tl7446675061%_
+                                       (##cdr _%$%e7446475054%_))
+                                      (_%$%hd7446575058%_
+                                       (##car _%$%e7446475054%_)))
+                                  (if (gx#stx-null? _%$%tl7446675061%_)
+                                      (_%__kont150166150167%_
+                                       _%$%hd7446575058%_
+                                       _%$%hd7445675028%_)
+                                      (_%__match150408150409%_
+                                       _%$%e7445275014%_
+                                       _%$%hd7445375018%_
+                                       _%$%tl7445475021%_
+                                       _%$%e7445575024%_
+                                       _%$%hd7445675028%_
+                                       _%$%tl7445775031%_
+                                       _%$%e7445875034%_
+                                       _%$%hd7445975038%_
+                                       _%$%tl7446075041%_))))
+                              (_%__match150408150409%_
+                               _%$%e7445275014%_
+                               _%$%hd7445375018%_
+                               _%$%tl7445475021%_
+                               _%$%e7445575024%_
+                               _%$%hd7445675028%_
+                               _%$%tl7445775031%_
+                               _%$%e7445875034%_
+                               _%$%hd7445975038%_
+                               _%$%tl7446075041%_))
+                          (_%__match150276150277%_
+                           _%$%e7445275014%_
+                           _%$%hd7445375018%_
+                           _%$%tl7445475021%_
+                           _%$%e7445575024%_
+                           _%$%hd7445675028%_
+                           _%$%tl7445775031%_
+                           _%$%e7445875034%_
+                           _%$%hd7445975038%_
+                           _%$%tl7446075041%_
+                           _%$%e7446175044%_
+                           _%$%hd7446275048%_
+                           _%$%tl7446375051%_)))))
+              (if (gx#stx-pair? _%__stx150161150163%_)
+                  (let ((_%$%e7443575092%_
+                         (gx#syntax-e _%__stx150161150163%_)))
+                    (let ((_%$%tl7443775099%_ (##cdr _%$%e7443575092%_))
+                          (_%$%hd7443675096%_ (##car _%$%e7443575092%_)))
+                      (if (gx#stx-pair? _%$%tl7443775099%_)
+                          (let ((_%$%e7443875102%_
+                                 (gx#syntax-e _%$%tl7443775099%_)))
+                            (let ((_%$%tl7444075109%_
+                                   (##cdr _%$%e7443875102%_))
+                                  (_%$%hd7443975106%_
+                                   (##car _%$%e7443875102%_)))
+                              (if (gx#stx-pair? _%$%tl7444075109%_)
+                                  (let ((_%$%e7444175112%_
+                                         (gx#syntax-e _%$%tl7444075109%_)))
+                                    (let ((_%$%tl7444375119%_
+                                           (##cdr _%$%e7444175112%_))
+                                          (_%$%hd7444275116%_
+                                           (##car _%$%e7444175112%_)))
+                                      (if (gx#stx-pair? _%$%hd7444275116%_)
+                                          (let ((_%$%e7444475122%_
                                                  (gx#syntax-e
-                                                  _%$%hd7374174415%_)))
-                                            (let ((_%$%tl7374574428%_
-                                                   (##cdr _%$%e7374374421%_))
-                                                  (_%$%hd7374474425%_
-                                                   (##car _%$%e7374374421%_)))
+                                                  _%$%hd7444275116%_)))
+                                            (let ((_%$%tl7444675129%_
+                                                   (##cdr _%$%e7444475122%_))
+                                                  (_%$%hd7444575126%_
+                                                   (##car _%$%e7444475122%_)))
                                               (if (gx#identifier?
-                                                   _%$%hd7374474425%_)
+                                                   _%$%hd7444575126%_)
                                                   (if (gx#free-identifier=?
-                                                       |gerbil/core/contract~TypeCast[1]#_g158772_|
-                                                       _%$%hd7374474425%_)
+                                                       |gerbil/core/contract~TypeCast[1]#_g161668_|
+                                                       _%$%hd7444575126%_)
                                                       (if (gx#stx-pair?
-                                                           _%$%tl7374574428%_)
-                                                          (let ((_%$%e7374674431%_
+                                                           _%$%tl7444675129%_)
+                                                          (let ((_%$%e7444775132%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         (gx#syntax-e _%$%tl7374574428%_)))
-                    (let ((_%$%tl7374874438%_ (##cdr _%$%e7374674431%_))
-                          (_%$%hd7374774435%_ (##car _%$%e7374674431%_)))
-                      (if (gx#stx-null? _%$%tl7374874438%_)
-                          (_%__kont147598147599%_
-                           _%$%hd7374774435%_
-                           _%$%hd7373874405%_)
-                          (_%__match147842147843%_
-                           _%$%e7373474391%_
-                           _%$%hd7373574395%_
-                           _%$%tl7373674398%_
-                           _%$%e7373774401%_
-                           _%$%hd7373874405%_
-                           _%$%tl7373974408%_
-                           _%$%e7374074411%_
-                           _%$%hd7374174415%_
-                           _%$%tl7374274418%_))))
-                  (_%__match147842147843%_
-                   _%$%e7373474391%_
-                   _%$%hd7373574395%_
-                   _%$%tl7373674398%_
-                   _%$%e7373774401%_
-                   _%$%hd7373874405%_
-                   _%$%tl7373974408%_
-                   _%$%e7374074411%_
-                   _%$%hd7374174415%_
-                   _%$%tl7374274418%_))
-              (_%__match147674147675%_
-               _%$%e7373474391%_
-               _%$%hd7373574395%_
-               _%$%tl7373674398%_
-               _%$%e7373774401%_
-               _%$%hd7373874405%_
-               _%$%tl7373974408%_
-               _%$%e7374074411%_
-               _%$%hd7374174415%_
-               _%$%tl7374274418%_
-               _%$%e7374374421%_
-               _%$%hd7374474425%_
-               _%$%tl7374574428%_))
+                         (gx#syntax-e _%$%tl7444675129%_)))
+                    (let ((_%$%tl7444975139%_ (##cdr _%$%e7444775132%_))
+                          (_%$%hd7444875136%_ (##car _%$%e7444775132%_)))
+                      (if (gx#stx-null? _%$%tl7444975139%_)
+                          (_%__kont150164150165%_
+                           _%$%hd7444875136%_
+                           _%$%hd7443975106%_)
+                          (_%__match150408150409%_
+                           _%$%e7443575092%_
+                           _%$%hd7443675096%_
+                           _%$%tl7443775099%_
+                           _%$%e7443875102%_
+                           _%$%hd7443975106%_
+                           _%$%tl7444075109%_
+                           _%$%e7444175112%_
+                           _%$%hd7444275116%_
+                           _%$%tl7444375119%_))))
+                  (_%__match150408150409%_
+                   _%$%e7443575092%_
+                   _%$%hd7443675096%_
+                   _%$%tl7443775099%_
+                   _%$%e7443875102%_
+                   _%$%hd7443975106%_
+                   _%$%tl7444075109%_
+                   _%$%e7444175112%_
+                   _%$%hd7444275116%_
+                   _%$%tl7444375119%_))
+              (_%__match150240150241%_
+               _%$%e7443575092%_
+               _%$%hd7443675096%_
+               _%$%tl7443775099%_
+               _%$%e7443875102%_
+               _%$%hd7443975106%_
+               _%$%tl7444075109%_
+               _%$%e7444175112%_
+               _%$%hd7444275116%_
+               _%$%tl7444375119%_
+               _%$%e7444475122%_
+               _%$%hd7444575126%_
+               _%$%tl7444675129%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                  (_%__match147842147843%_
-                                                   _%$%e7373474391%_
-                                                   _%$%hd7373574395%_
-                                                   _%$%tl7373674398%_
-                                                   _%$%e7373774401%_
-                                                   _%$%hd7373874405%_
-                                                   _%$%tl7373974408%_
-                                                   _%$%e7374074411%_
-                                                   _%$%hd7374174415%_
-                                                   _%$%tl7374274418%_))))
-                                          (_%__match147842147843%_
-                                           _%$%e7373474391%_
-                                           _%$%hd7373574395%_
-                                           _%$%tl7373674398%_
-                                           _%$%e7373774401%_
-                                           _%$%hd7373874405%_
-                                           _%$%tl7373974408%_
-                                           _%$%e7374074411%_
-                                           _%$%hd7374174415%_
-                                           _%$%tl7374274418%_))))
+                                                  (_%__match150408150409%_
+                                                   _%$%e7443575092%_
+                                                   _%$%hd7443675096%_
+                                                   _%$%tl7443775099%_
+                                                   _%$%e7443875102%_
+                                                   _%$%hd7443975106%_
+                                                   _%$%tl7444075109%_
+                                                   _%$%e7444175112%_
+                                                   _%$%hd7444275116%_
+                                                   _%$%tl7444375119%_))))
+                                          (_%__match150408150409%_
+                                           _%$%e7443575092%_
+                                           _%$%hd7443675096%_
+                                           _%$%tl7443775099%_
+                                           _%$%e7443875102%_
+                                           _%$%hd7443975106%_
+                                           _%$%tl7444075109%_
+                                           _%$%e7444175112%_
+                                           _%$%hd7444275116%_
+                                           _%$%tl7444375119%_))))
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%g7373073859%_)))))
-                          (let () (declare (not safe)) (_%$%g7373073859%_)))))
-                  (let () (declare (not safe)) (_%$%g7373073859%_))))))))
+                                    (_%$%g7443174560%_)))))
+                          (let () (declare (not safe)) (_%$%g7443174560%_)))))
+                  (let () (declare (not safe)) (_%$%g7443174560%_))))))))
     (define |gerbil/core/contract~TypeCast[:0:]#dispatch-result|
-      (lambda (_%stx74466%_)
-        (let* ((_%__stx147895147897%_ _%stx74466%_)
-               (_%$%g7447174524%_
+      (lambda (_%stx75167%_)
+        (let* ((_%__stx150461150463%_ _%stx75167%_)
+               (_%$%g7517275225%_
                 (lambda ()
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%__stx147895147897%_))))
-          (let ((_%__kont147898147899%_
-                 (lambda (_%$%g7447374818%_ _%$%g7447474820%_)
+                   _%__stx150461150463%_))))
+          (let ((_%__kont150464150465%_
+                 (lambda (_%$%g7517475519%_ _%$%g7517575521%_)
                    (cons (gx#datum->syntax '#f ':-)
-                         (cons _%$%g7447474820%_
-                               (cons _%$%g7447374818%_ '())))))
-                (_%__kont147900147901%_
-                 (lambda (_%$%g7449074636%_
-                          _%$%g7449174638%_
-                          _%$%g7449274639%_)
-                   (let* ((_%$%g7465974667%_
-                           (lambda (_%$%g7466074663%_)
+                         (cons _%$%g7517575521%_
+                               (cons _%$%g7517475519%_ '())))))
+                (_%__kont150466150467%_
+                 (lambda (_%$%g7519175337%_
+                          _%$%g7519275339%_
+                          _%$%g7519375340%_)
+                   (let* ((_%$%g7536075368%_
+                           (lambda (_%$%g7536175364%_)
                              (gx#raise-syntax-error
                               '#f
                               '"Bad syntax; invalid match target"
-                              _%$%g7466074663%_)))
-                          (_%$%g7465874686%_
-                           (lambda (_%$%g7466074671%_)
-                             (if (gx#identifier? _%$%g7449174638%_)
+                              _%$%g7536175364%_)))
+                          (_%$%g7535975387%_
+                           (lambda (_%$%g7536175372%_)
+                             (if (gx#identifier? _%$%g7519275339%_)
                                  (cons (gx#datum->syntax '#f 'begin-annotation)
                                        (cons (cons (gx#datum->syntax
                                                     '#f
                                                     '@result-fact)
-                                                   (cons _%$%g7449174638%_
+                                                   (cons _%$%g7519275339%_
                                                          '()))
-                                             (cons _%$%g7466074671%_ '())))
-                                 _%$%g7466074671%_)))
-                          (__tmp158773
-                           (let* ((_%__stx147869147871%_ _%$%g7449074636%_)
-                                  (_%$%g7469174705%_
+                                             (cons _%$%g7536175372%_ '())))
+                                 _%$%g7536175372%_)))
+                          (__tmp161669
+                           (let* ((_%__stx150435150437%_ _%$%g7519175337%_)
+                                  (_%$%g7539275406%_
                                    (lambda ()
                                      (gx#raise-syntax-error
                                       '#f
                                       '"Bad syntax; invalid match target"
-                                      _%__stx147869147871%_))))
-                             (let ((_%__kont147872147873%_
-                                    (lambda () _%$%g7449274639%_))
-                                   (_%__kont147874147875%_
-                                    (lambda (_%$%g7469374732%_)
+                                      _%__stx150435150437%_))))
+                             (let ((_%__kont150438150439%_
+                                    (lambda () _%$%g7519375340%_))
+                                   (_%__kont150440150441%_
+                                    (lambda (_%$%g7539475433%_)
                                       (cons (gx#datum->syntax '#f ':-)
-                                            (cons _%$%g7449274639%_
-                                                  (cons _%$%g7469374732%_
+                                            (cons _%$%g7519375340%_
+                                                  (cons _%$%g7539475433%_
                                                         '()))))))
-                               (let ((_%$%g7469074746%_
+                               (let ((_%$%g7539175447%_
                                       (lambda ()
                                         (if (gx#stx-pair?
-                                             _%__stx147869147871%_)
-                                            (let ((_%$%e7469474712%_
+                                             _%__stx150435150437%_)
+                                            (let ((_%$%e7539575413%_
                                                    (gx#syntax-e
-                                                    _%__stx147869147871%_)))
-                                              (let ((_%$%tl7469674719%_
-                                                     (##cdr _%$%e7469474712%_))
-                                                    (_%$%hd7469574716%_
-                                                     (##car _%$%e7469474712%_)))
+                                                    _%__stx150435150437%_)))
+                                              (let ((_%$%tl7539775420%_
+                                                     (##cdr _%$%e7539575413%_))
+                                                    (_%$%hd7539675417%_
+                                                     (##car _%$%e7539575413%_)))
                                                 (if (gx#stx-pair?
-                                                     _%$%tl7469674719%_)
-                                                    (let ((_%$%e7469774722%_
+                                                     _%$%tl7539775420%_)
+                                                    (let ((_%$%e7539875423%_
                                                            (gx#syntax-e
-                                                            _%$%tl7469674719%_)))
-                                                      (let ((_%$%tl7469974729%_
-                                                             (##cdr _%$%e7469774722%_))
-                                                            (_%$%hd7469874726%_
-                                                             (##car _%$%e7469774722%_)))
+                                                            _%$%tl7539775420%_)))
+                                                      (let ((_%$%tl7540075430%_
+                                                             (##cdr _%$%e7539875423%_))
+                                                            (_%$%hd7539975427%_
+                                                             (##car _%$%e7539875423%_)))
                                                         (if (gx#stx-null?
-                                                             _%$%tl7469974729%_)
-                                                            (_%__kont147874147875%_
-                                                             _%$%hd7469874726%_)
+                                                             _%$%tl7540075430%_)
+                                                            (_%__kont150440150441%_
+                                                             _%$%hd7539975427%_)
                                                             (let ()
                                                               (declare
                                                                 (not safe))
-                                                              (_%$%g7469174705%_)))))
+                                                              (_%$%g7539275406%_)))))
                                                     (let ()
                                                       (declare (not safe))
-                                                      (_%$%g7469174705%_)))))
+                                                      (_%$%g7539275406%_)))))
                                             (let ()
                                               (declare (not safe))
-                                              (_%$%g7469174705%_))))))
-                                 (if (gx#stx-null? _%__stx147869147871%_)
-                                     (_%__kont147872147873%_)
+                                              (_%$%g7539275406%_))))))
+                                 (if (gx#stx-null? _%__stx150435150437%_)
+                                     (_%__kont150438150439%_)
                                      (let ()
                                        (declare (not safe))
-                                       (_%$%g7469074746%_))))))))
+                                       (_%$%g7539175447%_))))))))
                      (declare (not safe))
-                     (_%$%g7465874686%_ __tmp158773))))
-                (_%__kont147902147903%_
-                 (lambda (_%$%g7450874561%_ _%$%g7450974563%_)
+                     (_%$%g7535975387%_ __tmp161669))))
+                (_%__kont150468150469%_
+                 (lambda (_%$%g7520975262%_ _%$%g7521075264%_)
                    (cons (gx#datum->syntax '#f ':-)
-                         (cons _%$%g7450974563%_
-                               (cons _%$%g7450874561%_ '()))))))
-            (let* ((_%__match147996147997%_
-                    (lambda (_%$%e7451074531%_
-                             _%$%hd7451174535%_
-                             _%$%tl7451274538%_
-                             _%$%e7451374541%_
-                             _%$%hd7451474545%_
-                             _%$%tl7451574548%_
-                             _%$%e7451674551%_
-                             _%$%hd7451774555%_
-                             _%$%tl7451874558%_)
-                      (if (gx#stx-null? _%$%tl7451874558%_)
-                          (_%__kont147902147903%_
-                           _%$%hd7451774555%_
-                           _%$%hd7451474545%_)
-                          (let () (declare (not safe)) (_%$%g7447174524%_)))))
-                   (_%__match147968147969%_
-                    (lambda (_%$%e7449374586%_
-                             _%$%hd7449474590%_
-                             _%$%tl7449574593%_
-                             _%$%e7449674596%_
-                             _%$%hd7449774600%_
-                             _%$%tl7449874603%_
-                             _%$%e7449974606%_
-                             _%$%hd7450074610%_
-                             _%$%tl7450174613%_
-                             _%$%e7450274616%_
-                             _%$%hd7450374620%_
-                             _%$%tl7450474623%_)
+                         (cons _%$%g7521075264%_
+                               (cons _%$%g7520975262%_ '()))))))
+            (let* ((_%__match150562150563%_
+                    (lambda (_%$%e7521175232%_
+                             _%$%hd7521275236%_
+                             _%$%tl7521375239%_
+                             _%$%e7521475242%_
+                             _%$%hd7521575246%_
+                             _%$%tl7521675249%_
+                             _%$%e7521775252%_
+                             _%$%hd7521875256%_
+                             _%$%tl7521975259%_)
+                      (if (gx#stx-null? _%$%tl7521975259%_)
+                          (_%__kont150468150469%_
+                           _%$%hd7521875256%_
+                           _%$%hd7521575246%_)
+                          (let () (declare (not safe)) (_%$%g7517275225%_)))))
+                   (_%__match150534150535%_
+                    (lambda (_%$%e7519475287%_
+                             _%$%hd7519575291%_
+                             _%$%tl7519675294%_
+                             _%$%e7519775297%_
+                             _%$%hd7519875301%_
+                             _%$%tl7519975304%_
+                             _%$%e7520075307%_
+                             _%$%hd7520175311%_
+                             _%$%tl7520275314%_
+                             _%$%e7520375317%_
+                             _%$%hd7520475321%_
+                             _%$%tl7520575324%_)
                       (if (gx#free-identifier=?
-                           |gerbil/core/contract~TypeCast[1]#_g158774_|
-                           _%$%hd7450374620%_)
-                          (if (gx#stx-pair? _%$%tl7450474623%_)
-                              (let ((_%$%e7450574626%_
-                                     (gx#syntax-e _%$%tl7450474623%_)))
-                                (let ((_%$%tl7450774633%_
-                                       (##cdr _%$%e7450574626%_))
-                                      (_%$%hd7450674630%_
-                                       (##car _%$%e7450574626%_)))
-                                  (if (gx#stx-null? _%$%tl7450174613%_)
-                                      (_%__kont147900147901%_
-                                       _%$%tl7450774633%_
-                                       _%$%hd7450674630%_
-                                       _%$%hd7449774600%_)
+                           |gerbil/core/contract~TypeCast[1]#_g161670_|
+                           _%$%hd7520475321%_)
+                          (if (gx#stx-pair? _%$%tl7520575324%_)
+                              (let ((_%$%e7520675327%_
+                                     (gx#syntax-e _%$%tl7520575324%_)))
+                                (let ((_%$%tl7520875334%_
+                                       (##cdr _%$%e7520675327%_))
+                                      (_%$%hd7520775331%_
+                                       (##car _%$%e7520675327%_)))
+                                  (if (gx#stx-null? _%$%tl7520275314%_)
+                                      (_%__kont150466150467%_
+                                       _%$%tl7520875334%_
+                                       _%$%hd7520775331%_
+                                       _%$%hd7519875301%_)
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g7447174524%_)))))
-                              (_%__match147996147997%_
-                               _%$%e7449374586%_
-                               _%$%hd7449474590%_
-                               _%$%tl7449574593%_
-                               _%$%e7449674596%_
-                               _%$%hd7449774600%_
-                               _%$%tl7449874603%_
-                               _%$%e7449974606%_
-                               _%$%hd7450074610%_
-                               _%$%tl7450174613%_))
-                          (_%__match147996147997%_
-                           _%$%e7449374586%_
-                           _%$%hd7449474590%_
-                           _%$%tl7449574593%_
-                           _%$%e7449674596%_
-                           _%$%hd7449774600%_
-                           _%$%tl7449874603%_
-                           _%$%e7449974606%_
-                           _%$%hd7450074610%_
-                           _%$%tl7450174613%_)))))
-              (if (gx#stx-pair? _%__stx147895147897%_)
-                  (let ((_%$%e7447574768%_
-                         (gx#syntax-e _%__stx147895147897%_)))
-                    (let ((_%$%tl7447774775%_ (##cdr _%$%e7447574768%_))
-                          (_%$%hd7447674772%_ (##car _%$%e7447574768%_)))
-                      (if (gx#stx-pair? _%$%tl7447774775%_)
-                          (let ((_%$%e7447874778%_
-                                 (gx#syntax-e _%$%tl7447774775%_)))
-                            (let ((_%$%tl7448074785%_
-                                   (##cdr _%$%e7447874778%_))
-                                  (_%$%hd7447974782%_
-                                   (##car _%$%e7447874778%_)))
-                              (if (gx#stx-pair? _%$%tl7448074785%_)
-                                  (let ((_%$%e7448174788%_
-                                         (gx#syntax-e _%$%tl7448074785%_)))
-                                    (let ((_%$%tl7448374795%_
-                                           (##cdr _%$%e7448174788%_))
-                                          (_%$%hd7448274792%_
-                                           (##car _%$%e7448174788%_)))
-                                      (if (gx#stx-pair? _%$%hd7448274792%_)
-                                          (let ((_%$%e7448474798%_
+                                        (_%$%g7517275225%_)))))
+                              (_%__match150562150563%_
+                               _%$%e7519475287%_
+                               _%$%hd7519575291%_
+                               _%$%tl7519675294%_
+                               _%$%e7519775297%_
+                               _%$%hd7519875301%_
+                               _%$%tl7519975304%_
+                               _%$%e7520075307%_
+                               _%$%hd7520175311%_
+                               _%$%tl7520275314%_))
+                          (_%__match150562150563%_
+                           _%$%e7519475287%_
+                           _%$%hd7519575291%_
+                           _%$%tl7519675294%_
+                           _%$%e7519775297%_
+                           _%$%hd7519875301%_
+                           _%$%tl7519975304%_
+                           _%$%e7520075307%_
+                           _%$%hd7520175311%_
+                           _%$%tl7520275314%_)))))
+              (if (gx#stx-pair? _%__stx150461150463%_)
+                  (let ((_%$%e7517675469%_
+                         (gx#syntax-e _%__stx150461150463%_)))
+                    (let ((_%$%tl7517875476%_ (##cdr _%$%e7517675469%_))
+                          (_%$%hd7517775473%_ (##car _%$%e7517675469%_)))
+                      (if (gx#stx-pair? _%$%tl7517875476%_)
+                          (let ((_%$%e7517975479%_
+                                 (gx#syntax-e _%$%tl7517875476%_)))
+                            (let ((_%$%tl7518175486%_
+                                   (##cdr _%$%e7517975479%_))
+                                  (_%$%hd7518075483%_
+                                   (##car _%$%e7517975479%_)))
+                              (if (gx#stx-pair? _%$%tl7518175486%_)
+                                  (let ((_%$%e7518275489%_
+                                         (gx#syntax-e _%$%tl7518175486%_)))
+                                    (let ((_%$%tl7518475496%_
+                                           (##cdr _%$%e7518275489%_))
+                                          (_%$%hd7518375493%_
+                                           (##car _%$%e7518275489%_)))
+                                      (if (gx#stx-pair? _%$%hd7518375493%_)
+                                          (let ((_%$%e7518575499%_
                                                  (gx#syntax-e
-                                                  _%$%hd7448274792%_)))
-                                            (let ((_%$%tl7448674805%_
-                                                   (##cdr _%$%e7448474798%_))
-                                                  (_%$%hd7448574802%_
-                                                   (##car _%$%e7448474798%_)))
+                                                  _%$%hd7518375493%_)))
+                                            (let ((_%$%tl7518775506%_
+                                                   (##cdr _%$%e7518575499%_))
+                                                  (_%$%hd7518675503%_
+                                                   (##car _%$%e7518575499%_)))
                                               (if (gx#identifier?
-                                                   _%$%hd7448574802%_)
+                                                   _%$%hd7518675503%_)
                                                   (if (gx#free-identifier=?
-                                                       |gerbil/core/contract~TypeCast[1]#_g158775_|
-                                                       _%$%hd7448574802%_)
+                                                       |gerbil/core/contract~TypeCast[1]#_g161671_|
+                                                       _%$%hd7518675503%_)
                                                       (if (gx#stx-pair?
-                                                           _%$%tl7448674805%_)
-                                                          (let ((_%$%e7448774808%_
+                                                           _%$%tl7518775506%_)
+                                                          (let ((_%$%e7518875509%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         (gx#syntax-e _%$%tl7448674805%_)))
-                    (let ((_%$%tl7448974815%_ (##cdr _%$%e7448774808%_))
-                          (_%$%hd7448874812%_ (##car _%$%e7448774808%_)))
-                      (if (gx#stx-null? _%$%tl7448974815%_)
-                          (if (gx#stx-null? _%$%tl7448374795%_)
-                              (_%__kont147898147899%_
-                               _%$%hd7448874812%_
-                               _%$%hd7447974782%_)
+                         (gx#syntax-e _%$%tl7518775506%_)))
+                    (let ((_%$%tl7519075516%_ (##cdr _%$%e7518875509%_))
+                          (_%$%hd7518975513%_ (##car _%$%e7518875509%_)))
+                      (if (gx#stx-null? _%$%tl7519075516%_)
+                          (if (gx#stx-null? _%$%tl7518475496%_)
+                              (_%__kont150464150465%_
+                               _%$%hd7518975513%_
+                               _%$%hd7518075483%_)
                               (let ()
                                 (declare (not safe))
-                                (_%$%g7447174524%_)))
-                          (_%__match147996147997%_
-                           _%$%e7447574768%_
-                           _%$%hd7447674772%_
-                           _%$%tl7447774775%_
-                           _%$%e7447874778%_
-                           _%$%hd7447974782%_
-                           _%$%tl7448074785%_
-                           _%$%e7448174788%_
-                           _%$%hd7448274792%_
-                           _%$%tl7448374795%_))))
-                  (_%__match147996147997%_
-                   _%$%e7447574768%_
-                   _%$%hd7447674772%_
-                   _%$%tl7447774775%_
-                   _%$%e7447874778%_
-                   _%$%hd7447974782%_
-                   _%$%tl7448074785%_
-                   _%$%e7448174788%_
-                   _%$%hd7448274792%_
-                   _%$%tl7448374795%_))
-              (_%__match147968147969%_
-               _%$%e7447574768%_
-               _%$%hd7447674772%_
-               _%$%tl7447774775%_
-               _%$%e7447874778%_
-               _%$%hd7447974782%_
-               _%$%tl7448074785%_
-               _%$%e7448174788%_
-               _%$%hd7448274792%_
-               _%$%tl7448374795%_
-               _%$%e7448474798%_
-               _%$%hd7448574802%_
-               _%$%tl7448674805%_))
+                                (_%$%g7517275225%_)))
+                          (_%__match150562150563%_
+                           _%$%e7517675469%_
+                           _%$%hd7517775473%_
+                           _%$%tl7517875476%_
+                           _%$%e7517975479%_
+                           _%$%hd7518075483%_
+                           _%$%tl7518175486%_
+                           _%$%e7518275489%_
+                           _%$%hd7518375493%_
+                           _%$%tl7518475496%_))))
+                  (_%__match150562150563%_
+                   _%$%e7517675469%_
+                   _%$%hd7517775473%_
+                   _%$%tl7517875476%_
+                   _%$%e7517975479%_
+                   _%$%hd7518075483%_
+                   _%$%tl7518175486%_
+                   _%$%e7518275489%_
+                   _%$%hd7518375493%_
+                   _%$%tl7518475496%_))
+              (_%__match150534150535%_
+               _%$%e7517675469%_
+               _%$%hd7517775473%_
+               _%$%tl7517875476%_
+               _%$%e7517975479%_
+               _%$%hd7518075483%_
+               _%$%tl7518175486%_
+               _%$%e7518275489%_
+               _%$%hd7518375493%_
+               _%$%tl7518475496%_
+               _%$%e7518575499%_
+               _%$%hd7518675503%_
+               _%$%tl7518775506%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                  (_%__match147996147997%_
-                                                   _%$%e7447574768%_
-                                                   _%$%hd7447674772%_
-                                                   _%$%tl7447774775%_
-                                                   _%$%e7447874778%_
-                                                   _%$%hd7447974782%_
-                                                   _%$%tl7448074785%_
-                                                   _%$%e7448174788%_
-                                                   _%$%hd7448274792%_
-                                                   _%$%tl7448374795%_))))
-                                          (_%__match147996147997%_
-                                           _%$%e7447574768%_
-                                           _%$%hd7447674772%_
-                                           _%$%tl7447774775%_
-                                           _%$%e7447874778%_
-                                           _%$%hd7447974782%_
-                                           _%$%tl7448074785%_
-                                           _%$%e7448174788%_
-                                           _%$%hd7448274792%_
-                                           _%$%tl7448374795%_))))
+                                                  (_%__match150562150563%_
+                                                   _%$%e7517675469%_
+                                                   _%$%hd7517775473%_
+                                                   _%$%tl7517875476%_
+                                                   _%$%e7517975479%_
+                                                   _%$%hd7518075483%_
+                                                   _%$%tl7518175486%_
+                                                   _%$%e7518275489%_
+                                                   _%$%hd7518375493%_
+                                                   _%$%tl7518475496%_))))
+                                          (_%__match150562150563%_
+                                           _%$%e7517675469%_
+                                           _%$%hd7517775473%_
+                                           _%$%tl7517875476%_
+                                           _%$%e7517975479%_
+                                           _%$%hd7518075483%_
+                                           _%$%tl7518175486%_
+                                           _%$%e7518275489%_
+                                           _%$%hd7518375493%_
+                                           _%$%tl7518475496%_))))
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%g7447174524%_)))))
-                          (let () (declare (not safe)) (_%$%g7447174524%_)))))
-                  (let () (declare (not safe)) (_%$%g7447174524%_))))))))
+                                    (_%$%g7517275225%_)))))
+                          (let () (declare (not safe)) (_%$%g7517275225%_)))))
+                  (let () (declare (not safe)) (_%$%g7517275225%_))))))))
     (define |gerbil/core/contract~TypeCast[:0:]#checked-erased-type|
-      (lambda (_%stx74843%_)
-        (letrec ((_%erased-application?74846%_
-                  (lambda (_%type74933%_)
+      (lambda (_%stx75544%_)
+        (letrec ((_%erased-application?75547%_
+                  (lambda (_%type75634%_)
                     (if (##structure-instance-of?
-                         _%type74933%_
+                         _%type75634%_
                          'gerbil/core/contract~TypeInfo#type-application-info::t)
                         (if (##structure-ref
                              (##unchecked-structure-ref
-                              _%type74933%_
+                              _%type75634%_
                               '2
                               '#f
                               '#f)
@@ -5553,85 +5553,85 @@
                              gerbil/core/contract~TypeInfo#type-constructor-info::t
                              '#f)
                             (|gerbil/core/contract~TypeCast[1]#erased-member?|
-                             _%type74933%_)
+                             _%type75634%_)
                             '#f)
                         (if (let ()
                               (declare (not safe))
                               (class-instance?
                                gerbil/core/contract~TypeInfo#values-type-info::t
-                               _%type74933%_))
-                            (ormap _%erased-application?74846%_
-                                   (let ((__obj157745 _%type74933%_))
+                               _%type75634%_))
+                            (ormap _%erased-application?75547%_
+                                   (let ((__obj160590 _%type75634%_))
                                      (if (##structure-direct-instance-of?
-                                          __obj157745
+                                          __obj160590
                                           'gerbil/core/contract~TypeInfo#values-type-info::t)
                                          (##unchecked-structure-ref
-                                          __obj157745
+                                          __obj160590
                                           '1
                                           '#f
                                           '#f)
                                          (unchecked-slot-ref
-                                          __obj157745
+                                          __obj160590
                                           'components))))
                             (if (let ()
                                   (declare (not safe))
                                   (class-instance?
                                    gerbil/core/contract~TypeInfo#union-type-info::t
-                                   _%type74933%_))
-                                (ormap _%erased-application?74846%_
-                                       (let ((__obj157744 _%type74933%_))
+                                   _%type75634%_))
+                                (ormap _%erased-application?75547%_
+                                       (let ((__obj160589 _%type75634%_))
                                          (if (##structure-direct-instance-of?
-                                              __obj157744
+                                              __obj160589
                                               'gerbil/core/contract~TypeInfo#union-type-info::t)
                                              (##unchecked-structure-ref
-                                              __obj157744
+                                              __obj160589
                                               '1
                                               '#f
                                               '#f)
                                              (unchecked-slot-ref
-                                              __obj157744
+                                              __obj160589
                                               'members))))
                                 '#f))))))
-          (let* ((_%$%g7484974867%_
-                  (lambda (_%$%g7485074863%_)
+          (let* ((_%$%g7555075568%_
+                  (lambda (_%$%g7555175564%_)
                     (gx#raise-syntax-error
                      '#f
                      '"Bad syntax; invalid match target"
-                     _%$%g7485074863%_)))
-                 (_%$%g7484874929%_
-                  (lambda (_%$%g7485074871%_)
-                    (if (gx#stx-pair? _%$%g7485074871%_)
-                        (let ((_%$%e7485374874%_
-                               (gx#syntax-e _%$%g7485074871%_)))
-                          (let ((_%$%hd7485474878%_ (##car _%$%e7485374874%_))
-                                (_%$%tl7485574881%_ (##cdr _%$%e7485374874%_)))
-                            (if (gx#stx-pair? _%$%tl7485574881%_)
-                                (let ((_%$%e7485674884%_
-                                       (gx#syntax-e _%$%tl7485574881%_)))
-                                  (let ((_%$%hd7485774888%_
-                                         (##car _%$%e7485674884%_))
-                                        (_%$%tl7485874891%_
-                                         (##cdr _%$%e7485674884%_)))
-                                    (if (gx#stx-pair? _%$%tl7485874891%_)
-                                        (let ((_%$%e7485974894%_
+                     _%$%g7555175564%_)))
+                 (_%$%g7554975630%_
+                  (lambda (_%$%g7555175572%_)
+                    (if (gx#stx-pair? _%$%g7555175572%_)
+                        (let ((_%$%e7555475575%_
+                               (gx#syntax-e _%$%g7555175572%_)))
+                          (let ((_%$%hd7555575579%_ (##car _%$%e7555475575%_))
+                                (_%$%tl7555675582%_ (##cdr _%$%e7555475575%_)))
+                            (if (gx#stx-pair? _%$%tl7555675582%_)
+                                (let ((_%$%e7555775585%_
+                                       (gx#syntax-e _%$%tl7555675582%_)))
+                                  (let ((_%$%hd7555875589%_
+                                         (##car _%$%e7555775585%_))
+                                        (_%$%tl7555975592%_
+                                         (##cdr _%$%e7555775585%_)))
+                                    (if (gx#stx-pair? _%$%tl7555975592%_)
+                                        (let ((_%$%e7556075595%_
                                                (gx#syntax-e
-                                                _%$%tl7485874891%_)))
-                                          (let ((_%$%hd7486074898%_
-                                                 (##car _%$%e7485974894%_))
-                                                (_%$%tl7486174901%_
-                                                 (##cdr _%$%e7485974894%_)))
+                                                _%$%tl7555975592%_)))
+                                          (let ((_%$%hd7556175599%_
+                                                 (##car _%$%e7556075595%_))
+                                                (_%$%tl7556275602%_
+                                                 (##cdr _%$%e7556075595%_)))
                                             (if (gx#stx-null?
-                                                 _%$%tl7486174901%_)
-                                                (if (let ((__tmp158776
+                                                 _%$%tl7556275602%_)
+                                                (if (let ((__tmp161672
                                                            (gx#stx-e
-                                                            _%$%hd7485774888%_)))
+                                                            _%$%hd7555875589%_)))
                                                       (declare (not safe))
-                                                      (_%erased-application?74846%_
-                                                       __tmp158776))
+                                                      (_%erased-application?75547%_
+                                                       __tmp161672))
                                                     (gx#raise-syntax-error
                                                      '#f
                                                      '"Cannot check erased structural arguments; supply a reifiable type or assert it with :-"
-                                                     _%stx74843%_)
+                                                     _%stx75544%_)
                                                     (if (gx#current-expander-compiling?)
                                                         (cons (gx#datum->syntax
                                                                '#f
@@ -5640,175 +5640,175 @@
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                                    '#f
                                    '@type)
-                                  (cons _%$%hd7485774888%_ '()))
+                                  (cons _%$%hd7555875589%_ '()))
                             (cons (cons (gx#datum->syntax
                                          '#f
                                          'begin-annotation)
                                         (cons (cons (gx#datum->syntax
                                                      '#f
                                                      '@quantified-cast)
-                                                    (cons _%$%hd7485774888%_
+                                                    (cons _%$%hd7555875589%_
                                                           '()))
-                                              (cons _%$%hd7486074898%_ '())))
+                                              (cons _%$%hd7556175599%_ '())))
                                   '())))
                 (gx#raise-syntax-error
                  '#f
                  '"This erased type requires compiler verification or an explicit :-"
-                 _%stx74843%_)))
+                 _%stx75544%_)))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                 (let ()
                                                   (declare (not safe))
-                                                  (_%$%g7484974867%_
-                                                   _%$%g7485074871%_)))))
+                                                  (_%$%g7555075568%_
+                                                   _%$%g7555175572%_)))))
                                         (let ()
                                           (declare (not safe))
-                                          (_%$%g7484974867%_
-                                           _%$%g7485074871%_)))))
+                                          (_%$%g7555075568%_
+                                           _%$%g7555175572%_)))))
                                 (let ()
                                   (declare (not safe))
-                                  (_%$%g7484974867%_ _%$%g7485074871%_)))))
+                                  (_%$%g7555075568%_ _%$%g7555175572%_)))))
                         (let ()
                           (declare (not safe))
-                          (_%$%g7484974867%_ _%$%g7485074871%_))))))
+                          (_%$%g7555075568%_ _%$%g7555175572%_))))))
             (declare (not safe))
-            (_%$%g7484874929%_ _%stx74843%_)))))
+            (_%$%g7554975630%_ _%stx75544%_)))))
     (define |gerbil/core/contract~TypeCast[:0:]#:|
-      (lambda (_%stx74944%_)
-        (let* ((_%__stx148001148003%_ _%stx74944%_)
-               (_%$%g7494874981%_
+      (lambda (_%stx75645%_)
+        (let* ((_%__stx150567150569%_ _%stx75645%_)
+               (_%$%g7564975682%_
                 (lambda ()
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%__stx148001148003%_))))
-          (let ((_%__kont148004148005%_
-                 (lambda (_%$%g7495075400%_ _%$%g7495175402%_)
-                   (let ((_%meta75417%_
+                   _%__stx150567150569%_))))
+          (let ((_%__kont150570150571%_
+                 (lambda (_%$%g7565176101%_ _%$%g7565276103%_)
+                   (let ((_%meta76118%_
                           (let ()
                             (declare (not safe))
                             (|gerbil/core/contract~TypeReference[1]#resolve-type__%|
-                             _%stx74944%_
-                             _%$%g7495075400%_))))
+                             _%stx75645%_
+                             _%$%g7565176101%_))))
                      (if (or (let ()
                                (declare (not safe))
                                (class-instance?
                                 gerbil/core/contract~TypeInfo#values-type-info::t
-                                _%meta75417%_))
+                                _%meta76118%_))
                              (##structure-instance-of?
-                              _%meta75417%_
+                              _%meta76118%_
                               'gerbil/core/contract~TypeInfo#type-application-info::t))
-                         (let* ((_%$%g7542675434%_
-                                 (lambda (_%$%g7542775430%_)
+                         (let* ((_%$%g7612776135%_
+                                 (lambda (_%$%g7612876131%_)
                                    (gx#raise-syntax-error
                                     '#f
                                     '"Bad syntax; invalid match target"
-                                    _%$%g7542775430%_)))
-                                (_%$%g7542575455%_
-                                 (lambda (_%$%g7542775438%_)
+                                    _%$%g7612876131%_)))
+                                (_%$%g7612676156%_
+                                 (lambda (_%$%g7612876139%_)
                                    (cons (gx#datum->syntax
                                           '#f
                                           'check-structural-type)
-                                         (cons _%$%g7495175402%_
-                                               (cons _%$%g7542775438%_
+                                         (cons _%$%g7565276103%_
+                                               (cons _%$%g7612876139%_
                                                      (cons (gx#datum->syntax
                                                             '#f
                                                             'contract-violation!)
                                                            '())))))))
                            (declare (not safe))
-                           (_%$%g7542575455%_ _%meta75417%_))
+                           (_%$%g7612676156%_ _%meta76118%_))
                          (if (let ()
                                (declare (not safe))
                                (class-instance?
                                 gerbil/core/contract~TypeInfo#union-type-info::t
-                                _%meta75417%_))
-                             (let* ((_%$%g7546175469%_
-                                     (lambda (_%$%g7546275465%_)
+                                _%meta76118%_))
+                             (let* ((_%$%g7616276170%_
+                                     (lambda (_%$%g7616376166%_)
                                        (gx#raise-syntax-error
                                         '#f
                                         '"Bad syntax; invalid match target"
-                                        _%$%g7546275465%_)))
-                                    (_%$%g7546075488%_
-                                     (lambda (_%$%g7546275473%_)
+                                        _%$%g7616376166%_)))
+                                    (_%$%g7616176189%_
+                                     (lambda (_%$%g7616376174%_)
                                        (cons (gx#datum->syntax
                                               '#f
                                               'check-union)
-                                             (cons _%$%g7495175402%_
-                                                   (cons _%$%g7546275473%_
+                                             (cons _%$%g7565276103%_
+                                                   (cons _%$%g7616376174%_
                                                          (cons (gx#datum->syntax
                                                                 '#f
                                                                 'contract-violation!)
                                                                '())))))))
                                (declare (not safe))
-                               (_%$%g7546075488%_ _%meta75417%_))
+                               (_%$%g7616176189%_ _%meta76118%_))
                              (if (let ()
                                    (declare (not safe))
                                    (class-instance?
                                     gerbil/core/mop~MOP-2#class-type-info::t
-                                    _%meta75417%_))
-                                 (let* ((_%$%g7549475509%_
-                                         (lambda (_%$%g7549575505%_)
+                                    _%meta76118%_))
+                                 (let* ((_%$%g7619576210%_
+                                         (lambda (_%$%g7619676206%_)
                                            (gx#raise-syntax-error
                                             '#f
                                             '"Bad syntax; invalid match target"
-                                            _%$%g7549575505%_)))
-                                        (_%$%g7549375554%_
-                                         (lambda (_%$%g7549575513%_)
-                                           (if (gx#stx-pair? _%$%g7549575513%_)
-                                               (let ((_%$%e7549875516%_
+                                            _%$%g7619676206%_)))
+                                        (_%$%g7619476255%_
+                                         (lambda (_%$%g7619676214%_)
+                                           (if (gx#stx-pair? _%$%g7619676214%_)
+                                               (let ((_%$%e7619976217%_
                                                       (gx#syntax-e
-                                                       _%$%g7549575513%_)))
-                                                 (let ((_%$%hd7549975520%_
-                                                        (##car _%$%e7549875516%_))
-                                                       (_%$%tl7550075523%_
-                                                        (##cdr _%$%e7549875516%_)))
+                                                       _%$%g7619676214%_)))
+                                                 (let ((_%$%hd7620076221%_
+                                                        (##car _%$%e7619976217%_))
+                                                       (_%$%tl7620176224%_
+                                                        (##cdr _%$%e7619976217%_)))
                                                    (if (gx#stx-pair?
-                                                        _%$%tl7550075523%_)
-                                                       (let ((_%$%e7550175526%_
+                                                        _%$%tl7620176224%_)
+                                                       (let ((_%$%e7620276227%_
                                                               (gx#syntax-e
-                                                               _%$%tl7550075523%_)))
-                                                         (let ((_%$%hd7550275530%_
-                                                                (##car _%$%e7550175526%_))
-                                                               (_%$%tl7550375533%_
-                                                                (##cdr _%$%e7550175526%_)))
+                                                               _%$%tl7620176224%_)))
+                                                         (let ((_%$%hd7620376231%_
+                                                                (##car _%$%e7620276227%_))
+                                                               (_%$%tl7620476234%_
+                                                                (##cdr _%$%e7620276227%_)))
                                                            (if (gx#stx-null?
-                                                                _%$%tl7550375533%_)
-                                                               (if (memq (let ((__obj157746
+                                                                _%$%tl7620476234%_)
+                                                               (if (memq (let ((__obj160591
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                                        _%meta75417%_))
+                                        _%meta76118%_))
                                    (if (##structure-direct-instance-of?
-                                        __obj157746
+                                        __obj160591
                                         'gerbil/core#class-type-info::t)
                                        (##unchecked-structure-ref
-                                        __obj157746
+                                        __obj160591
                                         '2
                                         '#f
                                         '#f)
-                                       (unchecked-slot-ref __obj157746 'id)))
+                                       (unchecked-slot-ref __obj160591 'id)))
                                  '(t void))
                            (cons (gx#datum->syntax '#f 'begin-annotation)
                                  (cons (cons (gx#datum->syntax '#f '@type)
-                                             (cons _%$%hd7549975520%_ '()))
-                                       (cons _%$%g7495175402%_ '())))
+                                             (cons _%$%hd7620076221%_ '()))
+                                       (cons _%$%g7565276103%_ '())))
                            (cons (gx#datum->syntax '#f 'begin-annotation)
                                  (cons (cons (gx#datum->syntax '#f '@type)
-                                             (cons _%$%hd7549975520%_ '()))
+                                             (cons _%$%hd7620076221%_ '()))
                                        (cons (cons (gx#datum->syntax '#f 'let)
                                                    (cons (cons (gx#datum->syntax
                                                                 '#f
                                                                 'val)
-                                                               (cons _%$%g7495175402%_
+                                                               (cons _%$%g7565276103%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                              '()))
                  (cons (cons (gx#datum->syntax '#f 'if)
-                             (cons (cons _%$%hd7550275530%_
+                             (cons (cons _%$%hd7620376231%_
                                          (cons (gx#datum->syntax '#f 'val)
                                                '()))
                                    (cons (gx#datum->syntax '#f 'val)
                                          (cons (cons (gx#datum->syntax
                                                       '#f
                                                       'contract-violation!)
-                                                     (cons _%$%g7495175402%_
-                                                           (cons (cons _%$%hd7550275530%_
+                                                     (cons _%$%g7565276103%_
+                                                           (cons (cons _%$%hd7620376231%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                                (cons (gx#datum->syntax '#f 'val) '()))
                          (cons (gx#datum->syntax '#f 'val) '()))))
@@ -5819,142 +5819,142 @@
                                              '()))))
                        (let ()
                          (declare (not safe))
-                         (_%$%g7549475509%_ _%$%g7549575513%_)))))
+                         (_%$%g7619576210%_ _%$%g7619676214%_)))))
                (let ()
                  (declare (not safe))
-                 (_%$%g7549475509%_ _%$%g7549575513%_)))))
+                 (_%$%g7619576210%_ _%$%g7619676214%_)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                (let ()
                                                  (declare (not safe))
-                                                 (_%$%g7549475509%_
-                                                  _%$%g7549575513%_)))))
-                                        (__tmp158777
-                                         (list _%meta75417%_
-                                               (let ((__obj157747
-                                                      _%meta75417%_))
+                                                 (_%$%g7619576210%_
+                                                  _%$%g7619676214%_)))))
+                                        (__tmp161673
+                                         (list _%meta76118%_
+                                               (let ((__obj160592
+                                                      _%meta76118%_))
                                                  (if (##structure-direct-instance-of?
-                                                      __obj157747
+                                                      __obj160592
                                                       'gerbil/core#class-type-info::t)
                                                      (##unchecked-structure-ref
-                                                      __obj157747
+                                                      __obj160592
                                                       '16
                                                       '#f
                                                       '#f)
                                                      (unchecked-slot-ref
-                                                      __obj157747
+                                                      __obj160592
                                                       'predicate))))))
                                    (declare (not safe))
-                                   (_%$%g7549375554%_ __tmp158777))
+                                   (_%$%g7619476255%_ __tmp161673))
                                  (if (let ()
                                        (declare (not safe))
                                        (class-instance?
                                         gerbil/core/contract~TypeInfo#interface-info::t
-                                        _%meta75417%_))
-                                     (let* ((_%$%g7556075575%_
-                                             (lambda (_%$%g7556175571%_)
+                                        _%meta76118%_))
+                                     (let* ((_%$%g7626176276%_
+                                             (lambda (_%$%g7626276272%_)
                                                (gx#raise-syntax-error
                                                 '#f
                                                 '"Bad syntax; invalid match target"
-                                                _%$%g7556175571%_)))
-                                            (_%$%g7555975620%_
-                                             (lambda (_%$%g7556175579%_)
+                                                _%$%g7626276272%_)))
+                                            (_%$%g7626076321%_
+                                             (lambda (_%$%g7626276280%_)
                                                (if (gx#stx-pair?
-                                                    _%$%g7556175579%_)
-                                                   (let ((_%$%e7556475582%_
+                                                    _%$%g7626276280%_)
+                                                   (let ((_%$%e7626576283%_
                                                           (gx#syntax-e
-                                                           _%$%g7556175579%_)))
-                                                     (let ((_%$%hd7556575586%_
-                                                            (##car _%$%e7556475582%_))
-                                                           (_%$%tl7556675589%_
-                                                            (##cdr _%$%e7556475582%_)))
+                                                           _%$%g7626276280%_)))
+                                                     (let ((_%$%hd7626676287%_
+                                                            (##car _%$%e7626576283%_))
+                                                           (_%$%tl7626776290%_
+                                                            (##cdr _%$%e7626576283%_)))
                                                        (if (gx#stx-pair?
-                                                            _%$%tl7556675589%_)
-                                                           (let ((_%$%e7556775592%_
+                                                            _%$%tl7626776290%_)
+                                                           (let ((_%$%e7626876293%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                          (gx#syntax-e _%$%tl7556675589%_)))
-                     (let ((_%$%hd7556875596%_ (##car _%$%e7556775592%_))
-                           (_%$%tl7556975599%_ (##cdr _%$%e7556775592%_)))
-                       (if (gx#stx-null? _%$%tl7556975599%_)
+                          (gx#syntax-e _%$%tl7626776290%_)))
+                     (let ((_%$%hd7626976297%_ (##car _%$%e7626876293%_))
+                           (_%$%tl7627076300%_ (##cdr _%$%e7626876293%_)))
+                       (if (gx#stx-null? _%$%tl7627076300%_)
                            (cons (gx#datum->syntax '#f 'begin-annotation)
                                  (cons (cons (gx#datum->syntax '#f '@type)
-                                             (cons _%$%hd7556575586%_ '()))
-                                       (cons (cons _%$%hd7556875596%_
-                                                   (cons _%$%g7495175402%_
+                                             (cons _%$%hd7626676287%_ '()))
+                                       (cons (cons _%$%hd7626976297%_
+                                                   (cons _%$%g7565276103%_
                                                          '()))
                                              '())))
                            (let ()
                              (declare (not safe))
-                             (_%$%g7556075575%_ _%$%g7556175579%_)))))
+                             (_%$%g7626176276%_ _%$%g7626276280%_)))))
                    (let ()
                      (declare (not safe))
-                     (_%$%g7556075575%_ _%$%g7556175579%_)))))
+                     (_%$%g7626176276%_ _%$%g7626276280%_)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                    (let ()
                                                      (declare (not safe))
-                                                     (_%$%g7556075575%_
-                                                      _%$%g7556175579%_)))))
-                                            (__tmp158778
-                                             (list _%meta75417%_
+                                                     (_%$%g7626176276%_
+                                                      _%$%g7626276280%_)))))
+                                            (__tmp161674
+                                             (list _%meta76118%_
                                                    (let ()
                                                      (declare (not safe))
                                                      (|gerbil/core/contract~TypeReference[1]#resolve-type->identifier|
-                                                      _%stx74944%_
-                                                      _%$%g7495075400%_)))))
+                                                      _%stx75645%_
+                                                      _%$%g7565176101%_)))))
                                        (declare (not safe))
-                                       (_%$%g7555975620%_ __tmp158778))
+                                       (_%$%g7626076321%_ __tmp161674))
                                      (if (or (let ()
                                                (declare (not safe))
                                                (class-instance?
                                                 gerbil/core/contract~TypeInfo#quantified-type-info::t
-                                                _%meta75417%_))
+                                                _%meta76118%_))
                                              (let ()
                                                (declare (not safe))
                                                (class-instance?
                                                 gerbil/core/contract~TypeInfo#type-parameter-info::t
-                                                _%meta75417%_)))
-                                         (let* ((_%$%g7563075638%_
-                                                 (lambda (_%$%g7563175634%_)
+                                                _%meta76118%_)))
+                                         (let* ((_%$%g7633176339%_
+                                                 (lambda (_%$%g7633276335%_)
                                                    (gx#raise-syntax-error
                                                     '#f
                                                     '"Bad syntax; invalid match target"
-                                                    _%$%g7563175634%_)))
-                                                (_%$%g7562975657%_
-                                                 (lambda (_%$%g7563175642%_)
+                                                    _%$%g7633276335%_)))
+                                                (_%$%g7633076358%_
+                                                 (lambda (_%$%g7633276343%_)
                                                    (cons (gx#datum->syntax
                                                           '#f
                                                           'checked-erased-type)
-                                                         (cons _%$%g7563175642%_
-                                                               (cons _%$%g7495175402%_
+                                                         (cons _%$%g7633276343%_
+                                                               (cons _%$%g7565276103%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                              '()))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                            (declare (not safe))
-                                           (_%$%g7562975657%_ _%meta75417%_))
-                                         (let* ((_%$%g7566375678%_
-                                                 (lambda (_%$%g7566475674%_)
+                                           (_%$%g7633076358%_ _%meta76118%_))
+                                         (let* ((_%$%g7636476379%_
+                                                 (lambda (_%$%g7636576375%_)
                                                    (gx#raise-syntax-error
                                                     '#f
                                                     '"Bad syntax; invalid match target"
-                                                    _%$%g7566475674%_)))
-                                                (_%$%g7566275723%_
-                                                 (lambda (_%$%g7566475682%_)
+                                                    _%$%g7636576375%_)))
+                                                (_%$%g7636376424%_
+                                                 (lambda (_%$%g7636576383%_)
                                                    (if (gx#stx-pair?
-                                                        _%$%g7566475682%_)
-                                                       (let ((_%$%e7566775685%_
+                                                        _%$%g7636576383%_)
+                                                       (let ((_%$%e7636876386%_
                                                               (gx#syntax-e
-                                                               _%$%g7566475682%_)))
-                                                         (let ((_%$%hd7566875689%_
-                                                                (##car _%$%e7566775685%_))
-                                                               (_%$%tl7566975692%_
-                                                                (##cdr _%$%e7566775685%_)))
+                                                               _%$%g7636576383%_)))
+                                                         (let ((_%$%hd7636976390%_
+                                                                (##car _%$%e7636876386%_))
+                                                               (_%$%tl7637076393%_
+                                                                (##cdr _%$%e7636876386%_)))
                                                            (if (gx#stx-pair?
-                                                                _%$%tl7566975692%_)
-                                                               (let ((_%$%e7567075695%_
+                                                                _%$%tl7637076393%_)
+                                                               (let ((_%$%e7637176396%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                              (gx#syntax-e _%$%tl7566975692%_)))
-                         (let ((_%$%hd7567175699%_ (##car _%$%e7567075695%_))
-                               (_%$%tl7567275702%_ (##cdr _%$%e7567075695%_)))
-                           (if (gx#stx-null? _%$%tl7567275702%_)
+                              (gx#syntax-e _%$%tl7637076393%_)))
+                         (let ((_%$%hd7637276400%_ (##car _%$%e7637176396%_))
+                               (_%$%tl7637376403%_ (##cdr _%$%e7637176396%_)))
+                           (if (gx#stx-null? _%$%tl7637376403%_)
                                (cons (gx#datum->syntax '#f ':)
                                      (cons (cons (gx#datum->syntax
                                                   '#f
@@ -5962,141 +5962,141 @@
                                                  (cons (cons (gx#datum->syntax
                                                               '#f
                                                               '@checked-cast)
-                                                             (cons _%$%hd7566875689%_
+                                                             (cons _%$%hd7636976390%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                            '()))
-               (cons _%$%g7495175402%_ '())))
+               (cons _%$%g7565276103%_ '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                           (cons _%$%hd7567175699%_ '())))
+                                           (cons _%$%hd7637276400%_ '())))
                                (let ()
                                  (declare (not safe))
-                                 (_%$%g7566375678%_ _%$%g7566475682%_)))))
+                                 (_%$%g7636476379%_ _%$%g7636576383%_)))))
                        (let ()
                          (declare (not safe))
-                         (_%$%g7566375678%_ _%$%g7566475682%_)))))
+                         (_%$%g7636476379%_ _%$%g7636576383%_)))))
                (let ()
                  (declare (not safe))
-                 (_%$%g7566375678%_ _%$%g7566475682%_)))))
+                 (_%$%g7636476379%_ _%$%g7636576383%_)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                (__tmp158779
-                                                 (list _%meta75417%_
+                                                (__tmp161675
+                                                 (list _%meta76118%_
                                                        (call-method
-                                                        _%meta75417%_
+                                                        _%meta76118%_
                                                         ':runtime-type))))
                                            (declare (not safe))
-                                           (_%$%g7566275723%_
-                                            __tmp158779))))))))))
-                (_%__kont148006148007%_
-                 (lambda (_%$%g7496175032%_ _%$%g7496275034%_)
-                   (let ((_%meta75053%_
+                                           (_%$%g7636376424%_
+                                            __tmp161675))))))))))
+                (_%__kont150572150573%_
+                 (lambda (_%$%g7566275733%_ _%$%g7566375735%_)
+                   (let ((_%meta75754%_
                           (let ()
                             (declare (not safe))
                             (|gerbil/core/contract~TypeReference[1]#resolve-type__%|
-                             _%stx74944%_
-                             _%$%g7496175032%_))))
+                             _%stx75645%_
+                             _%$%g7566275733%_))))
                      (if (or (let ()
                                (declare (not safe))
                                (class-instance?
                                 gerbil/core/contract~TypeInfo#values-type-info::t
-                                _%meta75053%_))
+                                _%meta75754%_))
                              (##structure-instance-of?
-                              _%meta75053%_
+                              _%meta75754%_
                               'gerbil/core/contract~TypeInfo#type-application-info::t))
-                         (let* ((_%$%g7506275070%_
-                                 (lambda (_%$%g7506375066%_)
+                         (let* ((_%$%g7576375771%_
+                                 (lambda (_%$%g7576475767%_)
                                    (gx#raise-syntax-error
                                     '#f
                                     '"Bad syntax; invalid match target"
-                                    _%$%g7506375066%_)))
-                                (_%$%g7506175091%_
-                                 (lambda (_%$%g7506375074%_)
+                                    _%$%g7576475767%_)))
+                                (_%$%g7576275792%_
+                                 (lambda (_%$%g7576475775%_)
                                    (cons (gx#datum->syntax
                                           '#f
                                           'check-structural-type)
-                                         (cons _%$%g7496275034%_
-                                               (cons _%$%g7506375074%_
+                                         (cons _%$%g7566375735%_
+                                               (cons _%$%g7576475775%_
                                                      (cons (gx#datum->syntax
                                                             '#f
                                                             'runtime-contract-violation!)
                                                            '())))))))
                            (declare (not safe))
-                           (_%$%g7506175091%_ _%meta75053%_))
+                           (_%$%g7576275792%_ _%meta75754%_))
                          (if (let ()
                                (declare (not safe))
                                (class-instance?
                                 gerbil/core/contract~TypeInfo#union-type-info::t
-                                _%meta75053%_))
-                             (let* ((_%$%g7509775105%_
-                                     (lambda (_%$%g7509875101%_)
+                                _%meta75754%_))
+                             (let* ((_%$%g7579875806%_
+                                     (lambda (_%$%g7579975802%_)
                                        (gx#raise-syntax-error
                                         '#f
                                         '"Bad syntax; invalid match target"
-                                        _%$%g7509875101%_)))
-                                    (_%$%g7509675124%_
-                                     (lambda (_%$%g7509875109%_)
+                                        _%$%g7579975802%_)))
+                                    (_%$%g7579775825%_
+                                     (lambda (_%$%g7579975810%_)
                                        (cons (gx#datum->syntax
                                               '#f
                                               'check-union)
-                                             (cons _%$%g7496275034%_
-                                                   (cons _%$%g7509875109%_
+                                             (cons _%$%g7566375735%_
+                                                   (cons _%$%g7579975810%_
                                                          (cons (gx#datum->syntax
                                                                 '#f
                                                                 'runtime-contract-violation!)
                                                                '())))))))
                                (declare (not safe))
-                               (_%$%g7509675124%_ _%meta75053%_))
+                               (_%$%g7579775825%_ _%meta75754%_))
                              (if (let ()
                                    (declare (not safe))
                                    (class-instance?
                                     gerbil/core/mop~MOP-2#class-type-info::t
-                                    _%meta75053%_))
-                                 (let* ((_%$%g7513075145%_
-                                         (lambda (_%$%g7513175141%_)
+                                    _%meta75754%_))
+                                 (let* ((_%$%g7583175846%_
+                                         (lambda (_%$%g7583275842%_)
                                            (gx#raise-syntax-error
                                             '#f
                                             '"Bad syntax; invalid match target"
-                                            _%$%g7513175141%_)))
-                                        (_%$%g7512975190%_
-                                         (lambda (_%$%g7513175149%_)
-                                           (if (gx#stx-pair? _%$%g7513175149%_)
-                                               (let ((_%$%e7513475152%_
+                                            _%$%g7583275842%_)))
+                                        (_%$%g7583075891%_
+                                         (lambda (_%$%g7583275850%_)
+                                           (if (gx#stx-pair? _%$%g7583275850%_)
+                                               (let ((_%$%e7583575853%_
                                                       (gx#syntax-e
-                                                       _%$%g7513175149%_)))
-                                                 (let ((_%$%hd7513575156%_
-                                                        (##car _%$%e7513475152%_))
-                                                       (_%$%tl7513675159%_
-                                                        (##cdr _%$%e7513475152%_)))
+                                                       _%$%g7583275850%_)))
+                                                 (let ((_%$%hd7583675857%_
+                                                        (##car _%$%e7583575853%_))
+                                                       (_%$%tl7583775860%_
+                                                        (##cdr _%$%e7583575853%_)))
                                                    (if (gx#stx-pair?
-                                                        _%$%tl7513675159%_)
-                                                       (let ((_%$%e7513775162%_
+                                                        _%$%tl7583775860%_)
+                                                       (let ((_%$%e7583875863%_
                                                               (gx#syntax-e
-                                                               _%$%tl7513675159%_)))
-                                                         (let ((_%$%hd7513875166%_
-                                                                (##car _%$%e7513775162%_))
-                                                               (_%$%tl7513975169%_
-                                                                (##cdr _%$%e7513775162%_)))
+                                                               _%$%tl7583775860%_)))
+                                                         (let ((_%$%hd7583975867%_
+                                                                (##car _%$%e7583875863%_))
+                                                               (_%$%tl7584075870%_
+                                                                (##cdr _%$%e7583875863%_)))
                                                            (if (gx#stx-null?
-                                                                _%$%tl7513975169%_)
-                                                               (if (memq (let ((__obj157748
+                                                                _%$%tl7584075870%_)
+                                                               (if (memq (let ((__obj160593
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                                        _%meta75053%_))
+                                        _%meta75754%_))
                                    (if (##structure-direct-instance-of?
-                                        __obj157748
+                                        __obj160593
                                         'gerbil/core#class-type-info::t)
                                        (##unchecked-structure-ref
-                                        __obj157748
+                                        __obj160593
                                         '2
                                         '#f
                                         '#f)
-                                       (unchecked-slot-ref __obj157748 'id)))
+                                       (unchecked-slot-ref __obj160593 'id)))
                                  '(t void))
                            (cons (gx#datum->syntax '#f 'begin-annotation)
                                  (cons (cons (gx#datum->syntax '#f '@type)
-                                             (cons _%$%hd7513575156%_ '()))
-                                       (cons _%$%g7496275034%_ '())))
+                                             (cons _%$%hd7583675857%_ '()))
+                                       (cons _%$%g7566375735%_ '())))
                            (cons (gx#datum->syntax '#f 'begin-annotation)
                                  (cons (cons (gx#datum->syntax '#f '@type)
-                                             (cons _%$%hd7513575156%_ '()))
+                                             (cons _%$%hd7583675857%_ '()))
                                        (cons (cons (gx#datum->syntax '#f 'let)
                                                    (cons (cons (gx#datum->syntax
                                                                 '#f
@@ -6110,18 +6110,18 @@
                                                       '#f
                                                       't::t)
                                                      '()))
-                                         (cons _%$%g7496275034%_ '())))
+                                         (cons _%$%g7566375735%_ '())))
                              '()))
                  (cons (cons (gx#datum->syntax '#f 'if)
-                             (cons (cons _%$%hd7513875166%_
+                             (cons (cons _%$%hd7583975867%_
                                          (cons (gx#datum->syntax '#f 'val)
                                                '()))
                                    (cons (gx#datum->syntax '#f 'val)
                                          (cons (cons (gx#datum->syntax
                                                       '#f
                                                       'runtime-contract-violation!)
-                                                     (cons _%$%g7496275034%_
-                                                           (cons (cons _%$%hd7513875166%_
+                                                     (cons _%$%g7566375735%_
+                                                           (cons (cons _%$%hd7583975867%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                                (cons (gx#datum->syntax '#f 'val) '()))
                          (cons (gx#datum->syntax '#f 'val) '()))))
@@ -6132,142 +6132,142 @@
                                              '()))))
                        (let ()
                          (declare (not safe))
-                         (_%$%g7513075145%_ _%$%g7513175149%_)))))
+                         (_%$%g7583175846%_ _%$%g7583275850%_)))))
                (let ()
                  (declare (not safe))
-                 (_%$%g7513075145%_ _%$%g7513175149%_)))))
+                 (_%$%g7583175846%_ _%$%g7583275850%_)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                (let ()
                                                  (declare (not safe))
-                                                 (_%$%g7513075145%_
-                                                  _%$%g7513175149%_)))))
-                                        (__tmp158780
-                                         (list _%meta75053%_
-                                               (let ((__obj157749
-                                                      _%meta75053%_))
+                                                 (_%$%g7583175846%_
+                                                  _%$%g7583275850%_)))))
+                                        (__tmp161676
+                                         (list _%meta75754%_
+                                               (let ((__obj160594
+                                                      _%meta75754%_))
                                                  (if (##structure-direct-instance-of?
-                                                      __obj157749
+                                                      __obj160594
                                                       'gerbil/core#class-type-info::t)
                                                      (##unchecked-structure-ref
-                                                      __obj157749
+                                                      __obj160594
                                                       '16
                                                       '#f
                                                       '#f)
                                                      (unchecked-slot-ref
-                                                      __obj157749
+                                                      __obj160594
                                                       'predicate))))))
                                    (declare (not safe))
-                                   (_%$%g7512975190%_ __tmp158780))
+                                   (_%$%g7583075891%_ __tmp161676))
                                  (if (let ()
                                        (declare (not safe))
                                        (class-instance?
                                         gerbil/core/contract~TypeInfo#interface-info::t
-                                        _%meta75053%_))
-                                     (let* ((_%$%g7519675211%_
-                                             (lambda (_%$%g7519775207%_)
+                                        _%meta75754%_))
+                                     (let* ((_%$%g7589775912%_
+                                             (lambda (_%$%g7589875908%_)
                                                (gx#raise-syntax-error
                                                 '#f
                                                 '"Bad syntax; invalid match target"
-                                                _%$%g7519775207%_)))
-                                            (_%$%g7519575256%_
-                                             (lambda (_%$%g7519775215%_)
+                                                _%$%g7589875908%_)))
+                                            (_%$%g7589675957%_
+                                             (lambda (_%$%g7589875916%_)
                                                (if (gx#stx-pair?
-                                                    _%$%g7519775215%_)
-                                                   (let ((_%$%e7520075218%_
+                                                    _%$%g7589875916%_)
+                                                   (let ((_%$%e7590175919%_
                                                           (gx#syntax-e
-                                                           _%$%g7519775215%_)))
-                                                     (let ((_%$%hd7520175222%_
-                                                            (##car _%$%e7520075218%_))
-                                                           (_%$%tl7520275225%_
-                                                            (##cdr _%$%e7520075218%_)))
+                                                           _%$%g7589875916%_)))
+                                                     (let ((_%$%hd7590275923%_
+                                                            (##car _%$%e7590175919%_))
+                                                           (_%$%tl7590375926%_
+                                                            (##cdr _%$%e7590175919%_)))
                                                        (if (gx#stx-pair?
-                                                            _%$%tl7520275225%_)
-                                                           (let ((_%$%e7520375228%_
+                                                            _%$%tl7590375926%_)
+                                                           (let ((_%$%e7590475929%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                          (gx#syntax-e _%$%tl7520275225%_)))
-                     (let ((_%$%hd7520475232%_ (##car _%$%e7520375228%_))
-                           (_%$%tl7520575235%_ (##cdr _%$%e7520375228%_)))
-                       (if (gx#stx-null? _%$%tl7520575235%_)
+                          (gx#syntax-e _%$%tl7590375926%_)))
+                     (let ((_%$%hd7590575933%_ (##car _%$%e7590475929%_))
+                           (_%$%tl7590675936%_ (##cdr _%$%e7590475929%_)))
+                       (if (gx#stx-null? _%$%tl7590675936%_)
                            (cons (gx#datum->syntax '#f 'begin-annotation)
                                  (cons (cons (gx#datum->syntax '#f '@type)
-                                             (cons _%$%hd7520175222%_ '()))
-                                       (cons (cons _%$%hd7520475232%_
-                                                   (cons _%$%g7496275034%_
+                                             (cons _%$%hd7590275923%_ '()))
+                                       (cons (cons _%$%hd7590575933%_
+                                                   (cons _%$%g7566375735%_
                                                          '()))
                                              '())))
                            (let ()
                              (declare (not safe))
-                             (_%$%g7519675211%_ _%$%g7519775215%_)))))
+                             (_%$%g7589775912%_ _%$%g7589875916%_)))))
                    (let ()
                      (declare (not safe))
-                     (_%$%g7519675211%_ _%$%g7519775215%_)))))
+                     (_%$%g7589775912%_ _%$%g7589875916%_)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                    (let ()
                                                      (declare (not safe))
-                                                     (_%$%g7519675211%_
-                                                      _%$%g7519775215%_)))))
-                                            (__tmp158781
-                                             (list _%meta75053%_
+                                                     (_%$%g7589775912%_
+                                                      _%$%g7589875916%_)))))
+                                            (__tmp161677
+                                             (list _%meta75754%_
                                                    (let ()
                                                      (declare (not safe))
                                                      (|gerbil/core/contract~TypeReference[1]#resolve-type->identifier|
-                                                      _%stx74944%_
-                                                      _%$%g7496175032%_)))))
+                                                      _%stx75645%_
+                                                      _%$%g7566275733%_)))))
                                        (declare (not safe))
-                                       (_%$%g7519575256%_ __tmp158781))
+                                       (_%$%g7589675957%_ __tmp161677))
                                      (if (or (let ()
                                                (declare (not safe))
                                                (class-instance?
                                                 gerbil/core/contract~TypeInfo#quantified-type-info::t
-                                                _%meta75053%_))
+                                                _%meta75754%_))
                                              (let ()
                                                (declare (not safe))
                                                (class-instance?
                                                 gerbil/core/contract~TypeInfo#type-parameter-info::t
-                                                _%meta75053%_)))
-                                         (let* ((_%$%g7526675274%_
-                                                 (lambda (_%$%g7526775270%_)
+                                                _%meta75754%_)))
+                                         (let* ((_%$%g7596775975%_
+                                                 (lambda (_%$%g7596875971%_)
                                                    (gx#raise-syntax-error
                                                     '#f
                                                     '"Bad syntax; invalid match target"
-                                                    _%$%g7526775270%_)))
-                                                (_%$%g7526575293%_
-                                                 (lambda (_%$%g7526775278%_)
+                                                    _%$%g7596875971%_)))
+                                                (_%$%g7596675994%_
+                                                 (lambda (_%$%g7596875979%_)
                                                    (cons (gx#datum->syntax
                                                           '#f
                                                           'checked-erased-type)
-                                                         (cons _%$%g7526775278%_
-                                                               (cons _%$%g7496275034%_
+                                                         (cons _%$%g7596875979%_
+                                                               (cons _%$%g7566375735%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                              '()))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                            (declare (not safe))
-                                           (_%$%g7526575293%_ _%meta75053%_))
-                                         (let* ((_%$%g7529975314%_
-                                                 (lambda (_%$%g7530075310%_)
+                                           (_%$%g7596675994%_ _%meta75754%_))
+                                         (let* ((_%$%g7600076015%_
+                                                 (lambda (_%$%g7600176011%_)
                                                    (gx#raise-syntax-error
                                                     '#f
                                                     '"Bad syntax; invalid match target"
-                                                    _%$%g7530075310%_)))
-                                                (_%$%g7529875359%_
-                                                 (lambda (_%$%g7530075318%_)
+                                                    _%$%g7600176011%_)))
+                                                (_%$%g7599976060%_
+                                                 (lambda (_%$%g7600176019%_)
                                                    (if (gx#stx-pair?
-                                                        _%$%g7530075318%_)
-                                                       (let ((_%$%e7530375321%_
+                                                        _%$%g7600176019%_)
+                                                       (let ((_%$%e7600476022%_
                                                               (gx#syntax-e
-                                                               _%$%g7530075318%_)))
-                                                         (let ((_%$%hd7530475325%_
-                                                                (##car _%$%e7530375321%_))
-                                                               (_%$%tl7530575328%_
-                                                                (##cdr _%$%e7530375321%_)))
+                                                               _%$%g7600176019%_)))
+                                                         (let ((_%$%hd7600576026%_
+                                                                (##car _%$%e7600476022%_))
+                                                               (_%$%tl7600676029%_
+                                                                (##cdr _%$%e7600476022%_)))
                                                            (if (gx#stx-pair?
-                                                                _%$%tl7530575328%_)
-                                                               (let ((_%$%e7530675331%_
+                                                                _%$%tl7600676029%_)
+                                                               (let ((_%$%e7600776032%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                              (gx#syntax-e _%$%tl7530575328%_)))
-                         (let ((_%$%hd7530775335%_ (##car _%$%e7530675331%_))
-                               (_%$%tl7530875338%_ (##cdr _%$%e7530675331%_)))
-                           (if (gx#stx-null? _%$%tl7530875338%_)
+                              (gx#syntax-e _%$%tl7600676029%_)))
+                         (let ((_%$%hd7600876036%_ (##car _%$%e7600776032%_))
+                               (_%$%tl7600976039%_ (##cdr _%$%e7600776032%_)))
+                           (if (gx#stx-null? _%$%tl7600976039%_)
                                (cons (gx#datum->syntax '#f ':)
                                      (cons (cons (gx#datum->syntax
                                                   '#f
@@ -6275,731 +6275,731 @@
                                                  (cons (cons (gx#datum->syntax
                                                               '#f
                                                               '@runtime-cast)
-                                                             (cons _%$%hd7530475325%_
+                                                             (cons _%$%hd7600576026%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                            '()))
-               (cons _%$%g7496275034%_ '())))
+               (cons _%$%g7566375735%_ '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                            (cons 'runtime:
-                                                 (cons _%$%hd7530775335%_
+                                                 (cons _%$%hd7600876036%_
                                                        '()))))
                                (let ()
                                  (declare (not safe))
-                                 (_%$%g7529975314%_ _%$%g7530075318%_)))))
+                                 (_%$%g7600076015%_ _%$%g7600176019%_)))))
                        (let ()
                          (declare (not safe))
-                         (_%$%g7529975314%_ _%$%g7530075318%_)))))
+                         (_%$%g7600076015%_ _%$%g7600176019%_)))))
                (let ()
                  (declare (not safe))
-                 (_%$%g7529975314%_ _%$%g7530075318%_)))))
+                 (_%$%g7600076015%_ _%$%g7600176019%_)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                (__tmp158782
-                                                 (list _%meta75053%_
+                                                (__tmp161678
+                                                 (list _%meta75754%_
                                                        (call-method
-                                                        _%meta75053%_
+                                                        _%meta75754%_
                                                         ':runtime-type))))
                                            (declare (not safe))
-                                           (_%$%g7529875359%_
-                                            __tmp158782)))))))))))
-            (let ((_%__match148046148047%_
-                   (lambda (_%$%e7496374988%_
-                            _%$%hd7496474992%_
-                            _%$%tl7496574995%_
-                            _%$%e7496674998%_
-                            _%$%hd7496775002%_
-                            _%$%tl7496875005%_
-                            _%$%e7496975008%_
-                            _%$%hd7497075012%_
-                            _%$%tl7497175015%_)
-                     (if (gx#stx-datum? _%$%hd7497075012%_)
-                         (let ((_%$%e7497275018%_
-                                (gx#stx-e _%$%hd7497075012%_)))
-                           (if (equal? _%$%e7497275018%_ 'runtime:)
-                               (if (gx#stx-pair? _%$%tl7497175015%_)
-                                   (let ((_%$%e7497375022%_
-                                          (gx#syntax-e _%$%tl7497175015%_)))
-                                     (let ((_%$%tl7497575029%_
-                                            (##cdr _%$%e7497375022%_))
-                                           (_%$%hd7497475026%_
-                                            (##car _%$%e7497375022%_)))
-                                       (if (gx#stx-null? _%$%tl7497575029%_)
-                                           (_%__kont148006148007%_
-                                            _%$%hd7497475026%_
-                                            _%$%hd7496775002%_)
+                                           (_%$%g7599976060%_
+                                            __tmp161678)))))))))))
+            (let ((_%__match150612150613%_
+                   (lambda (_%$%e7566475689%_
+                            _%$%hd7566575693%_
+                            _%$%tl7566675696%_
+                            _%$%e7566775699%_
+                            _%$%hd7566875703%_
+                            _%$%tl7566975706%_
+                            _%$%e7567075709%_
+                            _%$%hd7567175713%_
+                            _%$%tl7567275716%_)
+                     (if (gx#stx-datum? _%$%hd7567175713%_)
+                         (let ((_%$%e7567375719%_
+                                (gx#stx-e _%$%hd7567175713%_)))
+                           (if (equal? _%$%e7567375719%_ 'runtime:)
+                               (if (gx#stx-pair? _%$%tl7567275716%_)
+                                   (let ((_%$%e7567475723%_
+                                          (gx#syntax-e _%$%tl7567275716%_)))
+                                     (let ((_%$%tl7567675730%_
+                                            (##cdr _%$%e7567475723%_))
+                                           (_%$%hd7567575727%_
+                                            (##car _%$%e7567475723%_)))
+                                       (if (gx#stx-null? _%$%tl7567675730%_)
+                                           (_%__kont150572150573%_
+                                            _%$%hd7567575727%_
+                                            _%$%hd7566875703%_)
                                            (let ()
                                              (declare (not safe))
-                                             (_%$%g7494874981%_)))))
+                                             (_%$%g7564975682%_)))))
                                    (let ()
                                      (declare (not safe))
-                                     (_%$%g7494874981%_)))
+                                     (_%$%g7564975682%_)))
                                (let ()
                                  (declare (not safe))
-                                 (_%$%g7494874981%_))))
-                         (let () (declare (not safe)) (_%$%g7494874981%_))))))
-              (if (gx#stx-pair? _%__stx148001148003%_)
-                  (let ((_%$%e7495275370%_
-                         (gx#syntax-e _%__stx148001148003%_)))
-                    (let ((_%$%tl7495475377%_ (##cdr _%$%e7495275370%_))
-                          (_%$%hd7495375374%_ (##car _%$%e7495275370%_)))
-                      (if (gx#stx-pair? _%$%tl7495475377%_)
-                          (let ((_%$%e7495575380%_
-                                 (gx#syntax-e _%$%tl7495475377%_)))
-                            (let ((_%$%tl7495775387%_
-                                   (##cdr _%$%e7495575380%_))
-                                  (_%$%hd7495675384%_
-                                   (##car _%$%e7495575380%_)))
-                              (if (gx#stx-pair? _%$%tl7495775387%_)
-                                  (let ((_%$%e7495875390%_
-                                         (gx#syntax-e _%$%tl7495775387%_)))
-                                    (let ((_%$%tl7496075397%_
-                                           (##cdr _%$%e7495875390%_))
-                                          (_%$%hd7495975394%_
-                                           (##car _%$%e7495875390%_)))
-                                      (if (gx#stx-null? _%$%tl7496075397%_)
-                                          (_%__kont148004148005%_
-                                           _%$%hd7495975394%_
-                                           _%$%hd7495675384%_)
-                                          (_%__match148046148047%_
-                                           _%$%e7495275370%_
-                                           _%$%hd7495375374%_
-                                           _%$%tl7495475377%_
-                                           _%$%e7495575380%_
-                                           _%$%hd7495675384%_
-                                           _%$%tl7495775387%_
-                                           _%$%e7495875390%_
-                                           _%$%hd7495975394%_
-                                           _%$%tl7496075397%_))))
+                                 (_%$%g7564975682%_))))
+                         (let () (declare (not safe)) (_%$%g7564975682%_))))))
+              (if (gx#stx-pair? _%__stx150567150569%_)
+                  (let ((_%$%e7565376071%_
+                         (gx#syntax-e _%__stx150567150569%_)))
+                    (let ((_%$%tl7565576078%_ (##cdr _%$%e7565376071%_))
+                          (_%$%hd7565476075%_ (##car _%$%e7565376071%_)))
+                      (if (gx#stx-pair? _%$%tl7565576078%_)
+                          (let ((_%$%e7565676081%_
+                                 (gx#syntax-e _%$%tl7565576078%_)))
+                            (let ((_%$%tl7565876088%_
+                                   (##cdr _%$%e7565676081%_))
+                                  (_%$%hd7565776085%_
+                                   (##car _%$%e7565676081%_)))
+                              (if (gx#stx-pair? _%$%tl7565876088%_)
+                                  (let ((_%$%e7565976091%_
+                                         (gx#syntax-e _%$%tl7565876088%_)))
+                                    (let ((_%$%tl7566176098%_
+                                           (##cdr _%$%e7565976091%_))
+                                          (_%$%hd7566076095%_
+                                           (##car _%$%e7565976091%_)))
+                                      (if (gx#stx-null? _%$%tl7566176098%_)
+                                          (_%__kont150570150571%_
+                                           _%$%hd7566076095%_
+                                           _%$%hd7565776085%_)
+                                          (_%__match150612150613%_
+                                           _%$%e7565376071%_
+                                           _%$%hd7565476075%_
+                                           _%$%tl7565576078%_
+                                           _%$%e7565676081%_
+                                           _%$%hd7565776085%_
+                                           _%$%tl7565876088%_
+                                           _%$%e7565976091%_
+                                           _%$%hd7566076095%_
+                                           _%$%tl7566176098%_))))
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%g7494874981%_)))))
-                          (let () (declare (not safe)) (_%$%g7494874981%_)))))
-                  (let () (declare (not safe)) (_%$%g7494874981%_))))))))
+                                    (_%$%g7564975682%_)))))
+                          (let () (declare (not safe)) (_%$%g7564975682%_)))))
+                  (let () (declare (not safe)) (_%$%g7564975682%_))))))))
     (define |gerbil/core/contract~TypeCast[:0:]#:?|
-      (lambda (_%$stx75731%_)
-        (let* ((_%$%g7573575753%_
-                (lambda (_%$%g7573675749%_)
+      (lambda (_%$stx76432%_)
+        (let* ((_%$%g7643676454%_
+                (lambda (_%$%g7643776450%_)
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%$%g7573675749%_)))
-               (_%$%g7573475808%_
-                (lambda (_%$%g7573675757%_)
-                  (if (gx#stx-pair? _%$%g7573675757%_)
-                      (let ((_%$%e7573975760%_
-                             (gx#syntax-e _%$%g7573675757%_)))
-                        (let ((_%$%hd7574075764%_ (##car _%$%e7573975760%_))
-                              (_%$%tl7574175767%_ (##cdr _%$%e7573975760%_)))
-                          (if (gx#stx-pair? _%$%tl7574175767%_)
-                              (let ((_%$%e7574275770%_
-                                     (gx#syntax-e _%$%tl7574175767%_)))
-                                (let ((_%$%hd7574375774%_
-                                       (##car _%$%e7574275770%_))
-                                      (_%$%tl7574475777%_
-                                       (##cdr _%$%e7574275770%_)))
-                                  (if (gx#stx-pair? _%$%tl7574475777%_)
-                                      (let ((_%$%e7574575780%_
-                                             (gx#syntax-e _%$%tl7574475777%_)))
-                                        (let ((_%$%hd7574675784%_
-                                               (##car _%$%e7574575780%_))
-                                              (_%$%tl7574775787%_
-                                               (##cdr _%$%e7574575780%_)))
-                                          (if (gx#stx-null? _%$%tl7574775787%_)
+                   _%$%g7643776450%_)))
+               (_%$%g7643576509%_
+                (lambda (_%$%g7643776458%_)
+                  (if (gx#stx-pair? _%$%g7643776458%_)
+                      (let ((_%$%e7644076461%_
+                             (gx#syntax-e _%$%g7643776458%_)))
+                        (let ((_%$%hd7644176465%_ (##car _%$%e7644076461%_))
+                              (_%$%tl7644276468%_ (##cdr _%$%e7644076461%_)))
+                          (if (gx#stx-pair? _%$%tl7644276468%_)
+                              (let ((_%$%e7644376471%_
+                                     (gx#syntax-e _%$%tl7644276468%_)))
+                                (let ((_%$%hd7644476475%_
+                                       (##car _%$%e7644376471%_))
+                                      (_%$%tl7644576478%_
+                                       (##cdr _%$%e7644376471%_)))
+                                  (if (gx#stx-pair? _%$%tl7644576478%_)
+                                      (let ((_%$%e7644676481%_
+                                             (gx#syntax-e _%$%tl7644576478%_)))
+                                        (let ((_%$%hd7644776485%_
+                                               (##car _%$%e7644676481%_))
+                                              (_%$%tl7644876488%_
+                                               (##cdr _%$%e7644676481%_)))
+                                          (if (gx#stx-null? _%$%tl7644876488%_)
                                               (cons (gx#datum->syntax '#f ':)
-                                                    (cons _%$%hd7574375774%_
+                                                    (cons _%$%hd7644476475%_
                                                           (cons (cons (gx#datum->syntax
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                                '#f
                                'Maybe)
-                              (cons _%$%hd7574675784%_ '()))
+                              (cons _%$%hd7644776485%_ '()))
                         '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                               (let ()
                                                 (declare (not safe))
-                                                (_%$%g7573575753%_
-                                                 _%$%g7573675757%_)))))
+                                                (_%$%g7643676454%_
+                                                 _%$%g7643776458%_)))))
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g7573575753%_
-                                         _%$%g7573675757%_)))))
+                                        (_%$%g7643676454%_
+                                         _%$%g7643776458%_)))))
                               (let ()
                                 (declare (not safe))
-                                (_%$%g7573575753%_ _%$%g7573675757%_)))))
+                                (_%$%g7643676454%_ _%$%g7643776458%_)))))
                       (let ()
                         (declare (not safe))
-                        (_%$%g7573575753%_ _%$%g7573675757%_))))))
+                        (_%$%g7643676454%_ _%$%g7643776458%_))))))
           (declare (not safe))
-          (_%$%g7573475808%_ _%$stx75731%_))))
+          (_%$%g7643576509%_ _%$stx76432%_))))
     (define |gerbil/core/contract~TypeCast[:0:]#:-|
-      (lambda (_%stx75812%_)
-        (let* ((_%$%g7581575833%_
-                (lambda (_%$%g7581675829%_)
+      (lambda (_%stx76513%_)
+        (let* ((_%$%g7651676534%_
+                (lambda (_%$%g7651776530%_)
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%$%g7581675829%_)))
-               (_%$%g7581475919%_
-                (lambda (_%$%g7581675837%_)
-                  (if (gx#stx-pair? _%$%g7581675837%_)
-                      (let ((_%$%e7581975840%_
-                             (gx#syntax-e _%$%g7581675837%_)))
-                        (let ((_%$%hd7582075844%_ (##car _%$%e7581975840%_))
-                              (_%$%tl7582175847%_ (##cdr _%$%e7581975840%_)))
-                          (if (gx#stx-pair? _%$%tl7582175847%_)
-                              (let ((_%$%e7582275850%_
-                                     (gx#syntax-e _%$%tl7582175847%_)))
-                                (let ((_%$%hd7582375854%_
-                                       (##car _%$%e7582275850%_))
-                                      (_%$%tl7582475857%_
-                                       (##cdr _%$%e7582275850%_)))
-                                  (if (gx#stx-pair? _%$%tl7582475857%_)
-                                      (let ((_%$%e7582575860%_
-                                             (gx#syntax-e _%$%tl7582475857%_)))
-                                        (let ((_%$%hd7582675864%_
-                                               (##car _%$%e7582575860%_))
-                                              (_%$%tl7582775867%_
-                                               (##cdr _%$%e7582575860%_)))
-                                          (if (gx#stx-null? _%$%tl7582775867%_)
-                                              (let* ((_%$%g7588875896%_
-                                                      (lambda (_%$%g7588975892%_)
+                   _%$%g7651776530%_)))
+               (_%$%g7651576620%_
+                (lambda (_%$%g7651776538%_)
+                  (if (gx#stx-pair? _%$%g7651776538%_)
+                      (let ((_%$%e7652076541%_
+                             (gx#syntax-e _%$%g7651776538%_)))
+                        (let ((_%$%hd7652176545%_ (##car _%$%e7652076541%_))
+                              (_%$%tl7652276548%_ (##cdr _%$%e7652076541%_)))
+                          (if (gx#stx-pair? _%$%tl7652276548%_)
+                              (let ((_%$%e7652376551%_
+                                     (gx#syntax-e _%$%tl7652276548%_)))
+                                (let ((_%$%hd7652476555%_
+                                       (##car _%$%e7652376551%_))
+                                      (_%$%tl7652576558%_
+                                       (##cdr _%$%e7652376551%_)))
+                                  (if (gx#stx-pair? _%$%tl7652576558%_)
+                                      (let ((_%$%e7652676561%_
+                                             (gx#syntax-e _%$%tl7652576558%_)))
+                                        (let ((_%$%hd7652776565%_
+                                               (##car _%$%e7652676561%_))
+                                              (_%$%tl7652876568%_
+                                               (##cdr _%$%e7652676561%_)))
+                                          (if (gx#stx-null? _%$%tl7652876568%_)
+                                              (let* ((_%$%g7658976597%_
+                                                      (lambda (_%$%g7659076593%_)
                                                         (gx#raise-syntax-error
                                                          '#f
                                                          '"Bad syntax; invalid match target"
-                                                         _%$%g7588975892%_)))
-                                                     (_%$%g7588775915%_
-                                                      (lambda (_%$%g7588975900%_)
-                                                        (if (let ((__tmp158783
+                                                         _%$%g7659076593%_)))
+                                                     (_%$%g7658876616%_
+                                                      (lambda (_%$%g7659076601%_)
+                                                        (if (let ((__tmp161679
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                           (gx#stx-e _%$%g7588975900%_)))
+                           (gx#stx-e _%$%g7659076601%_)))
                       (declare (not safe))
                       (class-instance?
                        gerbil/core/contract~TypeInfo#fn-type-info::t
-                       __tmp158783))
+                       __tmp161679))
                     (cons (gx#datum->syntax '#f 'begin-annotation)
                           (cons (cons (gx#datum->syntax '#f '@assert-fn)
-                                      (cons _%$%g7588975900%_ '()))
-                                (cons _%$%hd7582375854%_ '())))
+                                      (cons _%$%g7659076601%_ '()))
+                                (cons _%$%hd7652476555%_ '())))
                     (cons (gx#datum->syntax '#f 'begin-annotation)
                           (cons (cons (gx#datum->syntax '#f '@type)
-                                      (cons _%$%g7588975900%_ '()))
-                                (cons _%$%hd7582375854%_ '()))))))
+                                      (cons _%$%g7659076601%_ '()))
+                                (cons _%$%hd7652476555%_ '()))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                     (__tmp158784
+                                                     (__tmp161680
                                                       (let ()
                                                         (declare (not safe))
                                                         (|gerbil/core/contract~TypeReference[1]#resolve-type__%|
-                                                         _%stx75812%_
-                                                         _%$%hd7582675864%_))))
+                                                         _%stx76513%_
+                                                         _%$%hd7652776565%_))))
                                                 (declare (not safe))
-                                                (_%$%g7588775915%_
-                                                 __tmp158784))
+                                                (_%$%g7658876616%_
+                                                 __tmp161680))
                                               (let ()
                                                 (declare (not safe))
-                                                (_%$%g7581575833%_
-                                                 _%$%g7581675837%_)))))
+                                                (_%$%g7651676534%_
+                                                 _%$%g7651776538%_)))))
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g7581575833%_
-                                         _%$%g7581675837%_)))))
+                                        (_%$%g7651676534%_
+                                         _%$%g7651776538%_)))))
                               (let ()
                                 (declare (not safe))
-                                (_%$%g7581575833%_ _%$%g7581675837%_)))))
+                                (_%$%g7651676534%_ _%$%g7651776538%_)))))
                       (let ()
                         (declare (not safe))
-                        (_%$%g7581575833%_ _%$%g7581675837%_))))))
+                        (_%$%g7651676534%_ _%$%g7651776538%_))))))
           (declare (not safe))
-          (_%$%g7581475919%_ _%stx75812%_))))
+          (_%$%g7651576620%_ _%stx76513%_))))
     (define |gerbil/core/contract~TypeCast[:0:]#do-with-lock|
-      (lambda (_%$stx75923%_)
-        (let* ((_%__stx148063148065%_ _%$stx75923%_)
-               (_%$%g7592976013%_
+      (lambda (_%$stx76624%_)
+        (let* ((_%__stx150629150631%_ _%$stx76624%_)
+               (_%$%g7663076714%_
                 (lambda ()
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%__stx148063148065%_))))
-          (let ((_%__kont148066148067%_
-                 (lambda (_%$%g7593176317%_
-                          _%$%g7593276319%_
-                          _%$%g7593376320%_
-                          _%$%g7593476321%_)
+                   _%__stx150629150631%_))))
+          (let ((_%__kont150632150633%_
+                 (lambda (_%$%g7663277018%_
+                          _%$%g7663377020%_
+                          _%$%g7663477021%_
+                          _%$%g7663577022%_)
                    (cons (gx#datum->syntax '#f ':-)
                          (cons (cons (gx#datum->syntax '#f 'do-with-lock)
-                                     (cons _%$%g7593476321%_
-                                           (cons _%$%g7593276319%_
-                                                 (foldr (lambda (_%$%g7634576348%_
+                                     (cons _%$%g7663577022%_
+                                           (cons _%$%g7663377020%_
+                                                 (foldr (lambda (_%$%g7704677049%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         _%$%g7634676351%_)
-                  (cons _%$%g7634576348%_ _%$%g7634676351%_))
+                         _%$%g7704777052%_)
+                  (cons _%$%g7704677049%_ _%$%g7704777052%_))
                 '()
-                _%$%g7593176317%_))))
+                _%$%g7663277018%_))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                               (cons _%$%g7593376320%_ '())))))
-                (_%__kont148070148071%_
-                 (lambda (_%$%g7595976195%_
-                          _%$%g7596076197%_
-                          _%$%g7596176198%_
-                          _%$%g7596276199%_)
+                               (cons _%$%g7663477021%_ '())))))
+                (_%__kont150636150637%_
+                 (lambda (_%$%g7666076896%_
+                          _%$%g7666176898%_
+                          _%$%g7666276899%_
+                          _%$%g7666376900%_)
                    (cons (gx#datum->syntax '#f ':)
                          (cons (cons (gx#datum->syntax '#f 'do-with-lock)
-                                     (cons _%$%g7596276199%_
-                                           (cons _%$%g7596076197%_
-                                                 (foldr (lambda (_%$%g7622376226%_
+                                     (cons _%$%g7666376900%_
+                                           (cons _%$%g7666176898%_
+                                                 (foldr (lambda (_%$%g7692476927%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         _%$%g7622476229%_)
-                  (cons _%$%g7622376226%_ _%$%g7622476229%_))
+                         _%$%g7692576930%_)
+                  (cons _%$%g7692476927%_ _%$%g7692576930%_))
                 '()
-                _%$%g7595976195%_))))
+                _%$%g7666076896%_))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                               (cons _%$%g7596176198%_ '())))))
-                (_%__kont148074148075%_
-                 (lambda (_%$%g7598776078%_
-                          _%$%g7598876080%_
-                          _%$%g7598976081%_)
+                               (cons _%$%g7666276899%_ '())))))
+                (_%__kont150640150641%_
+                 (lambda (_%$%g7668876779%_
+                          _%$%g7668976781%_
+                          _%$%g7669076782%_)
                    (cons (gx#datum->syntax '#f 'with-lock)
-                         (cons _%$%g7598976081%_
+                         (cons _%$%g7669076782%_
                                (cons (cons (gx#datum->syntax '#f 'lambda)
                                            (cons '()
-                                                 (cons _%$%g7598876080%_
-                                                       (foldr (lambda (_%$%g7610176104%_
+                                                 (cons _%$%g7668976781%_
+                                                       (foldr (lambda (_%$%g7680276805%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                               _%$%g7610276107%_)
-                        (cons _%$%g7610176104%_ _%$%g7610276107%_))
+                               _%$%g7680376808%_)
+                        (cons _%$%g7680276805%_ _%$%g7680376808%_))
                       '()
-                      _%$%g7598776078%_))))
+                      _%$%g7668876779%_))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                      '()))))))
-            (let* ((_%__match148188148189%_
-                    (lambda (_%$%e7599076020%_
-                             _%$%hd7599176024%_
-                             _%$%tl7599276027%_
-                             _%$%e7599376030%_
-                             _%$%hd7599476034%_
-                             _%$%tl7599576037%_
-                             _%$%e7599676040%_
-                             _%$%hd7599776044%_
-                             _%$%tl7599876047%_
-                             _%__splice148076148077%_
-                             _%$%target7599976050%_
-                             _%$%tl7600176053%_)
-                      (letrec ((_%$%loop7600276056%_
-                                (lambda (_%$%hd7600076060%_
-                                         _%$%rest7600676063%_)
-                                  (if (gx#stx-pair? _%$%hd7600076060%_)
-                                      (let ((_%$%e7600376065%_
-                                             (gx#syntax-e _%$%hd7600076060%_)))
-                                        (let ((_%$%lp-tl7600576072%_
-                                               (##cdr _%$%e7600376065%_))
-                                              (_%$%lp-hd7600476069%_
-                                               (##car _%$%e7600376065%_)))
-                                          (let ((__tmp158785
-                                                 (cons _%$%lp-hd7600476069%_
-                                                       _%$%rest7600676063%_)))
+            (let* ((_%__match150754150755%_
+                    (lambda (_%$%e7669176721%_
+                             _%$%hd7669276725%_
+                             _%$%tl7669376728%_
+                             _%$%e7669476731%_
+                             _%$%hd7669576735%_
+                             _%$%tl7669676738%_
+                             _%$%e7669776741%_
+                             _%$%hd7669876745%_
+                             _%$%tl7669976748%_
+                             _%__splice150642150643%_
+                             _%$%target7670076751%_
+                             _%$%tl7670276754%_)
+                      (letrec ((_%$%loop7670376757%_
+                                (lambda (_%$%hd7670176761%_
+                                         _%$%rest7670776764%_)
+                                  (if (gx#stx-pair? _%$%hd7670176761%_)
+                                      (let ((_%$%e7670476766%_
+                                             (gx#syntax-e _%$%hd7670176761%_)))
+                                        (let ((_%$%lp-tl7670676773%_
+                                               (##cdr _%$%e7670476766%_))
+                                              (_%$%lp-hd7670576770%_
+                                               (##car _%$%e7670476766%_)))
+                                          (let ((__tmp161681
+                                                 (cons _%$%lp-hd7670576770%_
+                                                       _%$%rest7670776764%_)))
                                             (declare (not safe))
-                                            (_%$%loop7600276056%_
-                                             _%$%lp-tl7600576072%_
-                                             __tmp158785))))
-                                      (let ((_%$%rest7600776075%_
-                                             (reverse _%$%rest7600676063%_)))
-                                        (_%__kont148074148075%_
-                                         _%$%rest7600776075%_
-                                         _%$%hd7599776044%_
-                                         _%$%hd7599476034%_))))))
+                                            (_%$%loop7670376757%_
+                                             _%$%lp-tl7670676773%_
+                                             __tmp161681))))
+                                      (let ((_%$%rest7670876776%_
+                                             (reverse _%$%rest7670776764%_)))
+                                        (_%__kont150640150641%_
+                                         _%$%rest7670876776%_
+                                         _%$%hd7669876745%_
+                                         _%$%hd7669576735%_))))))
                         (let ()
                           (declare (not safe))
-                          (_%$%loop7600276056%_ _%$%target7599976050%_ '())))))
-                   (_%__match148180148181%_
-                    (lambda (_%$%e7599076020%_
-                             _%$%hd7599176024%_
-                             _%$%tl7599276027%_
-                             _%$%e7599376030%_
-                             _%$%hd7599476034%_
-                             _%$%tl7599576037%_
-                             _%$%e7599676040%_
-                             _%$%hd7599776044%_
-                             _%$%tl7599876047%_)
-                      (if (gx#stx-pair/null? _%$%tl7599876047%_)
-                          (let ((_%__splice148076148077%_
+                          (_%$%loop7670376757%_ _%$%target7670076751%_ '())))))
+                   (_%__match150746150747%_
+                    (lambda (_%$%e7669176721%_
+                             _%$%hd7669276725%_
+                             _%$%tl7669376728%_
+                             _%$%e7669476731%_
+                             _%$%hd7669576735%_
+                             _%$%tl7669676738%_
+                             _%$%e7669776741%_
+                             _%$%hd7669876745%_
+                             _%$%tl7669976748%_)
+                      (if (gx#stx-pair/null? _%$%tl7669976748%_)
+                          (let ((_%__splice150642150643%_
                                  (gx#syntax-split-splice->vector
-                                  _%$%tl7599876047%_
+                                  _%$%tl7669976748%_
                                   '0)))
-                            (let ((_%$%tl7600176053%_
-                                   (##vector-ref _%__splice148076148077%_ '1))
-                                  (_%$%target7599976050%_
-                                   (##vector-ref _%__splice148076148077%_ '0)))
-                              (if (gx#stx-null? _%$%tl7600176053%_)
-                                  (_%__match148188148189%_
-                                   _%$%e7599076020%_
-                                   _%$%hd7599176024%_
-                                   _%$%tl7599276027%_
-                                   _%$%e7599376030%_
-                                   _%$%hd7599476034%_
-                                   _%$%tl7599576037%_
-                                   _%$%e7599676040%_
-                                   _%$%hd7599776044%_
-                                   _%$%tl7599876047%_
-                                   _%__splice148076148077%_
-                                   _%$%target7599976050%_
-                                   _%$%tl7600176053%_)
+                            (let ((_%$%tl7670276754%_
+                                   (##vector-ref _%__splice150642150643%_ '1))
+                                  (_%$%target7670076751%_
+                                   (##vector-ref _%__splice150642150643%_ '0)))
+                              (if (gx#stx-null? _%$%tl7670276754%_)
+                                  (_%__match150754150755%_
+                                   _%$%e7669176721%_
+                                   _%$%hd7669276725%_
+                                   _%$%tl7669376728%_
+                                   _%$%e7669476731%_
+                                   _%$%hd7669576735%_
+                                   _%$%tl7669676738%_
+                                   _%$%e7669776741%_
+                                   _%$%hd7669876745%_
+                                   _%$%tl7669976748%_
+                                   _%__splice150642150643%_
+                                   _%$%target7670076751%_
+                                   _%$%tl7670276754%_)
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%g7592976013%_)))))
-                          (let () (declare (not safe)) (_%$%g7592976013%_)))))
-                   (_%__match148162148163%_
-                    (lambda (_%$%e7596376117%_
-                             _%$%hd7596476121%_
-                             _%$%tl7596576124%_
-                             _%$%e7596676127%_
-                             _%$%hd7596776131%_
-                             _%$%tl7596876134%_
-                             _%$%e7596976137%_
-                             _%$%hd7597076141%_
-                             _%$%tl7597176144%_
-                             _%$%e7597276147%_
-                             _%$%hd7597376151%_
-                             _%$%tl7597476154%_
-                             _%$%e7597576157%_
-                             _%$%hd7597676161%_
-                             _%$%tl7597776164%_
-                             _%__splice148072148073%_
-                             _%$%target7597876167%_
-                             _%$%tl7598076170%_)
-                      (letrec ((_%$%loop7598176173%_
-                                (lambda (_%$%hd7597976177%_
-                                         _%$%rest7598576180%_)
-                                  (if (gx#stx-pair? _%$%hd7597976177%_)
-                                      (let ((_%$%e7598276182%_
-                                             (gx#syntax-e _%$%hd7597976177%_)))
-                                        (let ((_%$%lp-tl7598476189%_
-                                               (##cdr _%$%e7598276182%_))
-                                              (_%$%lp-hd7598376186%_
-                                               (##car _%$%e7598276182%_)))
-                                          (let ((__tmp158786
-                                                 (cons _%$%lp-hd7598376186%_
-                                                       _%$%rest7598576180%_)))
+                                    (_%$%g7663076714%_)))))
+                          (let () (declare (not safe)) (_%$%g7663076714%_)))))
+                   (_%__match150728150729%_
+                    (lambda (_%$%e7666476818%_
+                             _%$%hd7666576822%_
+                             _%$%tl7666676825%_
+                             _%$%e7666776828%_
+                             _%$%hd7666876832%_
+                             _%$%tl7666976835%_
+                             _%$%e7667076838%_
+                             _%$%hd7667176842%_
+                             _%$%tl7667276845%_
+                             _%$%e7667376848%_
+                             _%$%hd7667476852%_
+                             _%$%tl7667576855%_
+                             _%$%e7667676858%_
+                             _%$%hd7667776862%_
+                             _%$%tl7667876865%_
+                             _%__splice150638150639%_
+                             _%$%target7667976868%_
+                             _%$%tl7668176871%_)
+                      (letrec ((_%$%loop7668276874%_
+                                (lambda (_%$%hd7668076878%_
+                                         _%$%rest7668676881%_)
+                                  (if (gx#stx-pair? _%$%hd7668076878%_)
+                                      (let ((_%$%e7668376883%_
+                                             (gx#syntax-e _%$%hd7668076878%_)))
+                                        (let ((_%$%lp-tl7668576890%_
+                                               (##cdr _%$%e7668376883%_))
+                                              (_%$%lp-hd7668476887%_
+                                               (##car _%$%e7668376883%_)))
+                                          (let ((__tmp161682
+                                                 (cons _%$%lp-hd7668476887%_
+                                                       _%$%rest7668676881%_)))
                                             (declare (not safe))
-                                            (_%$%loop7598176173%_
-                                             _%$%lp-tl7598476189%_
-                                             __tmp158786))))
-                                      (let ((_%$%rest7598676192%_
-                                             (reverse _%$%rest7598576180%_)))
-                                        (_%__kont148070148071%_
-                                         _%$%rest7598676192%_
-                                         _%$%hd7597676161%_
-                                         _%$%hd7597376151%_
-                                         _%$%hd7596776131%_))))))
+                                            (_%$%loop7668276874%_
+                                             _%$%lp-tl7668576890%_
+                                             __tmp161682))))
+                                      (let ((_%$%rest7668776893%_
+                                             (reverse _%$%rest7668676881%_)))
+                                        (_%__kont150636150637%_
+                                         _%$%rest7668776893%_
+                                         _%$%hd7667776862%_
+                                         _%$%hd7667476852%_
+                                         _%$%hd7666876832%_))))))
                         (let ()
                           (declare (not safe))
-                          (_%$%loop7598176173%_ _%$%target7597876167%_ '())))))
-                   (_%__match148140148141%_
-                    (lambda (_%$%e7596376117%_
-                             _%$%hd7596476121%_
-                             _%$%tl7596576124%_
-                             _%$%e7596676127%_
-                             _%$%hd7596776131%_
-                             _%$%tl7596876134%_
-                             _%$%e7596976137%_
-                             _%$%hd7597076141%_
-                             _%$%tl7597176144%_)
+                          (_%$%loop7668276874%_ _%$%target7667976868%_ '())))))
+                   (_%__match150706150707%_
+                    (lambda (_%$%e7666476818%_
+                             _%$%hd7666576822%_
+                             _%$%tl7666676825%_
+                             _%$%e7666776828%_
+                             _%$%hd7666876832%_
+                             _%$%tl7666976835%_
+                             _%$%e7667076838%_
+                             _%$%hd7667176842%_
+                             _%$%tl7667276845%_)
                       (if (gx#free-identifier=?
-                           |gerbil/core/contract~TypeCast[1]#_g158787_|
-                           _%$%hd7597076141%_)
-                          (if (gx#stx-pair? _%$%tl7597176144%_)
-                              (let ((_%$%e7597276147%_
-                                     (gx#syntax-e _%$%tl7597176144%_)))
-                                (let ((_%$%tl7597476154%_
-                                       (##cdr _%$%e7597276147%_))
-                                      (_%$%hd7597376151%_
-                                       (##car _%$%e7597276147%_)))
-                                  (if (gx#stx-pair? _%$%tl7597476154%_)
-                                      (let ((_%$%e7597576157%_
-                                             (gx#syntax-e _%$%tl7597476154%_)))
-                                        (let ((_%$%tl7597776164%_
-                                               (##cdr _%$%e7597576157%_))
-                                              (_%$%hd7597676161%_
-                                               (##car _%$%e7597576157%_)))
+                           |gerbil/core/contract~TypeCast[1]#_g161683_|
+                           _%$%hd7667176842%_)
+                          (if (gx#stx-pair? _%$%tl7667276845%_)
+                              (let ((_%$%e7667376848%_
+                                     (gx#syntax-e _%$%tl7667276845%_)))
+                                (let ((_%$%tl7667576855%_
+                                       (##cdr _%$%e7667376848%_))
+                                      (_%$%hd7667476852%_
+                                       (##car _%$%e7667376848%_)))
+                                  (if (gx#stx-pair? _%$%tl7667576855%_)
+                                      (let ((_%$%e7667676858%_
+                                             (gx#syntax-e _%$%tl7667576855%_)))
+                                        (let ((_%$%tl7667876865%_
+                                               (##cdr _%$%e7667676858%_))
+                                              (_%$%hd7667776862%_
+                                               (##car _%$%e7667676858%_)))
                                           (if (gx#stx-pair/null?
-                                               _%$%tl7597776164%_)
-                                              (let ((_%__splice148072148073%_
+                                               _%$%tl7667876865%_)
+                                              (let ((_%__splice150638150639%_
                                                      (gx#syntax-split-splice->vector
-                                                      _%$%tl7597776164%_
+                                                      _%$%tl7667876865%_
                                                       '0)))
-                                                (let ((_%$%tl7598076170%_
+                                                (let ((_%$%tl7668176871%_
                                                        (##vector-ref
-                                                        _%__splice148072148073%_
+                                                        _%__splice150638150639%_
                                                         '1))
-                                                      (_%$%target7597876167%_
+                                                      (_%$%target7667976868%_
                                                        (##vector-ref
-                                                        _%__splice148072148073%_
+                                                        _%__splice150638150639%_
                                                         '0)))
                                                   (if (gx#stx-null?
-                                                       _%$%tl7598076170%_)
-                                                      (_%__match148162148163%_
-                                                       _%$%e7596376117%_
-                                                       _%$%hd7596476121%_
-                                                       _%$%tl7596576124%_
-                                                       _%$%e7596676127%_
-                                                       _%$%hd7596776131%_
-                                                       _%$%tl7596876134%_
-                                                       _%$%e7596976137%_
-                                                       _%$%hd7597076141%_
-                                                       _%$%tl7597176144%_
-                                                       _%$%e7597276147%_
-                                                       _%$%hd7597376151%_
-                                                       _%$%tl7597476154%_
-                                                       _%$%e7597576157%_
-                                                       _%$%hd7597676161%_
-                                                       _%$%tl7597776164%_
-                                                       _%__splice148072148073%_
-                                                       _%$%target7597876167%_
-                                                       _%$%tl7598076170%_)
-                                                      (_%__match148180148181%_
-                                                       _%$%e7596376117%_
-                                                       _%$%hd7596476121%_
-                                                       _%$%tl7596576124%_
-                                                       _%$%e7596676127%_
-                                                       _%$%hd7596776131%_
-                                                       _%$%tl7596876134%_
-                                                       _%$%e7596976137%_
-                                                       _%$%hd7597076141%_
-                                                       _%$%tl7597176144%_))))
-                                              (_%__match148180148181%_
-                                               _%$%e7596376117%_
-                                               _%$%hd7596476121%_
-                                               _%$%tl7596576124%_
-                                               _%$%e7596676127%_
-                                               _%$%hd7596776131%_
-                                               _%$%tl7596876134%_
-                                               _%$%e7596976137%_
-                                               _%$%hd7597076141%_
-                                               _%$%tl7597176144%_))))
-                                      (_%__match148180148181%_
-                                       _%$%e7596376117%_
-                                       _%$%hd7596476121%_
-                                       _%$%tl7596576124%_
-                                       _%$%e7596676127%_
-                                       _%$%hd7596776131%_
-                                       _%$%tl7596876134%_
-                                       _%$%e7596976137%_
-                                       _%$%hd7597076141%_
-                                       _%$%tl7597176144%_))))
-                              (_%__match148180148181%_
-                               _%$%e7596376117%_
-                               _%$%hd7596476121%_
-                               _%$%tl7596576124%_
-                               _%$%e7596676127%_
-                               _%$%hd7596776131%_
-                               _%$%tl7596876134%_
-                               _%$%e7596976137%_
-                               _%$%hd7597076141%_
-                               _%$%tl7597176144%_))
-                          (_%__match148180148181%_
-                           _%$%e7596376117%_
-                           _%$%hd7596476121%_
-                           _%$%tl7596576124%_
-                           _%$%e7596676127%_
-                           _%$%hd7596776131%_
-                           _%$%tl7596876134%_
-                           _%$%e7596976137%_
-                           _%$%hd7597076141%_
-                           _%$%tl7597176144%_))))
-                   (_%__match148120148121%_
-                    (lambda (_%$%e7593576239%_
-                             _%$%hd7593676243%_
-                             _%$%tl7593776246%_
-                             _%$%e7593876249%_
-                             _%$%hd7593976253%_
-                             _%$%tl7594076256%_
-                             _%$%e7594176259%_
-                             _%$%hd7594276263%_
-                             _%$%tl7594376266%_
-                             _%$%e7594476269%_
-                             _%$%hd7594576273%_
-                             _%$%tl7594676276%_
-                             _%$%e7594776279%_
-                             _%$%hd7594876283%_
-                             _%$%tl7594976286%_
-                             _%__splice148068148069%_
-                             _%$%target7595076289%_
-                             _%$%tl7595276292%_)
-                      (letrec ((_%$%loop7595376295%_
-                                (lambda (_%$%hd7595176299%_
-                                         _%$%rest7595776302%_)
-                                  (if (gx#stx-pair? _%$%hd7595176299%_)
-                                      (let ((_%$%e7595476304%_
-                                             (gx#syntax-e _%$%hd7595176299%_)))
-                                        (let ((_%$%lp-tl7595676311%_
-                                               (##cdr _%$%e7595476304%_))
-                                              (_%$%lp-hd7595576308%_
-                                               (##car _%$%e7595476304%_)))
-                                          (let ((__tmp158788
-                                                 (cons _%$%lp-hd7595576308%_
-                                                       _%$%rest7595776302%_)))
+                                                       _%$%tl7668176871%_)
+                                                      (_%__match150728150729%_
+                                                       _%$%e7666476818%_
+                                                       _%$%hd7666576822%_
+                                                       _%$%tl7666676825%_
+                                                       _%$%e7666776828%_
+                                                       _%$%hd7666876832%_
+                                                       _%$%tl7666976835%_
+                                                       _%$%e7667076838%_
+                                                       _%$%hd7667176842%_
+                                                       _%$%tl7667276845%_
+                                                       _%$%e7667376848%_
+                                                       _%$%hd7667476852%_
+                                                       _%$%tl7667576855%_
+                                                       _%$%e7667676858%_
+                                                       _%$%hd7667776862%_
+                                                       _%$%tl7667876865%_
+                                                       _%__splice150638150639%_
+                                                       _%$%target7667976868%_
+                                                       _%$%tl7668176871%_)
+                                                      (_%__match150746150747%_
+                                                       _%$%e7666476818%_
+                                                       _%$%hd7666576822%_
+                                                       _%$%tl7666676825%_
+                                                       _%$%e7666776828%_
+                                                       _%$%hd7666876832%_
+                                                       _%$%tl7666976835%_
+                                                       _%$%e7667076838%_
+                                                       _%$%hd7667176842%_
+                                                       _%$%tl7667276845%_))))
+                                              (_%__match150746150747%_
+                                               _%$%e7666476818%_
+                                               _%$%hd7666576822%_
+                                               _%$%tl7666676825%_
+                                               _%$%e7666776828%_
+                                               _%$%hd7666876832%_
+                                               _%$%tl7666976835%_
+                                               _%$%e7667076838%_
+                                               _%$%hd7667176842%_
+                                               _%$%tl7667276845%_))))
+                                      (_%__match150746150747%_
+                                       _%$%e7666476818%_
+                                       _%$%hd7666576822%_
+                                       _%$%tl7666676825%_
+                                       _%$%e7666776828%_
+                                       _%$%hd7666876832%_
+                                       _%$%tl7666976835%_
+                                       _%$%e7667076838%_
+                                       _%$%hd7667176842%_
+                                       _%$%tl7667276845%_))))
+                              (_%__match150746150747%_
+                               _%$%e7666476818%_
+                               _%$%hd7666576822%_
+                               _%$%tl7666676825%_
+                               _%$%e7666776828%_
+                               _%$%hd7666876832%_
+                               _%$%tl7666976835%_
+                               _%$%e7667076838%_
+                               _%$%hd7667176842%_
+                               _%$%tl7667276845%_))
+                          (_%__match150746150747%_
+                           _%$%e7666476818%_
+                           _%$%hd7666576822%_
+                           _%$%tl7666676825%_
+                           _%$%e7666776828%_
+                           _%$%hd7666876832%_
+                           _%$%tl7666976835%_
+                           _%$%e7667076838%_
+                           _%$%hd7667176842%_
+                           _%$%tl7667276845%_))))
+                   (_%__match150686150687%_
+                    (lambda (_%$%e7663676940%_
+                             _%$%hd7663776944%_
+                             _%$%tl7663876947%_
+                             _%$%e7663976950%_
+                             _%$%hd7664076954%_
+                             _%$%tl7664176957%_
+                             _%$%e7664276960%_
+                             _%$%hd7664376964%_
+                             _%$%tl7664476967%_
+                             _%$%e7664576970%_
+                             _%$%hd7664676974%_
+                             _%$%tl7664776977%_
+                             _%$%e7664876980%_
+                             _%$%hd7664976984%_
+                             _%$%tl7665076987%_
+                             _%__splice150634150635%_
+                             _%$%target7665176990%_
+                             _%$%tl7665376993%_)
+                      (letrec ((_%$%loop7665476996%_
+                                (lambda (_%$%hd7665277000%_
+                                         _%$%rest7665877003%_)
+                                  (if (gx#stx-pair? _%$%hd7665277000%_)
+                                      (let ((_%$%e7665577005%_
+                                             (gx#syntax-e _%$%hd7665277000%_)))
+                                        (let ((_%$%lp-tl7665777012%_
+                                               (##cdr _%$%e7665577005%_))
+                                              (_%$%lp-hd7665677009%_
+                                               (##car _%$%e7665577005%_)))
+                                          (let ((__tmp161684
+                                                 (cons _%$%lp-hd7665677009%_
+                                                       _%$%rest7665877003%_)))
                                             (declare (not safe))
-                                            (_%$%loop7595376295%_
-                                             _%$%lp-tl7595676311%_
-                                             __tmp158788))))
-                                      (let ((_%$%rest7595876314%_
-                                             (reverse _%$%rest7595776302%_)))
-                                        (_%__kont148066148067%_
-                                         _%$%rest7595876314%_
-                                         _%$%hd7594876283%_
-                                         _%$%hd7594576273%_
-                                         _%$%hd7593976253%_))))))
+                                            (_%$%loop7665476996%_
+                                             _%$%lp-tl7665777012%_
+                                             __tmp161684))))
+                                      (let ((_%$%rest7665977015%_
+                                             (reverse _%$%rest7665877003%_)))
+                                        (_%__kont150632150633%_
+                                         _%$%rest7665977015%_
+                                         _%$%hd7664976984%_
+                                         _%$%hd7664676974%_
+                                         _%$%hd7664076954%_))))))
                         (let ()
                           (declare (not safe))
-                          (_%$%loop7595376295%_
-                           _%$%target7595076289%_
+                          (_%$%loop7665476996%_
+                           _%$%target7665176990%_
                            '()))))))
-              (if (gx#stx-pair? _%__stx148063148065%_)
-                  (let ((_%$%e7593576239%_
-                         (gx#syntax-e _%__stx148063148065%_)))
-                    (let ((_%$%tl7593776246%_ (##cdr _%$%e7593576239%_))
-                          (_%$%hd7593676243%_ (##car _%$%e7593576239%_)))
-                      (if (gx#stx-pair? _%$%tl7593776246%_)
-                          (let ((_%$%e7593876249%_
-                                 (gx#syntax-e _%$%tl7593776246%_)))
-                            (let ((_%$%tl7594076256%_
-                                   (##cdr _%$%e7593876249%_))
-                                  (_%$%hd7593976253%_
-                                   (##car _%$%e7593876249%_)))
-                              (if (gx#stx-pair? _%$%tl7594076256%_)
-                                  (let ((_%$%e7594176259%_
-                                         (gx#syntax-e _%$%tl7594076256%_)))
-                                    (let ((_%$%tl7594376266%_
-                                           (##cdr _%$%e7594176259%_))
-                                          (_%$%hd7594276263%_
-                                           (##car _%$%e7594176259%_)))
-                                      (if (gx#identifier? _%$%hd7594276263%_)
+              (if (gx#stx-pair? _%__stx150629150631%_)
+                  (let ((_%$%e7663676940%_
+                         (gx#syntax-e _%__stx150629150631%_)))
+                    (let ((_%$%tl7663876947%_ (##cdr _%$%e7663676940%_))
+                          (_%$%hd7663776944%_ (##car _%$%e7663676940%_)))
+                      (if (gx#stx-pair? _%$%tl7663876947%_)
+                          (let ((_%$%e7663976950%_
+                                 (gx#syntax-e _%$%tl7663876947%_)))
+                            (let ((_%$%tl7664176957%_
+                                   (##cdr _%$%e7663976950%_))
+                                  (_%$%hd7664076954%_
+                                   (##car _%$%e7663976950%_)))
+                              (if (gx#stx-pair? _%$%tl7664176957%_)
+                                  (let ((_%$%e7664276960%_
+                                         (gx#syntax-e _%$%tl7664176957%_)))
+                                    (let ((_%$%tl7664476967%_
+                                           (##cdr _%$%e7664276960%_))
+                                          (_%$%hd7664376964%_
+                                           (##car _%$%e7664276960%_)))
+                                      (if (gx#identifier? _%$%hd7664376964%_)
                                           (if (gx#free-identifier=?
-                                               |gerbil/core/contract~TypeCast[1]#_g158789_|
-                                               _%$%hd7594276263%_)
+                                               |gerbil/core/contract~TypeCast[1]#_g161685_|
+                                               _%$%hd7664376964%_)
                                               (if (gx#stx-pair?
-                                                   _%$%tl7594376266%_)
-                                                  (let ((_%$%e7594476269%_
+                                                   _%$%tl7664476967%_)
+                                                  (let ((_%$%e7664576970%_
                                                          (gx#syntax-e
-                                                          _%$%tl7594376266%_)))
-                                                    (let ((_%$%tl7594676276%_
-                                                           (##cdr _%$%e7594476269%_))
-                                                          (_%$%hd7594576273%_
-                                                           (##car _%$%e7594476269%_)))
+                                                          _%$%tl7664476967%_)))
+                                                    (let ((_%$%tl7664776977%_
+                                                           (##cdr _%$%e7664576970%_))
+                                                          (_%$%hd7664676974%_
+                                                           (##car _%$%e7664576970%_)))
                                                       (if (gx#stx-pair?
-                                                           _%$%tl7594676276%_)
-                                                          (let ((_%$%e7594776279%_
+                                                           _%$%tl7664776977%_)
+                                                          (let ((_%$%e7664876980%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         (gx#syntax-e _%$%tl7594676276%_)))
-                    (let ((_%$%tl7594976286%_ (##cdr _%$%e7594776279%_))
-                          (_%$%hd7594876283%_ (##car _%$%e7594776279%_)))
-                      (if (gx#stx-pair/null? _%$%tl7594976286%_)
-                          (let ((_%__splice148068148069%_
+                         (gx#syntax-e _%$%tl7664776977%_)))
+                    (let ((_%$%tl7665076987%_ (##cdr _%$%e7664876980%_))
+                          (_%$%hd7664976984%_ (##car _%$%e7664876980%_)))
+                      (if (gx#stx-pair/null? _%$%tl7665076987%_)
+                          (let ((_%__splice150634150635%_
                                  (gx#syntax-split-splice->vector
-                                  _%$%tl7594976286%_
+                                  _%$%tl7665076987%_
                                   '0)))
-                            (let ((_%$%tl7595276292%_
-                                   (##vector-ref _%__splice148068148069%_ '1))
-                                  (_%$%target7595076289%_
-                                   (##vector-ref _%__splice148068148069%_ '0)))
-                              (if (gx#stx-null? _%$%tl7595276292%_)
-                                  (_%__match148120148121%_
-                                   _%$%e7593576239%_
-                                   _%$%hd7593676243%_
-                                   _%$%tl7593776246%_
-                                   _%$%e7593876249%_
-                                   _%$%hd7593976253%_
-                                   _%$%tl7594076256%_
-                                   _%$%e7594176259%_
-                                   _%$%hd7594276263%_
-                                   _%$%tl7594376266%_
-                                   _%$%e7594476269%_
-                                   _%$%hd7594576273%_
-                                   _%$%tl7594676276%_
-                                   _%$%e7594776279%_
-                                   _%$%hd7594876283%_
-                                   _%$%tl7594976286%_
-                                   _%__splice148068148069%_
-                                   _%$%target7595076289%_
-                                   _%$%tl7595276292%_)
-                                  (_%__match148180148181%_
-                                   _%$%e7593576239%_
-                                   _%$%hd7593676243%_
-                                   _%$%tl7593776246%_
-                                   _%$%e7593876249%_
-                                   _%$%hd7593976253%_
-                                   _%$%tl7594076256%_
-                                   _%$%e7594176259%_
-                                   _%$%hd7594276263%_
-                                   _%$%tl7594376266%_))))
-                          (_%__match148180148181%_
-                           _%$%e7593576239%_
-                           _%$%hd7593676243%_
-                           _%$%tl7593776246%_
-                           _%$%e7593876249%_
-                           _%$%hd7593976253%_
-                           _%$%tl7594076256%_
-                           _%$%e7594176259%_
-                           _%$%hd7594276263%_
-                           _%$%tl7594376266%_))))
-                  (_%__match148180148181%_
-                   _%$%e7593576239%_
-                   _%$%hd7593676243%_
-                   _%$%tl7593776246%_
-                   _%$%e7593876249%_
-                   _%$%hd7593976253%_
-                   _%$%tl7594076256%_
-                   _%$%e7594176259%_
-                   _%$%hd7594276263%_
-                   _%$%tl7594376266%_))))
+                            (let ((_%$%tl7665376993%_
+                                   (##vector-ref _%__splice150634150635%_ '1))
+                                  (_%$%target7665176990%_
+                                   (##vector-ref _%__splice150634150635%_ '0)))
+                              (if (gx#stx-null? _%$%tl7665376993%_)
+                                  (_%__match150686150687%_
+                                   _%$%e7663676940%_
+                                   _%$%hd7663776944%_
+                                   _%$%tl7663876947%_
+                                   _%$%e7663976950%_
+                                   _%$%hd7664076954%_
+                                   _%$%tl7664176957%_
+                                   _%$%e7664276960%_
+                                   _%$%hd7664376964%_
+                                   _%$%tl7664476967%_
+                                   _%$%e7664576970%_
+                                   _%$%hd7664676974%_
+                                   _%$%tl7664776977%_
+                                   _%$%e7664876980%_
+                                   _%$%hd7664976984%_
+                                   _%$%tl7665076987%_
+                                   _%__splice150634150635%_
+                                   _%$%target7665176990%_
+                                   _%$%tl7665376993%_)
+                                  (_%__match150746150747%_
+                                   _%$%e7663676940%_
+                                   _%$%hd7663776944%_
+                                   _%$%tl7663876947%_
+                                   _%$%e7663976950%_
+                                   _%$%hd7664076954%_
+                                   _%$%tl7664176957%_
+                                   _%$%e7664276960%_
+                                   _%$%hd7664376964%_
+                                   _%$%tl7664476967%_))))
+                          (_%__match150746150747%_
+                           _%$%e7663676940%_
+                           _%$%hd7663776944%_
+                           _%$%tl7663876947%_
+                           _%$%e7663976950%_
+                           _%$%hd7664076954%_
+                           _%$%tl7664176957%_
+                           _%$%e7664276960%_
+                           _%$%hd7664376964%_
+                           _%$%tl7664476967%_))))
+                  (_%__match150746150747%_
+                   _%$%e7663676940%_
+                   _%$%hd7663776944%_
+                   _%$%tl7663876947%_
+                   _%$%e7663976950%_
+                   _%$%hd7664076954%_
+                   _%$%tl7664176957%_
+                   _%$%e7664276960%_
+                   _%$%hd7664376964%_
+                   _%$%tl7664476967%_))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                  (_%__match148180148181%_
-                                                   _%$%e7593576239%_
-                                                   _%$%hd7593676243%_
-                                                   _%$%tl7593776246%_
-                                                   _%$%e7593876249%_
-                                                   _%$%hd7593976253%_
-                                                   _%$%tl7594076256%_
-                                                   _%$%e7594176259%_
-                                                   _%$%hd7594276263%_
-                                                   _%$%tl7594376266%_))
-                                              (_%__match148140148141%_
-                                               _%$%e7593576239%_
-                                               _%$%hd7593676243%_
-                                               _%$%tl7593776246%_
-                                               _%$%e7593876249%_
-                                               _%$%hd7593976253%_
-                                               _%$%tl7594076256%_
-                                               _%$%e7594176259%_
-                                               _%$%hd7594276263%_
-                                               _%$%tl7594376266%_))
-                                          (_%__match148180148181%_
-                                           _%$%e7593576239%_
-                                           _%$%hd7593676243%_
-                                           _%$%tl7593776246%_
-                                           _%$%e7593876249%_
-                                           _%$%hd7593976253%_
-                                           _%$%tl7594076256%_
-                                           _%$%e7594176259%_
-                                           _%$%hd7594276263%_
-                                           _%$%tl7594376266%_))))
+                                                  (_%__match150746150747%_
+                                                   _%$%e7663676940%_
+                                                   _%$%hd7663776944%_
+                                                   _%$%tl7663876947%_
+                                                   _%$%e7663976950%_
+                                                   _%$%hd7664076954%_
+                                                   _%$%tl7664176957%_
+                                                   _%$%e7664276960%_
+                                                   _%$%hd7664376964%_
+                                                   _%$%tl7664476967%_))
+                                              (_%__match150706150707%_
+                                               _%$%e7663676940%_
+                                               _%$%hd7663776944%_
+                                               _%$%tl7663876947%_
+                                               _%$%e7663976950%_
+                                               _%$%hd7664076954%_
+                                               _%$%tl7664176957%_
+                                               _%$%e7664276960%_
+                                               _%$%hd7664376964%_
+                                               _%$%tl7664476967%_))
+                                          (_%__match150746150747%_
+                                           _%$%e7663676940%_
+                                           _%$%hd7663776944%_
+                                           _%$%tl7663876947%_
+                                           _%$%e7663976950%_
+                                           _%$%hd7664076954%_
+                                           _%$%tl7664176957%_
+                                           _%$%e7664276960%_
+                                           _%$%hd7664376964%_
+                                           _%$%tl7664476967%_))))
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%g7592976013%_)))))
-                          (let () (declare (not safe)) (_%$%g7592976013%_)))))
-                  (let () (declare (not safe)) (_%$%g7592976013%_))))))))
+                                    (_%$%g7663076714%_)))))
+                          (let () (declare (not safe)) (_%$%g7663076714%_)))))
+                  (let () (declare (not safe)) (_%$%g7663076714%_))))))))
     (define |gerbil/core/contract~TypeCast[:0:]#:~|
-      (lambda (_%$stx76361%_)
-        (let* ((_%__stx148191148193%_ _%$stx76361%_)
-               (_%$%g7636676402%_
+      (lambda (_%$stx77062%_)
+        (let* ((_%__stx150757150759%_ _%$stx77062%_)
+               (_%$%g7706777103%_
                 (lambda ()
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%__stx148191148193%_))))
-          (let ((_%__kont148194148195%_
-                 (lambda (_%$%g7636876520%_ _%$%g7636976522%_)
+                   _%__stx150757150759%_))))
+          (let ((_%__kont150760150761%_
+                 (lambda (_%$%g7706977221%_ _%$%g7707077223%_)
                    (cons (gx#datum->syntax '#f 'let)
                          (cons (cons (gx#datum->syntax '#f 'val)
-                                     (cons _%$%g7636976522%_ '()))
+                                     (cons _%$%g7707077223%_ '()))
                                (cons (cons (gx#datum->syntax '#f 'if)
-                                           (cons (cons _%$%g7636876520%_
+                                           (cons (cons _%$%g7706977221%_
                                                        (cons (gx#datum->syntax
                                                               '#f
                                                               'val)
@@ -7011,249 +7011,249 @@
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                             '#f
                             'contract-violation!)
-                           (cons _%$%g7636976522%_
-                                 (cons _%$%g7636876520%_
+                           (cons _%$%g7707077223%_
+                                 (cons _%$%g7706977221%_
                                        (cons (gx#datum->syntax '#f 'val)
                                              '()))))
                      '()))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                      '())))))
-                (_%__kont148196148197%_
-                 (lambda (_%$%g7637976459%_
-                          _%$%g7638076461%_
-                          _%$%g7638176462%_)
+                (_%__kont150762150763%_
+                 (lambda (_%$%g7708077160%_
+                          _%$%g7708177162%_
+                          _%$%g7708277163%_)
                    (cons (gx#datum->syntax '#f ':-)
                          (cons (cons (gx#datum->syntax '#f ':~)
-                                     (cons _%$%g7638176462%_
-                                           (cons _%$%g7638076461%_ '())))
-                               (cons _%$%g7637976459%_ '()))))))
-            (let ((_%__match148236148237%_
-                   (lambda (_%$%e7638276409%_
-                            _%$%hd7638376413%_
-                            _%$%tl7638476416%_
-                            _%$%e7638576419%_
-                            _%$%hd7638676423%_
-                            _%$%tl7638776426%_
-                            _%$%e7638876429%_
-                            _%$%hd7638976433%_
-                            _%$%tl7639076436%_)
-                     (if (gx#stx-pair? _%$%tl7639076436%_)
-                         (let ((_%$%e7639176439%_
-                                (gx#syntax-e _%$%tl7639076436%_)))
-                           (let ((_%$%tl7639376446%_ (##cdr _%$%e7639176439%_))
-                                 (_%$%hd7639276443%_
-                                  (##car _%$%e7639176439%_)))
-                             (if (gx#identifier? _%$%hd7639276443%_)
+                                     (cons _%$%g7708277163%_
+                                           (cons _%$%g7708177162%_ '())))
+                               (cons _%$%g7708077160%_ '()))))))
+            (let ((_%__match150802150803%_
+                   (lambda (_%$%e7708377110%_
+                            _%$%hd7708477114%_
+                            _%$%tl7708577117%_
+                            _%$%e7708677120%_
+                            _%$%hd7708777124%_
+                            _%$%tl7708877127%_
+                            _%$%e7708977130%_
+                            _%$%hd7709077134%_
+                            _%$%tl7709177137%_)
+                     (if (gx#stx-pair? _%$%tl7709177137%_)
+                         (let ((_%$%e7709277140%_
+                                (gx#syntax-e _%$%tl7709177137%_)))
+                           (let ((_%$%tl7709477147%_ (##cdr _%$%e7709277140%_))
+                                 (_%$%hd7709377144%_
+                                  (##car _%$%e7709277140%_)))
+                             (if (gx#identifier? _%$%hd7709377144%_)
                                  (if (gx#free-identifier=?
-                                      |gerbil/core/contract~TypeCast[1]#_g158790_|
-                                      _%$%hd7639276443%_)
-                                     (if (gx#stx-pair? _%$%tl7639376446%_)
-                                         (let ((_%$%e7639476449%_
+                                      |gerbil/core/contract~TypeCast[1]#_g161686_|
+                                      _%$%hd7709377144%_)
+                                     (if (gx#stx-pair? _%$%tl7709477147%_)
+                                         (let ((_%$%e7709577150%_
                                                 (gx#syntax-e
-                                                 _%$%tl7639376446%_)))
-                                           (let ((_%$%tl7639676456%_
-                                                  (##cdr _%$%e7639476449%_))
-                                                 (_%$%hd7639576453%_
-                                                  (##car _%$%e7639476449%_)))
+                                                 _%$%tl7709477147%_)))
+                                           (let ((_%$%tl7709777157%_
+                                                  (##cdr _%$%e7709577150%_))
+                                                 (_%$%hd7709677154%_
+                                                  (##car _%$%e7709577150%_)))
                                              (if (gx#stx-null?
-                                                  _%$%tl7639676456%_)
-                                                 (_%__kont148196148197%_
-                                                  _%$%hd7639576453%_
-                                                  _%$%hd7638976433%_
-                                                  _%$%hd7638676423%_)
+                                                  _%$%tl7709777157%_)
+                                                 (_%__kont150762150763%_
+                                                  _%$%hd7709677154%_
+                                                  _%$%hd7709077134%_
+                                                  _%$%hd7708777124%_)
                                                  (let ()
                                                    (declare (not safe))
-                                                   (_%$%g7636676402%_)))))
+                                                   (_%$%g7706777103%_)))))
                                          (let ()
                                            (declare (not safe))
-                                           (_%$%g7636676402%_)))
+                                           (_%$%g7706777103%_)))
                                      (let ()
                                        (declare (not safe))
-                                       (_%$%g7636676402%_)))
+                                       (_%$%g7706777103%_)))
                                  (let ()
                                    (declare (not safe))
-                                   (_%$%g7636676402%_)))))
-                         (let () (declare (not safe)) (_%$%g7636676402%_))))))
-              (if (gx#stx-pair? _%__stx148191148193%_)
-                  (let ((_%$%e7637076490%_
-                         (gx#syntax-e _%__stx148191148193%_)))
-                    (let ((_%$%tl7637276497%_ (##cdr _%$%e7637076490%_))
-                          (_%$%hd7637176494%_ (##car _%$%e7637076490%_)))
-                      (if (gx#stx-pair? _%$%tl7637276497%_)
-                          (let ((_%$%e7637376500%_
-                                 (gx#syntax-e _%$%tl7637276497%_)))
-                            (let ((_%$%tl7637576507%_
-                                   (##cdr _%$%e7637376500%_))
-                                  (_%$%hd7637476504%_
-                                   (##car _%$%e7637376500%_)))
-                              (if (gx#stx-pair? _%$%tl7637576507%_)
-                                  (let ((_%$%e7637676510%_
-                                         (gx#syntax-e _%$%tl7637576507%_)))
-                                    (let ((_%$%tl7637876517%_
-                                           (##cdr _%$%e7637676510%_))
-                                          (_%$%hd7637776514%_
-                                           (##car _%$%e7637676510%_)))
-                                      (if (gx#stx-null? _%$%tl7637876517%_)
-                                          (_%__kont148194148195%_
-                                           _%$%hd7637776514%_
-                                           _%$%hd7637476504%_)
-                                          (_%__match148236148237%_
-                                           _%$%e7637076490%_
-                                           _%$%hd7637176494%_
-                                           _%$%tl7637276497%_
-                                           _%$%e7637376500%_
-                                           _%$%hd7637476504%_
-                                           _%$%tl7637576507%_
-                                           _%$%e7637676510%_
-                                           _%$%hd7637776514%_
-                                           _%$%tl7637876517%_))))
+                                   (_%$%g7706777103%_)))))
+                         (let () (declare (not safe)) (_%$%g7706777103%_))))))
+              (if (gx#stx-pair? _%__stx150757150759%_)
+                  (let ((_%$%e7707177191%_
+                         (gx#syntax-e _%__stx150757150759%_)))
+                    (let ((_%$%tl7707377198%_ (##cdr _%$%e7707177191%_))
+                          (_%$%hd7707277195%_ (##car _%$%e7707177191%_)))
+                      (if (gx#stx-pair? _%$%tl7707377198%_)
+                          (let ((_%$%e7707477201%_
+                                 (gx#syntax-e _%$%tl7707377198%_)))
+                            (let ((_%$%tl7707677208%_
+                                   (##cdr _%$%e7707477201%_))
+                                  (_%$%hd7707577205%_
+                                   (##car _%$%e7707477201%_)))
+                              (if (gx#stx-pair? _%$%tl7707677208%_)
+                                  (let ((_%$%e7707777211%_
+                                         (gx#syntax-e _%$%tl7707677208%_)))
+                                    (let ((_%$%tl7707977218%_
+                                           (##cdr _%$%e7707777211%_))
+                                          (_%$%hd7707877215%_
+                                           (##car _%$%e7707777211%_)))
+                                      (if (gx#stx-null? _%$%tl7707977218%_)
+                                          (_%__kont150760150761%_
+                                           _%$%hd7707877215%_
+                                           _%$%hd7707577205%_)
+                                          (_%__match150802150803%_
+                                           _%$%e7707177191%_
+                                           _%$%hd7707277195%_
+                                           _%$%tl7707377198%_
+                                           _%$%e7707477201%_
+                                           _%$%hd7707577205%_
+                                           _%$%tl7707677208%_
+                                           _%$%e7707777211%_
+                                           _%$%hd7707877215%_
+                                           _%$%tl7707977218%_))))
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%g7636676402%_)))))
-                          (let () (declare (not safe)) (_%$%g7636676402%_)))))
-                  (let () (declare (not safe)) (_%$%g7636676402%_))))))))
+                                    (_%$%g7706777103%_)))))
+                          (let () (declare (not safe)) (_%$%g7706777103%_)))))
+                  (let () (declare (not safe)) (_%$%g7706777103%_))))))))
     (define |gerbil/core/contract~TypeCast[:0:]#::-|
-      (lambda (_%$stx76541%_)
-        (let ((_%$%g7654476551%_
-               (lambda (_%$%g7654576547%_)
+      (lambda (_%$stx77242%_)
+        (let ((_%$%g7724577252%_
+               (lambda (_%$%g7724677248%_)
                  (gx#raise-syntax-error
                   '#f
                   '"Bad syntax; invalid match target"
-                  _%$%g7654576547%_))))
+                  _%$%g7724677248%_))))
           (declare (not safe))
-          (_%$%g7654476551%_ _%$stx76541%_))))
+          (_%$%g7724577252%_ _%$stx77242%_))))
     (define |gerbil/core/contract~TypeCast[:0:]#:^|
-      (lambda (_%stx76555%_)
+      (lambda (_%stx77256%_)
         (gx#raise-syntax-error
          '#f
          '"Use :^ in a signature; use : or :- for an expression cast"
-         _%stx76555%_)))
+         _%stx77256%_)))
     (define |gerbil/core/contract~TypeCast[:0:]#:=|
-      (lambda (_%$stx76558%_)
-        (let ((_%$%g7656176568%_
-               (lambda (_%$%g7656276564%_)
+      (lambda (_%$stx77259%_)
+        (let ((_%$%g7726277269%_
+               (lambda (_%$%g7726377265%_)
                  (gx#raise-syntax-error
                   '#f
                   '"Bad syntax; invalid match target"
-                  _%$%g7656276564%_))))
+                  _%$%g7726377265%_))))
           (declare (not safe))
-          (_%$%g7656176568%_ _%$stx76558%_))))
+          (_%$%g7726277269%_ _%$stx77259%_))))
     (define |gerbil/core/contract~TypeCast[:0:]#check-nil!|
-      (lambda (_%$stx76572%_)
-        (let* ((_%$%g7657676590%_
-                (lambda (_%$%g7657776586%_)
+      (lambda (_%$stx77273%_)
+        (let* ((_%$%g7727777291%_
+                (lambda (_%$%g7727877287%_)
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%$%g7657776586%_)))
-               (_%$%g7657576631%_
-                (lambda (_%$%g7657776594%_)
-                  (if (gx#stx-pair? _%$%g7657776594%_)
-                      (let ((_%$%e7657976597%_
-                             (gx#syntax-e _%$%g7657776594%_)))
-                        (let ((_%$%hd7658076601%_ (##car _%$%e7657976597%_))
-                              (_%$%tl7658176604%_ (##cdr _%$%e7657976597%_)))
-                          (if (gx#stx-pair? _%$%tl7658176604%_)
-                              (let ((_%$%e7658276607%_
-                                     (gx#syntax-e _%$%tl7658176604%_)))
-                                (let ((_%$%hd7658376611%_
-                                       (##car _%$%e7658276607%_))
-                                      (_%$%tl7658476614%_
-                                       (##cdr _%$%e7658276607%_)))
-                                  (if (gx#stx-null? _%$%tl7658476614%_)
+                   _%$%g7727877287%_)))
+               (_%$%g7727677332%_
+                (lambda (_%$%g7727877295%_)
+                  (if (gx#stx-pair? _%$%g7727877295%_)
+                      (let ((_%$%e7728077298%_
+                             (gx#syntax-e _%$%g7727877295%_)))
+                        (let ((_%$%hd7728177302%_ (##car _%$%e7728077298%_))
+                              (_%$%tl7728277305%_ (##cdr _%$%e7728077298%_)))
+                          (if (gx#stx-pair? _%$%tl7728277305%_)
+                              (let ((_%$%e7728377308%_
+                                     (gx#syntax-e _%$%tl7728277305%_)))
+                                (let ((_%$%hd7728477312%_
+                                       (##car _%$%e7728377308%_))
+                                      (_%$%tl7728577315%_
+                                       (##cdr _%$%e7728377308%_)))
+                                  (if (gx#stx-null? _%$%tl7728577315%_)
                                       (cons (gx#datum->syntax '#f 'or)
-                                            (cons _%$%hd7658376611%_
+                                            (cons _%$%hd7728477312%_
                                                   (cons (cons (gx#datum->syntax
                                                                '#f
                                                                'nil-dereference!)
-                                                              (cons _%$%hd7658376611%_
+                                                              (cons _%$%hd7728477312%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                             '()))
                 '())))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g7657676590%_
-                                         _%$%g7657776594%_)))))
+                                        (_%$%g7727777291%_
+                                         _%$%g7727877295%_)))))
                               (let ()
                                 (declare (not safe))
-                                (_%$%g7657676590%_ _%$%g7657776594%_)))))
+                                (_%$%g7727777291%_ _%$%g7727877295%_)))))
                       (let ()
                         (declare (not safe))
-                        (_%$%g7657676590%_ _%$%g7657776594%_))))))
+                        (_%$%g7727777291%_ _%$%g7727877295%_))))))
           (declare (not safe))
-          (_%$%g7657576631%_ _%$stx76572%_))))
+          (_%$%g7727677332%_ _%$stx77273%_))))
     (define |gerbil/core/contract~TypeCast[1]#contract-source-location|
-      (lambda (_%ctx76635%_ _%stx76637%_ _%macro76638%_)
-        (let ((_%$e76648%_
-               (let ((_%$e76640%_ (AST-locat _%ctx76635%_)))
-                 (if _%$e76640%_
-                     _%$e76640%_
-                     (let ((_%$e76644%_ (AST-locat _%stx76637%_)))
-                       (if _%$e76644%_
-                           _%$e76644%_
-                           (AST-locat _%macro76638%_)))))))
-          (if _%$e76648%_
+      (lambda (_%ctx77336%_ _%stx77338%_ _%macro77339%_)
+        (let ((_%$e77349%_
+               (let ((_%$e77341%_ (AST-locat _%ctx77336%_)))
+                 (if _%$e77341%_
+                     _%$e77341%_
+                     (let ((_%$e77345%_ (AST-locat _%stx77338%_)))
+                       (if _%$e77345%_
+                           _%$e77345%_
+                           (AST-locat _%macro77339%_)))))))
+          (if _%$e77349%_
               (call-with-output-string
                '""
-               (lambda (_%$%g7665476656%_)
-                 (##display-locat _%$e76648%_ '#t _%$%g7665476656%_)))
+               (lambda (_%$%g7735577357%_)
+                 (##display-locat _%$e77349%_ '#t _%$%g7735577357%_)))
               (gx#expander-context-id (gx#core-context-top))))))
     (define |gerbil/core/contract~TypeCast[:0:]#contract-violation!|
-      (lambda (_%stx76662%_)
-        (let* ((_%$%g7666576688%_
-                (lambda (_%$%g7666676684%_)
+      (lambda (_%stx77363%_)
+        (let* ((_%$%g7736677389%_
+                (lambda (_%$%g7736777385%_)
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%$%g7666676684%_)))
-               (_%$%g7666476790%_
-                (lambda (_%$%g7666676692%_)
-                  (if (gx#stx-pair? _%$%g7666676692%_)
-                      (let ((_%$%e7667176695%_
-                             (gx#syntax-e _%$%g7666676692%_)))
-                        (let ((_%$%hd7667276699%_ (##car _%$%e7667176695%_))
-                              (_%$%tl7667376702%_ (##cdr _%$%e7667176695%_)))
-                          (if (gx#stx-pair? _%$%tl7667376702%_)
-                              (let ((_%$%e7667476705%_
-                                     (gx#syntax-e _%$%tl7667376702%_)))
-                                (let ((_%$%hd7667576709%_
-                                       (##car _%$%e7667476705%_))
-                                      (_%$%tl7667676712%_
-                                       (##cdr _%$%e7667476705%_)))
-                                  (if (gx#stx-pair? _%$%tl7667676712%_)
-                                      (let ((_%$%e7667776715%_
-                                             (gx#syntax-e _%$%tl7667676712%_)))
-                                        (let ((_%$%hd7667876719%_
-                                               (##car _%$%e7667776715%_))
-                                              (_%$%tl7667976722%_
-                                               (##cdr _%$%e7667776715%_)))
-                                          (if (gx#stx-pair? _%$%tl7667976722%_)
-                                              (let ((_%$%e7668076725%_
+                   _%$%g7736777385%_)))
+               (_%$%g7736577491%_
+                (lambda (_%$%g7736777393%_)
+                  (if (gx#stx-pair? _%$%g7736777393%_)
+                      (let ((_%$%e7737277396%_
+                             (gx#syntax-e _%$%g7736777393%_)))
+                        (let ((_%$%hd7737377400%_ (##car _%$%e7737277396%_))
+                              (_%$%tl7737477403%_ (##cdr _%$%e7737277396%_)))
+                          (if (gx#stx-pair? _%$%tl7737477403%_)
+                              (let ((_%$%e7737577406%_
+                                     (gx#syntax-e _%$%tl7737477403%_)))
+                                (let ((_%$%hd7737677410%_
+                                       (##car _%$%e7737577406%_))
+                                      (_%$%tl7737777413%_
+                                       (##cdr _%$%e7737577406%_)))
+                                  (if (gx#stx-pair? _%$%tl7737777413%_)
+                                      (let ((_%$%e7737877416%_
+                                             (gx#syntax-e _%$%tl7737777413%_)))
+                                        (let ((_%$%hd7737977420%_
+                                               (##car _%$%e7737877416%_))
+                                              (_%$%tl7738077423%_
+                                               (##cdr _%$%e7737877416%_)))
+                                          (if (gx#stx-pair? _%$%tl7738077423%_)
+                                              (let ((_%$%e7738177426%_
                                                      (gx#syntax-e
-                                                      _%$%tl7667976722%_)))
-                                                (let ((_%$%hd7668176729%_
-                                                       (##car _%$%e7668076725%_))
-                                                      (_%$%tl7668276732%_
-                                                       (##cdr _%$%e7668076725%_)))
+                                                      _%$%tl7738077423%_)))
+                                                (let ((_%$%hd7738277430%_
+                                                       (##car _%$%e7738177426%_))
+                                                      (_%$%tl7738377433%_
+                                                       (##cdr _%$%e7738177426%_)))
                                                   (if (gx#stx-null?
-                                                       _%$%tl7668276732%_)
-                                                      (let* ((_%$%g7675976767%_
-                                                              (lambda (_%$%g7676076763%_)
+                                                       _%$%tl7738377433%_)
+                                                      (let* ((_%$%g7746077468%_
+                                                              (lambda (_%$%g7746177464%_)
                                                                 (gx#raise-syntax-error
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                          '#f
                          '"Bad syntax; invalid match target"
-                         _%$%g7676076763%_)))
-                     (_%$%g7675876786%_
-                      (lambda (_%$%g7676076771%_)
+                         _%$%g7746177464%_)))
+                     (_%$%g7745977487%_
+                      (lambda (_%$%g7746177472%_)
                         (cons (gx#datum->syntax '#f 'begin-annotation)
                               (cons (cons (gx#datum->syntax
                                            '#f
                                            '@contract-violation)
-                                          (cons _%$%g7676076771%_
-                                                (cons _%$%hd7667876719%_
-                                                      (cons _%$%hd7668176729%_
+                                          (cons _%$%g7746177472%_
+                                                (cons _%$%hd7737977420%_
+                                                      (cons _%$%hd7738277430%_
                                                             '()))))
                                     (cons (cons (gx#datum->syntax '#f 'abort!)
                                                 (cons (cons (gx#datum->syntax
@@ -7263,94 +7263,94 @@
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                           (cons 'context:
                                 (cons (cons (gx#datum->syntax '#f 'quote)
-                                            (cons _%$%g7676076771%_ '()))
+                                            (cons _%$%g7746177472%_ '()))
                                       (cons 'contract:
                                             (cons (cons (gx#datum->syntax
                                                          '#f
                                                          'quote)
-                                                        (cons _%$%hd7667876719%_
+                                                        (cons _%$%hd7737977420%_
                                                               '()))
                                                   (cons 'value:
-                                                        (cons _%$%hd7668176729%_
+                                                        (cons _%$%hd7738277430%_
                                                               '()))))))))
               '()))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                           '())))))
-                     (__tmp158791
+                     (__tmp161687
                       (|gerbil/core/contract~TypeCast[1]#contract-source-location|
-                       _%$%hd7667576709%_
-                       _%stx76662%_
-                       _%$%hd7667276699%_)))
+                       _%$%hd7737677410%_
+                       _%stx77363%_
+                       _%$%hd7737377400%_)))
                 (declare (not safe))
-                (_%$%g7675876786%_ __tmp158791))
+                (_%$%g7745977487%_ __tmp161687))
               (let ()
                 (declare (not safe))
-                (_%$%g7666576688%_ _%$%g7666676692%_)))))
+                (_%$%g7736677389%_ _%$%g7736777393%_)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                               (let ()
                                                 (declare (not safe))
-                                                (_%$%g7666576688%_
-                                                 _%$%g7666676692%_)))))
+                                                (_%$%g7736677389%_
+                                                 _%$%g7736777393%_)))))
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g7666576688%_
-                                         _%$%g7666676692%_)))))
+                                        (_%$%g7736677389%_
+                                         _%$%g7736777393%_)))))
                               (let ()
                                 (declare (not safe))
-                                (_%$%g7666576688%_ _%$%g7666676692%_)))))
+                                (_%$%g7736677389%_ _%$%g7736777393%_)))))
                       (let ()
                         (declare (not safe))
-                        (_%$%g7666576688%_ _%$%g7666676692%_))))))
+                        (_%$%g7736677389%_ _%$%g7736777393%_))))))
           (declare (not safe))
-          (_%$%g7666476790%_ _%stx76662%_))))
+          (_%$%g7736577491%_ _%stx77363%_))))
     (define |gerbil/core/contract~TypeCast[:0:]#runtime-contract-violation!|
-      (lambda (_%stx76794%_)
-        (let* ((_%$%g7679776820%_
-                (lambda (_%$%g7679876816%_)
+      (lambda (_%stx77495%_)
+        (let* ((_%$%g7749877521%_
+                (lambda (_%$%g7749977517%_)
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%$%g7679876816%_)))
-               (_%$%g7679676922%_
-                (lambda (_%$%g7679876824%_)
-                  (if (gx#stx-pair? _%$%g7679876824%_)
-                      (let ((_%$%e7680376827%_
-                             (gx#syntax-e _%$%g7679876824%_)))
-                        (let ((_%$%hd7680476831%_ (##car _%$%e7680376827%_))
-                              (_%$%tl7680576834%_ (##cdr _%$%e7680376827%_)))
-                          (if (gx#stx-pair? _%$%tl7680576834%_)
-                              (let ((_%$%e7680676837%_
-                                     (gx#syntax-e _%$%tl7680576834%_)))
-                                (let ((_%$%hd7680776841%_
-                                       (##car _%$%e7680676837%_))
-                                      (_%$%tl7680876844%_
-                                       (##cdr _%$%e7680676837%_)))
-                                  (if (gx#stx-pair? _%$%tl7680876844%_)
-                                      (let ((_%$%e7680976847%_
-                                             (gx#syntax-e _%$%tl7680876844%_)))
-                                        (let ((_%$%hd7681076851%_
-                                               (##car _%$%e7680976847%_))
-                                              (_%$%tl7681176854%_
-                                               (##cdr _%$%e7680976847%_)))
-                                          (if (gx#stx-pair? _%$%tl7681176854%_)
-                                              (let ((_%$%e7681276857%_
+                   _%$%g7749977517%_)))
+               (_%$%g7749777623%_
+                (lambda (_%$%g7749977525%_)
+                  (if (gx#stx-pair? _%$%g7749977525%_)
+                      (let ((_%$%e7750477528%_
+                             (gx#syntax-e _%$%g7749977525%_)))
+                        (let ((_%$%hd7750577532%_ (##car _%$%e7750477528%_))
+                              (_%$%tl7750677535%_ (##cdr _%$%e7750477528%_)))
+                          (if (gx#stx-pair? _%$%tl7750677535%_)
+                              (let ((_%$%e7750777538%_
+                                     (gx#syntax-e _%$%tl7750677535%_)))
+                                (let ((_%$%hd7750877542%_
+                                       (##car _%$%e7750777538%_))
+                                      (_%$%tl7750977545%_
+                                       (##cdr _%$%e7750777538%_)))
+                                  (if (gx#stx-pair? _%$%tl7750977545%_)
+                                      (let ((_%$%e7751077548%_
+                                             (gx#syntax-e _%$%tl7750977545%_)))
+                                        (let ((_%$%hd7751177552%_
+                                               (##car _%$%e7751077548%_))
+                                              (_%$%tl7751277555%_
+                                               (##cdr _%$%e7751077548%_)))
+                                          (if (gx#stx-pair? _%$%tl7751277555%_)
+                                              (let ((_%$%e7751377558%_
                                                      (gx#syntax-e
-                                                      _%$%tl7681176854%_)))
-                                                (let ((_%$%hd7681376861%_
-                                                       (##car _%$%e7681276857%_))
-                                                      (_%$%tl7681476864%_
-                                                       (##cdr _%$%e7681276857%_)))
+                                                      _%$%tl7751277555%_)))
+                                                (let ((_%$%hd7751477562%_
+                                                       (##car _%$%e7751377558%_))
+                                                      (_%$%tl7751577565%_
+                                                       (##cdr _%$%e7751377558%_)))
                                                   (if (gx#stx-null?
-                                                       _%$%tl7681476864%_)
-                                                      (let* ((_%$%g7689176899%_
-                                                              (lambda (_%$%g7689276895%_)
+                                                       _%$%tl7751577565%_)
+                                                      (let* ((_%$%g7759277600%_
+                                                              (lambda (_%$%g7759377596%_)
                                                                 (gx#raise-syntax-error
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                          '#f
                          '"Bad syntax; invalid match target"
-                         _%$%g7689276895%_)))
-                     (_%$%g7689076918%_
-                      (lambda (_%$%g7689276903%_)
+                         _%$%g7759377596%_)))
+                     (_%$%g7759177619%_
+                      (lambda (_%$%g7759377604%_)
                         (cons (gx#datum->syntax '#f 'abort!)
                               (cons (cons (gx#datum->syntax
                                            '#f
@@ -7361,72 +7361,72 @@
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                            '#f
                            'quote)
-                          (cons _%$%g7689276903%_ '()))
+                          (cons _%$%g7759377604%_ '()))
                     (cons 'contract:
                           (cons (cons (gx#datum->syntax '#f 'quote)
-                                      (cons _%$%hd7681076851%_ '()))
+                                      (cons _%$%hd7751177552%_ '()))
                                 (cons 'value:
-                                      (cons _%$%hd7681376861%_ '()))))))))
+                                      (cons _%$%hd7751477562%_ '()))))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                     '()))))
-                     (__tmp158792
+                     (__tmp161688
                       (|gerbil/core/contract~TypeCast[1]#contract-source-location|
-                       _%$%hd7680776841%_
-                       _%stx76794%_
-                       _%$%hd7680476831%_)))
+                       _%$%hd7750877542%_
+                       _%stx77495%_
+                       _%$%hd7750577532%_)))
                 (declare (not safe))
-                (_%$%g7689076918%_ __tmp158792))
+                (_%$%g7759177619%_ __tmp161688))
               (let ()
                 (declare (not safe))
-                (_%$%g7679776820%_ _%$%g7679876824%_)))))
+                (_%$%g7749877521%_ _%$%g7749977525%_)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                               (let ()
                                                 (declare (not safe))
-                                                (_%$%g7679776820%_
-                                                 _%$%g7679876824%_)))))
+                                                (_%$%g7749877521%_
+                                                 _%$%g7749977525%_)))))
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g7679776820%_
-                                         _%$%g7679876824%_)))))
+                                        (_%$%g7749877521%_
+                                         _%$%g7749977525%_)))))
                               (let ()
                                 (declare (not safe))
-                                (_%$%g7679776820%_ _%$%g7679876824%_)))))
+                                (_%$%g7749877521%_ _%$%g7749977525%_)))))
                       (let ()
                         (declare (not safe))
-                        (_%$%g7679776820%_ _%$%g7679876824%_))))))
+                        (_%$%g7749877521%_ _%$%g7749977525%_))))))
           (declare (not safe))
-          (_%$%g7679676922%_ _%stx76794%_))))
+          (_%$%g7749777623%_ _%stx77495%_))))
     (define |gerbil/core/contract~TypeCast[:0:]#nil-dereference!|
-      (lambda (_%stx76926%_)
-        (let* ((_%$%g7692976944%_
-                (lambda (_%$%g7693076940%_)
+      (lambda (_%stx77627%_)
+        (let* ((_%$%g7763077645%_
+                (lambda (_%$%g7763177641%_)
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%$%g7693076940%_)))
-               (_%$%g7692877018%_
-                (lambda (_%$%g7693076948%_)
-                  (if (gx#stx-pair? _%$%g7693076948%_)
-                      (let ((_%$%e7693376951%_
-                             (gx#syntax-e _%$%g7693076948%_)))
-                        (let ((_%$%hd7693476955%_ (##car _%$%e7693376951%_))
-                              (_%$%tl7693576958%_ (##cdr _%$%e7693376951%_)))
-                          (if (gx#stx-pair? _%$%tl7693576958%_)
-                              (let ((_%$%e7693676961%_
-                                     (gx#syntax-e _%$%tl7693576958%_)))
-                                (let ((_%$%hd7693776965%_
-                                       (##car _%$%e7693676961%_))
-                                      (_%$%tl7693876968%_
-                                       (##cdr _%$%e7693676961%_)))
-                                  (if (gx#stx-null? _%$%tl7693876968%_)
-                                      (let* ((_%$%g7698776995%_
-                                              (lambda (_%$%g7698876991%_)
+                   _%$%g7763177641%_)))
+               (_%$%g7762977719%_
+                (lambda (_%$%g7763177649%_)
+                  (if (gx#stx-pair? _%$%g7763177649%_)
+                      (let ((_%$%e7763477652%_
+                             (gx#syntax-e _%$%g7763177649%_)))
+                        (let ((_%$%hd7763577656%_ (##car _%$%e7763477652%_))
+                              (_%$%tl7763677659%_ (##cdr _%$%e7763477652%_)))
+                          (if (gx#stx-pair? _%$%tl7763677659%_)
+                              (let ((_%$%e7763777662%_
+                                     (gx#syntax-e _%$%tl7763677659%_)))
+                                (let ((_%$%hd7763877666%_
+                                       (##car _%$%e7763777662%_))
+                                      (_%$%tl7763977669%_
+                                       (##cdr _%$%e7763777662%_)))
+                                  (if (gx#stx-null? _%$%tl7763977669%_)
+                                      (let* ((_%$%g7768877696%_
+                                              (lambda (_%$%g7768977692%_)
                                                 (gx#raise-syntax-error
                                                  '#f
                                                  '"Bad syntax; invalid match target"
-                                                 _%$%g7698876991%_)))
-                                             (_%$%g7698677014%_
-                                              (lambda (_%$%g7698876999%_)
+                                                 _%$%g7768977692%_)))
+                                             (_%$%g7768777715%_
+                                              (lambda (_%$%g7768977700%_)
                                                 (cons (gx#datum->syntax
                                                        '#f
                                                        'abort!)
@@ -7437,7 +7437,7 @@
                           (cons '"nil (#f) derefence"
                                 (cons 'context:
                                       (cons (cons (gx#datum->syntax '#f 'quote)
-                                                  (cons _%$%g7698876999%_ '()))
+                                                  (cons _%$%g7768977700%_ '()))
                                             (cons 'contract:
                                                   (cons (cons (gx#datum->syntax
                                                                '#f
@@ -7446,54 +7446,54 @@
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                                    '#f
                                    'check-nil!)
-                                  (cons _%$%hd7693776965%_ '()))
+                                  (cons _%$%hd7763877666%_ '()))
                             '()))
                 (cons 'value: (cons '#f '()))))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                     '()))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                             (__tmp158793
+                                             (__tmp161689
                                               (|gerbil/core/contract~TypeCast[1]#contract-source-location|
-                                               _%$%hd7693776965%_
-                                               _%stx76926%_
-                                               _%$%hd7693476955%_)))
+                                               _%$%hd7763877666%_
+                                               _%stx77627%_
+                                               _%$%hd7763577656%_)))
                                         (declare (not safe))
-                                        (_%$%g7698677014%_ __tmp158793))
+                                        (_%$%g7768777715%_ __tmp161689))
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g7692976944%_
-                                         _%$%g7693076948%_)))))
+                                        (_%$%g7763077645%_
+                                         _%$%g7763177649%_)))))
                               (let ()
                                 (declare (not safe))
-                                (_%$%g7692976944%_ _%$%g7693076948%_)))))
+                                (_%$%g7763077645%_ _%$%g7763177649%_)))))
                       (let ()
                         (declare (not safe))
-                        (_%$%g7692976944%_ _%$%g7693076948%_))))))
+                        (_%$%g7763077645%_ _%$%g7763177649%_))))))
           (declare (not safe))
-          (_%$%g7692877018%_ _%stx76926%_))))
+          (_%$%g7762977719%_ _%stx77627%_))))
     (define |gerbil/core/contract~TypeCast[:0:]#abort!|
-      (lambda (_%$stx77022%_)
-        (let* ((_%$%g7702677040%_
-                (lambda (_%$%g7702777036%_)
+      (lambda (_%$stx77723%_)
+        (let* ((_%$%g7772777741%_
+                (lambda (_%$%g7772877737%_)
                   (gx#raise-syntax-error
                    '#f
                    '"Bad syntax; invalid match target"
-                   _%$%g7702777036%_)))
-               (_%$%g7702577081%_
-                (lambda (_%$%g7702777044%_)
-                  (if (gx#stx-pair? _%$%g7702777044%_)
-                      (let ((_%$%e7702977047%_
-                             (gx#syntax-e _%$%g7702777044%_)))
-                        (let ((_%$%hd7703077051%_ (##car _%$%e7702977047%_))
-                              (_%$%tl7703177054%_ (##cdr _%$%e7702977047%_)))
-                          (if (gx#stx-pair? _%$%tl7703177054%_)
-                              (let ((_%$%e7703277057%_
-                                     (gx#syntax-e _%$%tl7703177054%_)))
-                                (let ((_%$%hd7703377061%_
-                                       (##car _%$%e7703277057%_))
-                                      (_%$%tl7703477064%_
-                                       (##cdr _%$%e7703277057%_)))
-                                  (if (gx#stx-null? _%$%tl7703477064%_)
+                   _%$%g7772877737%_)))
+               (_%$%g7772677782%_
+                (lambda (_%$%g7772877745%_)
+                  (if (gx#stx-pair? _%$%g7772877745%_)
+                      (let ((_%$%e7773077748%_
+                             (gx#syntax-e _%$%g7772877745%_)))
+                        (let ((_%$%hd7773177752%_ (##car _%$%e7773077748%_))
+                              (_%$%tl7773277755%_ (##cdr _%$%e7773077748%_)))
+                          (if (gx#stx-pair? _%$%tl7773277755%_)
+                              (let ((_%$%e7773377758%_
+                                     (gx#syntax-e _%$%tl7773277755%_)))
+                                (let ((_%$%hd7773477762%_
+                                       (##car _%$%e7773377758%_))
+                                      (_%$%tl7773577765%_
+                                       (##cdr _%$%e7773377758%_)))
+                                  (if (gx#stx-null? _%$%tl7773577765%_)
                                       (cons (gx#datum->syntax
                                              '#f
                                              'begin-annotation)
@@ -7504,7 +7504,7 @@
                                                   (cons (cons (gx#datum->syntax
                                                                '#f
                                                                'begin)
-                                                              (cons _%$%hd7703377061%_
+                                                              (cons _%$%hd7773477762%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                             (cons (cons (gx#datum->syntax '#f 'void) '())
                                   '())))
@@ -7512,13 +7512,13 @@
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%g7702677040%_
-                                         _%$%g7702777044%_)))))
+                                        (_%$%g7772777741%_
+                                         _%$%g7772877745%_)))))
                               (let ()
                                 (declare (not safe))
-                                (_%$%g7702677040%_ _%$%g7702777044%_)))))
+                                (_%$%g7772777741%_ _%$%g7772877745%_)))))
                       (let ()
                         (declare (not safe))
-                        (_%$%g7702677040%_ _%$%g7702777044%_))))))
+                        (_%$%g7772777741%_ _%$%g7772877745%_))))))
           (declare (not safe))
-          (_%$%g7702577081%_ _%$stx77022%_))))))
+          (_%$%g7772677782%_ _%$stx77723%_))))))

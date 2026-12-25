@@ -103,6 +103,7 @@ endpoints. A failed lookup, or one with no addresses, raises a
 [`ResolverError`](#resolvererror) and leaves nothing cached.
 
 ```scheme
+> (import :std/net/address)
 > (def a (string->address "inet4:127.0.0.1:8080"))
 > (eq? a (resolve->endpoint a))
 #t

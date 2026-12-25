@@ -1632,6 +1632,10 @@ namespace: gxc
                          (let (type (optimizer-resolve-class stx domain))
                            (and (andmap (cut !type-subtype? <> type) types) type)))
                   domains))))
+        (['maps-domain domain result]
+         (and (= (length args) 1)
+              (!type-subtype? (operand-type (car args)) (optimizer-resolve-class stx domain))
+              (optimizer-resolve-class stx result)))
         ([arity 'type type]
          (and (= (length args) arity) (optimizer-resolve-type-expression stx type)))
         ([arity 'argument index]

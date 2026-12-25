@@ -51,12 +51,13 @@ makes it easy to print an IPv6 endpoint unambiguously.
    (port     :- :fixnum)
    (resolved :- (List InetAddress)))
   transparent: #t
+  equal: (host port)
   acyclic: #t
   constructor: :init!
   final: #t)
 ```
 
-`(DNSAddress host port)` keeps the hostname and port. Its list of resolved addresses starts empty. Constructing the value performs no DNS lookup.
+`(DNSAddress host port)` keeps the hostname and port. Its list of resolved addresses starts empty. Constructing the value performs no DNS lookup. Filling the resolver cache leaves equality and hash table lookups unchanged.
 
 #### EndpointAddress
 

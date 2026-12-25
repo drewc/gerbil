@@ -1,6 +1,6 @@
 (declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
 (begin
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31053_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31074_|
     (##structure
      gx#syntax-quote::t
      ':t
@@ -8,7 +8,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31054_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31075_|
     (##structure
      gx#syntax-quote::t
      't::t
@@ -16,7 +16,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31055_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31076_|
     (##structure
      gx#syntax-quote::t
      'true
@@ -24,7 +24,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31056_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31077_|
     (##structure
      gx#syntax-quote::t
      ':class
@@ -32,7 +32,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31057_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31078_|
     (##structure
      gx#syntax-quote::t
      'class::t
@@ -40,7 +40,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31058_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31079_|
     (##structure
      gx#syntax-quote::t
      'make-class-type
@@ -48,7 +48,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31059_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31080_|
     (##structure
      gx#syntax-quote::t
      'class-type?
@@ -56,7 +56,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31060_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31081_|
     (##structure
      gx#syntax-quote::t
      'class-type-id
@@ -64,7 +64,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31061_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31082_|
     (##structure
      gx#syntax-quote::t
      'class-type-name
@@ -72,7 +72,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31062_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31083_|
     (##structure
      gx#syntax-quote::t
      'class-type-flags
@@ -80,7 +80,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31063_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31084_|
     (##structure
      gx#syntax-quote::t
      'class-type-super
@@ -88,7 +88,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31064_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31085_|
     (##structure
      gx#syntax-quote::t
      'class-type-fields
@@ -96,7 +96,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31065_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31086_|
     (##structure
      gx#syntax-quote::t
      'class-type-precedence-list
@@ -104,7 +104,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31066_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31087_|
     (##structure
      gx#syntax-quote::t
      'class-type-slot-vector
@@ -112,7 +112,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31067_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31088_|
     (##structure
      gx#syntax-quote::t
      'class-type-slot-table
@@ -120,7 +120,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31068_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31089_|
     (##structure
      gx#syntax-quote::t
      'class-type-properties
@@ -128,7 +128,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31069_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31090_|
     (##structure
      gx#syntax-quote::t
      'class-type-constructor
@@ -136,7 +136,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31070_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31091_|
     (##structure
      gx#syntax-quote::t
      'class-type-methods
@@ -144,7 +144,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31071_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31092_|
     (##structure
      gx#syntax-quote::t
      'class-type-specializer
@@ -152,7 +152,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31072_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31093_|
     (##structure
      gx#syntax-quote::t
      'class-type-interface
@@ -160,7 +160,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31073_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31094_|
     (##structure
      gx#syntax-quote::t
      'class-type-initializer
@@ -168,7 +168,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31074_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31095_|
     (##structure
      gx#syntax-quote::t
      '&class-type-id
@@ -176,7 +176,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31075_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31096_|
     (##structure
      gx#syntax-quote::t
      '&class-type-name
@@ -184,7 +184,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31076_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31097_|
     (##structure
      gx#syntax-quote::t
      '&class-type-flags
@@ -192,7 +192,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31077_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31098_|
     (##structure
      gx#syntax-quote::t
      '&class-type-super
@@ -200,7 +200,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31078_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31099_|
     (##structure
      gx#syntax-quote::t
      '&class-type-fields
@@ -208,7 +208,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31079_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31100_|
     (##structure
      gx#syntax-quote::t
      '&class-type-precedence-list
@@ -216,7 +216,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31080_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31101_|
     (##structure
      gx#syntax-quote::t
      '&class-type-slot-vector
@@ -224,7 +224,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31081_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31102_|
     (##structure
      gx#syntax-quote::t
      '&class-type-slot-table
@@ -232,7 +232,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31082_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31103_|
     (##structure
      gx#syntax-quote::t
      '&class-type-properties
@@ -240,7 +240,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31083_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31104_|
     (##structure
      gx#syntax-quote::t
      '&class-type-constructor
@@ -248,7 +248,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31084_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31105_|
     (##structure
      gx#syntax-quote::t
      '&class-type-methods
@@ -256,7 +256,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31085_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31106_|
     (##structure
      gx#syntax-quote::t
      '&class-type-specializer
@@ -264,7 +264,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31086_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31107_|
     (##structure
      gx#syntax-quote::t
      '&class-type-interface
@@ -272,7 +272,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31087_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31108_|
     (##structure
      gx#syntax-quote::t
      '&class-type-initializer
@@ -280,7 +280,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31088_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31109_|
     (##structure
      gx#syntax-quote::t
      ':object
@@ -288,7 +288,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31089_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31110_|
     (##structure
      gx#syntax-quote::t
      'object::t
@@ -296,7 +296,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31090_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31111_|
     (##structure
      gx#syntax-quote::t
      'object?
@@ -304,7 +304,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31091_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31112_|
     (##structure
      gx#syntax-quote::t
      ':builtin
@@ -312,7 +312,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31092_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31113_|
     (##structure
      gx#syntax-quote::t
      'builtin::t
@@ -320,7 +320,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31093_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31114_|
     (##structure
      gx#syntax-quote::t
      'builtin-object?
@@ -328,7 +328,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31094_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31115_|
     (##structure
      gx#syntax-quote::t
      ':subtyped
@@ -336,7 +336,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31095_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31116_|
     (##structure
      gx#syntax-quote::t
      'subtyped::t
@@ -344,7 +344,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31096_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31117_|
     (##structure
      gx#syntax-quote::t
      'builtin-subtyped?
@@ -352,7 +352,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31097_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31118_|
     (##structure
      gx#syntax-quote::t
      ':structure
@@ -360,7 +360,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31098_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31119_|
     (##structure
      gx#syntax-quote::t
      'structure::t
@@ -368,7 +368,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31099_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31120_|
     (##structure
      gx#syntax-quote::t
      'builtin-structure?
@@ -376,7 +376,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31100_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31121_|
     (##structure
      gx#syntax-quote::t
      ':immediate
@@ -384,7 +384,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31101_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31122_|
     (##structure
      gx#syntax-quote::t
      'immediate::t
@@ -392,7 +392,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31102_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31123_|
     (##structure
      gx#syntax-quote::t
      'immediate?
@@ -400,7 +400,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31103_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31124_|
     (##structure
      gx#syntax-quote::t
      ':special
@@ -408,7 +408,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31104_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31125_|
     (##structure
      gx#syntax-quote::t
      'special::t
@@ -416,7 +416,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31105_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31126_|
     (##structure
      gx#syntax-quote::t
      'special-object?
@@ -424,7 +424,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31106_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31127_|
     (##structure
      gx#syntax-quote::t
      ':atom
@@ -432,7 +432,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31107_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31128_|
     (##structure
      gx#syntax-quote::t
      'atom::t
@@ -440,7 +440,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31108_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31129_|
     (##structure
      gx#syntax-quote::t
      'atom?
@@ -448,7 +448,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31109_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31130_|
     (##structure
      gx#syntax-quote::t
      ':char
@@ -456,7 +456,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31110_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31131_|
     (##structure
      gx#syntax-quote::t
      'char::t
@@ -464,7 +464,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31111_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31132_|
     (##structure
      gx#syntax-quote::t
      'char?
@@ -472,7 +472,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31112_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31133_|
     (##structure
      gx#syntax-quote::t
      ':boolean
@@ -480,7 +480,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31113_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31134_|
     (##structure
      gx#syntax-quote::t
      'boolean::t
@@ -488,7 +488,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31114_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31135_|
     (##structure
      gx#syntax-quote::t
      'boolean?
@@ -496,7 +496,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31115_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31136_|
     (##structure
      gx#syntax-quote::t
      ':true
@@ -504,7 +504,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31116_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31137_|
     (##structure
      gx#syntax-quote::t
      'true::t
@@ -512,7 +512,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31117_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31138_|
     (##structure
      gx#syntax-quote::t
      'true?
@@ -520,7 +520,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31118_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31139_|
     (##structure
      gx#syntax-quote::t
      ':false
@@ -528,7 +528,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31119_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31140_|
     (##structure
      gx#syntax-quote::t
      'false::t
@@ -536,7 +536,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31120_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31141_|
     (##structure
      gx#syntax-quote::t
      'not
@@ -544,7 +544,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31121_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31142_|
     (##structure
      gx#syntax-quote::t
      ':eof
@@ -552,7 +552,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31122_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31143_|
     (##structure
      gx#syntax-quote::t
      'eof::t
@@ -560,7 +560,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31123_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31144_|
     (##structure
      gx#syntax-quote::t
      'eof-object?
@@ -568,7 +568,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31124_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31145_|
     (##structure
      gx#syntax-quote::t
      ':void
@@ -576,7 +576,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31125_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31146_|
     (##structure
      gx#syntax-quote::t
      'void::t
@@ -584,7 +584,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31126_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31147_|
     (##structure
      gx#syntax-quote::t
      'void?
@@ -592,7 +592,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31127_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31148_|
     (##structure
      gx#syntax-quote::t
      ':unbound
@@ -600,7 +600,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31128_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31149_|
     (##structure
      gx#syntax-quote::t
      'unbound::t
@@ -608,7 +608,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31129_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31150_|
     (##structure
      gx#syntax-quote::t
      'unbound-object?
@@ -616,7 +616,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31130_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31151_|
     (##structure
      gx#syntax-quote::t
      ':unbound2
@@ -624,7 +624,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31131_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31152_|
     (##structure
      gx#syntax-quote::t
      'unbound2::t
@@ -632,7 +632,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31132_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31153_|
     (##structure
      gx#syntax-quote::t
      'unbound2-object?
@@ -640,7 +640,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31133_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31154_|
     (##structure
      gx#syntax-quote::t
      ':unused
@@ -648,7 +648,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31134_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31155_|
     (##structure
      gx#syntax-quote::t
      'unused::t
@@ -656,7 +656,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31135_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31156_|
     (##structure
      gx#syntax-quote::t
      'unused-object?
@@ -664,7 +664,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31136_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31157_|
     (##structure
      gx#syntax-quote::t
      ':deleted
@@ -672,7 +672,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31137_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31158_|
     (##structure
      gx#syntax-quote::t
      'deleted::t
@@ -680,7 +680,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31138_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31159_|
     (##structure
      gx#syntax-quote::t
      'deleted-object?
@@ -688,7 +688,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31139_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31160_|
     (##structure
      gx#syntax-quote::t
      ':absent
@@ -696,7 +696,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31140_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31161_|
     (##structure
      gx#syntax-quote::t
      'absent::t
@@ -704,7 +704,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31141_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31162_|
     (##structure
      gx#syntax-quote::t
      'absent-object?
@@ -712,7 +712,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31142_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31163_|
     (##structure
      gx#syntax-quote::t
      ':dssl-token
@@ -720,7 +720,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31143_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31164_|
     (##structure
      gx#syntax-quote::t
      'dssl-token::t
@@ -728,7 +728,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31144_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31165_|
     (##structure
      gx#syntax-quote::t
      'dssl-token?
@@ -736,7 +736,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31145_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31166_|
     (##structure
      gx#syntax-quote::t
      ':dssl-optional
@@ -744,7 +744,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31146_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31167_|
     (##structure
      gx#syntax-quote::t
      'optional::t
@@ -752,7 +752,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31147_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31168_|
     (##structure
      gx#syntax-quote::t
      'dssl-optional?
@@ -760,7 +760,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31148_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31169_|
     (##structure
      gx#syntax-quote::t
      ':dssl-rest
@@ -768,7 +768,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31149_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31170_|
     (##structure
      gx#syntax-quote::t
      'rest::t
@@ -776,7 +776,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31150_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31171_|
     (##structure
      gx#syntax-quote::t
      'dssl-rest?
@@ -784,7 +784,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31151_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31172_|
     (##structure
      gx#syntax-quote::t
      ':dssl-key
@@ -792,7 +792,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31152_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31173_|
     (##structure
      gx#syntax-quote::t
      'key::t
@@ -800,7 +800,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31153_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31174_|
     (##structure
      gx#syntax-quote::t
      'dssl-key?
@@ -808,7 +808,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31154_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31175_|
     (##structure
      gx#syntax-quote::t
      ':number
@@ -816,7 +816,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31155_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31176_|
     (##structure
      gx#syntax-quote::t
      'number::t
@@ -824,7 +824,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31156_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31177_|
     (##structure
      gx#syntax-quote::t
      'number?
@@ -832,7 +832,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31157_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31178_|
     (##structure
      gx#syntax-quote::t
      ':real
@@ -840,7 +840,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31158_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31179_|
     (##structure
      gx#syntax-quote::t
      'real::t
@@ -848,7 +848,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31159_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31180_|
     (##structure
      gx#syntax-quote::t
      'real?
@@ -856,7 +856,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31160_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31181_|
     (##structure
      gx#syntax-quote::t
      ':integer
@@ -864,7 +864,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31161_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31182_|
     (##structure
      gx#syntax-quote::t
      'integer::t
@@ -872,7 +872,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31162_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31183_|
     (##structure
      gx#syntax-quote::t
      'exact-integer?
@@ -880,7 +880,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31163_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31184_|
     (##structure
      gx#syntax-quote::t
      ':fixnum
@@ -888,7 +888,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31164_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31185_|
     (##structure
      gx#syntax-quote::t
      'fixnum::t
@@ -896,7 +896,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31165_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31186_|
     (##structure
      gx#syntax-quote::t
      'fixnum?
@@ -904,7 +904,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31166_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31187_|
     (##structure
      gx#syntax-quote::t
      ':bignum
@@ -912,7 +912,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31167_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31188_|
     (##structure
      gx#syntax-quote::t
      'bignum::t
@@ -920,7 +920,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31168_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31189_|
     (##structure
      gx#syntax-quote::t
      '##bignum?
@@ -928,7 +928,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31169_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31190_|
     (##structure
      gx#syntax-quote::t
      ':ratnum
@@ -936,7 +936,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31170_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31191_|
     (##structure
      gx#syntax-quote::t
      ':subgtyped
@@ -944,7 +944,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31171_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31192_|
     (##structure
      gx#syntax-quote::t
      'ratnum::t
@@ -952,7 +952,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31172_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31193_|
     (##structure
      gx#syntax-quote::t
      '##ratnum?
@@ -960,7 +960,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31173_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31194_|
     (##structure
      gx#syntax-quote::t
      ':flonum
@@ -968,7 +968,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31174_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31195_|
     (##structure
      gx#syntax-quote::t
      'flonum::t
@@ -976,7 +976,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31175_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31196_|
     (##structure
      gx#syntax-quote::t
      'flonum?
@@ -984,7 +984,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31176_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31197_|
     (##structure
      gx#syntax-quote::t
      ':stflonum
@@ -992,7 +992,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31177_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31198_|
     (##structure
      gx#syntax-quote::t
      'stflonum::t
@@ -1000,7 +1000,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31178_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31199_|
     (##structure
      gx#syntax-quote::t
      'stflonum?
@@ -1008,7 +1008,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31179_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31200_|
     (##structure
      gx#syntax-quote::t
      ':haflonum
@@ -1016,7 +1016,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31180_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31201_|
     (##structure
      gx#syntax-quote::t
      'haflonum::t
@@ -1024,7 +1024,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31181_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31202_|
     (##structure
      gx#syntax-quote::t
      'haflonum?
@@ -1032,7 +1032,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31182_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31203_|
     (##structure
      gx#syntax-quote::t
      ':cpxnum
@@ -1040,7 +1040,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31183_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31204_|
     (##structure
      gx#syntax-quote::t
      'cpxnum::t
@@ -1048,7 +1048,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31184_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31205_|
     (##structure
      gx#syntax-quote::t
      '##cpxnum?
@@ -1056,7 +1056,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31185_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31206_|
     (##structure
      gx#syntax-quote::t
      ':symbolic
@@ -1064,7 +1064,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31186_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31207_|
     (##structure
      gx#syntax-quote::t
      'symbolic::t
@@ -1072,7 +1072,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31187_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31208_|
     (##structure
      gx#syntax-quote::t
      'symbolic?
@@ -1080,7 +1080,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31188_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31209_|
     (##structure
      gx#syntax-quote::t
      ':symbol
@@ -1088,7 +1088,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31189_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31210_|
     (##structure
      gx#syntax-quote::t
      'symbol::t
@@ -1096,7 +1096,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31190_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31211_|
     (##structure
      gx#syntax-quote::t
      'symbol?
@@ -1104,7 +1104,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31191_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31212_|
     (##structure
      gx#syntax-quote::t
      ':keyword
@@ -1112,7 +1112,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31192_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31213_|
     (##structure
      gx#syntax-quote::t
      'keyword::t
@@ -1120,7 +1120,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31193_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31214_|
     (##structure
      gx#syntax-quote::t
      'keyword?
@@ -1128,7 +1128,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31194_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31215_|
     (##structure
      gx#syntax-quote::t
      ':pair
@@ -1136,7 +1136,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31195_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31216_|
     (##structure
      gx#syntax-quote::t
      'pair::t
@@ -1144,7 +1144,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31196_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31217_|
     (##structure
      gx#syntax-quote::t
      'pair?
@@ -1152,7 +1152,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31197_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31218_|
     (##structure
      gx#syntax-quote::t
      ':null
@@ -1160,7 +1160,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31198_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31219_|
     (##structure
      gx#syntax-quote::t
      'null::t
@@ -1168,7 +1168,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31199_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31220_|
     (##structure
      gx#syntax-quote::t
      'null?
@@ -1176,7 +1176,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31200_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31221_|
     (##structure
      gx#syntax-quote::t
      ':sequence
@@ -1184,7 +1184,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31201_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31222_|
     (##structure
      gx#syntax-quote::t
      'sequence::t
@@ -1192,7 +1192,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31202_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31223_|
     (##structure
      gx#syntax-quote::t
      'sequence?
@@ -1200,7 +1200,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31203_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31224_|
     (##structure
      gx#syntax-quote::t
      ':vector
@@ -1208,7 +1208,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31204_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31225_|
     (##structure
      gx#syntax-quote::t
      'vector::t
@@ -1216,7 +1216,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31205_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31226_|
     (##structure
      gx#syntax-quote::t
      'vector?
@@ -1224,7 +1224,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31206_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31227_|
     (##structure
      gx#syntax-quote::t
      ':string
@@ -1232,7 +1232,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31207_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31228_|
     (##structure
      gx#syntax-quote::t
      'string::t
@@ -1240,7 +1240,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31208_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31229_|
     (##structure
      gx#syntax-quote::t
      'string?
@@ -1248,7 +1248,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31209_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31230_|
     (##structure
      gx#syntax-quote::t
      ':hvector
@@ -1256,7 +1256,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31210_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31231_|
     (##structure
      gx#syntax-quote::t
      'hvector::t
@@ -1264,7 +1264,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31211_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31232_|
     (##structure
      gx#syntax-quote::t
      'hvector?
@@ -1272,7 +1272,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31212_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31233_|
     (##structure
      gx#syntax-quote::t
      ':u8vector
@@ -1280,7 +1280,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31213_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31234_|
     (##structure
      gx#syntax-quote::t
      'u8vector::t
@@ -1288,7 +1288,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31214_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31235_|
     (##structure
      gx#syntax-quote::t
      'u8vector?
@@ -1296,7 +1296,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31215_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31236_|
     (##structure
      gx#syntax-quote::t
      ':s8vector
@@ -1304,7 +1304,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31216_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31237_|
     (##structure
      gx#syntax-quote::t
      's8vector::t
@@ -1312,7 +1312,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31217_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31238_|
     (##structure
      gx#syntax-quote::t
      's8vector?
@@ -1320,7 +1320,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31218_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31239_|
     (##structure
      gx#syntax-quote::t
      ':u16vector
@@ -1328,7 +1328,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31219_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31240_|
     (##structure
      gx#syntax-quote::t
      'u16vector::t
@@ -1336,7 +1336,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31220_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31241_|
     (##structure
      gx#syntax-quote::t
      'u16vector?
@@ -1344,7 +1344,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31221_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31242_|
     (##structure
      gx#syntax-quote::t
      ':s16vector
@@ -1352,7 +1352,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31222_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31243_|
     (##structure
      gx#syntax-quote::t
      's16vector::t
@@ -1360,7 +1360,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31223_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31244_|
     (##structure
      gx#syntax-quote::t
      's16vector?
@@ -1368,7 +1368,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31224_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31245_|
     (##structure
      gx#syntax-quote::t
      ':u32vector
@@ -1376,7 +1376,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31225_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31246_|
     (##structure
      gx#syntax-quote::t
      'u32vector::t
@@ -1384,7 +1384,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31226_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31247_|
     (##structure
      gx#syntax-quote::t
      'u32vector?
@@ -1392,7 +1392,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31227_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31248_|
     (##structure
      gx#syntax-quote::t
      ':s32vector
@@ -1400,7 +1400,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31228_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31249_|
     (##structure
      gx#syntax-quote::t
      's32vector::t
@@ -1408,7 +1408,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31229_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31250_|
     (##structure
      gx#syntax-quote::t
      's32vector?
@@ -1416,7 +1416,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31230_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31251_|
     (##structure
      gx#syntax-quote::t
      ':u64vector
@@ -1424,7 +1424,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31231_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31252_|
     (##structure
      gx#syntax-quote::t
      'u64vector::t
@@ -1432,7 +1432,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31232_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31253_|
     (##structure
      gx#syntax-quote::t
      'u64vector?
@@ -1440,7 +1440,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31233_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31254_|
     (##structure
      gx#syntax-quote::t
      ':s64vector
@@ -1448,7 +1448,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31234_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31255_|
     (##structure
      gx#syntax-quote::t
      's64vector::t
@@ -1456,7 +1456,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31235_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31256_|
     (##structure
      gx#syntax-quote::t
      's64vector?
@@ -1464,7 +1464,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31236_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31257_|
     (##structure
      gx#syntax-quote::t
      ':f32vector
@@ -1472,7 +1472,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31237_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31258_|
     (##structure
      gx#syntax-quote::t
      'f32vector::t
@@ -1480,7 +1480,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31238_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31259_|
     (##structure
      gx#syntax-quote::t
      'f32vector?
@@ -1488,7 +1488,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31239_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31260_|
     (##structure
      gx#syntax-quote::t
      ':f64vector
@@ -1496,7 +1496,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31240_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31261_|
     (##structure
      gx#syntax-quote::t
      'f64vector::t
@@ -1504,7 +1504,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31241_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31262_|
     (##structure
      gx#syntax-quote::t
      'f64vector?
@@ -1512,7 +1512,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31242_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31263_|
     (##structure
      gx#syntax-quote::t
      ':values
@@ -1520,7 +1520,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31243_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31264_|
     (##structure
      gx#syntax-quote::t
      'values::t
@@ -1528,7 +1528,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31244_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31265_|
     (##structure
      gx#syntax-quote::t
      '##values?
@@ -1536,7 +1536,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31245_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31266_|
     (##structure
      gx#syntax-quote::t
      ':box
@@ -1544,7 +1544,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31246_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31267_|
     (##structure
      gx#syntax-quote::t
      'box::t
@@ -1552,7 +1552,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31247_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31268_|
     (##structure
      gx#syntax-quote::t
      'box?
@@ -1560,7 +1560,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31248_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31269_|
     (##structure
      gx#syntax-quote::t
      ':frame
@@ -1568,7 +1568,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31249_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31270_|
     (##structure
      gx#syntax-quote::t
      'frame::t
@@ -1576,7 +1576,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31250_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31271_|
     (##structure
      gx#syntax-quote::t
      '##frame?
@@ -1584,7 +1584,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31251_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31272_|
     (##structure
      gx#syntax-quote::t
      ':continuation
@@ -1592,7 +1592,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31252_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31273_|
     (##structure
      gx#syntax-quote::t
      'continuation::t
@@ -1600,7 +1600,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31253_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31274_|
     (##structure
      gx#syntax-quote::t
      'continuation?
@@ -1608,7 +1608,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31254_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31275_|
     (##structure
      gx#syntax-quote::t
      ':promise
@@ -1616,7 +1616,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31255_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31276_|
     (##structure
      gx#syntax-quote::t
      'promise::t
@@ -1624,7 +1624,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31256_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31277_|
     (##structure
      gx#syntax-quote::t
      'promise?
@@ -1632,7 +1632,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31257_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31278_|
     (##structure
      gx#syntax-quote::t
      ':weak
@@ -1640,7 +1640,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31258_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31279_|
     (##structure
      gx#syntax-quote::t
      'weak::t
@@ -1648,7 +1648,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31259_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31280_|
     (##structure
      gx#syntax-quote::t
      'weak?
@@ -1656,7 +1656,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31260_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31281_|
     (##structure
      gx#syntax-quote::t
      ':foreign
@@ -1664,7 +1664,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31261_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31282_|
     (##structure
      gx#syntax-quote::t
      'foreign::t
@@ -1672,7 +1672,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31262_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31283_|
     (##structure
      gx#syntax-quote::t
      'foreign?
@@ -1680,7 +1680,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31263_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31284_|
     (##structure
      gx#syntax-quote::t
      ':procedure
@@ -1688,7 +1688,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31264_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31285_|
     (##structure
      gx#syntax-quote::t
      'procedure::t
@@ -1696,7 +1696,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31265_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31286_|
     (##structure
      gx#syntax-quote::t
      'procedure?
@@ -1704,7 +1704,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31266_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31287_|
     (##structure
      gx#syntax-quote::t
      ':return
@@ -1712,7 +1712,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31267_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31288_|
     (##structure
      gx#syntax-quote::t
      'return::t
@@ -1720,7 +1720,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31268_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31289_|
     (##structure
      gx#syntax-quote::t
      '##return?
@@ -1728,7 +1728,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31269_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31290_|
     (##structure
      gx#syntax-quote::t
      ':time
@@ -1736,7 +1736,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31270_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31291_|
     (##structure
      gx#syntax-quote::t
      'time::t
@@ -1744,7 +1744,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31271_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31292_|
     (##structure
      gx#syntax-quote::t
      'time?
@@ -1752,7 +1752,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31272_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31293_|
     (##structure
      gx#syntax-quote::t
      ':thread
@@ -1760,7 +1760,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31273_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31294_|
     (##structure
      gx#syntax-quote::t
      'thread::t
@@ -1768,7 +1768,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31274_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31295_|
     (##structure
      gx#syntax-quote::t
      'thread?
@@ -1776,7 +1776,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31275_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31296_|
     (##structure
      gx#syntax-quote::t
      ':thread-group
@@ -1784,7 +1784,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31276_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31297_|
     (##structure
      gx#syntax-quote::t
      'thread-group::t
@@ -1792,7 +1792,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31277_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31298_|
     (##structure
      gx#syntax-quote::t
      'thread-group?
@@ -1800,7 +1800,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31278_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31299_|
     (##structure
      gx#syntax-quote::t
      ':mutex
@@ -1808,7 +1808,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31279_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31300_|
     (##structure
      gx#syntax-quote::t
      'mutex::t
@@ -1816,7 +1816,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31280_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31301_|
     (##structure
      gx#syntax-quote::t
      'mutex?
@@ -1824,7 +1824,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31281_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31302_|
     (##structure
      gx#syntax-quote::t
      ':condvar
@@ -1832,7 +1832,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31282_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31303_|
     (##structure
      gx#syntax-quote::t
      'condvar::t
@@ -1840,7 +1840,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31283_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31304_|
     (##structure
      gx#syntax-quote::t
      'condition-variable?
@@ -1848,7 +1848,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31284_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31305_|
     (##structure
      gx#syntax-quote::t
      ':port
@@ -1856,7 +1856,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31285_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31306_|
     (##structure
      gx#syntax-quote::t
      'port::t
@@ -1864,7 +1864,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31286_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31307_|
     (##structure
      gx#syntax-quote::t
      'port?
@@ -1872,7 +1872,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31287_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31308_|
     (##structure
      gx#syntax-quote::t
      ':object-port
@@ -1880,7 +1880,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31288_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31309_|
     (##structure
      gx#syntax-quote::t
      'object-port::t
@@ -1888,7 +1888,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31289_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31310_|
     (##structure
      gx#syntax-quote::t
      'object-port?
@@ -1896,7 +1896,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31290_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31311_|
     (##structure
      gx#syntax-quote::t
      ':character-port
@@ -1904,7 +1904,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31291_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31312_|
     (##structure
      gx#syntax-quote::t
      'character-port::t
@@ -1912,7 +1912,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31292_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31313_|
     (##structure
      gx#syntax-quote::t
      'character-port?
@@ -1920,7 +1920,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31293_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31314_|
     (##structure
      gx#syntax-quote::t
      ':byte-port
@@ -1928,7 +1928,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31294_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31315_|
     (##structure
      gx#syntax-quote::t
      'byte-port::t
@@ -1936,7 +1936,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31295_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31316_|
     (##structure
      gx#syntax-quote::t
      'byte-port?
@@ -1944,7 +1944,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31296_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31317_|
     (##structure
      gx#syntax-quote::t
      ':device-port
@@ -1952,7 +1952,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31297_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31318_|
     (##structure
      gx#syntax-quote::t
      'device-port::t
@@ -1960,7 +1960,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31298_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31319_|
     (##structure
      gx#syntax-quote::t
      'device-port?
@@ -1968,7 +1968,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31299_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31320_|
     (##structure
      gx#syntax-quote::t
      ':vector-port
@@ -1976,7 +1976,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31300_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31321_|
     (##structure
      gx#syntax-quote::t
      'vector-port::t
@@ -1984,7 +1984,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31301_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31322_|
     (##structure
      gx#syntax-quote::t
      'vector-port?
@@ -1992,7 +1992,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31302_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31323_|
     (##structure
      gx#syntax-quote::t
      ':string-port
@@ -2000,7 +2000,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31303_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31324_|
     (##structure
      gx#syntax-quote::t
      'string-port::t
@@ -2008,7 +2008,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31304_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31325_|
     (##structure
      gx#syntax-quote::t
      'string-port?
@@ -2016,7 +2016,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31305_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31326_|
     (##structure
      gx#syntax-quote::t
      ':u8vector-port
@@ -2024,7 +2024,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31306_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31327_|
     (##structure
      gx#syntax-quote::t
      'u8vector-port::t
@@ -2032,7 +2032,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31307_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31328_|
     (##structure
      gx#syntax-quote::t
      'u8vector-port?
@@ -2040,7 +2040,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31308_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31329_|
     (##structure
      gx#syntax-quote::t
      ':raw-device-port
@@ -2048,7 +2048,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31309_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31330_|
     (##structure
      gx#syntax-quote::t
      'raw-device-port::t
@@ -2056,7 +2056,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31310_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31331_|
     (##structure
      gx#syntax-quote::t
      'raw-device-port?
@@ -2064,7 +2064,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31311_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31332_|
     (##structure
      gx#syntax-quote::t
      ':tcp-server-port
@@ -2072,7 +2072,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31312_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31333_|
     (##structure
      gx#syntax-quote::t
      'tcp-server-port::t
@@ -2080,7 +2080,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31313_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31334_|
     (##structure
      gx#syntax-quote::t
      'tcp-server-port?
@@ -2088,7 +2088,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31314_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31335_|
     (##structure
      gx#syntax-quote::t
      ':udp-port
@@ -2096,7 +2096,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31315_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31336_|
     (##structure
      gx#syntax-quote::t
      'udp-port::t
@@ -2104,7 +2104,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31316_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31337_|
     (##structure
      gx#syntax-quote::t
      'udp-port?
@@ -2112,7 +2112,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31317_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31338_|
     (##structure
      gx#syntax-quote::t
      ':directory-port
@@ -2120,7 +2120,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31318_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31339_|
     (##structure
      gx#syntax-quote::t
      'directory-port::t
@@ -2128,7 +2128,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31319_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31340_|
     (##structure
      gx#syntax-quote::t
      'directory-port?
@@ -2136,7 +2136,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31320_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31341_|
     (##structure
      gx#syntax-quote::t
      ':event-queue-port
@@ -2144,7 +2144,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31321_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31342_|
     (##structure
      gx#syntax-quote::t
      'event-queue-port::t
@@ -2152,7 +2152,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31322_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31343_|
     (##structure
      gx#syntax-quote::t
      'event-queue-port?
@@ -2160,7 +2160,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31323_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31344_|
     (##structure
      gx#syntax-quote::t
      ':table
@@ -2168,7 +2168,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31324_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31345_|
     (##structure
      gx#syntax-quote::t
      'table::t
@@ -2176,7 +2176,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31325_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31346_|
     (##structure
      gx#syntax-quote::t
      'table?
@@ -2184,7 +2184,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31326_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31347_|
     (##structure
      gx#syntax-quote::t
      ':readenv
@@ -2192,7 +2192,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31327_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31348_|
     (##structure
      gx#syntax-quote::t
      'readenv::t
@@ -2200,7 +2200,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31328_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31349_|
     (##structure
      gx#syntax-quote::t
      'readenv?
@@ -2208,7 +2208,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31329_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31350_|
     (##structure
      gx#syntax-quote::t
      ':writeenv
@@ -2216,7 +2216,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31330_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31351_|
     (##structure
      gx#syntax-quote::t
      'writeenv::t
@@ -2224,7 +2224,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31331_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31352_|
     (##structure
      gx#syntax-quote::t
      'writeenv?
@@ -2232,7 +2232,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31332_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31353_|
     (##structure
      gx#syntax-quote::t
      ':readtable
@@ -2240,7 +2240,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31333_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31354_|
     (##structure
      gx#syntax-quote::t
      'readtable::t
@@ -2248,7 +2248,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31334_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31355_|
     (##structure
      gx#syntax-quote::t
      'readtable?
@@ -2256,7 +2256,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31335_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31356_|
     (##structure
      gx#syntax-quote::t
      ':processor
@@ -2264,7 +2264,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31336_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31357_|
     (##structure
      gx#syntax-quote::t
      'processor::t
@@ -2272,7 +2272,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31337_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31358_|
     (##structure
      gx#syntax-quote::t
      'processor?
@@ -2280,7 +2280,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31338_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31359_|
     (##structure
      gx#syntax-quote::t
      ':vm
@@ -2288,7 +2288,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31339_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31360_|
     (##structure
      gx#syntax-quote::t
      'vm::t
@@ -2296,7 +2296,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31340_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31361_|
     (##structure
      gx#syntax-quote::t
      'vm?
@@ -2304,7 +2304,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31341_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31362_|
     (##structure
      gx#syntax-quote::t
      ':file-info
@@ -2312,7 +2312,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31342_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31363_|
     (##structure
      gx#syntax-quote::t
      'file-info::t
@@ -2320,7 +2320,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31343_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31364_|
     (##structure
      gx#syntax-quote::t
      'file-info?
@@ -2328,7 +2328,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31344_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31365_|
     (##structure
      gx#syntax-quote::t
      ':socket-info
@@ -2336,7 +2336,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31345_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31366_|
     (##structure
      gx#syntax-quote::t
      'socket-info::t
@@ -2344,7 +2344,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31346_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31367_|
     (##structure
      gx#syntax-quote::t
      'socket-info?
@@ -2352,7 +2352,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31347_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31368_|
     (##structure
      gx#syntax-quote::t
      ':address-info
@@ -2360,7 +2360,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31348_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31369_|
     (##structure
      gx#syntax-quote::t
      'address-info::t
@@ -2368,7 +2368,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/core/mop~MOP-system-classes[1]#_g31349_|
+  (define |gerbil/core/mop~MOP-system-classes[1]#_g31370_|
     (##structure
      gx#syntax-quote::t
      'address-info?
@@ -2378,1396 +2378,6 @@
      #f))
   (begin
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:t|
-      (let ((__obj30679
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30679 't '2 '#f '#f)
-        (##unchecked-structure-set! __obj30679 't '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30679
-         |gerbil/core/mop~MOP-system-classes[1]#_g31053_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30679 '() '6 '#f '#f)
-        (##unchecked-structure-set! __obj30679 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30679 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30679
-         |gerbil/core/mop~MOP-system-classes[1]#_g31054_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30679
-         |gerbil/core/mop~MOP-system-classes[1]#_g31055_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30679 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30679 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30679 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30679 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30679 '() '24 '#f '#f)
-        __obj30679))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:class|
-      (let ((__obj30680
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30680 'class '2 '#f '#f)
-        (##unchecked-structure-set! __obj30680 'class '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30680
-         |gerbil/core/mop~MOP-system-classes[1]#_g31056_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30680
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31053_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30680
-         '(id name
-              flags
-              super
-              fields
-              precedence-list
-              slot-vector
-              slot-table
-              properties
-              constructor
-              methods
-              specializer
-              interface
-              initializer)
-         '7
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30680 '#t '10 '#f '#f)
-        (##unchecked-structure-set! __obj30680 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30680
-         |gerbil/core/mop~MOP-system-classes[1]#_g31057_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30680
-         |gerbil/core/mop~MOP-system-classes[1]#_g31058_|
-         '15
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30680
-         |gerbil/core/mop~MOP-system-classes[1]#_g31059_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30680
-         (cons (cons 'id |gerbil/core/mop~MOP-system-classes[1]#_g31060_|)
-               (cons (cons 'name
-                           |gerbil/core/mop~MOP-system-classes[1]#_g31061_|)
-                     (cons (cons 'flags
-                                 |gerbil/core/mop~MOP-system-classes[1]#_g31062_|)
-                           (cons (cons 'super
-                                       |gerbil/core/mop~MOP-system-classes[1]#_g31063_|)
-                                 (cons (cons 'fields
-                                             |gerbil/core/mop~MOP-system-classes[1]#_g31064_|)
-                                       (cons (cons 'precedence-list
-                                                   |gerbil/core/mop~MOP-system-classes[1]#_g31065_|)
-                                             (cons (cons 'slot-vector
-                                                         |gerbil/core/mop~MOP-system-classes[1]#_g31066_|)
-                                                   (cons (cons 'slot-table
-                                                               |gerbil/core/mop~MOP-system-classes[1]#_g31067_|)
-                                                         (cons (cons 'properties
-;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                             |gerbil/core/mop~MOP-system-classes[1]#_g31068_|)
-                       (cons (cons 'constructor
-                                   |gerbil/core/mop~MOP-system-classes[1]#_g31069_|)
-                             (cons (cons 'methods
-                                         |gerbil/core/mop~MOP-system-classes[1]#_g31070_|)
-                                   (cons (cons 'specializer
-                                               |gerbil/core/mop~MOP-system-classes[1]#_g31071_|)
-                                         (cons (cons 'interface
-                                                     |gerbil/core/mop~MOP-system-classes[1]#_g31072_|)
-                                               (cons (cons 'initializer
-                                                           |gerbil/core/mop~MOP-system-classes[1]#_g31073_|)
-                                                     '()))))))))))))))
-;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-         '17
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30680 '() '18 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30680
-         (cons (cons 'id |gerbil/core/mop~MOP-system-classes[1]#_g31074_|)
-               (cons (cons 'name
-                           |gerbil/core/mop~MOP-system-classes[1]#_g31075_|)
-                     (cons (cons 'flags
-                                 |gerbil/core/mop~MOP-system-classes[1]#_g31076_|)
-                           (cons (cons 'super
-                                       |gerbil/core/mop~MOP-system-classes[1]#_g31077_|)
-                                 (cons (cons 'fields
-                                             |gerbil/core/mop~MOP-system-classes[1]#_g31078_|)
-                                       (cons (cons 'precedence-list
-                                                   |gerbil/core/mop~MOP-system-classes[1]#_g31079_|)
-                                             (cons (cons 'slot-vector
-                                                         |gerbil/core/mop~MOP-system-classes[1]#_g31080_|)
-                                                   (cons (cons 'slot-table
-                                                               |gerbil/core/mop~MOP-system-classes[1]#_g31081_|)
-                                                         (cons (cons 'properties
-;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                             |gerbil/core/mop~MOP-system-classes[1]#_g31082_|)
-                       (cons (cons 'constructor
-                                   |gerbil/core/mop~MOP-system-classes[1]#_g31083_|)
-                             (cons (cons 'methods
-                                         |gerbil/core/mop~MOP-system-classes[1]#_g31084_|)
-                                   (cons (cons 'specializer
-                                               |gerbil/core/mop~MOP-system-classes[1]#_g31085_|)
-                                         (cons (cons 'interface
-                                                     |gerbil/core/mop~MOP-system-classes[1]#_g31086_|)
-                                               (cons (cons 'initializer
-                                                           |gerbil/core/mop~MOP-system-classes[1]#_g31087_|)
-                                                     '()))))))))))))))
-;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-         '19
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30680 '() '20 '#f '#f)
-        __obj30680))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:object|
-      (let ((__obj30681
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30681 'object '2 '#f '#f)
-        (##unchecked-structure-set! __obj30681 'object '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30681
-         |gerbil/core/mop~MOP-system-classes[1]#_g31088_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30681
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31053_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30681 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30681 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30681
-         |gerbil/core/mop~MOP-system-classes[1]#_g31089_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30681
-         |gerbil/core/mop~MOP-system-classes[1]#_g31090_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30681 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30681 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30681 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30681 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30681 '() '24 '#f '#f)
-        __obj30681))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:builtin|
-      (let ((__obj30682
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30682 'builtin '2 '#f '#f)
-        (##unchecked-structure-set! __obj30682 'builtin '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30682
-         |gerbil/core/mop~MOP-system-classes[1]#_g31091_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30682
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31053_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30682 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30682 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30682
-         |gerbil/core/mop~MOP-system-classes[1]#_g31092_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30682
-         |gerbil/core/mop~MOP-system-classes[1]#_g31093_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30682 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30682 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30682 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30682 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30682 '() '24 '#f '#f)
-        __obj30682))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:subtyped|
-      (let ((__obj30683
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30683 'subtyped '2 '#f '#f)
-        (##unchecked-structure-set! __obj30683 'subtyped '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30683
-         |gerbil/core/mop~MOP-system-classes[1]#_g31094_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30683
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31091_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30683 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30683 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30683
-         |gerbil/core/mop~MOP-system-classes[1]#_g31095_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30683
-         |gerbil/core/mop~MOP-system-classes[1]#_g31096_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30683 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30683 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30683 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30683 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30683 '() '24 '#f '#f)
-        __obj30683))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:structure|
-      (let ((__obj30684
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30684 'structure '2 '#f '#f)
-        (##unchecked-structure-set! __obj30684 'structure '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30684
-         |gerbil/core/mop~MOP-system-classes[1]#_g31097_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30684
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30684 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30684 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30684
-         |gerbil/core/mop~MOP-system-classes[1]#_g31098_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30684
-         |gerbil/core/mop~MOP-system-classes[1]#_g31099_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30684 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30684 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30684 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30684 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30684 '() '24 '#f '#f)
-        __obj30684))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:immediate|
-      (let ((__obj30685
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30685 'immediate '2 '#f '#f)
-        (##unchecked-structure-set! __obj30685 'immediate '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30685
-         |gerbil/core/mop~MOP-system-classes[1]#_g31100_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30685
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31091_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30685 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30685 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30685
-         |gerbil/core/mop~MOP-system-classes[1]#_g31101_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30685
-         |gerbil/core/mop~MOP-system-classes[1]#_g31102_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30685 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30685 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30685 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30685 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30685 '() '24 '#f '#f)
-        __obj30685))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:special|
-      (let ((__obj30686
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30686 'special '2 '#f '#f)
-        (##unchecked-structure-set! __obj30686 'special '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30686
-         |gerbil/core/mop~MOP-system-classes[1]#_g31103_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30686
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31100_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30686 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30686 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30686
-         |gerbil/core/mop~MOP-system-classes[1]#_g31104_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30686
-         |gerbil/core/mop~MOP-system-classes[1]#_g31105_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30686 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30686 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30686 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30686 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30686 '() '24 '#f '#f)
-        __obj30686))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:atom|
-      (let ((__obj30687
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30687 'atom '2 '#f '#f)
-        (##unchecked-structure-set! __obj30687 'atom '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30687
-         |gerbil/core/mop~MOP-system-classes[1]#_g31106_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30687
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31103_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30687 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30687 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30687
-         |gerbil/core/mop~MOP-system-classes[1]#_g31107_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30687
-         |gerbil/core/mop~MOP-system-classes[1]#_g31108_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30687 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30687 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30687 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30687 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30687 '() '24 '#f '#f)
-        __obj30687))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:char|
-      (let ((__obj30688
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30688 'char '2 '#f '#f)
-        (##unchecked-structure-set! __obj30688 'char '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30688
-         |gerbil/core/mop~MOP-system-classes[1]#_g31109_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30688
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31100_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30688 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30688 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30688
-         |gerbil/core/mop~MOP-system-classes[1]#_g31110_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30688
-         |gerbil/core/mop~MOP-system-classes[1]#_g31111_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30688 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30688 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30688 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30688 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30688 '() '24 '#f '#f)
-        __obj30688))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:boolean|
-      (let ((__obj30689
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30689 'boolean '2 '#f '#f)
-        (##unchecked-structure-set! __obj30689 'boolean '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30689
-         |gerbil/core/mop~MOP-system-classes[1]#_g31112_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30689
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31100_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30689 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30689 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30689
-         |gerbil/core/mop~MOP-system-classes[1]#_g31113_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30689
-         |gerbil/core/mop~MOP-system-classes[1]#_g31114_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30689 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30689 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30689 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30689 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30689 '() '24 '#f '#f)
-        __obj30689))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:true|
-      (let ((__obj30690
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30690 'true '2 '#f '#f)
-        (##unchecked-structure-set! __obj30690 'true '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30690
-         |gerbil/core/mop~MOP-system-classes[1]#_g31115_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30690
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31112_|
-               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31106_| '()))
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30690 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30690 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30690
-         |gerbil/core/mop~MOP-system-classes[1]#_g31116_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30690
-         |gerbil/core/mop~MOP-system-classes[1]#_g31117_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30690 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30690 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30690 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30690 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30690 '() '24 '#f '#f)
-        __obj30690))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:false|
-      (let ((__obj30691
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30691 'false '2 '#f '#f)
-        (##unchecked-structure-set! __obj30691 'false '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30691
-         |gerbil/core/mop~MOP-system-classes[1]#_g31118_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30691
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31112_|
-               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31106_| '()))
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30691 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30691 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30691
-         |gerbil/core/mop~MOP-system-classes[1]#_g31119_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30691
-         |gerbil/core/mop~MOP-system-classes[1]#_g31120_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30691 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30691 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30691 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30691 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30691 '() '24 '#f '#f)
-        __obj30691))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:eof|
-      (let ((__obj30692
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30692 'eof '2 '#f '#f)
-        (##unchecked-structure-set! __obj30692 'eof '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30692
-         |gerbil/core/mop~MOP-system-classes[1]#_g31121_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30692
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31106_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30692 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30692 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30692
-         |gerbil/core/mop~MOP-system-classes[1]#_g31122_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30692
-         |gerbil/core/mop~MOP-system-classes[1]#_g31123_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30692 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30692 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30692 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30692 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30692 '() '24 '#f '#f)
-        __obj30692))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:void|
-      (let ((__obj30693
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30693 'void '2 '#f '#f)
-        (##unchecked-structure-set! __obj30693 'void '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30693
-         |gerbil/core/mop~MOP-system-classes[1]#_g31124_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30693
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31106_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30693 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30693 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30693
-         |gerbil/core/mop~MOP-system-classes[1]#_g31125_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30693
-         |gerbil/core/mop~MOP-system-classes[1]#_g31126_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30693 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30693 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30693 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30693 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30693 '() '24 '#f '#f)
-        __obj30693))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:unbound|
-      (let ((__obj30694
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30694 'unbound '2 '#f '#f)
-        (##unchecked-structure-set! __obj30694 'unbound '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30694
-         |gerbil/core/mop~MOP-system-classes[1]#_g31127_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30694
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31106_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30694 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30694 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30694
-         |gerbil/core/mop~MOP-system-classes[1]#_g31128_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30694
-         |gerbil/core/mop~MOP-system-classes[1]#_g31129_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30694 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30694 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30694 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30694 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30694 '() '24 '#f '#f)
-        __obj30694))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:unbound2|
-      (let ((__obj30695
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30695 'unbound2 '2 '#f '#f)
-        (##unchecked-structure-set! __obj30695 'unbound2 '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30695
-         |gerbil/core/mop~MOP-system-classes[1]#_g31130_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30695
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31106_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30695 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30695 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30695
-         |gerbil/core/mop~MOP-system-classes[1]#_g31131_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30695
-         |gerbil/core/mop~MOP-system-classes[1]#_g31132_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30695 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30695 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30695 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30695 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30695 '() '24 '#f '#f)
-        __obj30695))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:unused|
-      (let ((__obj30696
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30696 'unused '2 '#f '#f)
-        (##unchecked-structure-set! __obj30696 'unused '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30696
-         |gerbil/core/mop~MOP-system-classes[1]#_g31133_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30696
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31106_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30696 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30696 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30696
-         |gerbil/core/mop~MOP-system-classes[1]#_g31134_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30696
-         |gerbil/core/mop~MOP-system-classes[1]#_g31135_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30696 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30696 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30696 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30696 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30696 '() '24 '#f '#f)
-        __obj30696))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:deleted|
-      (let ((__obj30697
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30697 'deleted '2 '#f '#f)
-        (##unchecked-structure-set! __obj30697 'deleted '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30697
-         |gerbil/core/mop~MOP-system-classes[1]#_g31136_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30697
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31106_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30697 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30697 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30697
-         |gerbil/core/mop~MOP-system-classes[1]#_g31137_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30697
-         |gerbil/core/mop~MOP-system-classes[1]#_g31138_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30697 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30697 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30697 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30697 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30697 '() '24 '#f '#f)
-        __obj30697))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:absent|
-      (let ((__obj30698
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30698 'absent '2 '#f '#f)
-        (##unchecked-structure-set! __obj30698 'absent '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30698
-         |gerbil/core/mop~MOP-system-classes[1]#_g31139_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30698
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31106_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30698 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30698 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30698
-         |gerbil/core/mop~MOP-system-classes[1]#_g31140_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30698
-         |gerbil/core/mop~MOP-system-classes[1]#_g31141_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30698 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30698 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30698 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30698 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30698 '() '24 '#f '#f)
-        __obj30698))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:dssl-token|
-      (let ((__obj30699
-             (##structure
-              gerbil/core/mop~MOP-2#class-type-info::t
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f
-              '#f)))
-        (##unchecked-structure-set! __obj30699 'dssl-token '2 '#f '#f)
-        (##unchecked-structure-set! __obj30699 'dssl-token '3 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30699
-         |gerbil/core/mop~MOP-system-classes[1]#_g31142_|
-         '5
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30699
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31106_| '())
-         '6
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30699 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30699 '#t '12 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30699
-         |gerbil/core/mop~MOP-system-classes[1]#_g31143_|
-         '4
-         '#f
-         '#f)
-        (##unchecked-structure-set!
-         __obj30699
-         |gerbil/core/mop~MOP-system-classes[1]#_g31144_|
-         '16
-         '#f
-         '#f)
-        (##unchecked-structure-set! __obj30699 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30699 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30699 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30699 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30699 '() '24 '#f '#f)
-        __obj30699))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:dssl-optional|
       (let ((__obj30700
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -3795,31 +2405,26 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30700 'optional '2 '#f '#f)
-        (##unchecked-structure-set! __obj30700 'optional '3 '#f '#f)
+        (##unchecked-structure-set! __obj30700 't '2 '#f '#f)
+        (##unchecked-structure-set! __obj30700 't '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30700
-         |gerbil/core/mop~MOP-system-classes[1]#_g31145_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31074_|
          '5
          '#f
          '#f)
-        (##unchecked-structure-set!
-         __obj30700
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31142_| '())
-         '6
-         '#f
-         '#f)
+        (##unchecked-structure-set! __obj30700 '() '6 '#f '#f)
         (##unchecked-structure-set! __obj30700 '() '7 '#f '#f)
         (##unchecked-structure-set! __obj30700 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30700
-         |gerbil/core/mop~MOP-system-classes[1]#_g31146_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31075_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30700
-         |gerbil/core/mop~MOP-system-classes[1]#_g31147_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31076_|
          '16
          '#f
          '#f)
@@ -3829,7 +2434,7 @@
         (##unchecked-structure-set! __obj30700 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30700 '() '24 '#f '#f)
         __obj30700))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:dssl-rest|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:class|
       (let ((__obj30701
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -3857,41 +2462,132 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30701 'rest '2 '#f '#f)
-        (##unchecked-structure-set! __obj30701 'rest '3 '#f '#f)
+        (##unchecked-structure-set! __obj30701 'class '2 '#f '#f)
+        (##unchecked-structure-set! __obj30701 'class '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30701
-         |gerbil/core/mop~MOP-system-classes[1]#_g31148_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31077_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30701
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31142_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31074_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30701 '() '7 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30701
+         '(id name
+              flags
+              super
+              fields
+              precedence-list
+              slot-vector
+              slot-table
+              properties
+              constructor
+              methods
+              specializer
+              interface
+              initializer)
+         '7
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30701 '#t '10 '#f '#f)
         (##unchecked-structure-set! __obj30701 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30701
-         |gerbil/core/mop~MOP-system-classes[1]#_g31149_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31078_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30701
-         |gerbil/core/mop~MOP-system-classes[1]#_g31150_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31079_|
+         '15
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30701
+         |gerbil/core/mop~MOP-system-classes[1]#_g31080_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30701 '() '17 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30701
+         (cons (cons 'id |gerbil/core/mop~MOP-system-classes[1]#_g31081_|)
+               (cons (cons 'name
+                           |gerbil/core/mop~MOP-system-classes[1]#_g31082_|)
+                     (cons (cons 'flags
+                                 |gerbil/core/mop~MOP-system-classes[1]#_g31083_|)
+                           (cons (cons 'super
+                                       |gerbil/core/mop~MOP-system-classes[1]#_g31084_|)
+                                 (cons (cons 'fields
+                                             |gerbil/core/mop~MOP-system-classes[1]#_g31085_|)
+                                       (cons (cons 'precedence-list
+                                                   |gerbil/core/mop~MOP-system-classes[1]#_g31086_|)
+                                             (cons (cons 'slot-vector
+                                                         |gerbil/core/mop~MOP-system-classes[1]#_g31087_|)
+                                                   (cons (cons 'slot-table
+                                                               |gerbil/core/mop~MOP-system-classes[1]#_g31088_|)
+                                                         (cons (cons 'properties
+;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                             |gerbil/core/mop~MOP-system-classes[1]#_g31089_|)
+                       (cons (cons 'constructor
+                                   |gerbil/core/mop~MOP-system-classes[1]#_g31090_|)
+                             (cons (cons 'methods
+                                         |gerbil/core/mop~MOP-system-classes[1]#_g31091_|)
+                                   (cons (cons 'specializer
+                                               |gerbil/core/mop~MOP-system-classes[1]#_g31092_|)
+                                         (cons (cons 'interface
+                                                     |gerbil/core/mop~MOP-system-classes[1]#_g31093_|)
+                                               (cons (cons 'initializer
+                                                           |gerbil/core/mop~MOP-system-classes[1]#_g31094_|)
+                                                     '()))))))))))))))
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+         '17
+         '#f
+         '#f)
         (##unchecked-structure-set! __obj30701 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30701 '() '19 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30701
+         (cons (cons 'id |gerbil/core/mop~MOP-system-classes[1]#_g31095_|)
+               (cons (cons 'name
+                           |gerbil/core/mop~MOP-system-classes[1]#_g31096_|)
+                     (cons (cons 'flags
+                                 |gerbil/core/mop~MOP-system-classes[1]#_g31097_|)
+                           (cons (cons 'super
+                                       |gerbil/core/mop~MOP-system-classes[1]#_g31098_|)
+                                 (cons (cons 'fields
+                                             |gerbil/core/mop~MOP-system-classes[1]#_g31099_|)
+                                       (cons (cons 'precedence-list
+                                                   |gerbil/core/mop~MOP-system-classes[1]#_g31100_|)
+                                             (cons (cons 'slot-vector
+                                                         |gerbil/core/mop~MOP-system-classes[1]#_g31101_|)
+                                                   (cons (cons 'slot-table
+                                                               |gerbil/core/mop~MOP-system-classes[1]#_g31102_|)
+                                                         (cons (cons 'properties
+;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                             |gerbil/core/mop~MOP-system-classes[1]#_g31103_|)
+                       (cons (cons 'constructor
+                                   |gerbil/core/mop~MOP-system-classes[1]#_g31104_|)
+                             (cons (cons 'methods
+                                         |gerbil/core/mop~MOP-system-classes[1]#_g31105_|)
+                                   (cons (cons 'specializer
+                                               |gerbil/core/mop~MOP-system-classes[1]#_g31106_|)
+                                         (cons (cons 'interface
+                                                     |gerbil/core/mop~MOP-system-classes[1]#_g31107_|)
+                                               (cons (cons 'initializer
+                                                           |gerbil/core/mop~MOP-system-classes[1]#_g31108_|)
+                                                     '()))))))))))))))
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+         '19
+         '#f
+         '#f)
         (##unchecked-structure-set! __obj30701 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj30701 '() '24 '#f '#f)
         __obj30701))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:dssl-key|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:object|
       (let ((__obj30702
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -3919,17 +2615,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30702 'key '2 '#f '#f)
-        (##unchecked-structure-set! __obj30702 'key '3 '#f '#f)
+        (##unchecked-structure-set! __obj30702 'object '2 '#f '#f)
+        (##unchecked-structure-set! __obj30702 'object '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30702
-         |gerbil/core/mop~MOP-system-classes[1]#_g31151_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31109_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30702
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31142_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31074_| '())
          '6
          '#f
          '#f)
@@ -3937,13 +2633,13 @@
         (##unchecked-structure-set! __obj30702 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30702
-         |gerbil/core/mop~MOP-system-classes[1]#_g31152_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31110_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30702
-         |gerbil/core/mop~MOP-system-classes[1]#_g31153_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31111_|
          '16
          '#f
          '#f)
@@ -3953,7 +2649,7 @@
         (##unchecked-structure-set! __obj30702 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30702 '() '24 '#f '#f)
         __obj30702))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:number|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:builtin|
       (let ((__obj30703
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -3981,17 +2677,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30703 'number '2 '#f '#f)
-        (##unchecked-structure-set! __obj30703 'number '3 '#f '#f)
+        (##unchecked-structure-set! __obj30703 'builtin '2 '#f '#f)
+        (##unchecked-structure-set! __obj30703 'builtin '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30703
-         |gerbil/core/mop~MOP-system-classes[1]#_g31154_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31112_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30703
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31091_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31074_| '())
          '6
          '#f
          '#f)
@@ -3999,13 +2695,13 @@
         (##unchecked-structure-set! __obj30703 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30703
-         |gerbil/core/mop~MOP-system-classes[1]#_g31155_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31113_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30703
-         |gerbil/core/mop~MOP-system-classes[1]#_g31156_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31114_|
          '16
          '#f
          '#f)
@@ -4015,7 +2711,7 @@
         (##unchecked-structure-set! __obj30703 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30703 '() '24 '#f '#f)
         __obj30703))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:real|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:subtyped|
       (let ((__obj30704
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4043,17 +2739,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30704 'real '2 '#f '#f)
-        (##unchecked-structure-set! __obj30704 'real '3 '#f '#f)
+        (##unchecked-structure-set! __obj30704 'subtyped '2 '#f '#f)
+        (##unchecked-structure-set! __obj30704 'subtyped '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30704
-         |gerbil/core/mop~MOP-system-classes[1]#_g31157_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31115_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30704
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31154_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31112_| '())
          '6
          '#f
          '#f)
@@ -4061,13 +2757,13 @@
         (##unchecked-structure-set! __obj30704 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30704
-         |gerbil/core/mop~MOP-system-classes[1]#_g31158_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31116_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30704
-         |gerbil/core/mop~MOP-system-classes[1]#_g31159_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31117_|
          '16
          '#f
          '#f)
@@ -4077,7 +2773,7 @@
         (##unchecked-structure-set! __obj30704 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30704 '() '24 '#f '#f)
         __obj30704))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:integer|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:structure|
       (let ((__obj30705
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4105,17 +2801,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30705 'integer '2 '#f '#f)
-        (##unchecked-structure-set! __obj30705 'integer '3 '#f '#f)
+        (##unchecked-structure-set! __obj30705 'structure '2 '#f '#f)
+        (##unchecked-structure-set! __obj30705 'structure '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30705
-         |gerbil/core/mop~MOP-system-classes[1]#_g31160_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31118_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30705
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31157_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
@@ -4123,13 +2819,13 @@
         (##unchecked-structure-set! __obj30705 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30705
-         |gerbil/core/mop~MOP-system-classes[1]#_g31161_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31119_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30705
-         |gerbil/core/mop~MOP-system-classes[1]#_g31162_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31120_|
          '16
          '#f
          '#f)
@@ -4139,7 +2835,7 @@
         (##unchecked-structure-set! __obj30705 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30705 '() '24 '#f '#f)
         __obj30705))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:fixnum|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:immediate|
       (let ((__obj30706
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4167,18 +2863,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30706 'fixnum '2 '#f '#f)
-        (##unchecked-structure-set! __obj30706 'fixnum '3 '#f '#f)
+        (##unchecked-structure-set! __obj30706 'immediate '2 '#f '#f)
+        (##unchecked-structure-set! __obj30706 'immediate '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30706
-         |gerbil/core/mop~MOP-system-classes[1]#_g31163_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31121_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30706
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31160_|
-               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31100_| '()))
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31112_| '())
          '6
          '#f
          '#f)
@@ -4186,13 +2881,13 @@
         (##unchecked-structure-set! __obj30706 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30706
-         |gerbil/core/mop~MOP-system-classes[1]#_g31164_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31122_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30706
-         |gerbil/core/mop~MOP-system-classes[1]#_g31165_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31123_|
          '16
          '#f
          '#f)
@@ -4202,7 +2897,7 @@
         (##unchecked-structure-set! __obj30706 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30706 '() '24 '#f '#f)
         __obj30706))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:bignum|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:special|
       (let ((__obj30707
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4230,18 +2925,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30707 'bignum '2 '#f '#f)
-        (##unchecked-structure-set! __obj30707 'bignum '3 '#f '#f)
+        (##unchecked-structure-set! __obj30707 'special '2 '#f '#f)
+        (##unchecked-structure-set! __obj30707 'special '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30707
-         |gerbil/core/mop~MOP-system-classes[1]#_g31166_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31124_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30707
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31160_|
-               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '()))
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31121_| '())
          '6
          '#f
          '#f)
@@ -4249,13 +2943,13 @@
         (##unchecked-structure-set! __obj30707 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30707
-         |gerbil/core/mop~MOP-system-classes[1]#_g31167_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31125_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30707
-         |gerbil/core/mop~MOP-system-classes[1]#_g31168_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31126_|
          '16
          '#f
          '#f)
@@ -4265,7 +2959,7 @@
         (##unchecked-structure-set! __obj30707 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30707 '() '24 '#f '#f)
         __obj30707))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:ratnum|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:atom|
       (let ((__obj30708
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4293,18 +2987,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30708 'ratnum '2 '#f '#f)
-        (##unchecked-structure-set! __obj30708 'ratnum '3 '#f '#f)
+        (##unchecked-structure-set! __obj30708 'atom '2 '#f '#f)
+        (##unchecked-structure-set! __obj30708 'atom '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30708
-         |gerbil/core/mop~MOP-system-classes[1]#_g31169_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31127_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30708
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31157_|
-               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31170_| '()))
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31124_| '())
          '6
          '#f
          '#f)
@@ -4312,13 +3005,13 @@
         (##unchecked-structure-set! __obj30708 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30708
-         |gerbil/core/mop~MOP-system-classes[1]#_g31171_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31128_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30708
-         |gerbil/core/mop~MOP-system-classes[1]#_g31172_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31129_|
          '16
          '#f
          '#f)
@@ -4328,7 +3021,7 @@
         (##unchecked-structure-set! __obj30708 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30708 '() '24 '#f '#f)
         __obj30708))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:flonum|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:char|
       (let ((__obj30709
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4356,17 +3049,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30709 'flonum '2 '#f '#f)
-        (##unchecked-structure-set! __obj30709 'flonum '3 '#f '#f)
+        (##unchecked-structure-set! __obj30709 'char '2 '#f '#f)
+        (##unchecked-structure-set! __obj30709 'char '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30709
-         |gerbil/core/mop~MOP-system-classes[1]#_g31173_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31130_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30709
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31157_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31121_| '())
          '6
          '#f
          '#f)
@@ -4374,13 +3067,13 @@
         (##unchecked-structure-set! __obj30709 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30709
-         |gerbil/core/mop~MOP-system-classes[1]#_g31174_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31131_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30709
-         |gerbil/core/mop~MOP-system-classes[1]#_g31175_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31132_|
          '16
          '#f
          '#f)
@@ -4390,7 +3083,7 @@
         (##unchecked-structure-set! __obj30709 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30709 '() '24 '#f '#f)
         __obj30709))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:stflonum|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:boolean|
       (let ((__obj30710
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4418,18 +3111,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30710 'stflonum '2 '#f '#f)
-        (##unchecked-structure-set! __obj30710 'stflonum '3 '#f '#f)
+        (##unchecked-structure-set! __obj30710 'boolean '2 '#f '#f)
+        (##unchecked-structure-set! __obj30710 'boolean '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30710
-         |gerbil/core/mop~MOP-system-classes[1]#_g31176_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31133_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30710
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31173_|
-               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31100_| '()))
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31121_| '())
          '6
          '#f
          '#f)
@@ -4437,13 +3129,13 @@
         (##unchecked-structure-set! __obj30710 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30710
-         |gerbil/core/mop~MOP-system-classes[1]#_g31177_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31134_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30710
-         |gerbil/core/mop~MOP-system-classes[1]#_g31178_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31135_|
          '16
          '#f
          '#f)
@@ -4453,7 +3145,7 @@
         (##unchecked-structure-set! __obj30710 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30710 '() '24 '#f '#f)
         __obj30710))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:haflonum|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:true|
       (let ((__obj30711
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4481,18 +3173,18 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30711 'haflonum '2 '#f '#f)
-        (##unchecked-structure-set! __obj30711 'haflonum '3 '#f '#f)
+        (##unchecked-structure-set! __obj30711 'true '2 '#f '#f)
+        (##unchecked-structure-set! __obj30711 'true '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30711
-         |gerbil/core/mop~MOP-system-classes[1]#_g31179_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31136_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30711
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31173_|
-               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '()))
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31133_|
+               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31127_| '()))
          '6
          '#f
          '#f)
@@ -4500,13 +3192,13 @@
         (##unchecked-structure-set! __obj30711 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30711
-         |gerbil/core/mop~MOP-system-classes[1]#_g31180_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31137_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30711
-         |gerbil/core/mop~MOP-system-classes[1]#_g31181_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31138_|
          '16
          '#f
          '#f)
@@ -4516,7 +3208,7 @@
         (##unchecked-structure-set! __obj30711 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30711 '() '24 '#f '#f)
         __obj30711))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:cpxnum|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:false|
       (let ((__obj30712
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4544,18 +3236,18 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30712 'cpxnum '2 '#f '#f)
-        (##unchecked-structure-set! __obj30712 'cpxnum '3 '#f '#f)
+        (##unchecked-structure-set! __obj30712 'false '2 '#f '#f)
+        (##unchecked-structure-set! __obj30712 'false '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30712
-         |gerbil/core/mop~MOP-system-classes[1]#_g31182_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31139_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30712
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31154_|
-               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '()))
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31133_|
+               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31127_| '()))
          '6
          '#f
          '#f)
@@ -4563,13 +3255,13 @@
         (##unchecked-structure-set! __obj30712 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30712
-         |gerbil/core/mop~MOP-system-classes[1]#_g31183_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31140_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30712
-         |gerbil/core/mop~MOP-system-classes[1]#_g31184_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31141_|
          '16
          '#f
          '#f)
@@ -4579,7 +3271,7 @@
         (##unchecked-structure-set! __obj30712 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30712 '() '24 '#f '#f)
         __obj30712))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:symbolic|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:eof|
       (let ((__obj30713
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4607,17 +3299,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30713 'symbolic '2 '#f '#f)
-        (##unchecked-structure-set! __obj30713 'symbolic '3 '#f '#f)
+        (##unchecked-structure-set! __obj30713 'eof '2 '#f '#f)
+        (##unchecked-structure-set! __obj30713 'eof '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30713
-         |gerbil/core/mop~MOP-system-classes[1]#_g31185_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31142_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30713
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31127_| '())
          '6
          '#f
          '#f)
@@ -4625,13 +3317,13 @@
         (##unchecked-structure-set! __obj30713 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30713
-         |gerbil/core/mop~MOP-system-classes[1]#_g31186_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31143_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30713
-         |gerbil/core/mop~MOP-system-classes[1]#_g31187_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31144_|
          '16
          '#f
          '#f)
@@ -4641,7 +3333,7 @@
         (##unchecked-structure-set! __obj30713 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30713 '() '24 '#f '#f)
         __obj30713))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:symbol|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:void|
       (let ((__obj30714
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4669,17 +3361,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30714 'symbol '2 '#f '#f)
-        (##unchecked-structure-set! __obj30714 'symbol '3 '#f '#f)
+        (##unchecked-structure-set! __obj30714 'void '2 '#f '#f)
+        (##unchecked-structure-set! __obj30714 'void '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30714
-         |gerbil/core/mop~MOP-system-classes[1]#_g31188_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31145_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30714
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31185_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31127_| '())
          '6
          '#f
          '#f)
@@ -4687,13 +3379,13 @@
         (##unchecked-structure-set! __obj30714 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30714
-         |gerbil/core/mop~MOP-system-classes[1]#_g31189_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31146_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30714
-         |gerbil/core/mop~MOP-system-classes[1]#_g31190_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31147_|
          '16
          '#f
          '#f)
@@ -4703,7 +3395,7 @@
         (##unchecked-structure-set! __obj30714 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30714 '() '24 '#f '#f)
         __obj30714))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:keyword|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:unbound|
       (let ((__obj30715
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4731,17 +3423,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30715 'keyword '2 '#f '#f)
-        (##unchecked-structure-set! __obj30715 'keyword '3 '#f '#f)
+        (##unchecked-structure-set! __obj30715 'unbound '2 '#f '#f)
+        (##unchecked-structure-set! __obj30715 'unbound '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30715
-         |gerbil/core/mop~MOP-system-classes[1]#_g31191_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31148_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30715
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31185_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31127_| '())
          '6
          '#f
          '#f)
@@ -4749,13 +3441,13 @@
         (##unchecked-structure-set! __obj30715 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30715
-         |gerbil/core/mop~MOP-system-classes[1]#_g31192_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31149_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30715
-         |gerbil/core/mop~MOP-system-classes[1]#_g31193_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31150_|
          '16
          '#f
          '#f)
@@ -4765,7 +3457,7 @@
         (##unchecked-structure-set! __obj30715 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30715 '() '24 '#f '#f)
         __obj30715))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:pair|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:unbound2|
       (let ((__obj30716
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4793,17 +3485,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30716 'pair '2 '#f '#f)
-        (##unchecked-structure-set! __obj30716 'pair '3 '#f '#f)
+        (##unchecked-structure-set! __obj30716 'unbound2 '2 '#f '#f)
+        (##unchecked-structure-set! __obj30716 'unbound2 '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30716
-         |gerbil/core/mop~MOP-system-classes[1]#_g31194_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31151_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30716
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31127_| '())
          '6
          '#f
          '#f)
@@ -4811,13 +3503,13 @@
         (##unchecked-structure-set! __obj30716 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30716
-         |gerbil/core/mop~MOP-system-classes[1]#_g31195_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31152_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30716
-         |gerbil/core/mop~MOP-system-classes[1]#_g31196_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31153_|
          '16
          '#f
          '#f)
@@ -4827,7 +3519,7 @@
         (##unchecked-structure-set! __obj30716 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30716 '() '24 '#f '#f)
         __obj30716))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:null|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:unused|
       (let ((__obj30717
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4855,17 +3547,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30717 'null '2 '#f '#f)
-        (##unchecked-structure-set! __obj30717 'null '3 '#f '#f)
+        (##unchecked-structure-set! __obj30717 'unused '2 '#f '#f)
+        (##unchecked-structure-set! __obj30717 'unused '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30717
-         |gerbil/core/mop~MOP-system-classes[1]#_g31197_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31154_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30717
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31106_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31127_| '())
          '6
          '#f
          '#f)
@@ -4873,13 +3565,13 @@
         (##unchecked-structure-set! __obj30717 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30717
-         |gerbil/core/mop~MOP-system-classes[1]#_g31198_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31155_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30717
-         |gerbil/core/mop~MOP-system-classes[1]#_g31199_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31156_|
          '16
          '#f
          '#f)
@@ -4889,7 +3581,7 @@
         (##unchecked-structure-set! __obj30717 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30717 '() '24 '#f '#f)
         __obj30717))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:sequence|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:deleted|
       (let ((__obj30718
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4917,17 +3609,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30718 'sequence '2 '#f '#f)
-        (##unchecked-structure-set! __obj30718 'sequence '3 '#f '#f)
+        (##unchecked-structure-set! __obj30718 'deleted '2 '#f '#f)
+        (##unchecked-structure-set! __obj30718 'deleted '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30718
-         |gerbil/core/mop~MOP-system-classes[1]#_g31200_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31157_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30718
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31127_| '())
          '6
          '#f
          '#f)
@@ -4935,13 +3627,13 @@
         (##unchecked-structure-set! __obj30718 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30718
-         |gerbil/core/mop~MOP-system-classes[1]#_g31201_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31158_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30718
-         |gerbil/core/mop~MOP-system-classes[1]#_g31202_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31159_|
          '16
          '#f
          '#f)
@@ -4951,7 +3643,7 @@
         (##unchecked-structure-set! __obj30718 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30718 '() '24 '#f '#f)
         __obj30718))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:vector|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:absent|
       (let ((__obj30719
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -4979,17 +3671,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30719 'vector '2 '#f '#f)
-        (##unchecked-structure-set! __obj30719 'vector '3 '#f '#f)
+        (##unchecked-structure-set! __obj30719 'absent '2 '#f '#f)
+        (##unchecked-structure-set! __obj30719 'absent '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30719
-         |gerbil/core/mop~MOP-system-classes[1]#_g31203_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31160_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30719
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31200_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31127_| '())
          '6
          '#f
          '#f)
@@ -4997,13 +3689,13 @@
         (##unchecked-structure-set! __obj30719 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30719
-         |gerbil/core/mop~MOP-system-classes[1]#_g31204_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31161_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30719
-         |gerbil/core/mop~MOP-system-classes[1]#_g31205_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31162_|
          '16
          '#f
          '#f)
@@ -5013,7 +3705,7 @@
         (##unchecked-structure-set! __obj30719 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30719 '() '24 '#f '#f)
         __obj30719))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:string|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:dssl-token|
       (let ((__obj30720
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5041,17 +3733,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30720 'string '2 '#f '#f)
-        (##unchecked-structure-set! __obj30720 'string '3 '#f '#f)
+        (##unchecked-structure-set! __obj30720 'dssl-token '2 '#f '#f)
+        (##unchecked-structure-set! __obj30720 'dssl-token '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30720
-         |gerbil/core/mop~MOP-system-classes[1]#_g31206_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31163_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30720
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31200_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31127_| '())
          '6
          '#f
          '#f)
@@ -5059,13 +3751,13 @@
         (##unchecked-structure-set! __obj30720 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30720
-         |gerbil/core/mop~MOP-system-classes[1]#_g31207_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31164_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30720
-         |gerbil/core/mop~MOP-system-classes[1]#_g31208_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31165_|
          '16
          '#f
          '#f)
@@ -5075,7 +3767,7 @@
         (##unchecked-structure-set! __obj30720 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30720 '() '24 '#f '#f)
         __obj30720))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:hvector|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:dssl-optional|
       (let ((__obj30721
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5103,17 +3795,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30721 'hvector '2 '#f '#f)
-        (##unchecked-structure-set! __obj30721 'hvector '3 '#f '#f)
+        (##unchecked-structure-set! __obj30721 'optional '2 '#f '#f)
+        (##unchecked-structure-set! __obj30721 'optional '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30721
-         |gerbil/core/mop~MOP-system-classes[1]#_g31209_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31166_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30721
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31200_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31163_| '())
          '6
          '#f
          '#f)
@@ -5121,13 +3813,13 @@
         (##unchecked-structure-set! __obj30721 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30721
-         |gerbil/core/mop~MOP-system-classes[1]#_g31210_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31167_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30721
-         |gerbil/core/mop~MOP-system-classes[1]#_g31211_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31168_|
          '16
          '#f
          '#f)
@@ -5137,7 +3829,7 @@
         (##unchecked-structure-set! __obj30721 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30721 '() '24 '#f '#f)
         __obj30721))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:u8vector|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:dssl-rest|
       (let ((__obj30722
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5165,17 +3857,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30722 'u8vector '2 '#f '#f)
-        (##unchecked-structure-set! __obj30722 'u8vector '3 '#f '#f)
+        (##unchecked-structure-set! __obj30722 'rest '2 '#f '#f)
+        (##unchecked-structure-set! __obj30722 'rest '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30722
-         |gerbil/core/mop~MOP-system-classes[1]#_g31212_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31169_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30722
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31209_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31163_| '())
          '6
          '#f
          '#f)
@@ -5183,13 +3875,13 @@
         (##unchecked-structure-set! __obj30722 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30722
-         |gerbil/core/mop~MOP-system-classes[1]#_g31213_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31170_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30722
-         |gerbil/core/mop~MOP-system-classes[1]#_g31214_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31171_|
          '16
          '#f
          '#f)
@@ -5199,7 +3891,7 @@
         (##unchecked-structure-set! __obj30722 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30722 '() '24 '#f '#f)
         __obj30722))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:s8vector|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:dssl-key|
       (let ((__obj30723
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5227,17 +3919,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30723 's8vector '2 '#f '#f)
-        (##unchecked-structure-set! __obj30723 's8vector '3 '#f '#f)
+        (##unchecked-structure-set! __obj30723 'key '2 '#f '#f)
+        (##unchecked-structure-set! __obj30723 'key '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30723
-         |gerbil/core/mop~MOP-system-classes[1]#_g31215_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31172_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30723
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31209_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31163_| '())
          '6
          '#f
          '#f)
@@ -5245,13 +3937,13 @@
         (##unchecked-structure-set! __obj30723 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30723
-         |gerbil/core/mop~MOP-system-classes[1]#_g31216_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31173_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30723
-         |gerbil/core/mop~MOP-system-classes[1]#_g31217_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31174_|
          '16
          '#f
          '#f)
@@ -5261,7 +3953,7 @@
         (##unchecked-structure-set! __obj30723 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30723 '() '24 '#f '#f)
         __obj30723))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:u16vector|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:number|
       (let ((__obj30724
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5289,17 +3981,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30724 'u16vector '2 '#f '#f)
-        (##unchecked-structure-set! __obj30724 'u16vector '3 '#f '#f)
+        (##unchecked-structure-set! __obj30724 'number '2 '#f '#f)
+        (##unchecked-structure-set! __obj30724 'number '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30724
-         |gerbil/core/mop~MOP-system-classes[1]#_g31218_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31175_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30724
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31209_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31112_| '())
          '6
          '#f
          '#f)
@@ -5307,13 +3999,13 @@
         (##unchecked-structure-set! __obj30724 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30724
-         |gerbil/core/mop~MOP-system-classes[1]#_g31219_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31176_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30724
-         |gerbil/core/mop~MOP-system-classes[1]#_g31220_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31177_|
          '16
          '#f
          '#f)
@@ -5323,7 +4015,7 @@
         (##unchecked-structure-set! __obj30724 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30724 '() '24 '#f '#f)
         __obj30724))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:s16vector|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:real|
       (let ((__obj30725
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5351,17 +4043,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30725 's16vector '2 '#f '#f)
-        (##unchecked-structure-set! __obj30725 's16vector '3 '#f '#f)
+        (##unchecked-structure-set! __obj30725 'real '2 '#f '#f)
+        (##unchecked-structure-set! __obj30725 'real '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30725
-         |gerbil/core/mop~MOP-system-classes[1]#_g31221_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31178_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30725
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31209_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31175_| '())
          '6
          '#f
          '#f)
@@ -5369,13 +4061,13 @@
         (##unchecked-structure-set! __obj30725 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30725
-         |gerbil/core/mop~MOP-system-classes[1]#_g31222_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31179_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30725
-         |gerbil/core/mop~MOP-system-classes[1]#_g31223_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31180_|
          '16
          '#f
          '#f)
@@ -5385,7 +4077,7 @@
         (##unchecked-structure-set! __obj30725 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30725 '() '24 '#f '#f)
         __obj30725))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:u32vector|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:integer|
       (let ((__obj30726
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5413,17 +4105,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30726 'u32vector '2 '#f '#f)
-        (##unchecked-structure-set! __obj30726 'u32vector '3 '#f '#f)
+        (##unchecked-structure-set! __obj30726 'integer '2 '#f '#f)
+        (##unchecked-structure-set! __obj30726 'integer '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30726
-         |gerbil/core/mop~MOP-system-classes[1]#_g31224_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31181_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30726
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31209_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31178_| '())
          '6
          '#f
          '#f)
@@ -5431,13 +4123,13 @@
         (##unchecked-structure-set! __obj30726 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30726
-         |gerbil/core/mop~MOP-system-classes[1]#_g31225_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31182_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30726
-         |gerbil/core/mop~MOP-system-classes[1]#_g31226_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31183_|
          '16
          '#f
          '#f)
@@ -5447,7 +4139,7 @@
         (##unchecked-structure-set! __obj30726 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30726 '() '24 '#f '#f)
         __obj30726))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:s32vector|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:fixnum|
       (let ((__obj30727
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5475,17 +4167,18 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30727 's32vector '2 '#f '#f)
-        (##unchecked-structure-set! __obj30727 's32vector '3 '#f '#f)
+        (##unchecked-structure-set! __obj30727 'fixnum '2 '#f '#f)
+        (##unchecked-structure-set! __obj30727 'fixnum '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30727
-         |gerbil/core/mop~MOP-system-classes[1]#_g31227_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31184_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30727
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31209_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31181_|
+               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31121_| '()))
          '6
          '#f
          '#f)
@@ -5493,13 +4186,13 @@
         (##unchecked-structure-set! __obj30727 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30727
-         |gerbil/core/mop~MOP-system-classes[1]#_g31228_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31185_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30727
-         |gerbil/core/mop~MOP-system-classes[1]#_g31229_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31186_|
          '16
          '#f
          '#f)
@@ -5509,7 +4202,7 @@
         (##unchecked-structure-set! __obj30727 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30727 '() '24 '#f '#f)
         __obj30727))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:u64vector|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:bignum|
       (let ((__obj30728
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5537,17 +4230,18 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30728 'u64vector '2 '#f '#f)
-        (##unchecked-structure-set! __obj30728 'u64vector '3 '#f '#f)
+        (##unchecked-structure-set! __obj30728 'bignum '2 '#f '#f)
+        (##unchecked-structure-set! __obj30728 'bignum '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30728
-         |gerbil/core/mop~MOP-system-classes[1]#_g31230_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31187_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30728
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31209_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31181_|
+               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '()))
          '6
          '#f
          '#f)
@@ -5555,13 +4249,13 @@
         (##unchecked-structure-set! __obj30728 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30728
-         |gerbil/core/mop~MOP-system-classes[1]#_g31231_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31188_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30728
-         |gerbil/core/mop~MOP-system-classes[1]#_g31232_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31189_|
          '16
          '#f
          '#f)
@@ -5571,7 +4265,7 @@
         (##unchecked-structure-set! __obj30728 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30728 '() '24 '#f '#f)
         __obj30728))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:s64vector|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:ratnum|
       (let ((__obj30729
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5599,17 +4293,18 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30729 's64vector '2 '#f '#f)
-        (##unchecked-structure-set! __obj30729 's64vector '3 '#f '#f)
+        (##unchecked-structure-set! __obj30729 'ratnum '2 '#f '#f)
+        (##unchecked-structure-set! __obj30729 'ratnum '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30729
-         |gerbil/core/mop~MOP-system-classes[1]#_g31233_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31190_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30729
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31209_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31178_|
+               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31191_| '()))
          '6
          '#f
          '#f)
@@ -5617,13 +4312,13 @@
         (##unchecked-structure-set! __obj30729 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30729
-         |gerbil/core/mop~MOP-system-classes[1]#_g31234_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31192_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30729
-         |gerbil/core/mop~MOP-system-classes[1]#_g31235_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31193_|
          '16
          '#f
          '#f)
@@ -5633,7 +4328,7 @@
         (##unchecked-structure-set! __obj30729 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30729 '() '24 '#f '#f)
         __obj30729))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:f32vector|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:flonum|
       (let ((__obj30730
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5661,17 +4356,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30730 'f32vector '2 '#f '#f)
-        (##unchecked-structure-set! __obj30730 'f32vector '3 '#f '#f)
+        (##unchecked-structure-set! __obj30730 'flonum '2 '#f '#f)
+        (##unchecked-structure-set! __obj30730 'flonum '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30730
-         |gerbil/core/mop~MOP-system-classes[1]#_g31236_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31194_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30730
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31209_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31178_| '())
          '6
          '#f
          '#f)
@@ -5679,13 +4374,13 @@
         (##unchecked-structure-set! __obj30730 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30730
-         |gerbil/core/mop~MOP-system-classes[1]#_g31237_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31195_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30730
-         |gerbil/core/mop~MOP-system-classes[1]#_g31238_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31196_|
          '16
          '#f
          '#f)
@@ -5695,7 +4390,7 @@
         (##unchecked-structure-set! __obj30730 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30730 '() '24 '#f '#f)
         __obj30730))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:f64vector|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:stflonum|
       (let ((__obj30731
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5723,17 +4418,18 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30731 'f64vector '2 '#f '#f)
-        (##unchecked-structure-set! __obj30731 'f64vector '3 '#f '#f)
+        (##unchecked-structure-set! __obj30731 'stflonum '2 '#f '#f)
+        (##unchecked-structure-set! __obj30731 'stflonum '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30731
-         |gerbil/core/mop~MOP-system-classes[1]#_g31239_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31197_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30731
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31209_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31194_|
+               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31121_| '()))
          '6
          '#f
          '#f)
@@ -5741,13 +4437,13 @@
         (##unchecked-structure-set! __obj30731 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30731
-         |gerbil/core/mop~MOP-system-classes[1]#_g31240_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31198_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30731
-         |gerbil/core/mop~MOP-system-classes[1]#_g31241_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31199_|
          '16
          '#f
          '#f)
@@ -5757,7 +4453,7 @@
         (##unchecked-structure-set! __obj30731 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30731 '() '24 '#f '#f)
         __obj30731))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:values|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:haflonum|
       (let ((__obj30732
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5785,17 +4481,18 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30732 'values '2 '#f '#f)
-        (##unchecked-structure-set! __obj30732 'values '3 '#f '#f)
+        (##unchecked-structure-set! __obj30732 'haflonum '2 '#f '#f)
+        (##unchecked-structure-set! __obj30732 'haflonum '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30732
-         |gerbil/core/mop~MOP-system-classes[1]#_g31242_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31200_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30732
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31200_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31194_|
+               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '()))
          '6
          '#f
          '#f)
@@ -5803,13 +4500,13 @@
         (##unchecked-structure-set! __obj30732 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30732
-         |gerbil/core/mop~MOP-system-classes[1]#_g31243_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31201_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30732
-         |gerbil/core/mop~MOP-system-classes[1]#_g31244_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31202_|
          '16
          '#f
          '#f)
@@ -5819,7 +4516,7 @@
         (##unchecked-structure-set! __obj30732 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30732 '() '24 '#f '#f)
         __obj30732))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:box|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:cpxnum|
       (let ((__obj30733
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5847,17 +4544,18 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30733 'box '2 '#f '#f)
-        (##unchecked-structure-set! __obj30733 'box '3 '#f '#f)
+        (##unchecked-structure-set! __obj30733 'cpxnum '2 '#f '#f)
+        (##unchecked-structure-set! __obj30733 'cpxnum '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30733
-         |gerbil/core/mop~MOP-system-classes[1]#_g31245_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31203_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30733
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31242_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31175_|
+               (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '()))
          '6
          '#f
          '#f)
@@ -5865,13 +4563,13 @@
         (##unchecked-structure-set! __obj30733 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30733
-         |gerbil/core/mop~MOP-system-classes[1]#_g31246_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31204_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30733
-         |gerbil/core/mop~MOP-system-classes[1]#_g31247_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31205_|
          '16
          '#f
          '#f)
@@ -5881,7 +4579,7 @@
         (##unchecked-structure-set! __obj30733 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30733 '() '24 '#f '#f)
         __obj30733))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:frame|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:symbolic|
       (let ((__obj30734
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5909,17 +4607,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30734 'frame '2 '#f '#f)
-        (##unchecked-structure-set! __obj30734 'frame '3 '#f '#f)
+        (##unchecked-structure-set! __obj30734 'symbolic '2 '#f '#f)
+        (##unchecked-structure-set! __obj30734 'symbolic '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30734
-         |gerbil/core/mop~MOP-system-classes[1]#_g31248_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31206_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30734
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
@@ -5927,13 +4625,13 @@
         (##unchecked-structure-set! __obj30734 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30734
-         |gerbil/core/mop~MOP-system-classes[1]#_g31249_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31207_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30734
-         |gerbil/core/mop~MOP-system-classes[1]#_g31250_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31208_|
          '16
          '#f
          '#f)
@@ -5943,7 +4641,7 @@
         (##unchecked-structure-set! __obj30734 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30734 '() '24 '#f '#f)
         __obj30734))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:continuation|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:symbol|
       (let ((__obj30735
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -5971,17 +4669,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30735 'continuation '2 '#f '#f)
-        (##unchecked-structure-set! __obj30735 'continuation '3 '#f '#f)
+        (##unchecked-structure-set! __obj30735 'symbol '2 '#f '#f)
+        (##unchecked-structure-set! __obj30735 'symbol '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30735
-         |gerbil/core/mop~MOP-system-classes[1]#_g31251_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31209_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30735
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31206_| '())
          '6
          '#f
          '#f)
@@ -5989,13 +4687,13 @@
         (##unchecked-structure-set! __obj30735 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30735
-         |gerbil/core/mop~MOP-system-classes[1]#_g31252_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31210_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30735
-         |gerbil/core/mop~MOP-system-classes[1]#_g31253_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31211_|
          '16
          '#f
          '#f)
@@ -6005,7 +4703,7 @@
         (##unchecked-structure-set! __obj30735 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30735 '() '24 '#f '#f)
         __obj30735))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:promise|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:keyword|
       (let ((__obj30736
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -6033,17 +4731,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30736 'promise '2 '#f '#f)
-        (##unchecked-structure-set! __obj30736 'promise '3 '#f '#f)
+        (##unchecked-structure-set! __obj30736 'keyword '2 '#f '#f)
+        (##unchecked-structure-set! __obj30736 'keyword '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30736
-         |gerbil/core/mop~MOP-system-classes[1]#_g31254_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31212_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30736
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31206_| '())
          '6
          '#f
          '#f)
@@ -6051,13 +4749,13 @@
         (##unchecked-structure-set! __obj30736 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30736
-         |gerbil/core/mop~MOP-system-classes[1]#_g31255_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31213_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30736
-         |gerbil/core/mop~MOP-system-classes[1]#_g31256_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31214_|
          '16
          '#f
          '#f)
@@ -6067,7 +4765,7 @@
         (##unchecked-structure-set! __obj30736 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30736 '() '24 '#f '#f)
         __obj30736))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:weak|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:pair|
       (let ((__obj30737
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -6095,17 +4793,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30737 'weak '2 '#f '#f)
-        (##unchecked-structure-set! __obj30737 'weak '3 '#f '#f)
+        (##unchecked-structure-set! __obj30737 'pair '2 '#f '#f)
+        (##unchecked-structure-set! __obj30737 'pair '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30737
-         |gerbil/core/mop~MOP-system-classes[1]#_g31257_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31215_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30737
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
@@ -6113,13 +4811,13 @@
         (##unchecked-structure-set! __obj30737 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30737
-         |gerbil/core/mop~MOP-system-classes[1]#_g31258_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31216_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30737
-         |gerbil/core/mop~MOP-system-classes[1]#_g31259_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31217_|
          '16
          '#f
          '#f)
@@ -6129,7 +4827,7 @@
         (##unchecked-structure-set! __obj30737 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30737 '() '24 '#f '#f)
         __obj30737))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:foreign|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:null|
       (let ((__obj30738
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -6157,17 +4855,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30738 'foreign '2 '#f '#f)
-        (##unchecked-structure-set! __obj30738 'foreign '3 '#f '#f)
+        (##unchecked-structure-set! __obj30738 'null '2 '#f '#f)
+        (##unchecked-structure-set! __obj30738 'null '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30738
-         |gerbil/core/mop~MOP-system-classes[1]#_g31260_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31218_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30738
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31127_| '())
          '6
          '#f
          '#f)
@@ -6175,13 +4873,13 @@
         (##unchecked-structure-set! __obj30738 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30738
-         |gerbil/core/mop~MOP-system-classes[1]#_g31261_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31219_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30738
-         |gerbil/core/mop~MOP-system-classes[1]#_g31262_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31220_|
          '16
          '#f
          '#f)
@@ -6191,7 +4889,7 @@
         (##unchecked-structure-set! __obj30738 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30738 '() '24 '#f '#f)
         __obj30738))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:procedure|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:sequence|
       (let ((__obj30739
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -6219,17 +4917,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30739 'procedure '2 '#f '#f)
-        (##unchecked-structure-set! __obj30739 'procedure '3 '#f '#f)
+        (##unchecked-structure-set! __obj30739 'sequence '2 '#f '#f)
+        (##unchecked-structure-set! __obj30739 'sequence '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30739
-         |gerbil/core/mop~MOP-system-classes[1]#_g31263_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31221_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30739
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
@@ -6237,13 +4935,13 @@
         (##unchecked-structure-set! __obj30739 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30739
-         |gerbil/core/mop~MOP-system-classes[1]#_g31264_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31222_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30739
-         |gerbil/core/mop~MOP-system-classes[1]#_g31265_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31223_|
          '16
          '#f
          '#f)
@@ -6253,7 +4951,7 @@
         (##unchecked-structure-set! __obj30739 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30739 '() '24 '#f '#f)
         __obj30739))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:return|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:vector|
       (let ((__obj30740
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -6281,17 +4979,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30740 'return '2 '#f '#f)
-        (##unchecked-structure-set! __obj30740 'return '3 '#f '#f)
+        (##unchecked-structure-set! __obj30740 'vector '2 '#f '#f)
+        (##unchecked-structure-set! __obj30740 'vector '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30740
-         |gerbil/core/mop~MOP-system-classes[1]#_g31266_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31224_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30740
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31221_| '())
          '6
          '#f
          '#f)
@@ -6299,13 +4997,13 @@
         (##unchecked-structure-set! __obj30740 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30740
-         |gerbil/core/mop~MOP-system-classes[1]#_g31267_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31225_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30740
-         |gerbil/core/mop~MOP-system-classes[1]#_g31268_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31226_|
          '16
          '#f
          '#f)
@@ -6315,7 +5013,7 @@
         (##unchecked-structure-set! __obj30740 '() '20 '#f '#f)
         (##unchecked-structure-set! __obj30740 '() '24 '#f '#f)
         __obj30740))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:time|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:string|
       (let ((__obj30741
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -6343,17 +5041,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30741 'time::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30741 'time '3 '#f '#f)
+        (##unchecked-structure-set! __obj30741 'string '2 '#f '#f)
+        (##unchecked-structure-set! __obj30741 'string '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30741
-         |gerbil/core/mop~MOP-system-classes[1]#_g31269_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31227_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30741
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31097_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31221_| '())
          '6
          '#f
          '#f)
@@ -6361,13 +5059,13 @@
         (##unchecked-structure-set! __obj30741 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30741
-         |gerbil/core/mop~MOP-system-classes[1]#_g31270_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31228_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30741
-         |gerbil/core/mop~MOP-system-classes[1]#_g31271_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31229_|
          '16
          '#f
          '#f)
@@ -6375,17 +5073,9 @@
         (##unchecked-structure-set! __obj30741 '() '18 '#f '#f)
         (##unchecked-structure-set! __obj30741 '() '19 '#f '#f)
         (##unchecked-structure-set! __obj30741 '() '20 '#f '#f)
-        (##unchecked-structure-set!
-         __obj30741
-         (cons (cons 'point '1)
-               (cons (cons 'type '2)
-                     (cons (cons 'second '3)
-                           (cons (cons 'nanosecond '4) '()))))
-         '24
-         '#f
-         '#f)
+        (##unchecked-structure-set! __obj30741 '() '24 '#f '#f)
         __obj30741))
-    (define |gerbil/core/mop~MOP-system-classes[:0:]#:thread|
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:hvector|
       (let ((__obj30742
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
@@ -6413,17 +5103,17 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30742 'thread::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30742 'thread '3 '#f '#f)
+        (##unchecked-structure-set! __obj30742 'hvector '2 '#f '#f)
+        (##unchecked-structure-set! __obj30742 'hvector '3 '#f '#f)
         (##unchecked-structure-set!
          __obj30742
-         |gerbil/core/mop~MOP-system-classes[1]#_g31272_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31230_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30742
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31097_| '())
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31221_| '())
          '6
          '#f
          '#f)
@@ -6431,13 +5121,13 @@
         (##unchecked-structure-set! __obj30742 '#t '12 '#f '#f)
         (##unchecked-structure-set!
          __obj30742
-         |gerbil/core/mop~MOP-system-classes[1]#_g31273_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31231_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
          __obj30742
-         |gerbil/core/mop~MOP-system-classes[1]#_g31274_|
+         |gerbil/core/mop~MOP-system-classes[1]#_g31232_|
          '16
          '#f
          '#f)
@@ -6445,8 +5135,1318 @@
         (##unchecked-structure-set! __obj30742 '() '18 '#f '#f)
         (##unchecked-structure-set! __obj30742 '() '19 '#f '#f)
         (##unchecked-structure-set! __obj30742 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30742 '() '24 '#f '#f)
+        __obj30742))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:u8vector|
+      (let ((__obj30743
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30743 'u8vector '2 '#f '#f)
+        (##unchecked-structure-set! __obj30743 'u8vector '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30742
+         __obj30743
+         |gerbil/core/mop~MOP-system-classes[1]#_g31233_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30743
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31230_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30743 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30743 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30743
+         |gerbil/core/mop~MOP-system-classes[1]#_g31234_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30743
+         |gerbil/core/mop~MOP-system-classes[1]#_g31235_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30743 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30743 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30743 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30743 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30743 '() '24 '#f '#f)
+        __obj30743))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:s8vector|
+      (let ((__obj30744
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30744 's8vector '2 '#f '#f)
+        (##unchecked-structure-set! __obj30744 's8vector '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30744
+         |gerbil/core/mop~MOP-system-classes[1]#_g31236_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30744
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31230_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30744 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30744 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30744
+         |gerbil/core/mop~MOP-system-classes[1]#_g31237_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30744
+         |gerbil/core/mop~MOP-system-classes[1]#_g31238_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30744 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30744 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30744 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30744 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30744 '() '24 '#f '#f)
+        __obj30744))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:u16vector|
+      (let ((__obj30745
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30745 'u16vector '2 '#f '#f)
+        (##unchecked-structure-set! __obj30745 'u16vector '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30745
+         |gerbil/core/mop~MOP-system-classes[1]#_g31239_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30745
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31230_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30745 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30745 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30745
+         |gerbil/core/mop~MOP-system-classes[1]#_g31240_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30745
+         |gerbil/core/mop~MOP-system-classes[1]#_g31241_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30745 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30745 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30745 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30745 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30745 '() '24 '#f '#f)
+        __obj30745))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:s16vector|
+      (let ((__obj30746
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30746 's16vector '2 '#f '#f)
+        (##unchecked-structure-set! __obj30746 's16vector '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30746
+         |gerbil/core/mop~MOP-system-classes[1]#_g31242_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30746
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31230_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30746 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30746 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30746
+         |gerbil/core/mop~MOP-system-classes[1]#_g31243_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30746
+         |gerbil/core/mop~MOP-system-classes[1]#_g31244_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30746 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30746 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30746 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30746 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30746 '() '24 '#f '#f)
+        __obj30746))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:u32vector|
+      (let ((__obj30747
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30747 'u32vector '2 '#f '#f)
+        (##unchecked-structure-set! __obj30747 'u32vector '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30747
+         |gerbil/core/mop~MOP-system-classes[1]#_g31245_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30747
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31230_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30747 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30747 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30747
+         |gerbil/core/mop~MOP-system-classes[1]#_g31246_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30747
+         |gerbil/core/mop~MOP-system-classes[1]#_g31247_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30747 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30747 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30747 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30747 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30747 '() '24 '#f '#f)
+        __obj30747))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:s32vector|
+      (let ((__obj30748
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30748 's32vector '2 '#f '#f)
+        (##unchecked-structure-set! __obj30748 's32vector '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30748
+         |gerbil/core/mop~MOP-system-classes[1]#_g31248_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30748
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31230_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30748 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30748 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30748
+         |gerbil/core/mop~MOP-system-classes[1]#_g31249_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30748
+         |gerbil/core/mop~MOP-system-classes[1]#_g31250_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30748 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30748 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30748 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30748 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30748 '() '24 '#f '#f)
+        __obj30748))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:u64vector|
+      (let ((__obj30749
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30749 'u64vector '2 '#f '#f)
+        (##unchecked-structure-set! __obj30749 'u64vector '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30749
+         |gerbil/core/mop~MOP-system-classes[1]#_g31251_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30749
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31230_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30749 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30749 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30749
+         |gerbil/core/mop~MOP-system-classes[1]#_g31252_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30749
+         |gerbil/core/mop~MOP-system-classes[1]#_g31253_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30749 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30749 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30749 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30749 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30749 '() '24 '#f '#f)
+        __obj30749))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:s64vector|
+      (let ((__obj30750
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30750 's64vector '2 '#f '#f)
+        (##unchecked-structure-set! __obj30750 's64vector '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30750
+         |gerbil/core/mop~MOP-system-classes[1]#_g31254_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30750
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31230_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30750 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30750 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30750
+         |gerbil/core/mop~MOP-system-classes[1]#_g31255_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30750
+         |gerbil/core/mop~MOP-system-classes[1]#_g31256_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30750 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30750 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30750 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30750 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30750 '() '24 '#f '#f)
+        __obj30750))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:f32vector|
+      (let ((__obj30751
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30751 'f32vector '2 '#f '#f)
+        (##unchecked-structure-set! __obj30751 'f32vector '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30751
+         |gerbil/core/mop~MOP-system-classes[1]#_g31257_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30751
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31230_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30751 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30751 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30751
+         |gerbil/core/mop~MOP-system-classes[1]#_g31258_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30751
+         |gerbil/core/mop~MOP-system-classes[1]#_g31259_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30751 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30751 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30751 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30751 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30751 '() '24 '#f '#f)
+        __obj30751))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:f64vector|
+      (let ((__obj30752
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30752 'f64vector '2 '#f '#f)
+        (##unchecked-structure-set! __obj30752 'f64vector '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30752
+         |gerbil/core/mop~MOP-system-classes[1]#_g31260_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30752
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31230_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30752 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30752 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30752
+         |gerbil/core/mop~MOP-system-classes[1]#_g31261_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30752
+         |gerbil/core/mop~MOP-system-classes[1]#_g31262_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30752 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30752 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30752 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30752 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30752 '() '24 '#f '#f)
+        __obj30752))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:values|
+      (let ((__obj30753
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30753 'values '2 '#f '#f)
+        (##unchecked-structure-set! __obj30753 'values '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30753
+         |gerbil/core/mop~MOP-system-classes[1]#_g31263_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30753
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31221_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30753 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30753 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30753
+         |gerbil/core/mop~MOP-system-classes[1]#_g31264_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30753
+         |gerbil/core/mop~MOP-system-classes[1]#_g31265_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30753 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30753 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30753 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30753 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30753 '() '24 '#f '#f)
+        __obj30753))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:box|
+      (let ((__obj30754
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30754 'box '2 '#f '#f)
+        (##unchecked-structure-set! __obj30754 'box '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30754
+         |gerbil/core/mop~MOP-system-classes[1]#_g31266_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30754
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31263_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30754 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30754 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30754
+         |gerbil/core/mop~MOP-system-classes[1]#_g31267_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30754
+         |gerbil/core/mop~MOP-system-classes[1]#_g31268_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30754 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30754 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30754 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30754 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30754 '() '24 '#f '#f)
+        __obj30754))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:frame|
+      (let ((__obj30755
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30755 'frame '2 '#f '#f)
+        (##unchecked-structure-set! __obj30755 'frame '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30755
+         |gerbil/core/mop~MOP-system-classes[1]#_g31269_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30755
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30755 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30755 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30755
+         |gerbil/core/mop~MOP-system-classes[1]#_g31270_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30755
+         |gerbil/core/mop~MOP-system-classes[1]#_g31271_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30755 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30755 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30755 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30755 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30755 '() '24 '#f '#f)
+        __obj30755))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:continuation|
+      (let ((__obj30756
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30756 'continuation '2 '#f '#f)
+        (##unchecked-structure-set! __obj30756 'continuation '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30756
+         |gerbil/core/mop~MOP-system-classes[1]#_g31272_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30756
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30756 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30756 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30756
+         |gerbil/core/mop~MOP-system-classes[1]#_g31273_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30756
+         |gerbil/core/mop~MOP-system-classes[1]#_g31274_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30756 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30756 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30756 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30756 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30756 '() '24 '#f '#f)
+        __obj30756))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:promise|
+      (let ((__obj30757
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30757 'promise '2 '#f '#f)
+        (##unchecked-structure-set! __obj30757 'promise '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30757
+         |gerbil/core/mop~MOP-system-classes[1]#_g31275_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30757
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30757 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30757 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30757
+         |gerbil/core/mop~MOP-system-classes[1]#_g31276_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30757
+         |gerbil/core/mop~MOP-system-classes[1]#_g31277_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30757 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30757 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30757 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30757 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30757 '() '24 '#f '#f)
+        __obj30757))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:weak|
+      (let ((__obj30758
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30758 'weak '2 '#f '#f)
+        (##unchecked-structure-set! __obj30758 'weak '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30758
+         |gerbil/core/mop~MOP-system-classes[1]#_g31278_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30758
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30758 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30758 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30758
+         |gerbil/core/mop~MOP-system-classes[1]#_g31279_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30758
+         |gerbil/core/mop~MOP-system-classes[1]#_g31280_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30758 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30758 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30758 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30758 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30758 '() '24 '#f '#f)
+        __obj30758))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:foreign|
+      (let ((__obj30759
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30759 'foreign '2 '#f '#f)
+        (##unchecked-structure-set! __obj30759 'foreign '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30759
+         |gerbil/core/mop~MOP-system-classes[1]#_g31281_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30759
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30759 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30759 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30759
+         |gerbil/core/mop~MOP-system-classes[1]#_g31282_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30759
+         |gerbil/core/mop~MOP-system-classes[1]#_g31283_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30759 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30759 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30759 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30759 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30759 '() '24 '#f '#f)
+        __obj30759))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:procedure|
+      (let ((__obj30760
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30760 'procedure '2 '#f '#f)
+        (##unchecked-structure-set! __obj30760 'procedure '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30760
+         |gerbil/core/mop~MOP-system-classes[1]#_g31284_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30760
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30760 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30760 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30760
+         |gerbil/core/mop~MOP-system-classes[1]#_g31285_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30760
+         |gerbil/core/mop~MOP-system-classes[1]#_g31286_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30760 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30760 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30760 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30760 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30760 '() '24 '#f '#f)
+        __obj30760))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:return|
+      (let ((__obj30761
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30761 'return '2 '#f '#f)
+        (##unchecked-structure-set! __obj30761 'return '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30761
+         |gerbil/core/mop~MOP-system-classes[1]#_g31287_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30761
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30761 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30761 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30761
+         |gerbil/core/mop~MOP-system-classes[1]#_g31288_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30761
+         |gerbil/core/mop~MOP-system-classes[1]#_g31289_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30761 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30761 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30761 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30761 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30761 '() '24 '#f '#f)
+        __obj30761))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:time|
+      (let ((__obj30762
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30762 'time::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30762 'time '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30762
+         |gerbil/core/mop~MOP-system-classes[1]#_g31290_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30762
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31118_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30762 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30762 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30762
+         |gerbil/core/mop~MOP-system-classes[1]#_g31291_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30762
+         |gerbil/core/mop~MOP-system-classes[1]#_g31292_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30762 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30762 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30762 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30762 '() '20 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30762
+         (cons (cons 'point '1)
+               (cons (cons 'type '2)
+                     (cons (cons 'second '3)
+                           (cons (cons 'nanosecond '4) '()))))
+         '24
+         '#f
+         '#f)
+        __obj30762))
+    (define |gerbil/core/mop~MOP-system-classes[:0:]#:thread|
+      (let ((__obj30763
+             (##structure
+              gerbil/core/mop~MOP-2#class-type-info::t
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f
+              '#f)))
+        (##unchecked-structure-set! __obj30763 'thread::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30763 'thread '3 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30763
+         |gerbil/core/mop~MOP-system-classes[1]#_g31293_|
+         '5
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30763
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31118_| '())
+         '6
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30763 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30763 '#t '12 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30763
+         |gerbil/core/mop~MOP-system-classes[1]#_g31294_|
+         '4
+         '#f
+         '#f)
+        (##unchecked-structure-set!
+         __obj30763
+         |gerbil/core/mop~MOP-system-classes[1]#_g31295_|
+         '16
+         '#f
+         '#f)
+        (##unchecked-structure-set! __obj30763 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30763 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30763 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30763 '() '20 '#f '#f)
+        (##unchecked-structure-set!
+         __obj30763
          (cons (cons 'lock1 '1)
                (cons (cons 'btq-deq-next '2)
                      (cons (cons 'btq-deq-prev '3)
@@ -6499,9 +6499,9 @@
          '24
          '#f
          '#f)
-        __obj30742))
+        __obj30763))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:thread-group|
-      (let ((__obj30743
+      (let ((__obj30764
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -6528,40 +6528,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30743 'thread-group::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30743 'thread-group '3 '#f '#f)
+        (##unchecked-structure-set! __obj30764 'thread-group::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30764 'thread-group '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30743
-         |gerbil/core/mop~MOP-system-classes[1]#_g31275_|
+         __obj30764
+         |gerbil/core/mop~MOP-system-classes[1]#_g31296_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30743
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         __obj30764
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30743 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30743 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30764 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30764 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30743
-         |gerbil/core/mop~MOP-system-classes[1]#_g31276_|
+         __obj30764
+         |gerbil/core/mop~MOP-system-classes[1]#_g31297_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30743
-         |gerbil/core/mop~MOP-system-classes[1]#_g31277_|
+         __obj30764
+         |gerbil/core/mop~MOP-system-classes[1]#_g31298_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30743 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30743 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30743 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30743 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30764 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30764 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30764 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30764 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30743
+         __obj30764
          (cons (cons 'tgroups-deq-next '1)
                (cons (cons 'tgroups-deq-prev '2)
                      (cons (cons 'tgroups '3)
@@ -6588,9 +6588,9 @@
          '24
          '#f
          '#f)
-        __obj30743))
+        __obj30764))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:mutex|
-      (let ((__obj30744
+      (let ((__obj30765
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -6617,40 +6617,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30744 'mutex::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30744 'mutex '3 '#f '#f)
+        (##unchecked-structure-set! __obj30765 'mutex::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30765 'mutex '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30744
-         |gerbil/core/mop~MOP-system-classes[1]#_g31278_|
+         __obj30765
+         |gerbil/core/mop~MOP-system-classes[1]#_g31299_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30744
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         __obj30765
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30744 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30744 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30765 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30765 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30744
-         |gerbil/core/mop~MOP-system-classes[1]#_g31279_|
+         __obj30765
+         |gerbil/core/mop~MOP-system-classes[1]#_g31300_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30744
-         |gerbil/core/mop~MOP-system-classes[1]#_g31280_|
+         __obj30765
+         |gerbil/core/mop~MOP-system-classes[1]#_g31301_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30744 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30744 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30744 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30744 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30765 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30765 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30765 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30765 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30744
+         __obj30765
          (cons (cons 'lock1 '1)
                (cons (cons 'btq-deq-next '2)
                      (cons (cons 'btq-deq-prev '3)
@@ -6668,9 +6668,9 @@
          '24
          '#f
          '#f)
-        __obj30744))
+        __obj30765))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:condvar|
-      (let ((__obj30745
+      (let ((__obj30766
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -6698,44 +6698,44 @@
               '#f
               '#f)))
         (##unchecked-structure-set!
-         __obj30745
+         __obj30766
          'condition-variable::t
          '2
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30745 'condition-variable '3 '#f '#f)
+        (##unchecked-structure-set! __obj30766 'condition-variable '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30745
-         |gerbil/core/mop~MOP-system-classes[1]#_g31281_|
+         __obj30766
+         |gerbil/core/mop~MOP-system-classes[1]#_g31302_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30745
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         __obj30766
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30745 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30745 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30766 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30766 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30745
-         |gerbil/core/mop~MOP-system-classes[1]#_g31282_|
+         __obj30766
+         |gerbil/core/mop~MOP-system-classes[1]#_g31303_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30745
-         |gerbil/core/mop~MOP-system-classes[1]#_g31283_|
+         __obj30766
+         |gerbil/core/mop~MOP-system-classes[1]#_g31304_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30745 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30745 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30745 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30745 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30766 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30766 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30766 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30766 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30745
+         __obj30766
          (cons (cons 'lock1 '1)
                (cons (cons 'btq-deq-next '2)
                      (cons (cons 'btq-deq-prev '3)
@@ -6753,9 +6753,9 @@
          '24
          '#f
          '#f)
-        __obj30745))
+        __obj30766))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:port|
-      (let ((__obj30746
+      (let ((__obj30767
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -6782,40 +6782,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30746 'port::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30746 'port '3 '#f '#f)
+        (##unchecked-structure-set! __obj30767 'port::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30767 'port '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30746
-         |gerbil/core/mop~MOP-system-classes[1]#_g31284_|
+         __obj30767
+         |gerbil/core/mop~MOP-system-classes[1]#_g31305_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30746
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         __obj30767
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30746 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30746 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30767 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30767 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30746
-         |gerbil/core/mop~MOP-system-classes[1]#_g31285_|
+         __obj30767
+         |gerbil/core/mop~MOP-system-classes[1]#_g31306_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30746
-         |gerbil/core/mop~MOP-system-classes[1]#_g31286_|
+         __obj30767
+         |gerbil/core/mop~MOP-system-classes[1]#_g31307_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30746 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30746 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30746 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30746 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30767 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30767 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30767 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30767 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30746
+         __obj30767
          (cons (cons 'mutex '1)
                (cons (cons 'rkind '2)
                      (cons (cons 'wkind '3)
@@ -6841,9 +6841,9 @@
          '24
          '#f
          '#f)
-        __obj30746))
+        __obj30767))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:object-port|
-      (let ((__obj30747
+      (let ((__obj30768
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -6870,40 +6870,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30747 'object-port::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30747 'object-port '3 '#f '#f)
+        (##unchecked-structure-set! __obj30768 'object-port::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30768 'object-port '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30747
-         |gerbil/core/mop~MOP-system-classes[1]#_g31287_|
+         __obj30768
+         |gerbil/core/mop~MOP-system-classes[1]#_g31308_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30747
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31284_| '())
+         __obj30768
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31305_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30747 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30747 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30768 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30768 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30747
-         |gerbil/core/mop~MOP-system-classes[1]#_g31288_|
+         __obj30768
+         |gerbil/core/mop~MOP-system-classes[1]#_g31309_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30747
-         |gerbil/core/mop~MOP-system-classes[1]#_g31289_|
+         __obj30768
+         |gerbil/core/mop~MOP-system-classes[1]#_g31310_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30747 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30747 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30747 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30747 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30768 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30768 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30768 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30768 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30747
+         __obj30768
          (cons (cons 'mutex '1)
                (cons (cons 'rkind '2)
                      (cons (cons 'wkind '3)
@@ -6933,9 +6933,9 @@
          '24
          '#f
          '#f)
-        __obj30747))
+        __obj30768))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:character-port|
-      (let ((__obj30748
+      (let ((__obj30769
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -6962,40 +6962,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30748 'character-port::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30748 'character-port '3 '#f '#f)
+        (##unchecked-structure-set! __obj30769 'character-port::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30769 'character-port '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30748
-         |gerbil/core/mop~MOP-system-classes[1]#_g31290_|
+         __obj30769
+         |gerbil/core/mop~MOP-system-classes[1]#_g31311_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30748
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31287_| '())
+         __obj30769
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31308_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30748 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30748 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30769 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30769 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30748
-         |gerbil/core/mop~MOP-system-classes[1]#_g31291_|
+         __obj30769
+         |gerbil/core/mop~MOP-system-classes[1]#_g31312_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30748
-         |gerbil/core/mop~MOP-system-classes[1]#_g31292_|
+         __obj30769
+         |gerbil/core/mop~MOP-system-classes[1]#_g31313_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30748 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30748 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30748 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30748 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30769 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30769 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30769 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30769 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30748
+         __obj30769
          (cons (cons 'mutex '1)
                (cons (cons 'rkind '2)
                      (cons (cons 'wkind '3)
@@ -7052,9 +7052,9 @@
          '24
          '#f
          '#f)
-        __obj30748))
+        __obj30769))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:byte-port|
-      (let ((__obj30749
+      (let ((__obj30770
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -7081,40 +7081,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30749 'byte-port::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30749 'byte-port '3 '#f '#f)
+        (##unchecked-structure-set! __obj30770 'byte-port::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30770 'byte-port '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30749
-         |gerbil/core/mop~MOP-system-classes[1]#_g31293_|
+         __obj30770
+         |gerbil/core/mop~MOP-system-classes[1]#_g31314_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30749
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31290_| '())
+         __obj30770
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31311_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30749 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30749 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30770 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30770 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30749
-         |gerbil/core/mop~MOP-system-classes[1]#_g31294_|
+         __obj30770
+         |gerbil/core/mop~MOP-system-classes[1]#_g31315_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30749
-         |gerbil/core/mop~MOP-system-classes[1]#_g31295_|
+         __obj30770
+         |gerbil/core/mop~MOP-system-classes[1]#_g31316_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30749 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30749 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30749 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30749 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30770 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30770 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30770 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30770 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30749
+         __obj30770
          (cons (cons 'mutex '1)
                (cons (cons 'rkind '2)
                      (cons (cons 'wkind '3)
@@ -7183,9 +7183,9 @@
          '24
          '#f
          '#f)
-        __obj30749))
+        __obj30770))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:device-port|
-      (let ((__obj30750
+      (let ((__obj30771
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -7212,40 +7212,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30750 'device-port::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30750 'device-port '3 '#f '#f)
+        (##unchecked-structure-set! __obj30771 'device-port::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30771 'device-port '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30750
-         |gerbil/core/mop~MOP-system-classes[1]#_g31296_|
+         __obj30771
+         |gerbil/core/mop~MOP-system-classes[1]#_g31317_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30750
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31293_| '())
+         __obj30771
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31314_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30750 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30750 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30771 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30771 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30750
-         |gerbil/core/mop~MOP-system-classes[1]#_g31297_|
+         __obj30771
+         |gerbil/core/mop~MOP-system-classes[1]#_g31318_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30750
-         |gerbil/core/mop~MOP-system-classes[1]#_g31298_|
+         __obj30771
+         |gerbil/core/mop~MOP-system-classes[1]#_g31319_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30750 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30750 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30750 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30750 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30771 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30771 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30771 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30771 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30750
+         __obj30771
          (cons (cons 'mutex '1)
                (cons (cons 'rkind '2)
                      (cons (cons 'wkind '3)
@@ -7319,9 +7319,9 @@
          '24
          '#f
          '#f)
-        __obj30750))
+        __obj30771))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:vector-port|
-      (let ((__obj30751
+      (let ((__obj30772
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -7348,40 +7348,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30751 'vector-port::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30751 'vector-port '3 '#f '#f)
+        (##unchecked-structure-set! __obj30772 'vector-port::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30772 'vector-port '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30751
-         |gerbil/core/mop~MOP-system-classes[1]#_g31299_|
+         __obj30772
+         |gerbil/core/mop~MOP-system-classes[1]#_g31320_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30751
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31287_| '())
+         __obj30772
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31308_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30751 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30751 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30772 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30772 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30751
-         |gerbil/core/mop~MOP-system-classes[1]#_g31300_|
+         __obj30772
+         |gerbil/core/mop~MOP-system-classes[1]#_g31321_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30751
-         |gerbil/core/mop~MOP-system-classes[1]#_g31301_|
+         __obj30772
+         |gerbil/core/mop~MOP-system-classes[1]#_g31322_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30751 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30751 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30751 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30751 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30772 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30772 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30772 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30772 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30751
+         __obj30772
          (cons (cons 'mutex '1)
                (cons (cons 'rkind '2)
                      (cons (cons 'wkind '3)
@@ -7430,9 +7430,9 @@
          '24
          '#f
          '#f)
-        __obj30751))
+        __obj30772))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:string-port|
-      (let ((__obj30752
+      (let ((__obj30773
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -7459,40 +7459,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30752 'string-port::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30752 'string-port '3 '#f '#f)
+        (##unchecked-structure-set! __obj30773 'string-port::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30773 'string-port '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30752
-         |gerbil/core/mop~MOP-system-classes[1]#_g31302_|
+         __obj30773
+         |gerbil/core/mop~MOP-system-classes[1]#_g31323_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30752
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31290_| '())
+         __obj30773
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31311_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30752 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30752 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30773 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30773 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30752
-         |gerbil/core/mop~MOP-system-classes[1]#_g31303_|
+         __obj30773
+         |gerbil/core/mop~MOP-system-classes[1]#_g31324_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30752
-         |gerbil/core/mop~MOP-system-classes[1]#_g31304_|
+         __obj30773
+         |gerbil/core/mop~MOP-system-classes[1]#_g31325_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30752 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30752 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30752 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30752 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30773 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30773 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30773 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30773 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30752
+         __obj30773
          (cons (cons 'mutex '1)
                (cons (cons 'rkind '2)
                      (cons (cons 'wkind '3)
@@ -7558,9 +7558,9 @@
          '24
          '#f
          '#f)
-        __obj30752))
+        __obj30773))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:u8vector-port|
-      (let ((__obj30753
+      (let ((__obj30774
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -7587,40 +7587,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30753 'u8vector-port::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30753 'u8vector-port '3 '#f '#f)
+        (##unchecked-structure-set! __obj30774 'u8vector-port::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30774 'u8vector-port '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30753
-         |gerbil/core/mop~MOP-system-classes[1]#_g31305_|
+         __obj30774
+         |gerbil/core/mop~MOP-system-classes[1]#_g31326_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30753
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31293_| '())
+         __obj30774
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31314_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30753 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30753 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30774 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30774 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30753
-         |gerbil/core/mop~MOP-system-classes[1]#_g31306_|
+         __obj30774
+         |gerbil/core/mop~MOP-system-classes[1]#_g31327_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30753
-         |gerbil/core/mop~MOP-system-classes[1]#_g31307_|
+         __obj30774
+         |gerbil/core/mop~MOP-system-classes[1]#_g31328_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30753 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30753 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30753 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30753 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30774 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30774 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30774 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30774 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30753
+         __obj30774
          (cons (cons 'mutex '1)
                (cons (cons 'rkind '2)
                      (cons (cons 'wkind '3)
@@ -7698,9 +7698,9 @@
          '24
          '#f
          '#f)
-        __obj30753))
+        __obj30774))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:raw-device-port|
-      (let ((__obj30754
+      (let ((__obj30775
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -7727,40 +7727,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30754 'raw-device-port::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30754 'raw-device-port '3 '#f '#f)
+        (##unchecked-structure-set! __obj30775 'raw-device-port::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30775 'raw-device-port '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30754
-         |gerbil/core/mop~MOP-system-classes[1]#_g31308_|
+         __obj30775
+         |gerbil/core/mop~MOP-system-classes[1]#_g31329_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30754
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31284_| '())
+         __obj30775
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31305_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30754 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30754 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30775 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30775 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30754
-         |gerbil/core/mop~MOP-system-classes[1]#_g31309_|
+         __obj30775
+         |gerbil/core/mop~MOP-system-classes[1]#_g31330_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30754
-         |gerbil/core/mop~MOP-system-classes[1]#_g31310_|
+         __obj30775
+         |gerbil/core/mop~MOP-system-classes[1]#_g31331_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30754 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30754 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30754 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30754 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30775 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30775 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30775 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30775 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30754
+         __obj30775
          (cons (cons 'mutex '1)
                (cons (cons 'rkind '2)
                      (cons (cons 'wkind '3)
@@ -7791,9 +7791,9 @@
          '24
          '#f
          '#f)
-        __obj30754))
+        __obj30775))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:tcp-server-port|
-      (let ((__obj30755
+      (let ((__obj30776
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -7820,40 +7820,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30755 'tcp-server-port::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30755 'tcp-server-port '3 '#f '#f)
+        (##unchecked-structure-set! __obj30776 'tcp-server-port::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30776 'tcp-server-port '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30755
-         |gerbil/core/mop~MOP-system-classes[1]#_g31311_|
+         __obj30776
+         |gerbil/core/mop~MOP-system-classes[1]#_g31332_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30755
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31287_| '())
+         __obj30776
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31308_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30755 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30755 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30776 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30776 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30755
-         |gerbil/core/mop~MOP-system-classes[1]#_g31312_|
+         __obj30776
+         |gerbil/core/mop~MOP-system-classes[1]#_g31333_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30755
-         |gerbil/core/mop~MOP-system-classes[1]#_g31313_|
+         __obj30776
+         |gerbil/core/mop~MOP-system-classes[1]#_g31334_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30755 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30755 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30755 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30755 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30776 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30776 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30776 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30776 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30755
+         __obj30776
          (cons (cons 'mutex '1)
                (cons (cons 'rkind '2)
                      (cons (cons 'wkind '3)
@@ -7886,9 +7886,9 @@
          '24
          '#f
          '#f)
-        __obj30755))
+        __obj30776))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:udp-port|
-      (let ((__obj30756
+      (let ((__obj30777
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -7915,40 +7915,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30756 'udp-port::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30756 'udp-port '3 '#f '#f)
+        (##unchecked-structure-set! __obj30777 'udp-port::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30777 'udp-port '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30756
-         |gerbil/core/mop~MOP-system-classes[1]#_g31314_|
+         __obj30777
+         |gerbil/core/mop~MOP-system-classes[1]#_g31335_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30756
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31287_| '())
+         __obj30777
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31308_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30756 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30756 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30777 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30777 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30756
-         |gerbil/core/mop~MOP-system-classes[1]#_g31315_|
+         __obj30777
+         |gerbil/core/mop~MOP-system-classes[1]#_g31336_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30756
-         |gerbil/core/mop~MOP-system-classes[1]#_g31316_|
+         __obj30777
+         |gerbil/core/mop~MOP-system-classes[1]#_g31337_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30756 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30756 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30756 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30756 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30777 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30777 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30777 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30777 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30756
+         __obj30777
          (cons (cons 'mutex '1)
                (cons (cons 'rkind '2)
                      (cons (cons 'wkind '3)
@@ -7985,9 +7985,9 @@
          '24
          '#f
          '#f)
-        __obj30756))
+        __obj30777))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:directory-port|
-      (let ((__obj30757
+      (let ((__obj30778
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -8014,40 +8014,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30757 'directory-port::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30757 'directory-port '3 '#f '#f)
+        (##unchecked-structure-set! __obj30778 'directory-port::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30778 'directory-port '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30757
-         |gerbil/core/mop~MOP-system-classes[1]#_g31317_|
+         __obj30778
+         |gerbil/core/mop~MOP-system-classes[1]#_g31338_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30757
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31287_| '())
+         __obj30778
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31308_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30757 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30757 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30778 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30778 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30757
-         |gerbil/core/mop~MOP-system-classes[1]#_g31318_|
+         __obj30778
+         |gerbil/core/mop~MOP-system-classes[1]#_g31339_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30757
-         |gerbil/core/mop~MOP-system-classes[1]#_g31319_|
+         __obj30778
+         |gerbil/core/mop~MOP-system-classes[1]#_g31340_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30757 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30757 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30757 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30757 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30778 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30778 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30778 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30778 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30757
+         __obj30778
          (cons (cons 'mutex '1)
                (cons (cons 'rkind '2)
                      (cons (cons 'wkind '3)
@@ -8079,9 +8079,9 @@
          '24
          '#f
          '#f)
-        __obj30757))
+        __obj30778))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:event-queue-port|
-      (let ((__obj30758
+      (let ((__obj30779
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -8108,40 +8108,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30758 'event-queue-port::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30758 'event-queue-port '3 '#f '#f)
+        (##unchecked-structure-set! __obj30779 'event-queue-port::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30779 'event-queue-port '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30758
-         |gerbil/core/mop~MOP-system-classes[1]#_g31320_|
+         __obj30779
+         |gerbil/core/mop~MOP-system-classes[1]#_g31341_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30758
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31287_| '())
+         __obj30779
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31308_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30758 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30758 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30779 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30779 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30758
-         |gerbil/core/mop~MOP-system-classes[1]#_g31321_|
+         __obj30779
+         |gerbil/core/mop~MOP-system-classes[1]#_g31342_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30758
-         |gerbil/core/mop~MOP-system-classes[1]#_g31322_|
+         __obj30779
+         |gerbil/core/mop~MOP-system-classes[1]#_g31343_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30758 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30758 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30758 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30758 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30779 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30779 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30779 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30779 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30758
+         __obj30779
          (cons (cons 'mutex '1)
                (cons (cons 'rkind '2)
                      (cons (cons 'wkind '3)
@@ -8173,9 +8173,9 @@
          '24
          '#f
          '#f)
-        __obj30758))
+        __obj30779))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:table|
-      (let ((__obj30759
+      (let ((__obj30780
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -8202,40 +8202,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30759 'table::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30759 'table '3 '#f '#f)
+        (##unchecked-structure-set! __obj30780 'table::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30780 'table '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30759
-         |gerbil/core/mop~MOP-system-classes[1]#_g31323_|
+         __obj30780
+         |gerbil/core/mop~MOP-system-classes[1]#_g31344_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30759
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         __obj30780
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30759 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30759 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30780 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30780 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30759
-         |gerbil/core/mop~MOP-system-classes[1]#_g31324_|
+         __obj30780
+         |gerbil/core/mop~MOP-system-classes[1]#_g31345_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30759
-         |gerbil/core/mop~MOP-system-classes[1]#_g31325_|
+         __obj30780
+         |gerbil/core/mop~MOP-system-classes[1]#_g31346_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30759 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30759 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30759 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30759 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30780 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30780 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30780 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30780 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30759
+         __obj30780
          (cons (cons 'flags '1)
                (cons (cons 'test '2)
                      (cons (cons 'hash '3)
@@ -8245,9 +8245,9 @@
          '24
          '#f
          '#f)
-        __obj30759))
+        __obj30780))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:readenv|
-      (let ((__obj30760
+      (let ((__obj30781
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -8274,40 +8274,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30760 'readenv::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30760 'readenv '3 '#f '#f)
+        (##unchecked-structure-set! __obj30781 'readenv::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30781 'readenv '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30760
-         |gerbil/core/mop~MOP-system-classes[1]#_g31326_|
+         __obj30781
+         |gerbil/core/mop~MOP-system-classes[1]#_g31347_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30760
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         __obj30781
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30760 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30760 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30781 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30781 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30760
-         |gerbil/core/mop~MOP-system-classes[1]#_g31327_|
+         __obj30781
+         |gerbil/core/mop~MOP-system-classes[1]#_g31348_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30760
-         |gerbil/core/mop~MOP-system-classes[1]#_g31328_|
+         __obj30781
+         |gerbil/core/mop~MOP-system-classes[1]#_g31349_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30760 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30760 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30760 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30760 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30781 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30781 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30781 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30781 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30760
+         __obj30781
          (cons (cons 'port '1)
                (cons (cons 'readtable '2)
                      (cons (cons 'wrapper '3)
@@ -8324,9 +8324,9 @@
          '24
          '#f
          '#f)
-        __obj30760))
+        __obj30781))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:writeenv|
-      (let ((__obj30761
+      (let ((__obj30782
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -8353,40 +8353,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30761 'writeenv::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30761 'writeenv '3 '#f '#f)
+        (##unchecked-structure-set! __obj30782 'writeenv::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30782 'writeenv '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30761
-         |gerbil/core/mop~MOP-system-classes[1]#_g31329_|
+         __obj30782
+         |gerbil/core/mop~MOP-system-classes[1]#_g31350_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30761
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         __obj30782
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30761 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30761 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30782 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30782 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30761
-         |gerbil/core/mop~MOP-system-classes[1]#_g31330_|
+         __obj30782
+         |gerbil/core/mop~MOP-system-classes[1]#_g31351_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30761
-         |gerbil/core/mop~MOP-system-classes[1]#_g31331_|
+         __obj30782
+         |gerbil/core/mop~MOP-system-classes[1]#_g31352_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30761 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30761 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30761 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30761 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30782 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30782 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30782 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30782 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30761
+         __obj30782
          (cons (cons 'style '1)
                (cons (cons 'port '2)
                      (cons (cons 'readtable '3)
@@ -8406,9 +8406,9 @@
          '24
          '#f
          '#f)
-        __obj30761))
+        __obj30782))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:readtable|
-      (let ((__obj30762
+      (let ((__obj30783
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -8435,40 +8435,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30762 'readtable::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30762 'readtable '3 '#f '#f)
+        (##unchecked-structure-set! __obj30783 'readtable::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30783 'readtable '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30762
-         |gerbil/core/mop~MOP-system-classes[1]#_g31332_|
+         __obj30783
+         |gerbil/core/mop~MOP-system-classes[1]#_g31353_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30762
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         __obj30783
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30762 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30762 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30783 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30783 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30762
-         |gerbil/core/mop~MOP-system-classes[1]#_g31333_|
+         __obj30783
+         |gerbil/core/mop~MOP-system-classes[1]#_g31354_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30762
-         |gerbil/core/mop~MOP-system-classes[1]#_g31334_|
+         __obj30783
+         |gerbil/core/mop~MOP-system-classes[1]#_g31355_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30762 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30762 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30762 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30762 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30783 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30783 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30783 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30783 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30762
+         __obj30783
          (cons (cons 'case-conversion? '1)
                (cons (cons 'keywords-allowed? '2)
                      (cons (cons 'escaped-char-table '3)
@@ -8540,9 +8540,9 @@
          '24
          '#f
          '#f)
-        __obj30762))
+        __obj30783))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:processor|
-      (let ((__obj30763
+      (let ((__obj30784
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -8569,40 +8569,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30763 'processor::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30763 'processor '3 '#f '#f)
+        (##unchecked-structure-set! __obj30784 'processor::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30784 'processor '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30763
-         |gerbil/core/mop~MOP-system-classes[1]#_g31335_|
+         __obj30784
+         |gerbil/core/mop~MOP-system-classes[1]#_g31356_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30763
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         __obj30784
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30763 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30763 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30784 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30784 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30763
-         |gerbil/core/mop~MOP-system-classes[1]#_g31336_|
+         __obj30784
+         |gerbil/core/mop~MOP-system-classes[1]#_g31357_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30763
-         |gerbil/core/mop~MOP-system-classes[1]#_g31337_|
+         __obj30784
+         |gerbil/core/mop~MOP-system-classes[1]#_g31358_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30763 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30763 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30763 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30763 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30784 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30784 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30784 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30784 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30763
+         __obj30784
          (cons (cons 'lock1 '1)
                (cons (cons 'condvar-deq-next '2)
                      (cons (cons 'condvar-deq-prev '3)
@@ -8635,9 +8635,9 @@
          '24
          '#f
          '#f)
-        __obj30763))
+        __obj30784))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:vm|
-      (let ((__obj30764
+      (let ((__obj30785
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -8664,40 +8664,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30764 'vm::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30764 'vm '3 '#f '#f)
+        (##unchecked-structure-set! __obj30785 'vm::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30785 'vm '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30764
-         |gerbil/core/mop~MOP-system-classes[1]#_g31338_|
+         __obj30785
+         |gerbil/core/mop~MOP-system-classes[1]#_g31359_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30764
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         __obj30785
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30764 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30764 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30785 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30785 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30764
-         |gerbil/core/mop~MOP-system-classes[1]#_g31339_|
+         __obj30785
+         |gerbil/core/mop~MOP-system-classes[1]#_g31360_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30764
-         |gerbil/core/mop~MOP-system-classes[1]#_g31340_|
+         __obj30785
+         |gerbil/core/mop~MOP-system-classes[1]#_g31361_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30764 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30764 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30764 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30764 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30785 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30785 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30785 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30785 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30764
+         __obj30785
          (cons (cons 'lock1 '1)
                (cons (cons 'unused-field2 '2)
                      (cons (cons 'unused-field3 '3)
@@ -8728,9 +8728,9 @@
          '24
          '#f
          '#f)
-        __obj30764))
+        __obj30785))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:file-info|
-      (let ((__obj30765
+      (let ((__obj30786
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -8757,40 +8757,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30765 'file-info::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30765 'file-info '3 '#f '#f)
+        (##unchecked-structure-set! __obj30786 'file-info::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30786 'file-info '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30765
-         |gerbil/core/mop~MOP-system-classes[1]#_g31341_|
+         __obj30786
+         |gerbil/core/mop~MOP-system-classes[1]#_g31362_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30765
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         __obj30786
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30765 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30765 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30786 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30786 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30765
-         |gerbil/core/mop~MOP-system-classes[1]#_g31342_|
+         __obj30786
+         |gerbil/core/mop~MOP-system-classes[1]#_g31363_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30765
-         |gerbil/core/mop~MOP-system-classes[1]#_g31343_|
+         __obj30786
+         |gerbil/core/mop~MOP-system-classes[1]#_g31364_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30765 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30765 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30765 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30765 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30786 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30786 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30786 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30786 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30765
+         __obj30786
          (cons (cons 'type '1)
                (cons (cons 'device '2)
                      (cons (cons 'inode '3)
@@ -8811,9 +8811,9 @@
          '24
          '#f
          '#f)
-        __obj30765))
+        __obj30786))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:socket-info|
-      (let ((__obj30766
+      (let ((__obj30787
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -8840,48 +8840,48 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30766 'socket-info::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30766 'socket-info '3 '#f '#f)
+        (##unchecked-structure-set! __obj30787 'socket-info::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30787 'socket-info '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30766
-         |gerbil/core/mop~MOP-system-classes[1]#_g31344_|
+         __obj30787
+         |gerbil/core/mop~MOP-system-classes[1]#_g31365_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30766
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         __obj30787
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30766 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30766 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30787 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30787 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30766
-         |gerbil/core/mop~MOP-system-classes[1]#_g31345_|
+         __obj30787
+         |gerbil/core/mop~MOP-system-classes[1]#_g31366_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30766
-         |gerbil/core/mop~MOP-system-classes[1]#_g31346_|
+         __obj30787
+         |gerbil/core/mop~MOP-system-classes[1]#_g31367_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30766 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30766 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30766 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30766 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30787 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30787 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30787 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30787 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30766
+         __obj30787
          (cons (cons 'family '1)
                (cons (cons 'port-number '2) (cons (cons 'address '3) '())))
          '24
          '#f
          '#f)
-        __obj30766))
+        __obj30787))
     (define |gerbil/core/mop~MOP-system-classes[:0:]#:address-info|
-      (let ((__obj30767
+      (let ((__obj30788
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -8908,40 +8908,40 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj30767 'address-info::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj30767 'address-info '3 '#f '#f)
+        (##unchecked-structure-set! __obj30788 'address-info::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj30788 'address-info '3 '#f '#f)
         (##unchecked-structure-set!
-         __obj30767
-         |gerbil/core/mop~MOP-system-classes[1]#_g31347_|
+         __obj30788
+         |gerbil/core/mop~MOP-system-classes[1]#_g31368_|
          '5
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30767
-         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31094_| '())
+         __obj30788
+         (cons |gerbil/core/mop~MOP-system-classes[1]#_g31115_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30767 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj30767 '#t '12 '#f '#f)
+        (##unchecked-structure-set! __obj30788 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj30788 '#t '12 '#f '#f)
         (##unchecked-structure-set!
-         __obj30767
-         |gerbil/core/mop~MOP-system-classes[1]#_g31348_|
+         __obj30788
+         |gerbil/core/mop~MOP-system-classes[1]#_g31369_|
          '4
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj30767
-         |gerbil/core/mop~MOP-system-classes[1]#_g31349_|
+         __obj30788
+         |gerbil/core/mop~MOP-system-classes[1]#_g31370_|
          '16
          '#f
          '#f)
-        (##unchecked-structure-set! __obj30767 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj30767 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj30767 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj30767 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj30788 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj30788 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj30788 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj30788 '() '20 '#f '#f)
         (##unchecked-structure-set!
-         __obj30767
+         __obj30788
          (cons (cons 'family '1)
                (cons (cons 'socket-type '2)
                      (cons (cons 'protocol '3)
@@ -8949,4 +8949,4 @@
          '24
          '#f
          '#f)
-        __obj30767))))
+        __obj30788))))

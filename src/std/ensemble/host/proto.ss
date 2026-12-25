@@ -33,5 +33,7 @@
 
 (defmethod {:init! !TransportAuthorizationError}
   (lambda (self (cause : AuthorizationRequired))
+    ;; The imported initializer writes message, code and protocol.
+    (declare (pragma -Wno-constructor))
     (!Error:::init! self "authorization required" actor-error-auth-required proto:/ensemble/host)
     (set! self.cause cause)))

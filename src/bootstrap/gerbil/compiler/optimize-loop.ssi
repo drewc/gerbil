@@ -8,7 +8,8 @@ namespace: gxc
            (0 hash-update! 0 hash-update!)
            (0 hash-get 0 hash-get)
            (0 HashTable 0 HashTable)
-           (0 hash-put! 0 hash-put!))
+           (0 hash-put! 0 hash-put!)
+           (0 hash-ref 0 hash-ref))
           :gerbil/expander
           :gerbil/compiler/base
           :gerbil/compiler/method
@@ -21,6 +22,7 @@ namespace: gxc
           (spec: 0 peel-proof-loop peel-proof-loop)
           (spec: 0 improve-loop-region improve-loop-region)
           (spec: 0 find-loop-uses find-loop-uses)
+          (spec: 0 loop-index-sums loop-index-sums)
           (spec: 0 loop-index-relations loop-index-relations)
           (spec: 0 loop-spine-result loop-spine-result)
           (spec: 0 loop-spine-inputs loop-spine-inputs))
@@ -406,17 +408,16 @@ namespace: gxc
           macro:
           @spine-use-call%)
          (%#define-runtime loop-spine-inputs gxc#loop-spine-inputs)
-         (%#define-syntax
-          @loop-index-relations
-          |gxc[:0:]#@loop-index-relations|)
-         (%#define-runtime __loop-index-relations gxc#__loop-index-relations)
+         (%#define-syntax @loop-index-sums |gxc[:0:]#@loop-index-sums|)
+         (%#define-runtime __loop-index-sums gxc#__loop-index-sums)
          (%#define-runtime
-          loop-index-relations
-          gxc#loop-index-relations
+          loop-index-sums
+          gxc#loop-index-sums
           type:
-          (%#ref gerbil/compiler/optimize-loop~0~types#loop-index-relations)
+          (%#ref gerbil/compiler/optimize-loop~0~types#loop-index-sums)
           macro:
-          @loop-index-relations)
+          @loop-index-sums)
+         (%#define-runtime loop-index-relations gxc#loop-index-relations)
          (%#define-runtime ::loop-copy-barrier::t gxc#::loop-copy-barrier::t)
          (%#define-runtime
           ::loop-copy-barrier?

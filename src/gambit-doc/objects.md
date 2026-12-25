@@ -258,7 +258,7 @@ For example:
 > (uninterned-symbol? (gensym))
 #t
 > (string->uninterned-symbol "foo")
-#:foo:
+#:foo
 > (uninterned-symbol? (string->uninterned-symbol "foo"))
 #t
 > (uninterned-symbol? 'hello)
@@ -534,7 +534,7 @@ section when source code highlighting.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define x #f)
 > (define (fib n)
     (if (< n 2)

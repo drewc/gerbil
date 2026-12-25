@@ -23,6 +23,8 @@
   (create-directory test-directory)
   (write-fixture "simple.ss"
     "package: tags-test\n(export zebra (rename: alpha renamed) twice twice hello)\n(def zebra 1)\n(def alpha 2)\n(def twice 3)\n(defrule (hello) 'hi)\n(def private 9)\n")
+  (write-fixture "instance.ss"
+    "package: tags-test\n(import :std/struct/pqueue)\n(export #t)\n(definstance Jobs (PQueueOf :t :t))\n(def visible 42)\n")
   (write-fixture "unicode.ss"
     "package: tags-test\n;; λ🙂\n(export café)\n(def café 42)\n")
   (write-fixture "empty.ss" "")
@@ -105,6 +107,14 @@
                       (string-append "TAG " file "\n"))
         (check-equal? (read-file-string output)
                       (emacs-section file simple-body))))
+
+    (test-case "wildcard exports skip hygienic names from template instantiation"
+      (let ((file (test-path "instance.ss"))
+            (output (test-path "instance.tags")))
+        (capture-tags [file] output #f 'vim)
+        (let (tags (read-file-string output))
+          (check tags ? (cut string-contains <> (vim-record "visible" file 5)))
+          (check (string-contains tags "expander-mark") => #f))))
 
     (test-case "UTF-8 section sizes and source byte offsets"
       (let* ((file (test-path "unicode.ss"))

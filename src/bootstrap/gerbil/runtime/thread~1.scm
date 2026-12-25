@@ -1,22 +1,22 @@
 (declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
 (begin
-  (define |[1]#_g227126_|
+  (define |[1]#_g230052_|
     (gx#core-deserialize-mark
-     '(0 (new-value . _%new-value226015%_))
+     '(0 (new-value . _%new-value228941%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions))))
-  (define |[1]#_g227127_|
+  (define |[1]#_g230053_|
     (##structure
      gx#syntax-quote::t
      'new-value
      #f
      (gx#current-expander-context)
-     (list |[1]#_g227126_|)
+     (list |[1]#_g230052_|)
      #f))
   (begin
     (define |[:0:]#@make-system-thread|
-      (let ((__tmp227106 (gx#datum->syntax '#f 'make-system-thread))
-            (__tmp227105 (gx#datum->syntax '#f '__make-system-thread))
-            (__tmp227104
+      (let ((__tmp230032 (gx#datum->syntax '#f 'make-system-thread))
+            (__tmp230031 (gx#datum->syntax '#f '__make-system-thread))
+            (__tmp230030
              (cons (cons (gx#datum->syntax '#f 'thunk)
                          (cons (gx#datum->syntax '#f ':)
                                (cons (gx#datum->syntax '#f ':procedure) '())))
@@ -27,13 +27,13 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp227106
-         __tmp227105
-         __tmp227104)))
+         __tmp230032
+         __tmp230031
+         __tmp230030)))
     (define |[:0:]#@system-thread!|
-      (let ((__tmp227109 (gx#datum->syntax '#f 'system-thread!))
-            (__tmp227108 (gx#datum->syntax '#f '__system-thread!))
-            (__tmp227107
+      (let ((__tmp230035 (gx#datum->syntax '#f 'system-thread!))
+            (__tmp230034 (gx#datum->syntax '#f '__system-thread!))
+            (__tmp230033
              (cons (cons (gx#datum->syntax '#f 'thunk)
                          (cons (gx#datum->syntax '#f ':)
                                (cons (gx#datum->syntax '#f ':procedure) '())))
@@ -44,13 +44,13 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp227109
-         __tmp227108
-         __tmp227107)))
+         __tmp230035
+         __tmp230034
+         __tmp230033)))
     (define |[:0:]#@system-actor!|
-      (let ((__tmp227112 (gx#datum->syntax '#f 'system-actor!))
-            (__tmp227111 (gx#datum->syntax '#f '__system-actor!))
-            (__tmp227110
+      (let ((__tmp230038 (gx#datum->syntax '#f 'system-actor!))
+            (__tmp230037 (gx#datum->syntax '#f '__system-actor!))
+            (__tmp230036
              (cons (cons (gx#datum->syntax '#f 'thunk)
                          (cons (gx#datum->syntax '#f ':)
                                (cons (gx#datum->syntax '#f ':procedure) '())))
@@ -61,26 +61,26 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp227112
-         __tmp227111
-         __tmp227110)))
+         __tmp230038
+         __tmp230037
+         __tmp230036)))
     (define |[:0:]#@spawn|
-      (let ((__tmp227115 (gx#datum->syntax '#f 'spawn))
-            (__tmp227114 (gx#datum->syntax '#f '__spawn))
-            (__tmp227113
+      (let ((__tmp230041 (gx#datum->syntax '#f 'spawn))
+            (__tmp230040 (gx#datum->syntax '#f '__spawn))
+            (__tmp230039
              (cons (cons (gx#datum->syntax '#f 'f)
                          (cons (gx#datum->syntax '#f ':)
                                (cons (gx#datum->syntax '#f ':procedure) '())))
                    (gx#datum->syntax '#f 'args))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp227115
-         __tmp227114
-         __tmp227113)))
+         __tmp230041
+         __tmp230040
+         __tmp230039)))
     (define |[:0:]#@spawn/name|
-      (let ((__tmp227118 (gx#datum->syntax '#f 'spawn/name))
-            (__tmp227117 (gx#datum->syntax '#f '__spawn/name))
-            (__tmp227116
+      (let ((__tmp230044 (gx#datum->syntax '#f 'spawn/name))
+            (__tmp230043 (gx#datum->syntax '#f '__spawn/name))
+            (__tmp230042
              (cons (gx#datum->syntax '#f 'name)
                    (cons (cons (gx#datum->syntax '#f 'f)
                                (cons (gx#datum->syntax '#f ':)
@@ -89,13 +89,13 @@
                          (gx#datum->syntax '#f 'args)))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp227118
-         __tmp227117
-         __tmp227116)))
+         __tmp230044
+         __tmp230043
+         __tmp230042)))
     (define |[:0:]#@spawn/group|
-      (let ((__tmp227121 (gx#datum->syntax '#f 'spawn/group))
-            (__tmp227120 (gx#datum->syntax '#f '__spawn/group))
-            (__tmp227119
+      (let ((__tmp230047 (gx#datum->syntax '#f 'spawn/group))
+            (__tmp230046 (gx#datum->syntax '#f '__spawn/group))
+            (__tmp230045
              (cons (gx#datum->syntax '#f 'name)
                    (cons (cons (gx#datum->syntax '#f 'f)
                                (cons (gx#datum->syntax '#f ':)
@@ -104,13 +104,13 @@
                          (gx#datum->syntax '#f 'args)))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp227121
-         __tmp227120
-         __tmp227119)))
+         __tmp230047
+         __tmp230046
+         __tmp230045)))
     (define |[:0:]#@spawn-actor|
-      (let ((__tmp227124 (gx#datum->syntax '#f 'spawn-actor))
-            (__tmp227123 (gx#datum->syntax '#f '__spawn-actor))
-            (__tmp227122
+      (let ((__tmp230050 (gx#datum->syntax '#f 'spawn-actor))
+            (__tmp230049 (gx#datum->syntax '#f '__spawn-actor))
+            (__tmp230048
              (cons (cons (gx#datum->syntax '#f 'f)
                          (cons (gx#datum->syntax '#f ':)
                                (cons (gx#datum->syntax '#f ':procedure) '())))
@@ -130,28 +130,28 @@
                                      '()))))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp227124
-         __tmp227123
-         __tmp227122)))
+         __tmp230050
+         __tmp230049
+         __tmp230048)))
     (define |[:0:]#@unhandled-actor-exception-hook-set!|
-      (let ((__tmp227129
+      (let ((__tmp230055
              (gx#datum->syntax '#f 'unhandled-actor-exception-hook-set!))
-            (__tmp227128
+            (__tmp230054
              (gx#datum->syntax '#f '__unhandled-actor-exception-hook-set!))
-            (__tmp227125
-             (cons (cons (gx#datum->syntax |[1]#_g227127_| 'new-value '#f '#f)
+            (__tmp230051
+             (cons (cons (gx#datum->syntax |[1]#_g230053_| 'new-value '#f '#f)
                          (cons (gx#datum->syntax '#f ':?)
                                (cons (gx#datum->syntax '#f ':procedure) '())))
                    '())))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp227129
-         __tmp227128
-         __tmp227125)))
+         __tmp230055
+         __tmp230054
+         __tmp230051)))
     (define |[:0:]#@with-lock|
-      (let ((__tmp227133 (gx#datum->syntax '#f 'with-lock))
-            (__tmp227132 (gx#datum->syntax '#f '__with-lock))
-            (__tmp227131
+      (let ((__tmp230059 (gx#datum->syntax '#f 'with-lock))
+            (__tmp230058 (gx#datum->syntax '#f '__with-lock))
+            (__tmp230057
              (cons (cons (gx#datum->syntax '#f 'mx)
                          (cons (gx#datum->syntax '#f ':)
                                (cons (gx#datum->syntax '#f ':mutex) '())))
@@ -165,17 +165,17 @@
                                                              '())))
                                            '())))
                          '())))
-            (__tmp227130 (cons (gx#datum->syntax '#f 'R) '())))
+            (__tmp230056 (cons (gx#datum->syntax '#f 'R) '())))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__%|
-         __tmp227133
-         __tmp227132
-         __tmp227131
-         __tmp227130)))
+         __tmp230059
+         __tmp230058
+         __tmp230057
+         __tmp230056)))
     (define |[:0:]#@with-dynamic-lock|
-      (let ((__tmp227137 (gx#datum->syntax '#f 'with-dynamic-lock))
-            (__tmp227136 (gx#datum->syntax '#f '__with-dynamic-lock))
-            (__tmp227135
+      (let ((__tmp230063 (gx#datum->syntax '#f 'with-dynamic-lock))
+            (__tmp230062 (gx#datum->syntax '#f '__with-dynamic-lock))
+            (__tmp230061
              (cons (cons (gx#datum->syntax '#f 'mx)
                          (cons (gx#datum->syntax '#f ':)
                                (cons (gx#datum->syntax '#f ':mutex) '())))
@@ -189,17 +189,17 @@
                                                              '())))
                                            '())))
                          '())))
-            (__tmp227134 (cons (gx#datum->syntax '#f 'R) '())))
+            (__tmp230060 (cons (gx#datum->syntax '#f 'R) '())))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__%|
-         __tmp227137
-         __tmp227136
-         __tmp227135
-         __tmp227134)))
+         __tmp230063
+         __tmp230062
+         __tmp230061
+         __tmp230060)))
     (define |[:0:]#@with-exception-stack-trace|
-      (let ((__tmp227140 (gx#datum->syntax '#f 'with-exception-stack-trace))
-            (__tmp227139 (gx#datum->syntax '#f '__with-exception-stack-trace))
-            (__tmp227138
+      (let ((__tmp230066 (gx#datum->syntax '#f 'with-exception-stack-trace))
+            (__tmp230065 (gx#datum->syntax '#f '__with-exception-stack-trace))
+            (__tmp230064
              (cons (cons (gx#datum->syntax '#f 'thunk)
                          (cons (gx#datum->syntax '#f ':)
                                (cons (gx#datum->syntax '#f ':procedure) '())))
@@ -215,19 +215,19 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp227140
-         __tmp227139
-         __tmp227138)))
+         __tmp230066
+         __tmp230065
+         __tmp230064)))
     (define |[:0:]#@thread-dead?|
-      (let ((__tmp227143 (gx#datum->syntax '#f 'thread-dead?))
-            (__tmp227142 (gx#datum->syntax '#f '__thread-dead?))
-            (__tmp227141
+      (let ((__tmp230069 (gx#datum->syntax '#f 'thread-dead?))
+            (__tmp230068 (gx#datum->syntax '#f '__thread-dead?))
+            (__tmp230067
              (cons (cons (gx#datum->syntax '#f 'thread)
                          (cons (gx#datum->syntax '#f ':)
                                (cons (gx#datum->syntax '#f ':thread) '())))
                    '())))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp227143
-         __tmp227142
-         __tmp227141)))))
+         __tmp230069
+         __tmp230068
+         __tmp230067)))))

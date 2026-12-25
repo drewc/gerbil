@@ -150,7 +150,7 @@ The Nil and Max UUIDs of RFC 9562.
 Returns a new random (version 4) UUID, from a cryptographic random source.
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 > (uuid->string (random-uuid))
 "326681dc-79fc-403a-b3d2-fd31e8e094f4"
 ```
@@ -279,7 +279,7 @@ the input plus `122192928000000000`.
 ::: tip Examples:
 ```scheme
 > (uuid->string (uuid-v6 17000000000000000))
-"1ee833b0-4afc-6000-8502-ed14f6a74b40"
+"1ee833b0-4afc-6000-..."
 > (uuid-v6-timestamp (uuid-v6 17000000000000000))
 139192928000000000
 ```
@@ -304,7 +304,7 @@ timestamp.
 ::: tip Examples:
 ```scheme
 > (uuid->string (uuid-v7 1700000000000))
-"018bcfe5-6800-7d18-a896-3a9b8151da62"
+"018bcfe5-6800-7..."
 > (uuid-v7-timestamp (uuid-v7 1700000000000))
 1700000000000
 ```

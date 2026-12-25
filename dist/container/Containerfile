@@ -1,0 +1,65 @@
+# Gerbil on one distribution, from the source tarball. The Makefile here gives
+# the arguments; distros.mk has their values.
+#
+#   gerbil    the image: Gerbil in /opt/gerbil, and what gxc needs
+#   package   that Gerbil as a package, in /out, installed and checked in the
+#             plain image of the distribution
+ARG base
+ARG nfpm=docker.io/goreleaser/nfpm:v2.49.2
+
+FROM ${base} AS toolchain
+ARG format
+ARG depends
+COPY install.sh /usr/local/lib/gerbil-dist/
+RUN /usr/local/lib/gerbil-dist/install.sh ${format} ${depends}
+ENV PATH=/opt/gerbil/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+FROM toolchain AS build
+ARG format
+ARG build_depends
+RUN /usr/local/lib/gerbil-dist/install.sh ${format} ${build_depends}
+ARG tag
+ARG jobs=1
+ARG configure_args=
+COPY out/source/gerbil-${tag}.tar.gz /usr/src/
+# An empty march is for any CPU of the architecture, not only this one.
+RUN cd /usr/src \
+    && tar -xzf gerbil-${tag}.tar.gz \
+    && cd gerbil-${tag} \
+    && ./configure --prefix=/opt/gerbil --enable-march= ${configure_args} \
+    && GERBIL_BUILD_CORES=${jobs} make \
+    && make install > /dev/null \
+    && rm -rf /usr/src/gerbil-${tag}*
+# The debug information of the C code is a quarter of the installation.
+RUN find /opt/gerbil -type f \( -name '*.o[0-9]*' -o -path '*/bin/gerbil' \) \
+    -exec strip --strip-debug {} +
+
+FROM toolchain AS gerbil
+ARG tag
+COPY --from=build /opt/gerbil /opt/gerbil
+COPY check.sh /usr/local/lib/gerbil-dist/
+RUN /usr/local/lib/gerbil-dist/check.sh ${tag} && rm -r /usr/local/lib/gerbil-dist
+LABEL org.opencontainers.image.title="Gerbil Scheme" \
+      org.opencontainers.image.source="https://git.cons.io/mighty-gerbils/gerbil" \
+      org.opencontainers.image.version="${tag}"
+WORKDIR /work
+CMD ["gerbil"]
+
+FROM ${nfpm} AS nfpm
+
+FROM build AS packager
+ARG format
+ARG depends
+ARG tag
+ARG package_revision=1
+COPY --from=nfpm /usr/bin/nfpm /usr/local/bin/
+COPY package.sh /usr/local/lib/gerbil-dist/
+RUN /usr/local/lib/gerbil-dist/package.sh ${format} ${tag} ${package_revision} /out ${depends}
+
+FROM ${base} AS package
+ARG format
+ARG tag
+COPY --from=packager /out/ /out/
+COPY install.sh check.sh /usr/local/lib/gerbil-dist/
+RUN /usr/local/lib/gerbil-dist/install.sh ${format} /out/* \
+    && /usr/local/lib/gerbil-dist/check.sh ${tag}

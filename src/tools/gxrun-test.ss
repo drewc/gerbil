@@ -1,6 +1,7 @@
 ;;; -*- Gerbil -*-
 ;;; © Gerbil contributors
-(import :std/error
+(import (only-in :std/cli/getopt getopt-error?)
+        :std/error
         :std/io/tempfile
         :std/misc/process
         :std/test
@@ -9,10 +10,14 @@
 
 (def gxrun-test
   (test-suite "gxrun"
-    (test-case "invalid arguments and incompatible modules raise contract violations"
+    (test-case "malformed module names are usage errors"
+      (parameterize ((exit-on-error? #f))
+        (check-exception (gxrun/main ":") getopt-error?)
+        (check-exception (gxrun/main "-L" ":" "gerbil/runtime") getopt-error?)))
+
+    (test-case "missing and incompatible modules raise contract violations"
       (parameterize ((exit-on-error? #f))
         (check-exception (gxrun/main) ContractViolation?)
-        (check-exception (gxrun/main ":") ContractViolation?)
         (check-exception (gxrun/main "--require-version" "different" "gerbil/runtime") ContractViolation?)
         (check-exception (gxrun/main "--allow-version-mismatch" "--require-arch" "different" "gerbil/runtime")
                          ContractViolation?)

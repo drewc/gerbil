@@ -397,6 +397,14 @@ namespace: gxc
     ((_ . body)
      ['begin (syntax->datum #'body) ...])))
 
+;; Pragmas are consumed by gxc. Keep neighboring Gambit declarations intact.
+(def (backend-declarations decls)
+  (filter-map (lambda (decl)
+                (ast-case decl (pragma)
+                  ((pragma . _) #f)
+                  (_ (syntax->datum decl))))
+              decls))
+
 ;; Consume compiler annotations here. Gambit declarations also affect how the
 ;; enclosed expression is generated, so install them while descending.
 (def (generate-runtime-begin-annotation% self stx)
@@ -419,18 +427,23 @@ namespace: gxc
        ;; other annotations
        (compile-e self #'expr)))
     ((_ ann expr)
-     (let (decls (map syntax->datum #'ann))
-       (parameterize ((current-compile-decls (append decls (current-compile-decls))))
-         ['begin ['declare decls ...]
-                 (compile-e self #'expr)])))))
+     (let (decls (backend-declarations #'ann))
+       (if (null? decls)
+         (compile-e self #'expr)
+         (parameterize ((current-compile-decls (append decls (current-compile-decls))))
+           ['begin ['declare decls ...]
+                   (compile-e self #'expr)]))))))
 
 ;; Record the declaration for subsequent forms and emit it for Gambit.
 (def (generate-runtime-declare% self stx)
   (ast-case stx ()
     ((_ . decls)
-     (let (decls (map syntax->datum #'decls))
-       (current-compile-decls (append decls (current-compile-decls)))
-       ['declare decls ...]))))
+     (let (decls (backend-declarations #'decls))
+       (if (null? decls)
+         '(begin)
+         (begin
+           (current-compile-decls (append decls (current-compile-decls)))
+           ['declare decls ...]))))))
 
 ;; Give a single definition its runtime name. For destructuring, evaluate the
 ;; producer once and bind each requested position from that result.
@@ -1731,9 +1744,10 @@ namespace: gxc
 ;; sequence that will be written out.
 (defmethod {:init! meta-state}
   (lambda (self ctx)
-    (struct-instance-init! self
-      (module-id->path-string (expander-context-id ctx))
-      1 (make-hash-table-eq) [])))
+    (set! self.src (module-id->path-string (expander-context-id ctx)))
+    (set! self.n 1)
+    (set! self.open (make-hash-table-eq))
+    (set! self.blocks [])))
 
 ;; Compile synthetic types in the lexical module and phase that declare them.
 ;; Load their section after the syntax heads it may refer to, before the

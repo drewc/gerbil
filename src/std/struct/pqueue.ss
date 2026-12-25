@@ -36,7 +36,11 @@
                          (isz  : :fixnum))
   (let (e (make-vector (fx1+ isz)))
     (set! (heap-size e) 0)
-    (struct-instance-init! self e cmp prio)))
+    (set! self.e e)
+    ;; The parameters above already check the two procedures at T and P.
+    ;; The abstract template's erased setters would require a wider domain.
+    (&PQueueOf::template-unchecked-cmp-set! self cmp)
+    (&PQueueOf::template-unchecked-prio-set! self prio)))
 
 (defmethod {:init! PQueueOf::template}
   (lambda (self prio (cmp <)

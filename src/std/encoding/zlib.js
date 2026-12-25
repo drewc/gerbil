@@ -78,7 +78,7 @@
 
   // It yields to get more input or space for output, and returns the last result. It never
   // takes more bytes than it needs.
-  function* decode(z) {
+  function* decode(z, raw) {
     let hold = 0, count = 0;                               // bits that are read, but not used
     const window = new Uint8Array(32768);
     let at = 0, size = 0, check, gzip = false;
@@ -95,8 +95,10 @@
     // add what went to the output to the checksum
     z.checksum = (b, start, end) => { check = (gzip ? crc32 : adler32)(check, b, start, end); };
 
-    const first = yield* bits(8), second = yield* bits(8);
-    if (first === 31 && second === 139) {
+    const first = raw ? 0 : yield* bits(8), second = raw ? 0 : yield* bits(8);
+    if (raw) {
+      z.checksum = () => {};
+    } else if (first === 31 && second === 139) {
       let crc = 0;
       const byte = function* () {
         const b = yield* bits(8);
@@ -239,6 +241,7 @@
 
     hold = count = 0;
     z.flushChecksum();
+    if (raw) return STREAM_END;
     let a = yield* bits(16), b = yield* bits(16);
     if (gzip ? (b << 16 | a) !== check : ((a & 255) << 24 | a >> 8 << 16 | (b & 255) << 8 | b >> 8) !== check) {
       return fail('incorrect data check');
@@ -342,14 +345,15 @@
   };
 
   // How hard it looks for repetitions at each level, as in zlib: the number of places that it
-  // tries, the length that is good enough, and if it compares with a match one byte later
-  const LEVELS = [null, [4, 8], [5, 16], [6, 32], [16, 16, true], [32, 32, true], [128, 128, true],
-                  [256, 128, true], [1024, 258, true], [4096, 258, true]];
+  // tries, the length that is good enough, and for the levels that compare with a match one byte
+  // later, the length under which they do, and the length from which they try a quarter as many
+  const LEVELS = [null, [4, 8], [5, 16], [6, 32], [16, 16, 4, 4], [32, 32, 16, 8], [128, 128, 16, 8],
+                  [256, 128, 32, 8], [1024, 258, 128, 32], [4096, 258, 258, 32]];
   const BLOCK = 65536, SPACE = 4 * 32768;
 
   // Find the symbols of a block: literals are bytes, and matches length << 16 | distance
   const findMatches = (z, start, end) => {
-    const [tries, enough, lazy] = LEVELS[z.level];
+    const [tries, enough, lazy, good] = LEVELS[z.level];
     const { bytes, heads, previous, symbols } = z;
     const insert = (i) => {                                // => the last place with the same hash
       if (i + 2 >= end) return -1;
@@ -363,7 +367,7 @@
       const most = Math.min(258, end - i);
       length = best; distance = 0;
       if (best >= most) return;
-      for (let k = tries; place >= 0 && place > i - 32768 && k--; place = previous[place & 32767]) {
+      for (let k = lazy && best >= good ? tries >> 2 : tries; place >= 0 && place > i - 32768 && k--; place = previous[place & 32767]) {
         if (bytes[place + length] !== bytes[i + length] || bytes[place] !== bytes[i]) continue;
         let m = 1;
         while (m < most && bytes[place + m] === bytes[i + m]) m++;
@@ -379,7 +383,7 @@
       if (!distance) { symbols[n++] = bytes[i++]; continue; }
       const size = length, from = distance;
       let next = i + 1;
-      if (lazy && size < enough && next < end) {
+      if (lazy && size < lazy && next < end) {
         find(next, insert(next), size);
         if (distance) { symbols[n++] = bytes[i]; i = next; found = true; continue; }
         next++;
@@ -481,7 +485,7 @@
     }
     const count = Math.min(size, BLOCK - (z.at - z.from), SPACE - z.at);
     z.bytes.set(input.subarray(start, start + count), z.at);
-    z.check = (z.gzip ? crc32 : adler32)(z.check, input, start, start + count);
+    if (!z.raw) z.check = (z.gzip ? crc32 : adler32)(z.check, input, start, start + count);
     z.at += count; z.size += count;
     return count;
   };
@@ -500,7 +504,7 @@
       putBlock(z, true);
       reserve(z, 1); align(z);
       const { check: c, size: n } = z;
-      putBytes(z, z.gzip ? [c, c >> 8, c >> 16, c >> 24, n, n / 2 ** 8, n / 2 ** 16, n / 2 ** 24].map(Math.trunc)
+      if (!z.raw) putBytes(z, z.gzip ? [c, c >> 8, c >> 16, c >> 24, n, n / 2 ** 8, n / 2 ** 16, n / 2 ** 24].map(Math.trunc)
         : [c >> 24, c >> 16, c >> 8, c]);
       z.finished = true;
     }
@@ -529,16 +533,18 @@
     constants: { OK, STREAM_END, NEED_DICT, STREAM_ERROR, DATA_ERROR, BUF_ERROR },
     create: () => ({ totals: { in: 0, out: 0 }, called: {}, inputLeft: 0, outputLeft: 0, message: undefined }),
     total,
-    inflateInit(z) { z.decoder = decode(z); z.result = undefined; return OK; },
+    crc32,
+    inflateInit(z, raw) { z.decoder = decode(z, raw); z.result = undefined; return OK; },
     inflate,
-    deflateInit(z, level, gzip) {
+    deflateInit(z, level, format) {
       if (level < -1 || level > 9) return STREAM_ERROR;
+      const gzip = format === 'gzip', raw = format === 'raw';
       if (level === -1) level = 6;
       const places = () => new Int32Array(32768).fill(-1);
-      Object.assign(z, { level, gzip, check: gzip ? 0 : 1, size: 0, hold: 0, count: 0, finished: false,
+      Object.assign(z, { level, gzip, raw, check: gzip ? 0 : 1, size: 0, hold: 0, count: 0, finished: false,
                          bytes: new Uint8Array(SPACE), from: 0, at: 0, heads: places(), previous: places(),
                          symbols: new Int32Array(BLOCK), ready: new Uint8Array(1024), taken: 0, made: 0 });
-      putBytes(z, gzip ? [31, 139, 8, 0, 0, 0, 0, 0, level === 9 ? 2 : level === 1 ? 4 : 0, 3]
+      if (!raw) putBytes(z, gzip ? [31, 139, 8, 0, 0, 0, 0, 0, level === 9 ? 2 : level === 1 ? 4 : 0, 3]
         : [0x78, level < 2 ? 0x01 : level < 6 ? 0x5e : level === 6 ? 0x9c : 0xda]);
       return OK;
     },

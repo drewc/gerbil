@@ -366,7 +366,7 @@ Note that the padding is written before the sign.
 
 ::: tip Examples:
 ```scheme
-> (write-decimal #t 1234/100)
-12.34
+> (write-decimal #f 1234/100)
+"12.34"
 ```
 :::

@@ -45,10 +45,10 @@ namespace: gxc
           (spec: 0 module-source-file? module-source-file?)
           (spec: 0 module-source-changed? module-source-changed?)
           (spec: 0 module-stale-source module-stale-source)
-          (spec: 0 module-file-id module-file-id))
+          (spec: 0 module-file-id module-file-id)
+          (spec: 0 gambit-c-compiler gambit-c-compiler))
          (%#extern (gerbil-path gerbil-path))
          (%#define-runtime default-gerbil-gsc gxc#default-gerbil-gsc)
-         (%#define-runtime default-gerbil-gcc gxc#default-gerbil-gcc)
          (%#define-runtime default-gerbil-ar gxc#default-gerbil-ar)
          (%#define-runtime +driver-mutex+ gxc#+driver-mutex+)
          (%#begin (%#begin-syntax
@@ -272,9 +272,32 @@ namespace: gxc
          (%#define-runtime gerbil-gsc gxc#gerbil-gsc)
          (%#define-runtime +gerbil-gcc+ gxc#+gerbil-gcc+ mutable: #t)
          (%#define-runtime gerbil-gcc gxc#gerbil-gcc)
+         (%#begin (%#define-runtime
+                   gambit-c-compiler__%
+                   gxc#gambit-c-compiler__%)
+                  (%#begin (%#define-runtime
+                            gambit-c-compiler__0
+                            gxc#gambit-c-compiler__0)
+                           (%#define-runtime
+                            gambit-c-compiler
+                            gxc#gambit-c-compiler
+                            type:
+                            (%#ref gerbil/compiler/driver~0~types#gambit-c-compiler))))
+         (%#define-runtime gambuild-c-compiler gxc#gambuild-c-compiler)
          (%#define-runtime +gerbil-ar+ gxc#+gerbil-ar+ mutable: #t)
          (%#define-runtime gerbil-ar gxc#gerbil-ar)
          (%#define-runtime gerbil-rpath gxc#gerbil-rpath)
+         (%#begin (%#define-runtime
+                   gerbil-configured-ld-options__%
+                   gxc#gerbil-configured-ld-options__%)
+                  (%#begin (%#define-runtime
+                            gerbil-configured-ld-options__0
+                            gxc#gerbil-configured-ld-options__0)
+                           (%#define-runtime
+                            gerbil-configured-ld-options
+                            gxc#gerbil-configured-ld-options
+                            type:
+                            (%#ref gerbil/compiler/driver~0~types#gerbil-configured-ld-options))))
          (%#define-runtime compiler-obj-suffix gxc#compiler-obj-suffix)
          (%#define-runtime include-source gxc#include-source)
          (%#define-runtime gerbil-runtime-modules gxc#gerbil-runtime-modules)
@@ -306,21 +329,46 @@ namespace: gxc
          (%#define-runtime
           compile-executable-module
           gxc#compile-executable-module)
-         (%#define-syntax @module-link-options |gxc[:0:]#@module-link-options|)
-         (%#define-runtime __module-link-options gxc#__module-link-options)
+         (%#define-syntax
+          @module-build-options
+          |gxc[:0:]#@module-build-options|)
+         (%#define-runtime __module-build-options gxc#__module-build-options)
          (%#define-runtime
-          module-link-options
-          gxc#module-link-options
+          module-build-options
+          gxc#module-build-options
           type:
-          (%#ref gerbil/compiler/driver~0~types#module-link-options)
+          (%#ref gerbil/compiler/driver~0~types#module-build-options)
           macro:
-          @module-link-options)
+          @module-build-options)
+         (%#define-runtime module-link-options gxc#module-link-options)
+         (%#define-syntax @order-link-options |gxc[:0:]#@order-link-options|)
+         (%#define-runtime __order-link-options gxc#__order-link-options)
+         (%#define-runtime
+          order-link-options
+          gxc#order-link-options
+          type:
+          (%#ref gerbil/compiler/driver~0~types#order-link-options)
+          macro:
+          @order-link-options)
          (%#define-runtime
           object-file-lock-command
           gxc#object-file-lock-command)
+         (%#define-runtime make-atomic-temp-path gxc#make-atomic-temp-path)
          (%#define-runtime
           invoke-with-object-file-lock
           gxc#invoke-with-object-file-lock)
+         (%#define-runtime writable-lock-path? gxc#writable-lock-path?)
+         (%#define-syntax
+          @delete-exe-stub-files
+          |gxc[:0:]#@delete-exe-stub-files|)
+         (%#define-runtime __delete-exe-stub-files gxc#__delete-exe-stub-files)
+         (%#define-runtime
+          delete-exe-stub-files
+          gxc#delete-exe-stub-files
+          type:
+          (%#ref gerbil/compiler/driver~0~types#delete-exe-stub-files)
+          macro:
+          @delete-exe-stub-files)
          (%#define-runtime
           compile-executable-module/separate
           gxc#compile-executable-module/separate)
@@ -330,9 +378,9 @@ namespace: gxc
          (%#define-runtime find-export-binding gxc#find-export-binding)
          (%#define-runtime find-runtime-symbol gxc#find-runtime-symbol)
          (%#define-runtime
-          find-runtime-module-deps
-          gxc#find-runtime-module-deps)
-         (%#define-runtime find-static-module-file gxc#find-static-module-file)
+          static-module-search-path
+          gxc#static-module-search-path)
+         (%#define-runtime resolve-link-modules gxc#resolve-link-modules)
          (%#define-runtime file-empty? gxc#file-empty?)
          (%#define-runtime compile-top-module gxc#compile-top-module)
          (%#define-runtime collect-bindings gxc#collect-bindings)
@@ -357,6 +405,9 @@ namespace: gxc
                   (%#begin (%#define-runtime
                             compile-scm-file__0
                             gxc#compile-scm-file__0)
+                           (%#define-runtime
+                            compile-scm-file__1
+                            gxc#compile-scm-file__1)
                            (%#define-runtime
                             compile-scm-file
                             gxc#compile-scm-file

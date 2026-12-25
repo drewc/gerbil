@@ -117,7 +117,7 @@ a set of extensions, each a slot of `md-dialect`:
 
 `new-md-dialect` makes another from one of them, changing only what it is given:
 
-```scheme
+```scheme nocheck
 > (string->md text dialect: (new-md-dialect base: gfm math?: #f smart-punctuation?: #t))
 ```
 

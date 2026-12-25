@@ -3,9 +3,9 @@ prelude: "../core"
 package: gerbil/compiler
 namespace: gxc
 
-(import (only-in "../runtime/hash" HashTable hash-get hash-put! hash-update!)
+(import (only-in "../runtime/hash" HashTable hash-get hash-put! hash-ref hash-update!)
         "../expander" "base" "method" "inference" "optimize-base" "optimize-flow" "optimize-xform" "optimize-top")
-(export peel-proof-loop improve-loop-region find-loop-uses loop-index-relations
+(export peel-proof-loop improve-loop-region find-loop-uses loop-index-sums loop-index-relations
         loop-spine-result loop-spine-inputs)
 
 ;; Record direct calls and the predicates on their paths. A reference used as
@@ -34,16 +34,18 @@ namespace: gxc
        (ormap (cut compile-e self <>) #'args)))
     (_ (find-body% self stx))))
 
-;; Accumulate tests known to have succeeded on the way to each call. Keep the
-;; extra assumption local to the consequent.
+;; Accumulate tests known to have succeeded or failed on the way to each call.
+;; Keep each branch's assumption local to its arm.
 (def (loop-use-if% (self :- ::loop-uses) stx)
   (ast-case stx ()
     ((_ test yes no)
      (or (compile-e self #'test)
-         (let (then (struct-copy self) :- ::loop-uses)
-           (set! then.tests (cons #'test self.tests))
-           (compile-e then #'yes))
-         (compile-e self #'no)))))
+         (let ((then (struct-copy self) :- ::loop-uses)
+               (else (struct-copy self) :- ::loop-uses))
+           (set! then.tests (cons (cons #t #'test) self.tests))
+           (set! else.tests (cons (cons #f #'test) self.tests))
+           (or (compile-e then #'yes)
+               (compile-e else #'no)))))))
 
 ;; Collect all inputs to local continuations as well as direct back edges.
 ;; Keep these separate from the single-use map used by call optimization.
@@ -181,16 +183,17 @@ namespace: gxc
           #'(formal ...) types (iota arity)))))
     (_ #f)))
 
+(def (loop-index-sums (rules : HashTable))
+  (filter-map (lambda (rule)
+                (match rule
+                  ([_ ['result-operation op 'index-sum] []] op)
+                  (else #f)))
+    (hash-ref rules 'result-operation [])))
+
 ;; Compare each pair of progressions pointwise, including their initial
 ;; values. A single unknown update disqualifies that index. The induction
 ;; proves natural numbers, not machine bounds: generic addition may widen.
-(def (loop-index-relations formals init edges (rules : HashTable) operand call)
-  (def additions
-    (filter-map (lambda (rule)
-                  (match rule
-                    ([_ ['result-operation op 'index-sum] []] op)
-                    (else #f)))
-      (or (hash-get rules 'result-operation) [])))
+(def (loop-index-relations formals init edges additions operand call)
   (def (stride i arg)
     (if (eq? (operand arg) i) 0
       (match (call arg)
@@ -433,7 +436,7 @@ namespace: gxc
                          (let (edges [])
                            (def (record args _) (set! edges (cons args edges)))
                            (and (not (find-loop-uses #'body id: #'id record: record))
-                                (loop-index-relations formals init edges rules
+                                (loop-index-relations formals init edges (loop-index-sums rules)
                                   (cut operand <> stable) call)))))
                    (facts (if related (append related stable) stable)))
               ;; Peeling needs one tail edge. Index induction only needs

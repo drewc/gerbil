@@ -19,7 +19,9 @@
         :std/list/list
         :std/string/misc
         :std/format)
-(export main)
+(export main
+        ;; for the source links of make-doc.ss
+        classify scheme-info? def-info? heading-topic block-names definers)
 
 ;; Reference pages only, and not what doc/nav.ss leaves out of the site.
 (def roots '("src/std" "src/gerbil" "src/gambit-doc" "src/tools" "src/lang"))
@@ -102,6 +104,9 @@
              (not (memv (string-ref text i) '(#\space #\tab #\( #\) #\[ #\]))))
       (loop (fx+ i 1))
       (substring text start i))))
+
+(def (heading-topic line level)
+  (token line (fx+ level 1)))
 
 (def (line-name line topic)
   (let (n (string-length line))
@@ -261,7 +266,7 @@
                                  marked
                                  (let (s (find (lambda (b) (scheme-info? (car b))) bs))
                                    (if s [s] []))))
-                    (topic (token (vector-ref lines i) (fx+ level 1)))
+                    (topic (heading-topic (vector-ref lines i) level))
                     (names (append-map (lambda (b) (block-names (cdr b) topic)) signature))
                     (rank (cond ((null? marked) 2) ((refers? i) 1) (else 0))))
                (loop (fx+ i 1)

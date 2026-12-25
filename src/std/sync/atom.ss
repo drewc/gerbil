@@ -110,7 +110,7 @@
 (defstruct AtomicCounter (v) final: #t constructor: :init!)
 (defmethod {:init! AtomicCounter}
   (lambda (self (initial-value : :fixnum := 0))
-    (struct-instance-init! self (vector initial-value))))
+    (set! self.v (vector initial-value))))
 
 (def (increment-atomic-counter! (counter : AtomicCounter) (increment : :fixnum := 1)) => :fixnum
   (let retry ()

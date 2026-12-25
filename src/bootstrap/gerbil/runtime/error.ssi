@@ -67,7 +67,9 @@ namespace: #f
           make-Error
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax Error)))
+                  (%#quote-syntax Error))
+          type:
+          (%#ref gerbil/runtime/error~0~types#make-Error))
          (%#define-runtime
           Error-message
           Error-message
@@ -366,7 +368,7 @@ namespace: #f
           (%#call (%#ref gerbil/core/contract~TypeInfo#restore-quantified-type)
                   (%#call (%#ref list)
                           (%#let-values
-                           (((_g202664_)
+                           (((_g205583_)
                              (%#call (%#ref ##structure)
                                      (%#ref gx#syntax-quote::t)
                                      (%#quote H)
@@ -374,9 +376,9 @@ namespace: #f
                                      (%#call (%#ref gx#current-expander-context))
                                      (%#quote ())
                                      (%#quote #f))))
-                           (%#ref _g202664_))
+                           (%#ref _g205583_))
                           (%#let-values
-                           (((_g202665_)
+                           (((_g205584_)
                              (%#call (%#ref ##structure)
                                      (%#ref gx#syntax-quote::t)
                                      (%#quote R)
@@ -384,7 +386,7 @@ namespace: #f
                                      (%#call (%#ref gx#current-expander-context))
                                      (%#quote ())
                                      (%#quote #f))))
-                           (%#ref _g202665_)))
+                           (%#ref _g205584_)))
                   (%#call (%#ref gerbil/core/contract~TypeInfo#restore-signature)
                           (%#quote ((((handler required #f (: (Fn (:t) H)))
                                       (thunk required #f (: (Fn () R))))

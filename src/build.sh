@@ -245,7 +245,9 @@ build_stage1 () {
   # The bootstrap runtime and its expander must use the same procedure entries.
   GERBIL_LOADPATH="${GERBIL_STAGE0}/lib" GERBIL_BUILTIN_SSXI="${target_lib_gerbil}/builtin.ssxi" \
     "${GERBIL_STAGE0}/bin/boot-gxi" ./build/build-builtin-ssxi.ss || die
-  GERBIL_LOADPATH="${GERBIL_STAGE0}/lib" core_compile "${GERBIL_STAGE0}/bin/boot-gxi" ./build/build1.ss || die
+  # With env, because an assignment before a shell function stays set after the
+  # call in the sh of macOS, and the rest would build with the bootstrap compiler.
+  core_compile env GERBIL_LOADPATH="${GERBIL_STAGE0}/lib" "${GERBIL_STAGE0}/bin/boot-gxi" ./build/build1.ss || die
 
   build_stage1_bach
 }

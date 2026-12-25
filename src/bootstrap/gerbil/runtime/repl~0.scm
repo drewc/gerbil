@@ -1,31 +1,31 @@
 (declare (block) (standard-bindings) (extended-bindings))
 (define replx
   (lambda ()
-    (letrec ((_%write-reason227342%_
-              (lambda (_%exn227370%_)
-                (lambda (_%cont227372%_ _%port227373%_)
+    (letrec ((_%write-reason230268%_
+              (lambda (_%exn230296%_)
+                (lambda (_%cont230298%_ _%port230299%_)
                   (##display-exception-in-context
-                   _%exn227370%_
-                   _%cont227372%_
-                   _%port227373%_)
+                   _%exn230296%_
+                   _%cont230298%_
+                   _%port230299%_)
                   '#f))))
-      (let* ((_%handler227360%_
-              (lambda (_%exn227352%_)
+      (let* ((_%handler230286%_
+              (lambda (_%exn230278%_)
                 (##continuation-capture
-                 (lambda (_%cont227358%_)
+                 (lambda (_%cont230284%_)
                    (##repl-within
-                    _%cont227358%_
+                    _%cont230284%_
                     (let ()
                       (declare (not safe))
-                      (_%write-reason227342%_ _%exn227352%_))
-                    _%exn227352%_)))))
-             (_%thunk227363%_ ##repl))
-        (if (procedure? _%thunk227363%_)
+                      (_%write-reason230268%_ _%exn230278%_))
+                    _%exn230278%_)))))
+             (_%thunk230289%_ ##repl))
+        (if (procedure? _%thunk230289%_)
             (let ()
               (##fast-call
                __with-exception-handler
-               _%handler227360%_
-               _%thunk227363%_))
+               _%handler230286%_
+               _%thunk230289%_))
             (begin
               (let ()
                 (declare (not safe))
@@ -36,5 +36,5 @@
                  'contract:
                  'procedure?
                  'value:
-                 _%thunk227363%_))
+                 _%thunk230289%_))
               '#!void))))))

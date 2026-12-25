@@ -139,7 +139,7 @@ the character `#\return` or the eof-object `#!eof`.
 > (andmap eolf? '(#\newline #\return #!eof))
 #t
 > (ormap eolf? '(#\a #\b 1 "foo"))
-#t
+#f
 ```
 :::
 

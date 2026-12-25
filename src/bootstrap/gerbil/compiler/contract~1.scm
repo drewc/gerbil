@@ -1,6 +1,6 @@
 (declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
 (begin
-  (define |gxc[1]#_g265121_|
+  (define |gxc[1]#_g268907_|
     (##structure
      gx#syntax-quote::t
      '::declared-value-type
@@ -8,7 +8,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265122_|
+  (define |gxc[1]#_g268908_|
     (##structure
      gx#syntax-quote::t
      '::false
@@ -16,7 +16,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265123_|
+  (define |gxc[1]#_g268909_|
     (##structure
      gx#syntax-quote::t
      '::declared-value-type::t
@@ -24,7 +24,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265124_|
+  (define |gxc[1]#_g268910_|
     (##structure
      gx#syntax-quote::t
      'make-::declared-value-type
@@ -32,7 +32,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265125_|
+  (define |gxc[1]#_g268911_|
     (##structure
      gx#syntax-quote::t
      '::declared-value-type?
@@ -40,7 +40,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265126_|
+  (define |gxc[1]#_g268912_|
     (##structure
      gx#syntax-quote::t
      '::declared-value-type-sources
@@ -48,7 +48,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265127_|
+  (define |gxc[1]#_g268913_|
     (##structure
      gx#syntax-quote::t
      '::declared-value-type-seen
@@ -56,7 +56,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265128_|
+  (define |gxc[1]#_g268914_|
     (##structure
      gx#syntax-quote::t
      '::declared-value-type-lookup
@@ -64,7 +64,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265129_|
+  (define |gxc[1]#_g268915_|
     (##structure
      gx#syntax-quote::t
      '::declared-value-type-results
@@ -72,7 +72,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265130_|
+  (define |gxc[1]#_g268916_|
     (##structure
      gx#syntax-quote::t
      '::declared-value-type-sources-set!
@@ -80,7 +80,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265131_|
+  (define |gxc[1]#_g268917_|
     (##structure
      gx#syntax-quote::t
      '::declared-value-type-seen-set!
@@ -88,7 +88,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265132_|
+  (define |gxc[1]#_g268918_|
     (##structure
      gx#syntax-quote::t
      '::declared-value-type-lookup-set!
@@ -96,7 +96,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265133_|
+  (define |gxc[1]#_g268919_|
     (##structure
      gx#syntax-quote::t
      '::declared-value-type-results-set!
@@ -104,7 +104,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265134_|
+  (define |gxc[1]#_g268920_|
     (##structure
      gx#syntax-quote::t
      '&::declared-value-type-sources
@@ -112,7 +112,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265135_|
+  (define |gxc[1]#_g268921_|
     (##structure
      gx#syntax-quote::t
      '&::declared-value-type-seen
@@ -120,7 +120,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265136_|
+  (define |gxc[1]#_g268922_|
     (##structure
      gx#syntax-quote::t
      '&::declared-value-type-lookup
@@ -128,7 +128,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265137_|
+  (define |gxc[1]#_g268923_|
     (##structure
      gx#syntax-quote::t
      '&::declared-value-type-results
@@ -136,7 +136,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265138_|
+  (define |gxc[1]#_g268924_|
     (##structure
      gx#syntax-quote::t
      '&::declared-value-type-unchecked-sources-set!
@@ -144,7 +144,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265139_|
+  (define |gxc[1]#_g268925_|
     (##structure
      gx#syntax-quote::t
      '&::declared-value-type-seen-set!
@@ -152,7 +152,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265140_|
+  (define |gxc[1]#_g268926_|
     (##structure
      gx#syntax-quote::t
      '&::declared-value-type-lookup-set!
@@ -160,7 +160,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265141_|
+  (define |gxc[1]#_g268927_|
     (##structure
      gx#syntax-quote::t
      '&::declared-value-type-results-set!
@@ -168,7 +168,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265142_|
+  (define |gxc[1]#_g268928_|
     (##structure
      gx#syntax-quote::t
      'HashTable
@@ -176,7 +176,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265143_|
+  (define |gxc[1]#_g268929_|
     (##structure
      gx#syntax-quote::t
      ':
@@ -184,92 +184,92 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265146_|
+  (define |gxc[1]#_g268932_|
     (gx#core-deserialize-mark
      '(0
-       ($obj . _%$obj264646%_)
-       ($%sources264701 . _%$%sources264701264709%_)
-       ($%results264704 . _%$%results264704264715%_)
-       ($%seen264702 . _%$%seen264702264711%_)
-       ($%lookup264767 . _%$%lookup264767264777%_)
-       ($%seen264766 . _%$%seen264766264775%_)
-       ($%results264768 . _%$%results264768264779%_)
-       (lookup . _%lookup264723%_)
-       (results . _%results264726%_)
-       (seen . _%seen264720%_)
-       ($%sources264765 . _%$%sources264765264773%_)
-       (sources . _%sources264648%_)
-       ($%lookup264703 . _%$%lookup264703264713%_))
+       ($%results268490 . _%$%results268490268501%_)
+       ($%lookup268553 . _%$%lookup268553268563%_)
+       ($%seen268488 . _%$%seen268488268497%_)
+       ($obj . _%$obj268432%_)
+       (results . _%results268512%_)
+       (sources . _%sources268434%_)
+       ($%results268554 . _%$%results268554268565%_)
+       (lookup . _%lookup268509%_)
+       ($%lookup268489 . _%$%lookup268489268499%_)
+       (seen . _%seen268506%_)
+       ($%seen268552 . _%$%seen268552268561%_)
+       ($%sources268487 . _%$%sources268487268495%_)
+       ($%sources268551 . _%$%sources268551268559%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions TypedMOP))))
-  (define |gxc[1]#_g265147_|
+  (define |gxc[1]#_g268933_|
     (##structure
      gx#syntax-quote::t
      'sources
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g265146_|)
+     (list |gxc[1]#_g268932_|)
      #f))
-  (define |gxc[1]#_g265149_|
+  (define |gxc[1]#_g268935_|
     (##structure
      gx#syntax-quote::t
      'seen
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g265146_|)
+     (list |gxc[1]#_g268932_|)
      #f))
-  (define |gxc[1]#_g265151_|
+  (define |gxc[1]#_g268937_|
     (##structure
      gx#syntax-quote::t
      'lookup
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g265146_|)
+     (list |gxc[1]#_g268932_|)
      #f))
-  (define |gxc[1]#_g265153_|
+  (define |gxc[1]#_g268939_|
     (##structure
      gx#syntax-quote::t
      'results
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g265146_|)
+     (list |gxc[1]#_g268932_|)
      #f))
-  (define |gxc[1]#_g265158_|
+  (define |gxc[1]#_g268944_|
     (##structure
      gx#syntax-quote::t
      '$obj
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g265146_|)
+     (list |gxc[1]#_g268932_|)
      #f))
-  (define |gxc[1]#_g265160_|
+  (define |gxc[1]#_g268946_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g265146_|)
+     (list |gxc[1]#_g268932_|)
      #f))
-  (define |gxc[1]#_g265166_|
+  (define |gxc[1]#_g268952_|
     (gx#core-deserialize-mark
-     '(0 (self . _%self264627%_) (stx . _%stx264512%_))
+     '(0 (self . _%self268413%_) (stx . _%stx268298%_))
      (gx#import-module ':gerbil/compiler/method)))
-  (define |gxc[1]#_g265167_|
+  (define |gxc[1]#_g268953_|
     (##structure
      gx#syntax-quote::t
      'stx
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g265166_|)
+     (list |gxc[1]#_g268952_|)
      #f))
-  (define |gxc[1]#_g265169_|
+  (define |gxc[1]#_g268955_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g265166_|)
+     (list |gxc[1]#_g268952_|)
      #f))
-  (define |gxc[1]#_g265181_|
+  (define |gxc[1]#_g268967_|
     (##structure
      gx#syntax-quote::t
      '::component-guards
@@ -277,7 +277,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265182_|
+  (define |gxc[1]#_g268968_|
     (##structure
      gx#syntax-quote::t
      '::basic-xform
@@ -285,7 +285,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265183_|
+  (define |gxc[1]#_g268969_|
     (##structure
      gx#syntax-quote::t
      '::component-guards::t
@@ -293,7 +293,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265184_|
+  (define |gxc[1]#_g268970_|
     (##structure
      gx#syntax-quote::t
      'make-::component-guards
@@ -301,7 +301,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265185_|
+  (define |gxc[1]#_g268971_|
     (##structure
      gx#syntax-quote::t
      '::component-guards?
@@ -309,7 +309,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265186_|
+  (define |gxc[1]#_g268972_|
     (##structure
      gx#syntax-quote::t
      '::component-guards-guards
@@ -317,7 +317,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265187_|
+  (define |gxc[1]#_g268973_|
     (##structure
      gx#syntax-quote::t
      '::component-guards-guards-set!
@@ -325,7 +325,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265188_|
+  (define |gxc[1]#_g268974_|
     (##structure
      gx#syntax-quote::t
      '&::component-guards-guards
@@ -333,7 +333,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265189_|
+  (define |gxc[1]#_g268975_|
     (##structure
      gx#syntax-quote::t
      '&::component-guards-unchecked-guards-set!
@@ -341,61 +341,61 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g265192_|
+  (define |gxc[1]#_g268978_|
     (gx#core-deserialize-mark
      '(0
-       ($obj . _%$obj263456%_)
-       ($%guards263554 . _%$%guards263554263559%_)
-       (guards . _%guards263458%_)
-       ($%guards263511 . _%$%guards263511263516%_))
+       (guards . _%guards267244%_)
+       ($%guards267340 . _%$%guards267340267345%_)
+       ($%guards267297 . _%$%guards267297267302%_)
+       ($obj . _%$obj267242%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions TypedMOP))))
-  (define |gxc[1]#_g265193_|
+  (define |gxc[1]#_g268979_|
     (##structure
      gx#syntax-quote::t
      'guards
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g265192_|)
+     (list |gxc[1]#_g268978_|)
      #f))
-  (define |gxc[1]#_g265198_|
+  (define |gxc[1]#_g268984_|
     (##structure
      gx#syntax-quote::t
      '$obj
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g265192_|)
+     (list |gxc[1]#_g268978_|)
      #f))
-  (define |gxc[1]#_g265200_|
+  (define |gxc[1]#_g268986_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g265192_|)
+     (list |gxc[1]#_g268978_|)
      #f))
-  (define |gxc[1]#_g265206_|
+  (define |gxc[1]#_g268992_|
     (gx#core-deserialize-mark
-     '(0 (self . _%self263437%_) (stx . _%stx263358%_))
+     '(0 (self . _%self267223%_) (stx . _%stx267144%_))
      (gx#import-module ':gerbil/compiler/method)))
-  (define |gxc[1]#_g265207_|
+  (define |gxc[1]#_g268993_|
     (##structure
      gx#syntax-quote::t
      'stx
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g265206_|)
+     (list |gxc[1]#_g268992_|)
      #f))
-  (define |gxc[1]#_g265209_|
+  (define |gxc[1]#_g268995_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g265206_|)
+     (list |gxc[1]#_g268992_|)
      #f))
   (begin
     (define |gxc[:0:]#::declared-value-type|
-      (let ((__obj264970
+      (let ((__obj268756
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -423,109 +423,109 @@
               '#f
               '#f)))
         (##unchecked-structure-set!
-         __obj264970
+         __obj268756
          'gxc#::declared-value-type::t
          '2
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj264970
+         __obj268756
          '::declared-value-type
          '3
          '#f
          '#f)
-        (##unchecked-structure-set! __obj264970 |gxc[1]#_g265121_| '5 '#f '#f)
+        (##unchecked-structure-set! __obj268756 |gxc[1]#_g268907_| '5 '#f '#f)
         (##unchecked-structure-set!
-         __obj264970
+         __obj268756
          '(sources seen lookup results)
          '7
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj264970
+         __obj268756
          '(sources seen lookup results)
          '9
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj264970
-         (cons |gxc[1]#_g265122_| '())
+         __obj268756
+         (cons |gxc[1]#_g268908_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj264970 '#f '10 '#f '#f)
-        (##unchecked-structure-set! __obj264970 '#t '11 '#f '#f)
-        (##unchecked-structure-set! __obj264970 '#f '13 '#f '#f)
-        (##unchecked-structure-set! __obj264970 '#f '14 '#f '#f)
-        (##unchecked-structure-set! __obj264970 |gxc[1]#_g265123_| '4 '#f '#f)
-        (##unchecked-structure-set! __obj264970 |gxc[1]#_g265124_| '15 '#f '#f)
-        (##unchecked-structure-set! __obj264970 |gxc[1]#_g265125_| '16 '#f '#f)
+        (##unchecked-structure-set! __obj268756 '#f '10 '#f '#f)
+        (##unchecked-structure-set! __obj268756 '#t '11 '#f '#f)
+        (##unchecked-structure-set! __obj268756 '#f '13 '#f '#f)
+        (##unchecked-structure-set! __obj268756 '#f '14 '#f '#f)
+        (##unchecked-structure-set! __obj268756 |gxc[1]#_g268909_| '4 '#f '#f)
+        (##unchecked-structure-set! __obj268756 |gxc[1]#_g268910_| '15 '#f '#f)
+        (##unchecked-structure-set! __obj268756 |gxc[1]#_g268911_| '16 '#f '#f)
         (##unchecked-structure-set!
-         __obj264970
-         (cons (cons 'sources |gxc[1]#_g265126_|)
-               (cons (cons 'seen |gxc[1]#_g265127_|)
-                     (cons (cons 'lookup |gxc[1]#_g265128_|)
-                           (cons (cons 'results |gxc[1]#_g265129_|) '()))))
+         __obj268756
+         (cons (cons 'sources |gxc[1]#_g268912_|)
+               (cons (cons 'seen |gxc[1]#_g268913_|)
+                     (cons (cons 'lookup |gxc[1]#_g268914_|)
+                           (cons (cons 'results |gxc[1]#_g268915_|) '()))))
          '17
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj264970
-         (cons (cons 'sources |gxc[1]#_g265130_|)
-               (cons (cons 'seen |gxc[1]#_g265131_|)
-                     (cons (cons 'lookup |gxc[1]#_g265132_|)
-                           (cons (cons 'results |gxc[1]#_g265133_|) '()))))
+         __obj268756
+         (cons (cons 'sources |gxc[1]#_g268916_|)
+               (cons (cons 'seen |gxc[1]#_g268917_|)
+                     (cons (cons 'lookup |gxc[1]#_g268918_|)
+                           (cons (cons 'results |gxc[1]#_g268919_|) '()))))
          '18
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj264970
-         (cons (cons 'sources |gxc[1]#_g265134_|)
-               (cons (cons 'seen |gxc[1]#_g265135_|)
-                     (cons (cons 'lookup |gxc[1]#_g265136_|)
-                           (cons (cons 'results |gxc[1]#_g265137_|) '()))))
+         __obj268756
+         (cons (cons 'sources |gxc[1]#_g268920_|)
+               (cons (cons 'seen |gxc[1]#_g268921_|)
+                     (cons (cons 'lookup |gxc[1]#_g268922_|)
+                           (cons (cons 'results |gxc[1]#_g268923_|) '()))))
          '19
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj264970
-         (cons (cons 'sources |gxc[1]#_g265138_|)
-               (cons (cons 'seen |gxc[1]#_g265139_|)
-                     (cons (cons 'lookup |gxc[1]#_g265140_|)
-                           (cons (cons 'results |gxc[1]#_g265141_|) '()))))
+         __obj268756
+         (cons (cons 'sources |gxc[1]#_g268924_|)
+               (cons (cons 'seen |gxc[1]#_g268925_|)
+                     (cons (cons 'lookup |gxc[1]#_g268926_|)
+                           (cons (cons 'results |gxc[1]#_g268927_|) '()))))
          '20
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj264970
-         (cons (cons 'sources |gxc[1]#_g265142_|) '())
+         __obj268756
+         (cons (cons 'sources |gxc[1]#_g268928_|) '())
          '21
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj264970
-         (cons (cons 'sources (list |gxc[1]#_g265143_| |gxc[1]#_g265142_|))
+         __obj268756
+         (cons (cons 'sources (list |gxc[1]#_g268929_| |gxc[1]#_g268928_|))
                '())
          '23
          '#f
          '#f)
-        (##unchecked-structure-set! __obj264970 '() '22 '#f '#f)
-        __obj264970))
+        (##unchecked-structure-set! __obj268756 '() '22 '#f '#f)
+        __obj268756))
     (define |gxc[:0:]#@make-::declared-value-type|
-      (let ((__tmp265155
+      (let ((__tmp268941
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'make-::declared-value-type)))
-            (__tmp265154
+            (__tmp268940
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__make-::declared-value-type)))
-            (__tmp265144
+            (__tmp268930
              (cons 'sources:
-                   (cons (cons (let ((__tmp265145 |gxc[1]#_g265147_|))
+                   (cons (cons (let ((__tmp268931 |gxc[1]#_g268933_|))
                                  (declare (not safe))
                                  (gx#datum->syntax__%
-                                  __tmp265145
+                                  __tmp268931
                                   'sources
                                   '#f
                                   '#f))
@@ -539,32 +539,32 @@
                                               'HashTable))
                                            '())))
                          (cons 'seen:
-                               (cons (cons (let ((__tmp265148
-                                                  |gxc[1]#_g265149_|))
+                               (cons (cons (let ((__tmp268934
+                                                  |gxc[1]#_g268935_|))
                                              (declare (not safe))
                                              (gx#datum->syntax__%
-                                              __tmp265148
+                                              __tmp268934
                                               'seen
                                               '#f
                                               '#f))
                                            (cons '#f '()))
                                      (cons 'lookup:
-                                           (cons (cons (let ((__tmp265150
-                                                              |gxc[1]#_g265151_|))
+                                           (cons (cons (let ((__tmp268936
+                                                              |gxc[1]#_g268937_|))
                                                          (declare (not safe))
                                                          (gx#datum->syntax__%
-                                                          __tmp265150
+                                                          __tmp268936
                                                           'lookup
                                                           '#f
                                                           '#f))
                                                        (cons '#f '()))
                                                  (cons 'results:
-                                                       (cons (cons (let ((__tmp265152
+                                                       (cons (cons (let ((__tmp268938
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                                  |gxc[1]#_g265153_|))
+                                  |gxc[1]#_g268939_|))
                              (declare (not safe))
                              (gx#datum->syntax__%
-                              __tmp265152
+                              __tmp268938
                               'results
                               '#f
                               '#f))
@@ -573,37 +573,37 @@
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp265155
-         __tmp265154
-         __tmp265144)))
+         __tmp268941
+         __tmp268940
+         __tmp268930)))
     (define |gxc[:0:]#@::declared-value-type-sources-set!|
-      (let ((__tmp265163
+      (let ((__tmp268949
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '::declared-value-type-sources-set!)))
-            (__tmp265162
+            (__tmp268948
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0
                 '#f
                 '&::declared-value-type-unchecked-sources-set!)))
-            (__tmp265156
-             (cons (cons (let ((__tmp265157 |gxc[1]#_g265158_|))
+            (__tmp268942
+             (cons (cons (let ((__tmp268943 |gxc[1]#_g268944_|))
                            (declare (not safe))
-                           (gx#datum->syntax__% __tmp265157 '$obj '#f '#f))
-                         (cons (let ((__tmp265159 |gxc[1]#_g265160_|))
+                           (gx#datum->syntax__% __tmp268943 '$obj '#f '#f))
+                         (cons (let ((__tmp268945 |gxc[1]#_g268946_|))
                                  (declare (not safe))
-                                 (gx#datum->syntax__% __tmp265159 ': '#f '#f))
+                                 (gx#datum->syntax__% __tmp268945 ': '#f '#f))
                                (cons (let ()
                                        (declare (not safe))
                                        (gx#datum->syntax__0
                                         '#f
                                         '::declared-value-type))
                                      '())))
-                   (cons (cons (let ((__tmp265161 |gxc[1]#_g265147_|))
+                   (cons (cons (let ((__tmp268947 |gxc[1]#_g268933_|))
                                  (declare (not safe))
                                  (gx#datum->syntax__%
-                                  __tmp265161
+                                  __tmp268947
                                   'sources
                                   '#f
                                   '#f))
@@ -619,35 +619,35 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp265163
-         __tmp265162
-         __tmp265156)))
+         __tmp268949
+         __tmp268948
+         __tmp268942)))
     (define |gxc[:0:]#@query-declared-type|
-      (let ((__tmp265171
+      (let ((__tmp268957
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'query-declared-type)))
-            (__tmp265170
+            (__tmp268956
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__query-declared-type)))
-            (__tmp265164
-             (cons (let ((__tmp265165 |gxc[1]#_g265167_|))
+            (__tmp268950
+             (cons (let ((__tmp268951 |gxc[1]#_g268953_|))
                      (declare (not safe))
-                     (gx#datum->syntax__% __tmp265165 'stx '#f '#f))
+                     (gx#datum->syntax__% __tmp268951 'stx '#f '#f))
                    (cons 'sources:
                          (cons (cons (let ()
                                        (declare (not safe))
                                        (gx#datum->syntax__0 '#f 'sources))
-                                     (cons (let ((__tmp265168
-                                                  |gxc[1]#_g265169_|))
+                                     (cons (let ((__tmp268954
+                                                  |gxc[1]#_g268955_|))
                                              (declare (not safe))
                                              (gx#datum->syntax__%
-                                              __tmp265168
+                                              __tmp268954
                                               ':
                                               '#f
                                               '#f))
-                                           (cons |gxc[1]#_g265142_| '())))
+                                           (cons |gxc[1]#_g268928_| '())))
                                (cons 'seen:
                                      (cons (let ()
                                              (declare (not safe))
@@ -667,19 +667,19 @@
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp265171
-         __tmp265170
-         __tmp265164)))
+         __tmp268957
+         __tmp268956
+         __tmp268950)))
     (define |gxc[:0:]#@declared-value-ref%|
-      (let ((__tmp265174
+      (let ((__tmp268960
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'declared-value-ref%)))
-            (__tmp265173
+            (__tmp268959
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__declared-value-ref%)))
-            (__tmp265172
+            (__tmp268958
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -698,19 +698,19 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp265174
-         __tmp265173
-         __tmp265172)))
+         __tmp268960
+         __tmp268959
+         __tmp268958)))
     (define |gxc[:0:]#@declared-value-call%|
-      (let ((__tmp265177
+      (let ((__tmp268963
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'declared-value-call%)))
-            (__tmp265176
+            (__tmp268962
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__declared-value-call%)))
-            (__tmp265175
+            (__tmp268961
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -729,19 +729,19 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp265177
-         __tmp265176
-         __tmp265175)))
+         __tmp268963
+         __tmp268962
+         __tmp268961)))
     (define |gxc[:0:]#@query-declared-call-result|
-      (let ((__tmp265180
+      (let ((__tmp268966
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'query-declared-call-result)))
-            (__tmp265179
+            (__tmp268965
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__query-declared-call-result)))
-            (__tmp265178
+            (__tmp268964
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -760,11 +760,11 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp265180
-         __tmp265179
-         __tmp265178)))
+         __tmp268966
+         __tmp268965
+         __tmp268964)))
     (define |gxc[:0:]#::component-guards|
-      (let ((__obj264978
+      (let ((__obj268764
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -792,81 +792,81 @@
               '#f
               '#f)))
         (##unchecked-structure-set!
-         __obj264978
+         __obj268764
          'gxc#::component-guards::t
          '2
          '#f
          '#f)
-        (##unchecked-structure-set! __obj264978 '::component-guards '3 '#f '#f)
-        (##unchecked-structure-set! __obj264978 |gxc[1]#_g265181_| '5 '#f '#f)
-        (##unchecked-structure-set! __obj264978 '(guards) '7 '#f '#f)
-        (##unchecked-structure-set! __obj264978 '(guards) '9 '#f '#f)
+        (##unchecked-structure-set! __obj268764 '::component-guards '3 '#f '#f)
+        (##unchecked-structure-set! __obj268764 |gxc[1]#_g268967_| '5 '#f '#f)
+        (##unchecked-structure-set! __obj268764 '(guards) '7 '#f '#f)
+        (##unchecked-structure-set! __obj268764 '(guards) '9 '#f '#f)
         (##unchecked-structure-set!
-         __obj264978
-         (cons |gxc[1]#_g265182_| '())
+         __obj268764
+         (cons |gxc[1]#_g268968_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj264978 '#f '10 '#f '#f)
-        (##unchecked-structure-set! __obj264978 '#f '11 '#f '#f)
-        (##unchecked-structure-set! __obj264978 '#f '13 '#f '#f)
-        (##unchecked-structure-set! __obj264978 '#f '14 '#f '#f)
-        (##unchecked-structure-set! __obj264978 |gxc[1]#_g265183_| '4 '#f '#f)
-        (##unchecked-structure-set! __obj264978 |gxc[1]#_g265184_| '15 '#f '#f)
-        (##unchecked-structure-set! __obj264978 |gxc[1]#_g265185_| '16 '#f '#f)
+        (##unchecked-structure-set! __obj268764 '#f '10 '#f '#f)
+        (##unchecked-structure-set! __obj268764 '#f '11 '#f '#f)
+        (##unchecked-structure-set! __obj268764 '#f '13 '#f '#f)
+        (##unchecked-structure-set! __obj268764 '#f '14 '#f '#f)
+        (##unchecked-structure-set! __obj268764 |gxc[1]#_g268969_| '4 '#f '#f)
+        (##unchecked-structure-set! __obj268764 |gxc[1]#_g268970_| '15 '#f '#f)
+        (##unchecked-structure-set! __obj268764 |gxc[1]#_g268971_| '16 '#f '#f)
         (##unchecked-structure-set!
-         __obj264978
-         (cons (cons 'guards |gxc[1]#_g265186_|) '())
+         __obj268764
+         (cons (cons 'guards |gxc[1]#_g268972_|) '())
          '17
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj264978
-         (cons (cons 'guards |gxc[1]#_g265187_|) '())
+         __obj268764
+         (cons (cons 'guards |gxc[1]#_g268973_|) '())
          '18
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj264978
-         (cons (cons 'guards |gxc[1]#_g265188_|) '())
+         __obj268764
+         (cons (cons 'guards |gxc[1]#_g268974_|) '())
          '19
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj264978
-         (cons (cons 'guards |gxc[1]#_g265189_|) '())
+         __obj268764
+         (cons (cons 'guards |gxc[1]#_g268975_|) '())
          '20
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj264978
-         (cons (cons 'guards |gxc[1]#_g265142_|) '())
+         __obj268764
+         (cons (cons 'guards |gxc[1]#_g268928_|) '())
          '21
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj264978
-         (cons (cons 'guards (list |gxc[1]#_g265143_| |gxc[1]#_g265142_|)) '())
+         __obj268764
+         (cons (cons 'guards (list |gxc[1]#_g268929_| |gxc[1]#_g268928_|)) '())
          '23
          '#f
          '#f)
-        (##unchecked-structure-set! __obj264978 '() '22 '#f '#f)
-        __obj264978))
+        (##unchecked-structure-set! __obj268764 '() '22 '#f '#f)
+        __obj268764))
     (define |gxc[:0:]#@make-::component-guards|
-      (let ((__tmp265195
+      (let ((__tmp268981
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'make-::component-guards)))
-            (__tmp265194
+            (__tmp268980
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__make-::component-guards)))
-            (__tmp265190
+            (__tmp268976
              (cons 'guards:
-                   (cons (cons (let ((__tmp265191 |gxc[1]#_g265193_|))
+                   (cons (cons (let ((__tmp268977 |gxc[1]#_g268979_|))
                                  (declare (not safe))
                                  (gx#datum->syntax__%
-                                  __tmp265191
+                                  __tmp268977
                                   'guards
                                   '#f
                                   '#f))
@@ -882,37 +882,37 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp265195
-         __tmp265194
-         __tmp265190)))
+         __tmp268981
+         __tmp268980
+         __tmp268976)))
     (define |gxc[:0:]#@::component-guards-guards-set!|
-      (let ((__tmp265203
+      (let ((__tmp268989
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '::component-guards-guards-set!)))
-            (__tmp265202
+            (__tmp268988
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0
                 '#f
                 '&::component-guards-unchecked-guards-set!)))
-            (__tmp265196
-             (cons (cons (let ((__tmp265197 |gxc[1]#_g265198_|))
+            (__tmp268982
+             (cons (cons (let ((__tmp268983 |gxc[1]#_g268984_|))
                            (declare (not safe))
-                           (gx#datum->syntax__% __tmp265197 '$obj '#f '#f))
-                         (cons (let ((__tmp265199 |gxc[1]#_g265200_|))
+                           (gx#datum->syntax__% __tmp268983 '$obj '#f '#f))
+                         (cons (let ((__tmp268985 |gxc[1]#_g268986_|))
                                  (declare (not safe))
-                                 (gx#datum->syntax__% __tmp265199 ': '#f '#f))
+                                 (gx#datum->syntax__% __tmp268985 ': '#f '#f))
                                (cons (let ()
                                        (declare (not safe))
                                        (gx#datum->syntax__0
                                         '#f
                                         '::component-guards))
                                      '())))
-                   (cons (cons (let ((__tmp265201 |gxc[1]#_g265193_|))
+                   (cons (cons (let ((__tmp268987 |gxc[1]#_g268979_|))
                                  (declare (not safe))
                                  (gx#datum->syntax__%
-                                  __tmp265201
+                                  __tmp268987
                                   'guards
                                   '#f
                                   '#f))
@@ -928,51 +928,51 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp265203
-         __tmp265202
-         __tmp265196)))
+         __tmp268989
+         __tmp268988
+         __tmp268982)))
     (define |gxc[:0:]#@apply-component-guards|
-      (let ((__tmp265211
+      (let ((__tmp268997
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'apply-component-guards)))
-            (__tmp265210
+            (__tmp268996
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__apply-component-guards)))
-            (__tmp265204
-             (cons (let ((__tmp265205 |gxc[1]#_g265207_|))
+            (__tmp268990
+             (cons (let ((__tmp268991 |gxc[1]#_g268993_|))
                      (declare (not safe))
-                     (gx#datum->syntax__% __tmp265205 'stx '#f '#f))
+                     (gx#datum->syntax__% __tmp268991 'stx '#f '#f))
                    (cons 'guards:
                          (cons (cons (let ()
                                        (declare (not safe))
                                        (gx#datum->syntax__0 '#f 'guards))
-                                     (cons (let ((__tmp265208
-                                                  |gxc[1]#_g265209_|))
+                                     (cons (let ((__tmp268994
+                                                  |gxc[1]#_g268995_|))
                                              (declare (not safe))
                                              (gx#datum->syntax__%
-                                              __tmp265208
+                                              __tmp268994
                                               ':
                                               '#f
                                               '#f))
-                                           (cons |gxc[1]#_g265142_| '())))
+                                           (cons |gxc[1]#_g268928_| '())))
                                '())))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp265211
-         __tmp265210
-         __tmp265204)))
+         __tmp268997
+         __tmp268996
+         __tmp268990)))
     (define |gxc[:0:]#@guard-component-call%|
-      (let ((__tmp265214
+      (let ((__tmp269000
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'guard-component-call%)))
-            (__tmp265213
+            (__tmp268999
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__guard-component-call%)))
-            (__tmp265212
+            (__tmp268998
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -991,6 +991,6 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp265214
-         __tmp265213
-         __tmp265212)))))
+         __tmp269000
+         __tmp268999
+         __tmp268998)))))

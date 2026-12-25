@@ -37,7 +37,9 @@ namespace: gxc
           gxc#make-optimizer-info
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax optimizer-info)))
+                  (%#quote-syntax optimizer-info))
+          type:
+          (%#ref gerbil/compiler/optimize-base~0~types#make-optimizer-info))
          (%#define-runtime
           optimizer-info-type
           gxc#optimizer-info-type
@@ -521,7 +523,9 @@ namespace: gxc
           gxc#make-!abort
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax !abort)))
+                  (%#quote-syntax !abort))
+          type:
+          (%#ref gerbil/compiler/optimize-base~0~types#make-!abort))
          (%#define-runtime
           !abort-id
           gxc#!abort-id
@@ -1083,7 +1087,9 @@ namespace: gxc
           gxc#make-!class-meta
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax !class-meta)))
+                  (%#quote-syntax !class-meta))
+          type:
+          (%#ref gerbil/compiler/optimize-base~0~types#make-!class-meta))
          (%#define-runtime
           !class-meta-class
           gxc#!class-meta-class
@@ -1418,7 +1424,9 @@ namespace: gxc
           gxc#make-!predicate
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax !predicate)))
+                  (%#quote-syntax !predicate))
+          type:
+          (%#ref gerbil/compiler/optimize-base~0~types#make-!predicate))
          (%#define-runtime
           !predicate-id
           gxc#!predicate-id
@@ -1552,7 +1560,9 @@ namespace: gxc
           gxc#make-!interface-satisfiability-predicate
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax !interface-satisfiability-predicate)))
+                  (%#quote-syntax !interface-satisfiability-predicate))
+          type:
+          (%#ref gerbil/compiler/optimize-base~0~types#make-!interface-satisfiability-predicate))
          (%#define-runtime
           !interface-satisfiability-predicate-id
           gxc#!interface-satisfiability-predicate-id
@@ -1620,7 +1630,9 @@ namespace: gxc
           gxc#make-!constructor
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax !constructor)))
+                  (%#quote-syntax !constructor))
+          type:
+          (%#ref gerbil/compiler/optimize-base~0~types#make-!constructor))
          (%#define-runtime
           !constructor-id
           gxc#!constructor-id
@@ -1686,7 +1698,9 @@ namespace: gxc
           gxc#make-!accessor
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax !accessor)))
+                  (%#quote-syntax !accessor))
+          type:
+          (%#ref gerbil/compiler/optimize-base~0~types#make-!accessor))
          (%#define-runtime
           !accessor-slot
           gxc#!accessor-slot
@@ -1792,7 +1806,9 @@ namespace: gxc
           gxc#make-!mutator
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax !mutator)))
+                  (%#quote-syntax !mutator))
+          type:
+          (%#ref gerbil/compiler/optimize-base~0~types#make-!mutator))
          (%#define-runtime
           !mutator-slot
           gxc#!mutator-slot
@@ -2413,7 +2429,9 @@ namespace: gxc
           gxc#make-!lambda
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax !lambda)))
+                  (%#quote-syntax !lambda))
+          type:
+          (%#ref gerbil/compiler/optimize-base~0~types#make-!lambda))
          (%#define-runtime
           !lambda-arity
           gxc#!lambda-arity
@@ -2559,7 +2577,9 @@ namespace: gxc
           gxc#make-!case-lambda
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax !case-lambda)))
+                  (%#quote-syntax !case-lambda))
+          type:
+          (%#ref gerbil/compiler/optimize-base~0~types#make-!case-lambda))
          (%#define-runtime
           !case-lambda-clauses
           gxc#!case-lambda-clauses
@@ -2645,7 +2665,9 @@ namespace: gxc
           gxc#make-!kw-lambda
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax !kw-lambda)))
+                  (%#quote-syntax !kw-lambda))
+          type:
+          (%#ref gerbil/compiler/optimize-base~0~types#make-!kw-lambda))
          (%#define-runtime
           !kw-lambda-table
           gxc#!kw-lambda-table
@@ -2751,7 +2773,9 @@ namespace: gxc
           gxc#make-!kw-lambda-primary
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax !kw-lambda-primary)))
+                  (%#quote-syntax !kw-lambda-primary))
+          type:
+          (%#ref gerbil/compiler/optimize-base~0~types#make-!kw-lambda-primary))
          (%#define-runtime
           !kw-lambda-primary-keys
           gxc#!kw-lambda-primary-keys
@@ -2870,7 +2894,9 @@ namespace: gxc
           gxc#make-!primitive-predicate
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax !primitive-predicate)))
+                  (%#quote-syntax !primitive-predicate))
+          type:
+          (%#ref gerbil/compiler/optimize-base~0~types#make-!primitive-predicate))
          (%#define-runtime
           !primitive-predicate-id
           gxc#!primitive-predicate-id

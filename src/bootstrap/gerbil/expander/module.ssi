@@ -620,9 +620,19 @@ namespace: gx
                            (%#define-runtime
                             prelude-context:::init!
                             gx#prelude-context:::init!)))
+         (%#define-syntax
+          @import-export-expander-init!
+          |gx[:0:]#@import-export-expander-init!|)
+         (%#define-runtime
+          __import-export-expander-init!
+          gx#__import-export-expander-init!)
          (%#define-runtime
           import-export-expander-init!
-          gx#import-export-expander-init!)
+          gx#import-export-expander-init!
+          type:
+          (%#ref gerbil/expander/module~0~types#import-export-expander-init!)
+          macro:
+          @import-export-expander-init!)
          (%#define-runtime import-expander:::init! gx#import-expander:::init!)
          (%#define-runtime export-expander:::init! gx#export-expander:::init!)
          (%#define-runtime
@@ -660,6 +670,20 @@ namespace: gx
                             gx#core-context-prelude
                             type:
                             (%#ref gerbil/expander/module~0~types#core-context-prelude))))
+         (%#define-runtime fold-runtime-imports gx#fold-runtime-imports)
+         (%#define-runtime
+          core-runtime-module-deps
+          gx#core-runtime-module-deps)
+         (%#define-runtime
+          runtime-dependency-index
+          gx#runtime-dependency-index)
+         (%#define-runtime last-runtime-deps gx#last-runtime-deps)
+         (%#define-runtime
+          core-runtime-module-distance
+          gx#core-runtime-module-distance)
+         (%#define-runtime
+          core-runtime-module-dependency?
+          gx#core-runtime-module-dependency?)
          (%#define-runtime
           core-module->prelude-context
           gx#core-module->prelude-context)

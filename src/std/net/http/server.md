@@ -248,8 +248,10 @@ A listener can be an address, a string, `[ssl: address context]` or
 specifications at startup. A TLS listener accepts plain connections, and each
 connection's thread does its handshake: a client that connects and says
 nothing (a browser's preconnect) holds up no other, and a failed handshake
-closes only its own connection. `sockopts:` is an association list and
-`backlog:` controls the listen backlog.
+closes only its own connection. The context may also be a procedure of no
+arguments that returns one. It is called for each handshake, so a server can
+change its certificate without stopping: `[ssl: address (lambda () context)]`.
+`sockopts:` is an association list and `backlog:` controls the listen backlog.
 
 The defaults are 1024 concurrent connections, 1024 for the request
 line, 32768 for headers and 32768 for each buffer. The request and

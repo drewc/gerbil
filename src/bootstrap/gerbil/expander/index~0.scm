@@ -13,8 +13,8 @@
   (define gx#local-table-view?
     (##fast-call __make-class-predicate gx#local-table-view::t))
   (define gx#make-local-table-view
-    (lambda _%$args232843%_
-      (##apply make-instance gx#local-table-view::t _%$args232843%_)))
+    (lambda _%$args235769%_
+      (##apply make-instance gx#local-table-view::t _%$args235769%_)))
   (define gx#local-table-view-index
     (##fast-call __make-class-slot-accessor gx#local-table-view::t 'index))
   (define gx#local-table-view-id
@@ -63,252 +63,252 @@
       (##fast-call
        make-raw-table__0
        '#f
-       (lambda (_%key232838%_)
-         (if (pair? _%key232838%_)
+       (lambda (_%key235764%_)
+         (if (pair? _%key235764%_)
              (##fxxor (fxarithmetic-shift-left
-                       (##symbol-hash (##car _%key232838%_))
+                       (##symbol-hash (##car _%key235764%_))
                        '1)
-                      (##symbol-hash (##cdr _%key232838%_)))
-             (##symbol-hash _%key232838%_)))
-       (lambda (_%a232840%_ _%b232841%_)
-         (if (pair? _%a232840%_)
-             (if (pair? _%b232841%_)
-                 (if (eq? (##car _%a232840%_) (##car _%b232841%_))
-                     (eq? (##cdr _%a232840%_) (##cdr _%b232841%_))
+                      (##symbol-hash (##cdr _%key235764%_)))
+             (##symbol-hash _%key235764%_)))
+       (lambda (_%a235766%_ _%b235767%_)
+         (if (pair? _%a235766%_)
+             (if (pair? _%b235767%_)
+                 (if (eq? (##car _%a235766%_) (##car _%b235767%_))
+                     (eq? (##cdr _%a235766%_) (##cdr _%b235767%_))
                      '#f)
                  '#f)
-             (eq? _%a232840%_ _%b232841%_))))))
+             (eq? _%a235766%_ _%b235767%_))))))
   (define gx#local-name-present?
-    (lambda (_%index232792%_ _%name232793%_)
-      (let ((_%table232795%_ (##fast-call &raw-table-table _%index232792%_))
-            (_%seed232796%_ (##fast-call &raw-table-seed _%index232792%_)))
-        (let* ((_%h232798%_
-                (fxxor (##symbol-hash _%name232793%_) _%seed232796%_))
-               (_%size232801%_ (vector-length _%table232795%_))
-               (_%entries232804%_ (##fxquotient _%size232801%_ '2))
-               (_%start232807%_
+    (lambda (_%index235718%_ _%name235719%_)
+      (let ((_%table235721%_ (##fast-call &raw-table-table _%index235718%_))
+            (_%seed235722%_ (##fast-call &raw-table-seed _%index235718%_)))
+        (let* ((_%h235724%_
+                (fxxor (##symbol-hash _%name235719%_) _%seed235722%_))
+               (_%size235727%_ (vector-length _%table235721%_))
+               (_%entries235730%_ (##fxquotient _%size235727%_ '2))
+               (_%start235733%_
                 (fxarithmetic-shift-left
-                 (fxmodulo _%h232798%_ _%entries232804%_)
+                 (fxmodulo _%h235724%_ _%entries235730%_)
                  '1)))
-          (let _%loop232811%_ ((_%probe232814%_ _%start232807%_)
-                               (_%i232816%_ '1)
-                               (_%deleted232818%_ '#f))
-            (let ((_%k232821%_ (vector-ref _%table232795%_ _%probe232814%_)))
-              (if (eq? _%k232821%_ (macro-unused-obj))
+          (let _%loop235737%_ ((_%probe235740%_ _%start235733%_)
+                               (_%i235742%_ '1)
+                               (_%deleted235744%_ '#f))
+            (let ((_%k235747%_ (vector-ref _%table235721%_ _%probe235740%_)))
+              (if (eq? _%k235747%_ (macro-unused-obj))
                   '#f
-                  (if (eq? _%k232821%_ (macro-deleted-obj))
-                      (_%loop232811%_
-                       (let ((_%next-probe232826%_
-                              (fx+ _%start232807%_
-                                   _%i232816%_
-                                   (let ((_g232847_ _%i232816%_)
-                                         (_g232848_ _%i232816%_))
-                                     (let ((_g232849_
-                                            (##fx*? _g232847_ _g232848_)))
-                                       (if _g232849_
-                                           _g232849_
-                                           (fx* _g232847_ _g232848_)))))))
-                         (fxmodulo _%next-probe232826%_ _%size232801%_))
-                       (let ((_g232850_ _%i232816%_) (_g232851_ '1))
-                         (let ((_g232852_ (##fx+? _g232850_ _g232851_)))
-                           (if _g232852_ _g232852_ (fx+ _g232850_ _g232851_))))
-                       (let ((_%$e232829%_ _%deleted232818%_))
-                         (if _%$e232829%_ _%$e232829%_ _%probe232814%_)))
-                      (if (eq? _%name232793%_ _%k232821%_)
+                  (if (eq? _%k235747%_ (macro-deleted-obj))
+                      (_%loop235737%_
+                       (let ((_%next-probe235752%_
+                              (fx+ _%start235733%_
+                                   _%i235742%_
+                                   (let ((_g235773_ _%i235742%_)
+                                         (_g235774_ _%i235742%_))
+                                     (let ((_g235775_
+                                            (##fx*? _g235773_ _g235774_)))
+                                       (if _g235775_
+                                           _g235775_
+                                           (fx* _g235773_ _g235774_)))))))
+                         (fxmodulo _%next-probe235752%_ _%size235727%_))
+                       (let ((_g235776_ _%i235742%_) (_g235777_ '1))
+                         (let ((_g235778_ (##fx+? _g235776_ _g235777_)))
+                           (if _g235778_ _g235778_ (fx+ _g235776_ _g235777_))))
+                       (let ((_%$e235755%_ _%deleted235744%_))
+                         (if _%$e235755%_ _%$e235755%_ _%probe235740%_)))
+                      (if (eq? _%name235719%_ _%k235747%_)
                           (vector-ref
-                           _%table232795%_
-                           (let ((_g232853_ _%probe232814%_) (_g232854_ '1))
-                             (let ((_g232855_ (##fx+? _g232853_ _g232854_)))
-                               (if _g232855_
-                                   _g232855_
-                                   (fx+ _g232853_ _g232854_)))))
-                          (_%loop232811%_
-                           (let ((_%next-probe232834%_
-                                  (fx+ _%start232807%_
-                                       _%i232816%_
-                                       (let ((_g232856_ _%i232816%_)
-                                             (_g232857_ _%i232816%_))
-                                         (let ((_g232858_
-                                                (##fx*? _g232856_ _g232857_)))
-                                           (if _g232858_
-                                               _g232858_
-                                               (fx* _g232856_ _g232857_)))))))
-                             (fxmodulo _%next-probe232834%_ _%size232801%_))
-                           (let ((_g232859_ _%i232816%_) (_g232860_ '1))
-                             (let ((_g232861_ (##fx+? _g232859_ _g232860_)))
-                               (if _g232861_
-                                   _g232861_
-                                   (fx+ _g232859_ _g232860_))))
-                           _%deleted232818%_))))))))))
+                           _%table235721%_
+                           (let ((_g235779_ _%probe235740%_) (_g235780_ '1))
+                             (let ((_g235781_ (##fx+? _g235779_ _g235780_)))
+                               (if _g235781_
+                                   _g235781_
+                                   (fx+ _g235779_ _g235780_)))))
+                          (_%loop235737%_
+                           (let ((_%next-probe235760%_
+                                  (fx+ _%start235733%_
+                                       _%i235742%_
+                                       (let ((_g235782_ _%i235742%_)
+                                             (_g235783_ _%i235742%_))
+                                         (let ((_g235784_
+                                                (##fx*? _g235782_ _g235783_)))
+                                           (if _g235784_
+                                               _g235784_
+                                               (fx* _g235782_ _g235783_)))))))
+                             (fxmodulo _%next-probe235760%_ _%size235727%_))
+                           (let ((_g235785_ _%i235742%_) (_g235786_ '1))
+                             (let ((_g235787_ (##fx+? _g235785_ _g235786_)))
+                               (if _g235787_
+                                   _g235787_
+                                   (fx+ _g235785_ _g235786_))))
+                           _%deleted235744%_))))))))))
   (define gx#probe-local-binding
-    (lambda (_%index232594%_ _%id232595%_ _%name232596%_ _%default232597%_)
-      (let ((_%table232750%_ (##fast-call &raw-table-table _%index232594%_))
-            (_%seed232751%_ (##fast-call &raw-table-seed _%index232594%_)))
-        (let* ((_%h232753%_
+    (lambda (_%index235520%_ _%id235521%_ _%name235522%_ _%default235523%_)
+      (let ((_%table235676%_ (##fast-call &raw-table-table _%index235520%_))
+            (_%seed235677%_ (##fast-call &raw-table-seed _%index235520%_)))
+        (let* ((_%h235679%_
                 (fxxor (##fxxor (fxarithmetic-shift-left
-                                 (##symbol-hash _%id232595%_)
+                                 (##symbol-hash _%id235521%_)
                                  '1)
-                                (##symbol-hash _%name232596%_))
-                       _%seed232751%_))
-               (_%size232756%_ (vector-length _%table232750%_))
-               (_%entries232759%_ (##fxquotient _%size232756%_ '2))
-               (_%start232762%_
+                                (##symbol-hash _%name235522%_))
+                       _%seed235677%_))
+               (_%size235682%_ (vector-length _%table235676%_))
+               (_%entries235685%_ (##fxquotient _%size235682%_ '2))
+               (_%start235688%_
                 (fxarithmetic-shift-left
-                 (fxmodulo _%h232753%_ _%entries232759%_)
+                 (fxmodulo _%h235679%_ _%entries235685%_)
                  '1)))
-          (let _%loop232766%_ ((_%probe232769%_ _%start232762%_)
-                               (_%i232771%_ '1)
-                               (_%deleted232773%_ '#f))
-            (let ((_%k232776%_ (vector-ref _%table232750%_ _%probe232769%_)))
-              (if (eq? _%k232776%_ (macro-unused-obj))
-                  _%default232597%_
-                  (if (eq? _%k232776%_ (macro-deleted-obj))
-                      (_%loop232766%_
-                       (let ((_%next-probe232781%_
-                              (fx+ _%start232762%_
-                                   _%i232771%_
-                                   (let ((_g232864_ _%i232771%_)
-                                         (_g232865_ _%i232771%_))
-                                     (let ((_g232866_
-                                            (##fx*? _g232864_ _g232865_)))
-                                       (if _g232866_
-                                           _g232866_
-                                           (fx* _g232864_ _g232865_)))))))
-                         (fxmodulo _%next-probe232781%_ _%size232756%_))
-                       (let ((_g232867_ _%i232771%_) (_g232868_ '1))
-                         (let ((_g232869_ (##fx+? _g232867_ _g232868_)))
-                           (if _g232869_ _g232869_ (fx+ _g232867_ _g232868_))))
-                       (let ((_%$e232784%_ _%deleted232773%_))
-                         (if _%$e232784%_ _%$e232784%_ _%probe232769%_)))
-                      (if (and (pair? _%k232776%_)
-                               (eq? _%id232595%_ (##car _%k232776%_))
-                               (eq? _%name232596%_ (##cdr _%k232776%_)))
+          (let _%loop235692%_ ((_%probe235695%_ _%start235688%_)
+                               (_%i235697%_ '1)
+                               (_%deleted235699%_ '#f))
+            (let ((_%k235702%_ (vector-ref _%table235676%_ _%probe235695%_)))
+              (if (eq? _%k235702%_ (macro-unused-obj))
+                  _%default235523%_
+                  (if (eq? _%k235702%_ (macro-deleted-obj))
+                      (_%loop235692%_
+                       (let ((_%next-probe235707%_
+                              (fx+ _%start235688%_
+                                   _%i235697%_
+                                   (let ((_g235790_ _%i235697%_)
+                                         (_g235791_ _%i235697%_))
+                                     (let ((_g235792_
+                                            (##fx*? _g235790_ _g235791_)))
+                                       (if _g235792_
+                                           _g235792_
+                                           (fx* _g235790_ _g235791_)))))))
+                         (fxmodulo _%next-probe235707%_ _%size235682%_))
+                       (let ((_g235793_ _%i235697%_) (_g235794_ '1))
+                         (let ((_g235795_ (##fx+? _g235793_ _g235794_)))
+                           (if _g235795_ _g235795_ (fx+ _g235793_ _g235794_))))
+                       (let ((_%$e235710%_ _%deleted235699%_))
+                         (if _%$e235710%_ _%$e235710%_ _%probe235695%_)))
+                      (if (and (pair? _%k235702%_)
+                               (eq? _%id235521%_ (##car _%k235702%_))
+                               (eq? _%name235522%_ (##cdr _%k235702%_)))
                           (vector-ref
-                           _%table232750%_
-                           (let ((_g232870_ _%probe232769%_) (_g232871_ '1))
-                             (let ((_g232872_ (##fx+? _g232870_ _g232871_)))
-                               (if _g232872_
-                                   _g232872_
-                                   (fx+ _g232870_ _g232871_)))))
-                          (_%loop232766%_
-                           (let ((_%next-probe232789%_
-                                  (fx+ _%start232762%_
-                                       _%i232771%_
-                                       (let ((_g232873_ _%i232771%_)
-                                             (_g232874_ _%i232771%_))
-                                         (let ((_g232875_
-                                                (##fx*? _g232873_ _g232874_)))
-                                           (if _g232875_
-                                               _g232875_
-                                               (fx* _g232873_ _g232874_)))))))
-                             (fxmodulo _%next-probe232789%_ _%size232756%_))
-                           (let ((_g232876_ _%i232771%_) (_g232877_ '1))
-                             (let ((_g232878_ (##fx+? _g232876_ _g232877_)))
-                               (if _g232878_
-                                   _g232878_
-                                   (fx+ _g232876_ _g232877_))))
-                           _%deleted232773%_))))))))))
+                           _%table235676%_
+                           (let ((_g235796_ _%probe235695%_) (_g235797_ '1))
+                             (let ((_g235798_ (##fx+? _g235796_ _g235797_)))
+                               (if _g235798_
+                                   _g235798_
+                                   (fx+ _g235796_ _g235797_)))))
+                          (_%loop235692%_
+                           (let ((_%next-probe235715%_
+                                  (fx+ _%start235688%_
+                                       _%i235697%_
+                                       (let ((_g235799_ _%i235697%_)
+                                             (_g235800_ _%i235697%_))
+                                         (let ((_g235801_
+                                                (##fx*? _g235799_ _g235800_)))
+                                           (if _g235801_
+                                               _g235801_
+                                               (fx* _g235799_ _g235800_)))))))
+                             (fxmodulo _%next-probe235715%_ _%size235682%_))
+                           (let ((_g235802_ _%i235697%_) (_g235803_ '1))
+                             (let ((_g235804_ (##fx+? _g235802_ _g235803_)))
+                               (if _g235804_
+                                   _g235804_
+                                   (fx+ _g235802_ _g235803_))))
+                           _%deleted235699%_))))))))))
   (define gx#make-local-view__%
-    (lambda (_%id232567%_
-             _%parent-table232568%_
-             _%super232569%_
-             _%origin232570%_)
+    (lambda (_%id235493%_
+             _%parent-table235494%_
+             _%super235495%_
+             _%origin235496%_)
       (if (##structure-direct-instance-of?
-           _%parent-table232568%_
+           _%parent-table235494%_
            'gx#local-table-view::t)
           (##structure
            gx#local-table-view::t
-           (##unchecked-structure-ref _%parent-table232568%_ '1 '#f '#f)
-           _%id232567%_
-           (##unchecked-structure-ref _%parent-table232568%_ '3 '#f '#f))
-          (let ((_%index232578%_
-                 (let ((_%$e232572%_
-                        (if _%origin232570%_
+           (##unchecked-structure-ref _%parent-table235494%_ '1 '#f '#f)
+           _%id235493%_
+           (##unchecked-structure-ref _%parent-table235494%_ '3 '#f '#f))
+          (let ((_%index235504%_
+                 (let ((_%$e235498%_
+                        (if _%origin235496%_
                             (##unchecked-structure-ref
-                             _%origin232570%_
+                             _%origin235496%_
                              '1
                              '#f
                              '#f)
                             '#f)))
-                   (if _%$e232572%_
-                       _%$e232572%_
-                       (let ((_%$e232575%_ (gx#current-local-index)))
-                         (if _%$e232575%_
-                             _%$e232575%_
+                   (if _%$e235498%_
+                       _%$e235498%_
+                       (let ((_%$e235501%_ (gx#current-local-index)))
+                         (if _%$e235501%_
+                             _%$e235501%_
                              (gx#make-local-index)))))))
             (##structure
              gx#local-table-view::t
-             _%index232578%_
-             _%id232567%_
-             _%super232569%_)))))
+             _%index235504%_
+             _%id235493%_
+             _%super235495%_)))))
   (define gx#make-local-view__0
-    (lambda (_%id232583%_ _%parent-table232584%_ _%super232585%_)
-      (let ((_%origin232587%_ '#f))
+    (lambda (_%id235509%_ _%parent-table235510%_ _%super235511%_)
+      (let ((_%origin235513%_ '#f))
         (gx#make-local-view__%
-         _%id232583%_
-         _%parent-table232584%_
-         _%super232585%_
-         _%origin232587%_))))
+         _%id235509%_
+         _%parent-table235510%_
+         _%super235511%_
+         _%origin235513%_))))
   (define gx#make-local-view
-    (lambda (_g232880_
-             _g232881_
-             _g232882_
+    (lambda (_g235806_
+             _g235807_
+             _g235808_
              #!optional
-             (_g232883_ '#!missing-argument))
-      (cond ((##eq? _g232883_ '#!missing-argument)
-             (gx#make-local-view__0 _g232880_ _g232881_ _g232882_))
+             (_g235809_ '#!missing-argument))
+      (cond ((##eq? _g235809_ '#!missing-argument)
+             (gx#make-local-view__0 _g235806_ _g235807_ _g235808_))
             (else
              (gx#make-local-view__%
-              _g232880_
-              _g232881_
-              _g232882_
-              _g232883_)))))
+              _g235806_
+              _g235807_
+              _g235808_
+              _g235809_)))))
   (define gx#local-table-ref
-    (lambda (_%view232562%_ _%key232563%_ _%default232564%_)
+    (lambda (_%view235488%_ _%key235489%_ _%default235490%_)
       (gx#probe-local-binding
-       (##unchecked-structure-ref _%view232562%_ '1 '#f '#f)
-       (##unchecked-structure-ref _%view232562%_ '2 '#f '#f)
-       _%key232563%_
-       _%default232564%_)))
+       (##unchecked-structure-ref _%view235488%_ '1 '#f '#f)
+       (##unchecked-structure-ref _%view235488%_ '2 '#f '#f)
+       _%key235489%_
+       _%default235490%_)))
   (define gx#local-table-set!
-    (lambda (_%view232556%_ _%key232557%_ _%value232558%_)
-      (let ((_%index232560%_
-             (##unchecked-structure-ref _%view232556%_ '1 '#f '#f)))
-        (if (gx#local-name-present? _%index232560%_ _%key232557%_)
+    (lambda (_%view235482%_ _%key235483%_ _%value235484%_)
+      (let ((_%index235486%_
+             (##unchecked-structure-ref _%view235482%_ '1 '#f '#f)))
+        (if (gx#local-name-present? _%index235486%_ _%key235483%_)
             '#!void
-            (##fast-call raw-table-set! _%index232560%_ _%key232557%_ '#t))
+            (##fast-call raw-table-set! _%index235486%_ _%key235483%_ '#t))
         (##fast-call
          raw-table-set!
-         _%index232560%_
-         (cons (##unchecked-structure-ref _%view232556%_ '2 '#f '#f)
-               _%key232557%_)
-         _%value232558%_))))
+         _%index235486%_
+         (cons (##unchecked-structure-ref _%view235482%_ '2 '#f '#f)
+               _%key235483%_)
+         _%value235484%_))))
   (define gx#local-table-for-each
-    (lambda (_%view232548%_ _%visit232549%_)
-      (let ((_%id232551%_
-             (##unchecked-structure-ref _%view232548%_ '2 '#f '#f)))
+    (lambda (_%view235474%_ _%visit235475%_)
+      (let ((_%id235477%_
+             (##unchecked-structure-ref _%view235474%_ '2 '#f '#f)))
         (##fast-call
          raw-table-for-each
-         (##unchecked-structure-ref _%view232548%_ '1 '#f '#f)
-         (lambda (_%key232553%_ _%value232554%_)
-           (if (and (pair? _%key232553%_)
-                    (eq? (##car _%key232553%_) _%id232551%_))
-               (_%visit232549%_ (##cdr _%key232553%_) _%value232554%_)
+         (##unchecked-structure-ref _%view235474%_ '1 '#f '#f)
+         (lambda (_%key235479%_ _%value235480%_)
+           (if (and (pair? _%key235479%_)
+                    (eq? (##car _%key235479%_) _%id235477%_))
+               (_%visit235475%_ (##cdr _%key235479%_) _%value235480%_)
                '#!void))))))
   (define gx#context-table->list
-    (lambda (_%table232539%_)
-      (let ((_%entries232541%_ '()))
-        (letrec ((_%collect232543%_
-                  (lambda (_%key232545%_ _%value232546%_)
-                    (set! _%entries232541%_
-                          (cons (cons _%key232545%_ _%value232546%_)
-                                _%entries232541%_)))))
+    (lambda (_%table235465%_)
+      (let ((_%entries235467%_ '()))
+        (letrec ((_%collect235469%_
+                  (lambda (_%key235471%_ _%value235472%_)
+                    (set! _%entries235467%_
+                          (cons (cons _%key235471%_ _%value235472%_)
+                                _%entries235467%_)))))
           (if (##structure-direct-instance-of?
-               _%table232539%_
+               _%table235465%_
                'gx#local-table-view::t)
-              (gx#local-table-for-each _%table232539%_ _%collect232543%_)
+              (gx#local-table-for-each _%table235465%_ _%collect235469%_)
               (##fast-call
                raw-table-for-each
-               _%table232539%_
-               _%collect232543%_))
-          _%entries232541%_)))))
+               _%table235465%_
+               _%collect235469%_))
+          _%entries235467%_)))))

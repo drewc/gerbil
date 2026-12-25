@@ -7,6 +7,7 @@
         ./interface
         ./session
         ./connection
+        ./auth
         ./headers
         ./data)
 (export send-mail
@@ -15,6 +16,7 @@
         session-read-lines
         (import: ./interface
                  ./connection
+                 ./auth
                  ./headers
                  ./data))
 

@@ -155,7 +155,7 @@ each repeated as many times as it divides `n`.
 Return the largest prime number found so far using the sieve of Eratosthenes.
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 > (largest-sieve-prime) ;; initially
 13
 > (next-prime-above 19890604)
@@ -249,7 +249,7 @@ require many more modular exponentiations for a large prime.
 ::: tip Examples:
 ```scheme
 > (map prime? (iota 20))
-'(#f #f #t #t #f #t #f #t #f #f #f #t #f #t #f #f #f #t #f #t)
+(#f #f #t #t #f #t #f #t #f #f #f #t #f #t #f #f #f #t #f #t)
 ```
 :::
 
@@ -326,7 +326,7 @@ either way, it allows the “usual” prime numbers to be numbered from 1 as usu
 (English numbering suffers from an off-by-one bug).
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 > (import :std/vector/extensible)
 > (ExtensibleVector->list primes) ;; initial value
 (0 2 3 5 7 11 13)

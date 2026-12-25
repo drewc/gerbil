@@ -32,7 +32,9 @@ Use `-l public-name` to link the project under a public package name.
 `gerbil deps list` shows dependencies and `gerbil deps install` installs
 them. Use `gerbil deps add` or `gerbil deps remove` to change the set,
 and `gerbil deps update` to update dependencies. The project's
-[gerbil.pkg](../guide/module-system.md) records its dependencies.
+[gerbil.pkg](../guide/package-manager.md#the-package-manifest) records its dependencies
+and the Gerbil releases it supports. For example, `gerbil: (from: "0.19" before: "1.0")`
+includes v0.19 and excludes v1.0. See [publishing a tagged release](../guide/package-manager.md#publish-a-package-release).
 
 ## build
 
@@ -47,6 +49,10 @@ build installed packages or `all` to build every installed package.
 | `-O`, `--optimized` | Request full-program optimization for executables. |
 | `--debug` | Build with debugging symbols. |
 | `-g`, `--global-env` | Use the user's global environment even inside a project. |
+
+Each package builds after the installed packages it depends on among those
+being built, so `gerbil build -r foo` rebuilds `foo` and then its dependents
+in dependency order. A dependency cycle among them is an error.
 
 The build runs the package's `build.ss` with `compile`, and `clean` runs it
 with `clean`. A script without the owner's executable bit, as from an archive
@@ -72,6 +78,18 @@ the global environment with `-g`.
 
 Use `gerbil pkg search` to find packages. Search terms are case-insensitive
 [rx patterns](../std/text/rx.md#syntax) matched against package names and descriptions.
+
+| Search option | Effect |
+| --- | --- |
+| `--contrib` | Include the [community directory](https://git.cons.io/gerbil-contrib/gerbil-directory) for this search only. |
+| `-d`, `--directory` | Search only the specified repository or package list URL. Cannot be combined with `--contrib`. |
+| `--all` | Include every listed tag and packages for other Gerbil releases. |
+| `--list` | Print an association list of names and descriptions. |
+
+Search includes the Mighty Gerbils directory and any configured directories by default.
+It shows the first compatible tag as `name@tag`. A fresh `install name` uses the
+repository default. Use `install name@tag` to select that exact release.
+
 Use `list` to see installed packages, and `install`, `update` and `uninstall` to manage them.
 `link` and `unlink` let you work from a local checkout. `dir` manages
 the package directories used for discovery. See the

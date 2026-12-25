@@ -1,6 +1,6 @@
 ;;; -*- Gerbil -*-
 ;;; © gerbil contributors
-;;; SMTP connection setup and STARTTLS
+;;; SMTP connection setup, implicit TLS and STARTTLS
 (import :std/error
         :std/io
         :std/net/address
@@ -30,7 +30,7 @@
                    timeout: (timeo :~ timeout? := 5)
                    input-timeout: (itimeo :~ timeout? := #f)
                    domain: (domain : :string := (##host-name))
-                   tls: (tls :~ (lambda (x) (memq x '(#t #f maybe))) := 'maybe)
+                   tls: (tls :~ (lambda (x) (memq x '(#t #f maybe implicit))) := 'maybe)
                    ssl-context: (context :~ SSL_CTX? :- :foreign
                                          := (default-client-ssl-context)))
   => SMTP
@@ -45,7 +45,15 @@
           (timeout->deadline
            (if (IOTimeout? timeo) timeo (IOTimeout timeo))))
          (input-timeout (if (IOTimeout? itimeo) itimeo (IOTimeout itimeo)))
-         (sock (tcp-connect (resolve->endpoint addr) deadline)))
+         (plain (tcp-connect (resolve->endpoint addr) deadline))
+         (sock
+          (if (eq? tls 'implicit)
+            ;; TLS precedes the greeting (RFC 8314); a failure closes the socket.
+            (ssl-client-upgrade plain
+                                timeout: deadline
+                                context: context
+                                host: (resolve->host addr))
+            plain)))
     (using (conn (make-smtp-connection sock
                                        (open-buffered-reader (StreamSocket-reader sock))
                                        (smtp-data-writer
@@ -64,6 +72,7 @@
                                         "STARTTLS")))
                     (cdr conn.ehlo)))
          (cond
+          ((eq? tls 'implicit) (void))
           ((and tls starttls?)
            (smtp-expect (conn.this.STARTTLS) "220")
            (unless (fxzero? (conn.reader.available))

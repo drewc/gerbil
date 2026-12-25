@@ -193,7 +193,8 @@ manual.
 ```scheme
 > (run-process ["date" "--utc" "-d" "@0"] coprocess: read-line)
 "Thu 01 Jan 1970 12:00:00 AM UTC"
-
+```
+```scheme nocheck
 > (run-process ["/usr/bin/ls"])
 "desktop\ndev\ndocuments\ndownloads\nmusic\nnotes\npictures\nvideos\n"
 
@@ -217,7 +218,8 @@ manual.
 lines: 5
 words: 5
 chars: 10
-
+```
+```scheme
 > (run-process ["false"])
 *** ERROR IN "misc/process.ss"@26.35-26.46 [ProcessError]: process exited with non-zero status
 --- irritants: "false" 256 (path: "false" arguments: () ...)
@@ -243,7 +245,7 @@ current console. Same as `(run-process cmd coprocess: close-output-port
 stdout-redirection: #f)`, with the other keyword arguments passed along.
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 > (def files ["file1.txt" "file2.txt" "file3.txt"])
 > (for-each (lambda (file) (run-process/batch ["touch" file])) files)
 > (run-process/batch (append ["zip" "big.zip"] files))

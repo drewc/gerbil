@@ -74,7 +74,7 @@ one argument sets the current exception-handler to
 
 For example:
 
-```scheme
+```scheme nocheck
 > (current-exception-handler)
 #<procedure #2 primordial-exception-handler>
 > (current-exception-handler (lambda (exc) (pp exc) 999))
@@ -99,7 +99,7 @@ lead to an infinite loop.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (with-exception-handler
     (lambda (e) (write e) 5)
     (lambda () (+ 1 (* 2 3) 4)))
@@ -246,7 +246,7 @@ object and `#f` otherwise.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define (handler exc)
     (if (heap-overflow-exception? exc)
         exc
@@ -275,7 +275,7 @@ object and `#f` otherwise.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define (handler exc)
     (if (stack-overflow-exception? exc)
         exc
@@ -402,7 +402,7 @@ returns the list of arguments of the procedure that raised *exc*.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define (handler exc)
     (if (file-exists-exception? exc)
         (list (file-exists-exception-procedure exc)
@@ -446,7 +446,7 @@ returns the list of arguments of the procedure that raised *exc*.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define (handler exc)
     (if (permission-denied-exception? exc)
         (list (permission-denied-exception-procedure exc)

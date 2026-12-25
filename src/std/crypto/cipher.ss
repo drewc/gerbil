@@ -197,6 +197,133 @@
   (cipher-final! cipher out out-start
                  EVP_DecryptFinal))
 
+;;; AEAD: additional authenticated data and authentication tags
+(cond-expand
+  (,(compilation-target? C)
+   (def (check-aead-cipher! where (cipher : Cipher))
+     => :void
+     (unless (EVP_CIPHER_aead? (Cipher-type cipher))
+       (raise-bad-argument where "AEAD cipher (GCM)" cipher)))
+
+   (def (check-aead-tag-length! where (len : :fixnum))
+     => :void
+     (unless (and (fx<= 12 len) (fx<= len 16))
+       (raise-bad-argument where "tag length between 12 and 16" len)))
+
+   (def (cipher-release! (cipher : Cipher))
+     => :void
+     (let (ctx (cipher-context cipher))
+       (set! (Cipher-ctx cipher) #f)
+       (foreign-release! ctx)))
+
+   ;; Feed additional authenticated data after init and before any update.
+   (def (cipher-aad! (cipher    : Cipher)
+                     (in        : :u8vector)
+                     (in-start  :~ (in-range? 0 (u8vector-length in))
+                                :- :fixnum := 0)
+                     (in-end    :~ (in-range-inclusive? in-start (u8vector-length in))
+                                :- :fixnum := (u8vector-length in)))
+     => :void
+     (check-aead-cipher! cipher-aad! cipher)
+     (with-libcrypto-error cipher-aad!
+       (EVP_CipherUpdateAAD (cipher-context cipher) in in-start in-end)
+       (? (not negative?)))
+     (void))
+
+   ;; Finalize an AEAD encryption; returns the output length and the tag.
+   (def (aead-encrypt-final! (cipher     : Cipher)
+                             (out        : :u8vector)
+                             (out-start  :~ (in-range? 0 (u8vector-length out))
+                                         :- :fixnum := 0)
+                             (tag-length : :fixnum := 16))
+     (check-aead-cipher! aead-encrypt-final! cipher)
+     (check-aead-tag-length! aead-encrypt-final! tag-length)
+     (check-cipher-output! out out-start (cipher-block-size cipher))
+     (let* ((ctx (cipher-context cipher))
+            (result
+             (with-libcrypto-error aead-encrypt-final!
+               (EVP_EncryptFinal ctx out out-start)
+               (? (not negative?))))
+            (tag (make-u8vector tag-length)))
+       (with-libcrypto-error aead-encrypt-final!
+         (EVP_CIPHER_CTX_get_tag ctx tag))
+       (cipher-release! cipher)
+       (values result tag)))
+
+   ;; Finalize an AEAD decryption, checking the tag; returns the output length.
+   ;; Output from earlier updates is unauthenticated until this returns.
+   (def (aead-decrypt-final! (cipher     : Cipher)
+                             (tag        : :u8vector)
+                             (out        : :u8vector)
+                             (out-start  :~ (in-range? 0 (u8vector-length out))
+                                         :- :fixnum := 0)
+                             (tag-length : :fixnum := 16))
+     => :fixnum
+     (check-aead-cipher! aead-decrypt-final! cipher)
+     (check-aead-tag-length! aead-decrypt-final! tag-length)
+     (unless (= (u8vector-length tag) tag-length)
+       (raise-bad-argument aead-decrypt-final! "expected tag length" (u8vector-length tag)))
+     (check-cipher-output! out out-start (cipher-block-size cipher))
+     (let (ctx (cipher-context cipher))
+       (with-libcrypto-error aead-decrypt-final!
+         (EVP_CIPHER_CTX_set_tag ctx tag))
+       (let (result (EVP_DecryptFinal ctx out out-start))
+         (cipher-release! cipher)
+         (if (fx< result 0)
+           (error "AEAD authentication failed" cipher)
+           (: result :fixnum)))))
+
+   (def (check-aad where aad)
+     => :void
+     (unless (or (not aad) (u8vector? aad))
+       (raise-bad-argument where "u8vector or #f" aad)))
+
+   ;; Encrypt with an AEAD cipher; returns the ciphertext and the tag.
+   (def (aead-encrypt (cipher : Cipher)
+                      (key    : :u8vector)
+                      (iv     : :u8vector)
+                      (in     : :u8vector)
+                      aad: (aad #f)
+                      tag-length: (tag-length : :fixnum := 16))
+     (check-aead-cipher! aead-encrypt cipher)
+     (check-aad aead-encrypt aad)
+     (encrypt-init! cipher key iv)
+     (when aad (cipher-aad! cipher aad))
+     (let* ((len (u8vector-length in))
+            (buflen (fx+ len (fx* 2 (cipher-block-size cipher))))
+            (buf (make-u8vector buflen))
+            (ulen (if (fx= len 0) 0 (encrypt-update! cipher buf 0 in 0 len))))
+       (let ((values flen tag) (aead-encrypt-final! cipher buf ulen tag-length))
+         (let (olen (fx+ ulen flen))
+           (when (fx< olen buflen)
+             (u8vector-shrink! buf olen))
+           (values buf tag)))))
+
+   ;; Decrypt and authenticate with an AEAD cipher; returns the plaintext,
+   ;; or raises an error when the tag or the data does not authenticate.
+   (def (aead-decrypt (cipher : Cipher)
+                      (key    : :u8vector)
+                      (iv     : :u8vector)
+                      (in     : :u8vector)
+                      (tag    : :u8vector)
+                      aad: (aad #f)
+                      tag-length: (tag-length : :fixnum := 16))
+     => :u8vector
+     (check-aead-cipher! aead-decrypt cipher)
+     (check-aad aead-decrypt aad)
+     (decrypt-init! cipher key iv)
+     (when aad (cipher-aad! cipher aad))
+     (let* ((len (u8vector-length in))
+            (buflen (fx+ len (fx* 2 (cipher-block-size cipher))))
+            (buf (make-u8vector buflen))
+            (ulen (if (fx= len 0) 0 (decrypt-update! cipher buf 0 in 0 len)))
+            (flen (aead-decrypt-final! cipher tag buf ulen tag-length))
+            (olen (fx+ ulen flen)))
+       (when (fx< olen buflen)
+         (u8vector-shrink! buf olen))
+       buf)))
+  (else))
+
 (defrule (do-cipher! cipher key iv
                      bytes start end
                      cipher-init!

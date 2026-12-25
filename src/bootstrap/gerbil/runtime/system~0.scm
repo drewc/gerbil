@@ -1,18 +1,18 @@
 (declare (block) (standard-bindings) (extended-bindings))
 (begin
-  (define gerbil-version-string (lambda () '"v0.19-dev-96-g25deeb5cf"))
+  (define gerbil-version-string (lambda () '"v0.19-dev-221-g82d6f8ce6"))
   (define gerbil-system-manifest
     (cons (cons '"Gerbil" (gerbil-version-string))
           (cons (cons '"Mighty Gerbils Gambit" (system-version-string)) '())))
   (define __build-manifest
-    (let ((_%val187472%_ gerbil-system-manifest))
-      (if (let ((__tmp187479
-                 (lambda (_%val187477%_)
-                   (and (pair? _%val187477%_)
-                        (string? (##car _%val187477%_))
-                        (string? (##cdr _%val187477%_))))))
-            (##fast-call list-of?__1 __tmp187479 _%val187472%_))
-          _%val187472%_
+    (let ((_%val190391%_ gerbil-system-manifest))
+      (if (let ((__tmp190398
+                 (lambda (_%val190396%_)
+                   (and (pair? _%val190396%_)
+                        (string? (##car _%val190396%_))
+                        (string? (##cdr _%val190396%_))))))
+            (##fast-call list-of?__1 __tmp190398 _%val190391%_))
+          _%val190391%_
           (begin
             (let ()
               (declare (not safe))
@@ -30,24 +30,24 @@
                          val)))
                  val)
                'value:
-               _%val187472%_))
+               _%val190391%_))
             '#!void))))
   (define build-manifest (lambda () __build-manifest))
   (define __build-manifest-set!
-    (lambda (_%new-value187443%_)
-      (let ((_%new-value187452%_ _%new-value187443%_))
-        (set! __build-manifest _%new-value187452%_))))
+    (lambda (_%new-value190362%_)
+      (let ((_%new-value190371%_ _%new-value190362%_))
+        (set! __build-manifest _%new-value190371%_))))
   (define build-manifest-set!
-    (lambda (_%new-value187414%_)
-      (let ((_%new-value187431%_
-             (let ((_%val187424%_ _%new-value187414%_))
-               (if (let ((__tmp187480
-                          (lambda (_%val187429%_)
-                            (and (pair? _%val187429%_)
-                                 (string? (##car _%val187429%_))
-                                 (string? (##cdr _%val187429%_))))))
-                     (##fast-call list-of?__1 __tmp187480 _%val187424%_))
-                   _%val187424%_
+    (lambda (_%new-value190333%_)
+      (let ((_%new-value190350%_
+             (let ((_%val190343%_ _%new-value190333%_))
+               (if (let ((__tmp190399
+                          (lambda (_%val190348%_)
+                            (and (pair? _%val190348%_)
+                                 (string? (##car _%val190348%_))
+                                 (string? (##cdr _%val190348%_))))))
+                     (##fast-call list-of?__1 __tmp190399 _%val190343%_))
+                   _%val190343%_
                    (begin
                      (let ()
                        (declare (not safe))
@@ -65,77 +65,77 @@
                                   val)))
                           val)
                         'value:
-                        _%val187424%_))
+                        _%val190343%_))
                      '#!void)))))
-        (__build-manifest-set! _%new-value187431%_))))
+        (__build-manifest-set! _%new-value190350%_))))
   (define __display-build-manifest__%
-    (lambda (_%manifest187329%_ _%port187330%_)
-      (let* ((_%manifest187339%_ _%manifest187329%_)
-             (_%port187344%_ _%port187330%_))
-        (let ((_%p187358%_
-               (lambda (_%$%g187353187355%_)
-                 (display _%$%g187353187355%_ _%port187344%_)))
-              (_%i187359%_ '0))
+    (lambda (_%manifest190248%_ _%port190249%_)
+      (let* ((_%manifest190258%_ _%manifest190248%_)
+             (_%port190263%_ _%port190249%_))
+        (let ((_%p190277%_
+               (lambda (_%$%g190272190274%_)
+                 (display _%$%g190272190274%_ _%port190263%_)))
+              (_%i190278%_ '0))
           (for-each
-           (lambda (_%layer187361%_)
-             (if (zero? _%i187359%_)
+           (lambda (_%layer190280%_)
+             (if (zero? _%i190278%_)
                  '#!void
-                 (if (= _%i187359%_ '1)
-                     (let () (declare (not safe)) (_%p187358%_ '" on "))
-                     (let () (declare (not safe)) (_%p187358%_ '", "))))
-             (let* ((_%$%layer187370187377%_ _%layer187361%_)
-                    (_%$%E187372187381%_
+                 (if (= _%i190278%_ '1)
+                     (let () (declare (not safe)) (_%p190277%_ '" on "))
+                     (let () (declare (not safe)) (_%p190277%_ '", "))))
+             (let* ((_%$%layer190289190296%_ _%layer190280%_)
+                    (_%$%E190291190300%_
                      (lambda ()
                        (error '"No clause matching"
-                              _%$%layer187370187377%_
+                              _%$%layer190289190296%_
                               '([name . version]))
                        '#!void))
-                    (_%$%K187373187387%_
-                     (lambda (_%version187384%_ _%name187385%_)
+                    (_%$%K190292190306%_
+                     (lambda (_%version190303%_ _%name190304%_)
                        (let ()
                          (declare (not safe))
-                         (_%p187358%_ _%name187385%_))
-                       (let () (declare (not safe)) (_%p187358%_ '" "))
+                         (_%p190277%_ _%name190304%_))
+                       (let () (declare (not safe)) (_%p190277%_ '" "))
                        (let ()
                          (declare (not safe))
-                         (_%p187358%_ _%version187384%_)))))
-               (let ((_%$%hd187374187390%_ (##car _%$%layer187370187377%_))
-                     (_%$%tl187375187392%_ (##cdr _%$%layer187370187377%_)))
-                 (let* ((_%name187395%_ _%$%hd187374187390%_)
-                        (_%version187397%_ _%$%tl187375187392%_))
+                         (_%p190277%_ _%version190303%_)))))
+               (let ((_%$%hd190293190309%_ (##car _%$%layer190289190296%_))
+                     (_%$%tl190294190311%_ (##cdr _%$%layer190289190296%_)))
+                 (let* ((_%name190314%_ _%$%hd190293190309%_)
+                        (_%version190316%_ _%$%tl190294190311%_))
                    (declare (not safe))
-                   (_%$%K187373187387%_ _%version187397%_ _%name187395%_))))
-             (set! _%i187359%_ (+ _%i187359%_ '1)))
-           _%manifest187339%_)))))
+                   (_%$%K190292190306%_ _%version190316%_ _%name190314%_))))
+             (set! _%i190278%_ (+ _%i190278%_ '1)))
+           _%manifest190258%_)))))
   (define __display-build-manifest__0
     (lambda ()
-      (let* ((_%manifest187403%_ __build-manifest)
-             (_%port187405%_ (current-output-port)))
-        (__display-build-manifest__% _%manifest187403%_ _%port187405%_))))
+      (let* ((_%manifest190322%_ __build-manifest)
+             (_%port190324%_ (current-output-port)))
+        (__display-build-manifest__% _%manifest190322%_ _%port190324%_))))
   (define __display-build-manifest__1
-    (lambda (_%manifest187407%_)
-      (let ((_%port187409%_ (current-output-port)))
-        (__display-build-manifest__% _%manifest187407%_ _%port187409%_))))
+    (lambda (_%manifest190326%_)
+      (let ((_%port190328%_ (current-output-port)))
+        (__display-build-manifest__% _%manifest190326%_ _%port190328%_))))
   (define __display-build-manifest
     (lambda (#!optional
-             (_g187481_ '#!missing-argument)
-             (_g187482_ '#!missing-argument))
-      (cond ((##eq? _g187481_ '#!missing-argument)
+             (_g190400_ '#!missing-argument)
+             (_g190401_ '#!missing-argument))
+      (cond ((##eq? _g190400_ '#!missing-argument)
              (__display-build-manifest__0))
-            ((##eq? _g187482_ '#!missing-argument)
-             (__display-build-manifest__1 _g187481_))
-            (else (__display-build-manifest__% _g187481_ _g187482_)))))
+            ((##eq? _g190401_ '#!missing-argument)
+             (__display-build-manifest__1 _g190400_))
+            (else (__display-build-manifest__% _g190400_ _g190401_)))))
   (define display-build-manifest__%
-    (lambda (_%manifest187278%_ _%port187279%_)
-      (let* ((_%manifest187295%_
-              (let ((_%val187288%_ _%manifest187278%_))
-                (if (let ((__tmp187483
-                           (lambda (_%val187293%_)
-                             (and (pair? _%val187293%_)
-                                  (string? (##car _%val187293%_))
-                                  (string? (##cdr _%val187293%_))))))
-                      (##fast-call list-of?__1 __tmp187483 _%val187288%_))
-                    _%val187288%_
+    (lambda (_%manifest190197%_ _%port190198%_)
+      (let* ((_%manifest190214%_
+              (let ((_%val190207%_ _%manifest190197%_))
+                (if (let ((__tmp190402
+                           (lambda (_%val190212%_)
+                             (and (pair? _%val190212%_)
+                                  (string? (##car _%val190212%_))
+                                  (string? (##cdr _%val190212%_))))))
+                      (##fast-call list-of?__1 __tmp190402 _%val190207%_))
+                    _%val190207%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -153,12 +153,12 @@
                                    val)))
                            val)
                          'value:
-                         _%val187288%_))
+                         _%val190207%_))
                       '#!void))))
-             (_%port187303%_
-              (let ((_%val187300%_ _%port187279%_))
-                (if (port? _%val187300%_)
-                    _%val187300%_
+             (_%port190222%_
+              (let ((_%val190219%_ _%port190198%_))
+                (if (port? _%val190219%_)
+                    _%val190219%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -169,47 +169,47 @@
                          'contract:
                          '(port? val)
                          'value:
-                         _%val187300%_))
+                         _%val190219%_))
                       '#!void)))))
-        (__display-build-manifest__% _%manifest187295%_ _%port187303%_))))
+        (__display-build-manifest__% _%manifest190214%_ _%port190222%_))))
   (define display-build-manifest__0
     (lambda ()
-      (let* ((_%manifest187317%_ __build-manifest)
-             (_%port187319%_ (current-output-port)))
-        (display-build-manifest__% _%manifest187317%_ _%port187319%_))))
+      (let* ((_%manifest190236%_ __build-manifest)
+             (_%port190238%_ (current-output-port)))
+        (display-build-manifest__% _%manifest190236%_ _%port190238%_))))
   (define display-build-manifest__1
-    (lambda (_%manifest187321%_)
-      (let ((_%port187323%_ (current-output-port)))
-        (display-build-manifest__% _%manifest187321%_ _%port187323%_))))
+    (lambda (_%manifest190240%_)
+      (let ((_%port190242%_ (current-output-port)))
+        (display-build-manifest__% _%manifest190240%_ _%port190242%_))))
   (define display-build-manifest
     (lambda (#!optional
-             (_g187484_ '#!missing-argument)
-             (_g187485_ '#!missing-argument))
-      (cond ((##eq? _g187484_ '#!missing-argument) (display-build-manifest__0))
-            ((##eq? _g187485_ '#!missing-argument)
-             (display-build-manifest__1 _g187484_))
-            (else (display-build-manifest__% _g187484_ _g187485_)))))
+             (_g190403_ '#!missing-argument)
+             (_g190404_ '#!missing-argument))
+      (cond ((##eq? _g190403_ '#!missing-argument) (display-build-manifest__0))
+            ((##eq? _g190404_ '#!missing-argument)
+             (display-build-manifest__1 _g190403_))
+            (else (display-build-manifest__% _g190403_ _g190404_)))))
   (define build-manifest/layer
-    (lambda (_%layer187272%_)
-      (let ((_%l187275%_ (assoc _%layer187272%_ __build-manifest)))
-        (if _%l187275%_ (cons _%l187275%_ '()) '()))))
+    (lambda (_%layer190191%_)
+      (let ((_%l190194%_ (assoc _%layer190191%_ __build-manifest)))
+        (if _%l190194%_ (cons _%l190194%_ '()) '()))))
   (define build-manifest/head (lambda () (cons (car __build-manifest) '())))
   (define __build-manifest-string__%
-    (lambda (_%manifest187213%_)
+    (lambda (_%manifest190132%_)
       (call-with-output-string
        '()
-       (lambda (_%p187231%_)
-         (let* ((_%manifest187233%_ _%manifest187213%_)
-                (_%port187236%_ _%p187231%_)
-                (_%manifest187247%_
-                 (let ((_%val187240%_ _%manifest187233%_))
-                   (if (let ((__tmp187486
-                              (lambda (_%val187245%_)
-                                (and (pair? _%val187245%_)
-                                     (string? (##car _%val187245%_))
-                                     (string? (##cdr _%val187245%_))))))
-                         (##fast-call list-of?__1 __tmp187486 _%val187240%_))
-                       _%val187240%_
+       (lambda (_%p190150%_)
+         (let* ((_%manifest190152%_ _%manifest190132%_)
+                (_%port190155%_ _%p190150%_)
+                (_%manifest190166%_
+                 (let ((_%val190159%_ _%manifest190152%_))
+                   (if (let ((__tmp190405
+                              (lambda (_%val190164%_)
+                                (and (pair? _%val190164%_)
+                                     (string? (##car _%val190164%_))
+                                     (string? (##cdr _%val190164%_))))))
+                         (##fast-call list-of?__1 __tmp190405 _%val190159%_))
+                       _%val190159%_
                        (begin
                          (let ()
                            (declare (not safe))
@@ -230,12 +230,12 @@
                                       val)))
                               val)
                             'value:
-                            _%val187240%_))
+                            _%val190159%_))
                          '#!void))))
-                (_%port187258%_
-                 (let ((_%val187255%_ _%port187236%_))
-                   (if (port? _%val187255%_)
-                       _%val187255%_
+                (_%port190177%_
+                 (let ((_%val190174%_ _%port190155%_))
+                   (if (port? _%val190174%_)
+                       _%val190174%_
                        (begin
                          (let ()
                            (declare (not safe))
@@ -246,47 +246,47 @@
                             'contract:
                             '(port? val)
                             'value:
-                            _%val187255%_))
+                            _%val190174%_))
                          '#!void)))))
-           (__display-build-manifest__% _%manifest187247%_ _%port187258%_))))))
+           (__display-build-manifest__% _%manifest190166%_ _%port190177%_))))))
   (define __build-manifest-string__0
     (lambda ()
-      (let ((_%manifest187266%_ __build-manifest))
-        (__build-manifest-string__% _%manifest187266%_))))
+      (let ((_%manifest190185%_ __build-manifest))
+        (__build-manifest-string__% _%manifest190185%_))))
   (define __build-manifest-string
-    (lambda (#!optional (_g187487_ '#!missing-argument))
-      (cond ((##eq? _g187487_ '#!missing-argument)
+    (lambda (#!optional (_g190406_ '#!missing-argument))
+      (cond ((##eq? _g190406_ '#!missing-argument)
              (__build-manifest-string__0))
-            (else (__build-manifest-string__% _g187487_)))))
+            (else (__build-manifest-string__% _g190406_)))))
   (define build-manifest-string__%
-    (lambda (_%manifest187186%_)
-      (__build-manifest-string__% _%manifest187186%_)))
+    (lambda (_%manifest190105%_)
+      (__build-manifest-string__% _%manifest190105%_)))
   (define build-manifest-string__0
     (lambda ()
-      (let ((_%manifest187208%_ __build-manifest))
-        (__build-manifest-string__% _%manifest187208%_))))
+      (let ((_%manifest190127%_ __build-manifest))
+        (__build-manifest-string__% _%manifest190127%_))))
   (define build-manifest-string
-    (lambda (#!optional (_g187488_ '#!missing-argument))
-      (cond ((##eq? _g187488_ '#!missing-argument) (build-manifest-string__0))
-            (else (__build-manifest-string__% _g187488_)))))
+    (lambda (#!optional (_g190407_ '#!missing-argument))
+      (cond ((##eq? _g190407_ '#!missing-argument) (build-manifest-string__0))
+            (else (__build-manifest-string__% _g190407_)))))
   (define gerbil-system-version-string
     (lambda ()
-      (let ((_%manifest187180%_ gerbil-system-manifest))
-        (__build-manifest-string__% _%manifest187180%_))))
+      (let ((_%manifest190099%_ gerbil-system-manifest))
+        (__build-manifest-string__% _%manifest190099%_))))
   (define __gerbil-greeting
-    (let ((_%val187175%_ (gerbil-system-version-string))) _%val187175%_))
+    (let ((_%val190094%_ (gerbil-system-version-string))) _%val190094%_))
   (define gerbil-greeting (lambda () __gerbil-greeting))
   (define __gerbil-greeting-set!
-    (lambda (_%new-value187150%_)
-      (let ((_%new-value187159%_ _%new-value187150%_))
+    (lambda (_%new-value190069%_)
+      (let ((_%new-value190078%_ _%new-value190069%_))
         (set! __gerbil-greeting
-              (let ((_%val187171%_ _%new-value187159%_)) _%val187171%_)))))
+              (let ((_%val190090%_ _%new-value190078%_)) _%val190090%_)))))
   (define gerbil-greeting-set!
-    (lambda (_%new-value187125%_)
-      (let ((_%new-value187138%_
-             (let ((_%val187135%_ _%new-value187125%_))
-               (if (string? _%val187135%_)
-                   _%val187135%_
+    (lambda (_%new-value190044%_)
+      (let ((_%new-value190057%_
+             (let ((_%val190054%_ _%new-value190044%_))
+               (if (string? _%val190054%_)
+                   _%val190054%_
                    (begin
                      (let ()
                        (declare (not safe))
@@ -297,36 +297,36 @@
                         'contract:
                         '(string? val)
                         'value:
-                        _%val187135%_))
+                        _%val190054%_))
                      '#!void)))))
-        (__gerbil-greeting-set! _%new-value187138%_))))
+        (__gerbil-greeting-set! _%new-value190057%_))))
   (define gerbil-system (lambda () 'gerbil-gambit))
   (define gerbil-home
     (lambda ()
-      (let ((_%$e187121%_ (##getenv '"GERBIL_HOME" '#f)))
-        (if _%$e187121%_ _%$e187121%_ (path-expand '"~~")))))
+      (let ((_%$e190040%_ (##getenv '"GERBIL_HOME" '#f)))
+        (if _%$e190040%_ _%$e190040%_ (path-expand '"~~")))))
   (define gerbil-path
     (lambda ()
-      (let ((_%$e187117%_ (##getenv '"GERBIL_PATH" '#f)))
-        (if _%$e187117%_ _%$e187117%_ (path-expand '"~/.gerbil")))))
+      (let ((_%$e190036%_ (##getenv '"GERBIL_PATH" '#f)))
+        (if _%$e190036%_ _%$e190036%_ (path-expand '"~/.gerbil")))))
   (define __smp?
-    (let ((__tmp187489
+    (let ((__tmp190408
            (lambda ()
              (if (member '"--enable-smp"
-                         (let* ((_%str187092%_ (configure-command-string))
-                                (_%char187095%_ '#\')
-                                (_%str187102%_
-                                 (let ((_%val187099%_ _%str187092%_))
-                                   _%val187099%_))
-                                (_%char187112%_
-                                 (let ((_%val187109%_ _%char187095%_))
-                                   _%val187109%_)))
+                         (let* ((_%str190011%_ (configure-command-string))
+                                (_%char190014%_ '#\')
+                                (_%str190021%_
+                                 (let ((_%val190018%_ _%str190011%_))
+                                   _%val190018%_))
+                                (_%char190031%_
+                                 (let ((_%val190028%_ _%char190014%_))
+                                   _%val190028%_)))
                            (##fast-call
                             __string-split
-                            _%str187102%_
-                            _%char187112%_)))
+                            _%str190021%_
+                            _%char190031%_)))
                  '#t
                  '#f))))
-      (##fast-call make-atomic-promise __tmp187489)))
+      (##fast-call make-atomic-promise __tmp190408)))
   (define gerbil-runtime-smp? (lambda () (force __smp?)))
   (define __DEBUG (##getenv '"GERBIL_DEBUG" '#f)))

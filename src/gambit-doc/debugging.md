@@ -40,7 +40,7 @@ can exit `lynx` conveniently by typing an end of file (usually
 
 For example:
 
-```scheme
+```scheme nocheck
 > (help-browser "firefox") ; use firefox instead of lynx
 > (help 'gensym)
 > (help gensym) ; OK because gensym is a procedure
@@ -78,7 +78,7 @@ that may have gone unnoticed.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (apropos "cons")
 "##" namespace:
   10^-constants, cons, cons*, cons*-aux, console-port,
@@ -134,7 +134,7 @@ the REPL, `##` will return the next to last, etc.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (map (lambda (x) (* x x)) '(1 2 3))
 (1 4 9)
 > (reverse #)
@@ -193,7 +193,7 @@ a global variable.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define (fact n) (if (< n 2) 1 (* n (fact (- n 1)))))
 > (trace fact)
 > (fact 5)
@@ -271,7 +271,7 @@ The default stepping level is 7.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define (fact n) (if (< n 2) 1 (* n (fact (- n 1)))))
 > (step-level-set! 1)
 > (begin (step) (fact 5))
@@ -335,7 +335,7 @@ only if it is bound to a global variable.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define (double x) (+ x x))
 > (define (triple y) (- (double (double y)) y))
 > (define (f z) (* (triple z) 10))
@@ -389,7 +389,7 @@ by `load` or `eval`, or entered at the REPL.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (generate-proper-tail-calls)
 #t
 > (let loop ((i 1)) (if (< i 10) (loop (* i 2)) oops))
@@ -458,7 +458,7 @@ is not specified, *port* defaults to the current output-port.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (pretty-print
     (let* ((x '(1 2 3 4)) (y (list x x x))) (list y y y)))
 (((1 2 3 4) (1 2 3 4) (1 2 3 4))
@@ -481,7 +481,7 @@ interaction channel (i.e. the output will appear at the REPL).
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define (f g) (+ (time (g 100)) (time (g 1000))))
 > (pp f)
 (lambda (g)

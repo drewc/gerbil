@@ -55,6 +55,11 @@
        wr)))
   (write-object-begin
    (lambda (self writer object ctx)
+     ;; Native records can be printed, but have no Gerbil object layout
+     ;; from which to reconstruct them.
+     (when (and (##structure? object)
+                (not (class-type? (##structure-type object))))
+       (runtime-contract-violation! marshal (object? object) object))
      (writer.write-u8 object-begin-tag)))
   (write-object-end
    (lambda (self writer ctx)

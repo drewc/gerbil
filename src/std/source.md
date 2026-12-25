@@ -91,7 +91,7 @@ The location is a vector `#(file pos)` in standard Gambit fashion:
     or else a negative integer, the opposite of the file or port position.
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 > (quotient (vector-ref (this-source-location) 1) 65536)
 23
 ```

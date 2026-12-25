@@ -355,6 +355,12 @@
     ("reference" "Reference")
     ("guide/community" "Community")))
 
+(def (resize-menu! event)
+  ;; Let the same responsive classes that hide the button close the drawer.
+  (when (and menu? (zero? (js-get (shadow-query "header button[aria-expanded]") 'offsetWidth)))
+    (set! menu? #f)
+    (update!)))
+
 (def (render-header-links)
   ;; A direct link to a page takes precedence over its enclosing section.
   (let (current (or (assoc (page-id) header-links)
@@ -370,11 +376,15 @@
 (def (render element)
   `(div class: "flex h-screen flex-col bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100"
     (header class: "flex items-center gap-3 border-b border-slate-200 px-4 py-2 dark:border-slate-800"
-     (button class: ,(if (home?) "hidden" "lg:hidden") aria-label: "pages"
+     ;; the menu holds the header links when the header is too narrow for them
+     (button class: ,(classes "rounded-md px-2 py-0.5 text-xl leading-none text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                              (if (home?) "md:hidden" "lg:hidden"))
+             aria-label: "menu" aria-expanded: ,(if menu? "true" "false") title: "Menu"
              on-click: ,(lambda (event) (set! menu? (not menu?)) (update!))
              "☰")
      (a href: "#/" class: "flex shrink-0 items-center gap-2 font-bold text-amber-800 dark:text-amber-400"
-        (img src: ,(asset "favicon.svg") alt: "" class: "h-7 w-7") "Gerbil Scheme")
+        (img src: ,(asset "favicon.svg") alt: "" class: "h-7 w-7")
+        (span class: "sr-only sm:not-sr-only" "Gerbil Scheme"))
      (nav class: "ml-4 hidden gap-4 text-sm md:flex"
       ,(render-header-links))
      (div class: "relative ml-auto w-full max-w-md"
@@ -387,10 +397,17 @@
                               (if repl? "border-amber-700 bg-amber-700 text-white"
                                   "border-slate-300 dark:border-slate-700"))
              "REPL"))
-    (div class: "flex min-h-0 flex-1"
-     (nav class: ,(classes (if menu? "block" "hidden") (and (not (home?)) "lg:block")
+    (div class: "relative flex min-h-0 flex-1"
+     ;; a drawer over the page when the window is too narrow for the sidebar
+     (nav class: ,(classes (if menu? "absolute inset-y-0 left-0 z-30 block bg-white shadow-xl dark:bg-slate-950" "hidden")
+                           (and (not (home?)) "lg:static lg:block lg:shadow-none")
                            "w-72 shrink-0 overflow-y-auto border-r border-slate-200 p-3 text-sm dark:border-slate-800")
+          (div class: "mb-3 flex flex-col gap-1 border-b border-slate-200 pb-3 md:hidden dark:border-slate-800"
+               ,(render-header-links))
           ,(render-tree tree))
+     ,(and menu?
+           `(div class: ,(classes "absolute inset-0 z-20 bg-slate-900/30" (if (home?) "md:hidden" "lg:hidden"))
+                 on-click: ,(lambda (event) (set! menu? #f) (update!))))
      (article class: "min-w-0 flex-1 overflow-y-auto" data-page: ,(or (page-id) "")
               on-click: ,(on go! follow-filter)
               ,(if (home?) '(gerbil-home) (render-page))))
@@ -408,6 +425,7 @@
   (watch-theme! element)
   (let (window \window)
     (element-listen! element window "hashchange" navigate)
+    (element-listen! element window "resize" resize-menu!)
     (element-listen! element window "keydown" (on clear-search! keys-filter))
     (element-listen! element window "message" (on repl-ready! ready-filter))
     (element-listen! element window "gerbil-doc-theme" on-theme!)

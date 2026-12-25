@@ -8,6 +8,7 @@
         :std/interface
         :std/net/http/client
         :std/net/url
+        (only-in :std/string/misc string-trim)
         :std/time/date
         ./interface
         ./response
@@ -48,12 +49,83 @@
                       endpoint))
     url))
 
+;; The settings of one section of an AWS shared credentials or config file,
+;; as an alist of trimmed strings; empty when the file or section is missing.
+(def (aws-file-section (path : :string) (section : :string))
+  => (AList :string :string)
+  (if (file-exists? path)
+    (call-with-input-file path
+      (lambda (port)
+        (let loop ((current #f) (result []))
+          (let (line (read-line port))
+            (if (eof-object? line)
+              (reverse result)
+              (let (line (string-trim line))
+                (cond
+                 ((or (string-empty? line)
+                      (memv (string-ref line 0) '(#\# #\;)))
+                  (loop current result))
+                 ((and (eqv? (string-ref line 0) #\[)
+                       (eqv? (string-ref line (fx- (string-length line) 1)) #\]))
+                  (loop (string-trim (substring line 1 (fx- (string-length line) 1)))
+                        result))
+                 ((and (equal? current section) (string-index line #\=))
+                  => (lambda (i)
+                       (loop current
+                             (cons (cons (string-trim (substring line 0 i))
+                                         (string-trim (substring line (fx+ i 1)
+                                                                 (string-length line))))
+                                   result))))
+                 (else
+                  (loop current result)))))))))
+    []))
+
+(def (aws-setting (settings : (AList :string :string)) (key : :string))
+  => (Maybe :string)
+  (cond
+   ((assoc key settings) => cdr)
+   (else #f)))
+
+(def (aws-credentials-file)
+  (getenv "AWS_SHARED_CREDENTIALS_FILE" (path-expand "~/.aws/credentials")))
+
+(def (aws-config-file)
+  (getenv "AWS_CONFIG_FILE" (path-expand "~/.aws/config")))
+
 (def (s3-client
       endpoint: (endpoint : :string := "https://s3.amazonaws.com")
-      access-key: (access-key :? :string := (getenv "AWS_ACCESS_KEY_ID" #f))
-      secret-key: (secret-key :? :string := (getenv "AWS_SECRET_KEY" #f))
-      region: (region : :string := (getenv "AWS_DEFAULT_REGION" "us-east-1"))
+      access-key: (access-key :? :string := #f)
+      secret-key: (secret-key :? :string := #f)
+      region: (region :? :string := (or (getenv "AWS_REGION" #f)
+                                        (getenv "AWS_DEFAULT_REGION" #f)))
+      profile: (profile : :string := (getenv "AWS_PROFILE" "default"))
       path-style: (path-style? : :boolean := #f))
+  => S3Client
+  ;; Resolve both halves from a single source. The constructor rejects
+  ;; incomplete pairs before making a request.
+  (defvalues (access-key* secret-key*)
+    (if (or access-key secret-key)
+      (values access-key secret-key)
+      (let ((id (getenv "AWS_ACCESS_KEY_ID" #f))
+            (secret (or (getenv "AWS_SECRET_ACCESS_KEY" #f)
+                        (getenv "AWS_SECRET_KEY" #f))))
+        (if (or id secret)
+          (values id secret)
+          (let (settings (aws-file-section (aws-credentials-file) profile))
+            (values (aws-setting settings "aws_access_key_id")
+                    (aws-setting settings "aws_secret_access_key")))))))
+  (def region*
+    (or region
+        (aws-setting (aws-file-section (aws-config-file)
+                                       (if (equal? profile "default")
+                                         profile
+                                         (string-append "profile " profile)))
+                     "region")
+        "us-east-1"))
+  (s3-client* endpoint access-key* secret-key* region* path-style?))
+
+(def (s3-client* (endpoint : :string) (access-key :? :string) (secret-key :? :string)
+                 (region : :string) (path-style? : :boolean))
   => S3Client
   (unless access-key
     (raise-s3-error s3-client "Must provide access key" "access-key"))

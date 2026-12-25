@@ -17,22 +17,60 @@ gerbil deps install
 gerbil build
 ```
 
-The first command lists declared dependencies. `-a` adds one to the
-`depend:` list in `gerbil.pkg`. `-i` installs the recorded dependencies.
-Use `-a -i` together to do both. The package file is a property list.
-For the greeting project it might now read
-
-```scheme
-(package: example
- depend: ("git.cons.io/mighty-gerbils/gerbil-utils"))
-```
-
-Append `@tag` to a repository name to select a particular Git tag.
-Commit the package file with your code. After checking out the project
-on another machine, run `gerbil deps install` followed by `gerbil build`.
+The first command lists declared dependencies. `add` records a repository
+in `gerbil.pkg`, and `install` fetches and builds the recorded dependencies.
+Commit the package file with your code. On another machine, run
+`gerbil deps install` followed by `gerbil build`.
 
 `gerbil deps update` updates dependencies. `gerbil deps remove name` removes
 a declaration. Uninstalling an installed package is a separate operation.
+
+## The package manifest
+
+A `gerbil.pkg` file marks the root of a package. It contains a single
+property list. For example, this project uses the v0.19 Gerbil APIs and
+pins its LMDB dependency to a Git tag.
+
+```scheme
+(package: example
+ prelude: :gerbil/base
+ gerbil: (from: "0.19")
+ depend: ("git.cons.io/mighty-gerbils/gerbil-lmdb@v0.19"))
+```
+
+| Key | Meaning |
+| --- | --- |
+| `package:` | Prefix for library names. With `package: example`, `db.ss` defines `:example/db`. Omit it for an empty prefix. |
+| `prelude:` | Default language for the package's modules. A source file may select its own prelude. |
+| `namespace:` | Override the namespace used for runtime bindings. Usually best left to the expander. |
+| `depend:` | List of repository names as strings. Append `@tag` to select a Git tag. |
+| `build:` | Path to the build script for the installed package, relative to its root. Defaults to `"build.ss"`. Use `build.ss` for builds in the current directory. |
+| `gerbil:` | Supported Gerbil releases. Omit it for packages that declare no restriction. |
+
+See [how Gerbil derives library names](./module-system.md#how-gerbilpkg-determines-a-library-name)
+for the relationship between the package prefix and the directory tree.
+
+### Choosing a Gerbil release range
+
+Use `from:` for the first supported release and `before:` for the first
+unsupported one. Either bound may be omitted. For example, a maintenance
+branch for the v0.18 series can declare
+
+```scheme
+(package: example gerbil: (from: "0.18" before: "0.19"))
+```
+
+A library that needs a fix introduced in v0.19.1 can use
+`gerbil: (from: "0.19.1")`. A library that works only with releases
+older than v0.19 can use `gerbil: (before: "0.19")`.
+Versions are compared numerically. A missing patch number means zero.
+The leading `v` is optional. A Gerbil development build such as
+`v0.19-dev-42-gabc123` counts as `0.19.0`.
+
+Starting with v0.19, `gxpkg` checks the manifest of the selected checkout
+before installing its dependencies or running its build script. If the
+check fails, the checkout may already have changed. Select a compatible
+tag and retry. Running `gxi build.ss` directly bypasses this check.
 
 ## Work on a dependency
 
@@ -70,18 +108,78 @@ root. To inspect your global workspace from the same directory, use
 Install packages from sources you trust. Builds run with your privileges.
 Both the build script and macro expansion can execute code.
 
-## Find and publish packages
+## Find packages
 
-`gerbil pkg search keyword ...` searches the
+`gerbil pkg search` searches the
 [Mighty Gerbils directory](https://git.cons.io/mighty-gerbils/gerbil-directory)
-and any directories you've configured. All the keywords must match.
-Use `gerbil pkg dir list` to list directories and `gerbil pkg dir add URL` to
-add a repository containing a `package-list` file or a direct URL to
-the list. It's an association list from package names to property lists
-with a `description:` entry.
+and any directories you have configured. All search terms must match.
+Add `--contrib` to include the [community directory](https://git.cons.io/gerbil-contrib/gerbil-directory)
+for a single search. To search just one directory, use `-d` instead.
 
-A package doesn't have to appear in a directory to be installable.
+```sh
+gerbil pkg search lmdb
+gerbil pkg search --all lmdb
+gerbil pkg search --contrib tree-sitter
+gerbil pkg search -d git.cons.io/gerbil-contrib/gerbil-directory
+```
+
+Search recommends the first compatible tag listed by the maintainer.
+Use `--all` to see other releases. Entries without compatibility metadata
+remain visible. Copy the full name including `@tag` to install a recommendation.
+
+```sh
+gerbil pkg install git.cons.io/mighty-gerbils/gerbil-lmdb@v0.19
+```
+
+The release range belongs to a particular checkout. For example, LMDB's
+default branch requires Gerbil v0.19, while its `v0.18` tag still works
+with Gerbil v0.18. The package manager shipped with v0.18 predates version
+filtering. On that release, select the tag explicitly.
+
+```sh
+gxpkg install git.cons.io/mighty-gerbils/gerbil-lmdb@v0.18
+```
+
+A directory is advisory. A fresh install without a tag uses the repository's
+default branch. An update without a tag keeps an existing pin. To switch
+releases, supply the new tag explicitly. A directory cannot redirect an
+install or add a dependency to your project.
+
+Use `gerbil pkg dir list` to inspect additional directories and
+`gerbil pkg dir add URL` to register one persistently. Supply a repository
+name or a direct HTTPS URL to its `package-list` file.
+
+## Publish a package release
+
 Publish the repository with its `gerbil.pkg` and `build.ss`. The usual
 way to write `build.ss` is to import `:std/build-script` and use
-`defbuild-script`. That gives the package manager the actions it needs to
-inspect the build specification, build the package and clean its outputs.
+`defbuild-script`. A directory listing is optional.
+
+Choose a Git tag for **your library's release**. The `gerbil:` range in
+the tagged commit identifies the Gerbil releases it supports. For example,
+to publish v2.0 of a library that now requires Gerbil v0.19, set
+`gerbil: (from: "0.19")`, test the library, then commit the manifest
+before creating the tag.
+
+```sh
+git add gerbil.pkg
+git commit -m "Require Gerbil v0.19"
+git tag -a v2.0 -m "Release v2.0"
+git push origin HEAD refs/tags/v2.0
+```
+
+To advertise both release lines, submit an entry like this to the
+directory's `package-list`. The file contains a list of entries. Put the
+preferred tag first and keep each range consistent with its tagged manifest.
+
+```scheme
+("git.cons.io/gerbil-contrib/example"
+ description: "Example library"
+ versions: (("v2.0" from: "0.19")
+            ("v1.4" from: "0.18" before: "0.19")))
+```
+
+On Gerbil v0.19 the recommendation is `git.cons.io/gerbil-contrib/example@v2.0`.
+For a package distributed from its default branch, replace `versions:`
+and its list with `gerbil: (from: "0.19")`. Search then prints the bare
+repository name.

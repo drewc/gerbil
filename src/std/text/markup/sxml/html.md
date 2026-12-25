@@ -45,7 +45,7 @@ While HTML and XML are friends there are some elements in HTML that cannot be ex
     There's an `html-void-tag?` procedure to test. It's case-insensitive as HTML is meant to be.
     
     ```scheme
-     > (html-void-tag? 'InPut)
+    > (html-void-tag? 'InPut)
     (input keygen link meta param source track wbr)
     > (html-void-tag? 'InPuter)
     #f
@@ -231,5 +231,5 @@ These are the characters that are escaped when writing HTML.
  (#\> . "&gt;")
  (#\& . "&amp;")
  (#\" . "&quot;")
- (#\' . "&#39;")
+ (#\' . "&#39;"))
 ```

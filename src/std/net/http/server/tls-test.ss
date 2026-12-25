@@ -18,7 +18,9 @@
 
 (def tls-address "inet4:127.0.0.1:20017")
 
-(def (call-with-tls-server (proc : :procedure) max-connections: (max-connections 1024))
+;; listen-context: what the listener is given for the server's context
+(def (call-with-tls-server (proc : :procedure) max-connections: (max-connections 1024)
+                           listen-context: (listen-context (lambda (context) context)))
   => :void
   (using (key (generate-ed25519-key) :- PrivKey)
     (let ((server-context (check-pointer call-with-tls-server
@@ -30,7 +32,7 @@
              (ServerConfig
               log: (stderr-log-sink)
               max-connections: max-connections
-              listen: [[ssl: (string->address tls-address) server-context]]
+              listen: [[ssl: (string->address tls-address) (listen-context server-context)]]
               mux: (new-static-mux
                     rest: ""
                     (new-closure-handler
@@ -77,6 +79,16 @@
        (lambda (client)
          (check (https-status client) => "HTTP/1.1 200 OK"))))
 
+    (test-case "a procedure gives each handshake its context"
+      (let (asked 0)
+        (call-with-tls-server
+         (lambda (client)
+           (check asked => 0)
+           (check (https-status client) => "HTTP/1.1 200 OK")
+           (check (https-status client) => "HTTP/1.1 200 OK")
+           (check asked => 2))
+         listen-context: (lambda (context) (lambda () (set! asked (+ asked 1)) context)))))
+
     (test-case "a silent connection holds up no one, and the listener outlives its timeout"
       (call-with-tls-server
        (lambda (client)
@@ -87,6 +99,24 @@
            ;; past the handshake's 5 seconds: the silent one is dropped, the listener stays
            (thread-sleep! 6)
            (check (https-status client) => "HTTP/1.1 200 OK")))))
+
+    (test-case "a failed context lookup closes the socket and frees its slot"
+      (call-with-tls-server
+       (lambda (client)
+         (let (sock (tcp-connect (string->address tls-address)))
+           (unwind-protect
+             (check (reads-end? sock) => #t)
+             (StreamSocket-close sock)))
+         (check (https-status client) => "HTTP/1.1 200 OK"))
+       max-connections: 1
+       listen-context:
+       (lambda (context)
+         (let (first? #t)
+           (lambda ()
+             (when first?
+               (set! first? #f)
+               (error "certificate unavailable"))
+             context)))))
 
     (test-case "a failed handshake closes its connection and frees its slot"
       (call-with-tls-server

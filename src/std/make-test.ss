@@ -201,6 +201,35 @@
 
 ;; Discovery runs in a child, but serial compilation uses the same parent
 ;; expander across builds. The primary source is an input even without includes.
+(def (test-module-link-options)
+  (call-with-temporary-directory "gerbil-make-ldd-"
+    (lambda (directory)
+      (def libdir (path-expand "lib" directory))
+      (def prefix (path-strip-directory directory))
+      (def ldd (path-expand (string-append "static/" prefix "__linked.ldd") libdir))
+      (def source (path-expand "linked.ss" directory))
+      (def saved-load-path (load-path))
+      (def (build spec)
+        (make [spec] srcdir: directory libdir: libdir
+              bindir: (path-expand "bin" directory) parallelize: 0))
+      (try
+       (call-with-output-file (path-expand "gerbil.pkg" directory)
+         (cut write [package: (make-symbol prefix)] <>))
+       (write-file-string source "(export answer) (def answer 1)")
+       (build [gxc: "linked" "-ld-options" (string-append "-L" directory " -lm")])
+       (check (call-with-input-file ldd read) => [(string-append "-L" directory) "-lm"])
+       (thread-sleep! 1.1) ; build timestamps can have one-second resolution
+       ;; the C flags follow the linker arguments, for whole-program builds
+       (write-file-string source "(export answer) (def answer 3)")
+       (build [gxc: "linked" "-cc-options" "-DLINKED_FLAG=1"])
+       (check (call-with-input-file ldd (lambda (port) (let* ((libs (read port)) (cc (read port))) [libs cc])))
+              => [[] "-DLINKED_FLAG=1"])
+       (thread-sleep! 1.1)
+       (write-file-string source "(export answer) (def answer 2)")
+       (build "linked")
+       (check (file-exists? ldd) => #f)
+       (finally (set-load-path! saved-load-path))))))
+
 (def (test-changed-source)
   (call-with-temporary-directory "gerbil-make-source-"
     (lambda (directory)
@@ -856,6 +885,8 @@
       (test-changed-include))
     (test-case "serial compilation detects changed source after isolated discovery"
       (test-changed-source))
+    (test-case "a module's -ld-options are recorded for executables that link it"
+      (test-module-link-options))
     (test-case "dependency graph includes unimported constituents and phases"
       (test-dependency-graph))
     (test-case "compiler dependency CLI supports batches and output files without compilation"

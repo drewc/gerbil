@@ -222,12 +222,53 @@ namespace: gxc
 (def (before-opaque-operation (context :- ::proof-context) facts)
   (forget-store-facts facts context.indexed.store-relations))
 
+;; Check whether a conjunction guard explicitly requires (pred v).
+(def (guard-checks-predicate? test pred v)
+  (ast-case test (%#if %#quote %#call %#ref)
+    ((%#call (%#ref op) arg)
+     (and (eq? (proof-operator #'op) pred)
+          (eq? (proof-operand #'arg) v)))
+    ((%#if lhs rhs (%#quote #f))
+     (or (guard-checks-predicate? #'lhs pred v)
+         (guard-checks-predicate? #'rhs pred v)))
+    (_ #f)))
+
 ;; When a conditional occurs inside an opaque expression, discard observations
-;; threatened by either arm. Explicit graph branches are analyzed separately.
+;; threatened by either arm. For a lowered residual indexed-setter guard on the
+;; same receiver, both arms establish mutability on normal return; only publish
+;; the receiver's kind when both arms have evidence of that kind.
 (def (transfer-proof-branch% (self :- ::proof-transfer) expr)
-  (let (context self.context)
+  (def context self.context)
+  (def after
     (invalidate-proof-facts (before-opaque-operation context self.facts) context.effects
-      (cut apply-mentions-effect expr policy: <>))))
+      (cut apply-mentions-effect expr policy: <>)))
+  (or (ast-case expr (%#begin %#call %#ref)
+        ((_ test (%#begin (%#call (%#ref raw) raw-arg ...) _) (%#call (%#ref id) arg ...))
+         (alet* ((op (proof-operator #'id))
+                 (indexed (hash-get context.indexed.calls op))
+                 (_ (indexed-operation-setter? indexed))
+                 (_ (eq? (proof-operator #'raw) (indexed-operation-unchecked indexed)))
+                 (_ (= (length #'(arg ...)) 3))
+                 (_ (= (length #'(raw-arg ...)) 3))
+                 (v (proof-operand (car #'(arg ...))))
+                 (_ (eq? (proof-operand (car #'(raw-arg ...))) v))
+                 (_ (guard-checks-predicate? #'test '##mutable? v)))
+           (let* ((family (indexed-operation-family indexed))
+                  (kind (indexed-family-kind family))
+                  (pred (indexed-family-predicate family))
+                  (target (proof-alias v after))
+                  (fast-kind?
+                   (or (and pred (guard-checks-predicate? #'test pred v))
+                       (eq? (inference-answer-status
+                             (inference-query context.rules self.facts
+                               [kind (proof-alias v self.facts)]))
+                            'proven)))
+                  (out (observe ['mutable target] expr after)))
+             (if fast-kind?
+               (observe [kind target] expr out)
+               out))))
+        (_ #f))
+      after))
 
 ;; Direct calls bind actuals and their entry checks in successive lets.
 ;; Publish successful checks on the original operand, not on the temporary.
@@ -326,6 +367,18 @@ namespace: gxc
                 (invalidate-proof-facts self.facts context.effects
                   (cut procedure-has-effect? <> op))
                 checks)))
+        ;; Even with a non-atomic value operand, normal return of an indexed
+        ;; setter establishes the receiver's kind and mutability after
+        ;; accounting for any effects of evaluating its operands.
+        ((alet* ((indexed (hash-get context.indexed.calls op))
+                 (_ (indexed-operation-setter? indexed))
+                 (_ (= (length args) 3))
+                 (v (proof-operand (car args))))
+           (let* ((after (opaque-expression-facts expr self.facts context))
+                  (target (proof-alias v after))
+                  (family (indexed-operation-family indexed)))
+             (observe ['mutable target] expr
+               (observe [(indexed-family-kind family) target] expr after)))))
         (else #!void))))
     (_ #!void)))
 

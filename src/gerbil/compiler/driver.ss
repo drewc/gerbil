@@ -355,6 +355,7 @@ namespace: gxc
          (keep-scm?   (pgetq keep-scm: opts))
          (verbosity   (pgetq verbose: opts))
          (optimize    (pgetq optimize: opts #t))
+         (fast-call   (pgetq fast-call: opts (current-compile-fast-call)))
          (debug       (pgetq debug: opts))
          (parallel?   (pgetq parallel: opts)))
 
@@ -373,6 +374,7 @@ namespace: gxc
                     (append (map compiler-warning-option (pgetq warning-groups: opts []))
                             compiler-warning-groups))
                    (current-compile-optimize optimize)
+                   (current-compile-fast-call fast-call)
                    (current-compile-fixnum-bounds (target-fixnum-bounds target opts))
                    (current-compile-debug debug)
                    (current-compile-timestamp (compile-timestamp))
@@ -978,6 +980,7 @@ namespace: gxc
                                 (current-compile-marks (make-hash-table-eq))
                                 (current-compile-fixed-entries
                                  (and (current-compile-optimize)
+                                      (current-compile-fast-call)
                                       (eq? (current-compilation-target) 'C)
                                       (optimizer-info-fixed-entries (current-compile-optimizer-info)))))
                    (apply-generate-runtime code))))

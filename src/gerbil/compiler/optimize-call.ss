@@ -41,11 +41,11 @@ namespace: gxc
 
 ;; Verify the declarations that other modules will rely on, even when call
 ;; rewriting is disabled. Branches and sequences supply path-specific types.
-(def (apply-check-return-type stx (projections #f))
-  (verify-return-types stx projections: projections))
+(def (apply-check-return-type stx (projections #f) (sources #f))
+  (verify-return-types stx projections: projections sources: sources))
 
-(defcompile-method (verify-return-types projections: projections)
-  (::check-return-type ::void) ((projections :? HashTable))
+(defcompile-method (verify-return-types projections: projections sources: sources)
+  (::check-return-type ::void) ((projections :? HashTable) (sources :? HashTable))
   final:
   (%#begin            apply-path-type-begin%)
   (%#begin-syntax     apply-begin-syntax%)
@@ -83,7 +83,16 @@ namespace: gxc
 (def (verify-define-values% self stx)
   (ast-case stx ()
     ((_ hd expr)
-     (begin (receiver-count #'hd #'expr) (compile-e self #'expr)))))
+     (begin
+       (receiver-count #'hd #'expr)
+       (ast-case #'hd ()
+         ((id)
+          (identifier? #'id)
+          (alet* ((binding (compile-resolve-identifier #'id))
+                  (meta (pgetq constructor-result: (binding-properties binding))))
+            (check-inherited-initializer! stx meta)))
+         (_ (void)))
+       (compile-e self #'expr)))))
 
 ;; Check the result count of each initializer against its own receiver before
 ;; visiting the binding group.
@@ -2162,6 +2171,9 @@ namespace: gxc
 ;; has already consumed the evidence for procedure unions.
 (def (optimize-call-annotation% self stx)
   (ast-case stx (@fn-union-proof @assume-predicates)
+    ((_ ((key . args) . rest) _)
+     (with-body-pragmas stx #'((key . args) . rest)
+       (lambda () (xform-begin-annotation% self stx))))
     ((_ (@assume-predicates . _) _) (apply-path-type-annotation% self stx))
     ((_ (@fn-union-proof target) value)
      (compile-e self #'value))
@@ -2193,11 +2205,294 @@ namespace: gxc
                      (current-compile-path-type (append inputs (current-compile-path-type))))
         (check-return-type! stx entry target)))))
 
+;; A newly allocated instance starts with #f in every slot. Track two sets
+;; of obligations on normal exits: slots still missing on *every* path and
+;; slots missing on *some* path. An opaque use of the receiver can discharge
+;; any obligation, but proves none. A dead path has no state.
+(defcompile-method #f (::initializer ::false)
+  (aliases state klass setters sources fuel)
+  (%#ref              initializer-ref%)
+  (%#begin            initializer-begin%)
+  (%#begin-annotation initializer-annotation%)
+  (%#if               initializer-if%)
+  (%#let-values       initializer-let%)
+  (%#letrec-values    initializer-let%)
+  (%#letrec*-values   initializer-let%)
+  (%#lambda           initializer-escape%)
+  (%#case-lambda      initializer-escape%)
+  (%#set!             initializer-escape%)
+  (%#call             initializer-call%)
+  (%#call-unchecked   initializer-call%))
+
+(def (initializer-slot-type stx contract)
+  (and contract
+       (optimizer-resolve-type-expression stx (optimizer-meta-type-expression stx contract))))
+
+;; The generated constructor carries the class meta object. By this point all
+;; method bindings in the module are known, including overrides declared later.
+;; A parent can call a method that initializes the new slots, so only warn.
+(def (check-inherited-initializer! stx meta)
+  (alet* ((klass (optimizer-admit-type stx meta))
+          (selector (!class-constructor klass))
+          (_ (pair? (!class-slots klass)))
+          (_ (not (!class-lookup-method klass selector)))
+          (_ (lookup-constructor-method klass selector)))
+    (def false-type (optimizer-resolve-class stx 'false::t))
+    (def pending [])
+    (for-each
+     (lambda (field)
+       (with ([slot _ contract] field)
+         (when (and (memq slot (!class-slots klass))
+                    (not (ormap (lambda (base)
+                                  (memq slot (!class-fields (optimizer-resolve-class stx base))))
+                                (!class-super klass))))
+           (alet (target (initializer-slot-type stx contract))
+             (when (!type-disjoint? false-type target)
+               (set! pending (cons slot pending)))))))
+     {:initializer-slots meta})
+    (when (pair? pending)
+      (compile-warning 'constructor "Cannot verify initialization of slots by inherited constructor"
+                       stx (!type-id klass) pending))))
+
+(def (check-initializer! stx receiver meta body sources)
+  (def false-type (optimizer-resolve-class stx 'false::t))
+  (def klass (optimizer-admit-type stx meta))
+  (def missing [])
+  (def pending [])
+  (def setters [])
+  (for-each
+   (lambda (field)
+     (with ([slot setter contract] field)
+       (let (target (initializer-slot-type stx contract))
+         (unless (and target (!type-subtype? false-type target))
+           (set! pending (cons slot pending))
+           (when (and target (!type-disjoint? false-type target))
+             (set! missing (cons slot missing)))
+           ;; Template setters can dispatch through the concrete instance.
+           ;; Remember both entries by binding, even when neither is a raw store.
+           (when setter
+             (set! setters (cons (cons (identifier-symbol setter) slot) setters))
+             (alet (entry (binding-unchecked-entry setter))
+               (set! setters (cons (cons (identifier-symbol entry) slot) setters))))))))
+   {:initializer-slots meta})
+  (when (pair? pending)
+    (force ::initializer-bind-methods!)
+    (let (pass (::initializer aliases: [receiver] state: (cons missing pending)
+                              klass: klass setters: setters sources: sources fuel: 16))
+      (cond
+       ((not (stx-e receiver)) (initializer-helper! pass body #f))
+       ((mutable-binding? receiver) (initializer-unknown! pass))
+       (else (compile-e pass body)))
+      (alet (state (&::initializer-state pass))
+        (cond
+         ((pair? (car state))
+          (raise-compile-error "Uninitialized constructor slots" stx (!type-id klass) (car state)))
+         ((pair? (cdr state))
+          (compile-warning 'constructor "Cannot verify initialization of slots"
+                           stx (!type-id klass) (cdr state))))))))
+
+(def (initializer-unknown! (self :- ::initializer))
+  (when self.state (set! self.state (cons [] (cdr self.state))))
+  #f)
+
+(def (initializer-write! (self :- ::initializer) slot)
+  (alet (state self.state)
+    (set! self.state (cons (remq slot (car state)) (remq slot (cdr state)))))
+  #f)
+
+;; The value of the visitor is true only for a definite receiver alias.
+(def (initializer-ref% (self :- ::initializer) stx)
+  (ast-case stx ()
+    ((_ id) (ormap (cut compile-free-identifier=? #'id <>) self.aliases))))
+
+(def (initializer-escape% (self :- ::initializer) stx)
+  (when (apply-find-var-refs stx ids: self.aliases)
+    (initializer-unknown! self))
+  #f)
+
+(def (initializer-begin% (self :- ::initializer) stx)
+  (let lp ((rest (stx-cdr stx)) (result #f))
+    (if (and self.state (pair? rest) (pair? (cdr self.state)))
+      (lp (cdr rest) (compile-e self (car rest)))
+      result)))
+
+(def (initializer-annotation% (self :- ::initializer) stx)
+  (ast-case stx (@abort @template-argument %#let-values)
+    ((_ (@template-argument _ _ setter . _)
+        (%#let-values (((_) receiver) ((_) value)) _))
+     (let ((owner? (compile-e self #'receiver))
+           (type (optimizer-resolve-type (identifier-symbol #'setter))))
+       (compile-e self #'value)
+       (when owner?
+         (if (!mutator? type)
+           (initializer-write! self (!mutator-slot type))
+           (initializer-unknown! self)))
+       #f))
+    ((_ (@abort) _) (begin (set! self.state #f) #f))
+    ((_ _ body) (compile-e self #'body))))
+
+(def (initializer-if% (self :- ::initializer) stx)
+  (ast-case stx (%#quote)
+    ((_ (%#quote val) yes no) (compile-e self (if (stx-e #'val) #'yes #'no)))
+    ((_ test yes no)
+     (begin
+       (compile-e self #'test)
+       (alet* ((in self.state))
+         (let* ((a (compile-e self #'yes))
+                (left self.state)
+                (_ (set! self.state in))
+                (b (compile-e self #'no))
+                (right self.state))
+           (cond
+            ((not left) b)
+            ((not right) (set! self.state left) a)
+            (else
+             (set! self.state
+               (cons (filter (cut memq <> (car right)) (car left))
+                     (filter (lambda (s) (or (memq s (cdr left)) (memq s (cdr right))))
+                             (cdr in))))
+             (if (eq? (not a) (not b)) a (initializer-unknown! self))))))))))
+
+(def (initializer-let% (self :- ::initializer) stx)
+  (ast-case stx ()
+    ((_ ((hd rhs) ...) body)
+     (let (outer self.aliases)
+       (for-each
+        (lambda (hd rhs)
+          (when (compile-e self rhs)
+            (ast-case hd ()
+              ((id)
+               (and (identifier? #'id) (not (mutable-binding? #'id)))
+               (set! self.aliases (cons #'id self.aliases)))
+              (_ (initializer-unknown! self)))))
+        #'(hd ...) #'(rhs ...))
+       (begin0 (compile-e self #'body)
+         (set! self.aliases outer))))))
+
+;; A helper can take the receiver explicitly or close over it. Bound the total
+;; work across recursive calls, aliases and repeated invocations.
+;; A named method starts with no call site and its first formal is self.
+(def (initializer-helper! (self :- ::initializer) expr actuals)
+  (ast-case expr (%#begin-annotation %#ref %#lambda)
+    ((%#begin-annotation _ body) (initializer-helper! self #'body actuals))
+    ((%#ref id)
+     (let (rhs (and self.sources (fx> self.fuel 0)
+                   (hash-get self.sources (identifier-symbol #'id))))
+       (if rhs
+         (begin
+           (set! self.fuel (fx- self.fuel 1))
+           (initializer-helper! self rhs actuals))
+         (initializer-unknown! self))))
+    ((%#lambda (arg ...) body)
+     (if actuals (fx= (length actuals) (length #'(arg ...))) (pair? #'(arg ...)))
+     (let* ((outer self.aliases)
+            (ids (if actuals
+                   (filter identity (map (lambda (id alias?) (and alias? id)) #'(arg ...) actuals))
+                   [(car #'(arg ...))])))
+       (if (ormap mutable-binding? ids)
+         (initializer-unknown! self)
+         (begin
+           (set! self.aliases (append ids (if actuals outer [])))
+           (begin0 (compile-e self #'body)
+             (set! self.aliases outer))))))
+    (_ (initializer-unknown! self))))
+
+(def (initializer-bulk! (self :- ::initializer) proc args)
+  (case proc
+    ((struct-instance-init! __struct-instance-init!)
+     (let lp ((slots (!class-fields self.klass)) (args args))
+       (when (and (pair? slots) (pair? args))
+         (initializer-write! self (car slots))
+         (lp (cdr slots) (cdr args)))))
+    (else
+     (let lp ((args args))
+       (ast-case args (%#quote)
+         (() #f)
+         (((%#quote key) _ . rest)
+          (stx-keyword? #'key)
+          (begin
+            (initializer-write! self (keyword->symbol (stx-e #'key)))
+            (lp #'rest)))
+         (_ (initializer-unknown! self))))))
+  #f)
+
+;; The checked slot-set! entry binds the name and checks that it is a
+;; symbol. Follow the normal result through immutable aliases to the literal.
+(def (initializer-slot-name (self :- ::initializer) expr)
+  (let loop ((expr expr) (fuel 16))
+    (ast-case expr (%#quote)
+      ((%#quote name) (symbol? (stx-e #'name)) (stx-e #'name))
+      (_ (alet* ((_ self.sources)
+                 (_ (fx> fuel 0))
+                 (ref (proof-result-reference expr))
+                 (rhs (hash-get self.sources ref)))
+           (loop rhs (fx- fuel 1)))))))
+
+(def (initializer-call% (self :- ::initializer) stx)
+  (ast-case stx (%#ref)
+    ((_ op arg ...)
+     (let (aliases (map (cut compile-e self <>) #'(arg ...)))
+       (cond
+        ((not self.state) #f)
+        ((!abort? (apply-basic-expression-type stx)) (set! self.state #f) #f)
+        ((not (ormap identity aliases))
+         ;; Local continuations (including match arms) may capture self.
+         (ast-case #'op (%#ref %#lambda)
+           ((%#ref id)
+            (and self.sources (local-binding? (compile-resolve-identifier #'id))
+                 (hash-get self.sources (identifier-symbol #'id)))
+            (initializer-helper! self #'op aliases))
+           ((%#lambda . _) (initializer-helper! self #'op aliases))
+           (_ (begin (compile-e self #'op) #f))))
+        (else
+         (ast-case #'op (%#ref)
+           ((%#ref id)
+            (let (type (optimizer-resolve-type (identifier-symbol #'id)))
+              (cond
+               ((or (!predicate? type) (!accessor? type)) #f)
+               ((and (car aliases) (!mutator? type))
+                (initializer-write! self (!mutator-slot type)))
+               ((and (car aliases) (agetq (identifier-symbol #'id) self.setters))
+                => (cut initializer-write! self <>))
+               ((and (car aliases) (memq (identifier-symbol #'id)
+                                        '(struct-instance-init! class-instance-init!)))
+                (initializer-bulk! self (identifier-symbol #'id) (cdr #'(arg ...))))
+               ((runtime-identifier=? #'id '##apply)
+                ;; Checked rest arguments are packed in a fresh list before
+                ;; invoking the unchecked entry. Only use a visible list literal.
+                (ast-case #'(arg ...) (%#ref %#call)
+                  (((%#ref proc) _ (%#ref tail))
+                   (and (cadr aliases) self.sources
+                        (memq (identifier-symbol #'proc)
+                              '(__struct-instance-init! __class-instance-init!)))
+                   (ast-case (hash-get self.sources (identifier-symbol #'tail)) (%#call %#ref)
+                     ((%#call (%#ref make) . args)
+                      (runtime-identifier=? #'make 'list)
+                      (initializer-bulk! self (identifier-symbol #'proc) #'args))
+                     (_ (initializer-unknown! self))))
+                  (_ (initializer-unknown! self))))
+               ((and (car aliases) (pair? (cdr aliases))
+                     (memq (identifier-symbol #'id)
+                           '(slot-set! __slot-set! unchecked-slot-set!)))
+                (cond
+                 ((initializer-slot-name self (cadr #'(arg ...)))
+                  => (cut initializer-write! self <>))
+                 (else (initializer-unknown! self))))
+               (else (initializer-helper! self #'op aliases)))))
+           (_ (initializer-helper! self #'op aliases)))))))))
+
 ;; Interpret contracts at their annotation sites while the original expressions
 ;; are available. Erased procedure types and interface implementations need
 ;; static checks that a runtime tag test cannot perform.
 (def (apply-check-return-type-begin-annotation% (self :- ::check-return-type) stx)
-  (ast-case stx (@return @soft-return @type.return @checked-cast @quantified-cast @interface-implementation @fn-union-proof @assume-predicates)
+  (ast-case stx (@return @soft-return @type.return @checked-cast @quantified-cast @interface-implementation @fn-union-proof @assume-predicates @initializer)
+    ((_ ((key . args) . rest) body)
+     (with-body-pragmas stx #'((key . args) . rest)
+       (lambda () (compile-e self #'body))))
+    ((_ (@initializer receiver klass) body)
+     (begin
+       (check-initializer! stx #'receiver (stx-e #'klass) #'body self.sources)
+       (compile-e self #'body)))
     ((_ (@assume-predicates . _) _) (apply-path-type-annotation% self stx))
     ((_ (@quantified-cast target) body)
      (let (target (basic-expression-type-annotation-typedecl stx #'(@quantified-cast target)))
@@ -2281,7 +2576,8 @@ namespace: gxc
 ;; Neither a receiver nor a predicate assumption changes the returned value.
 ;; Stop at other annotations that may impose their own contract.
 (def (contextual-result-annotation% self stx)
-  (ast-case stx (@receiver @assume-predicates)
+  (ast-case stx (@receiver @assume-predicates @initializer)
+    ((_ (@initializer . _) body) (compile-e self #'body))
     ((_ (@receiver _) body) (compile-e self #'body))
     ((_ (@assume-predicates . _) body) (compile-e self #'body))
     (_ #f)))

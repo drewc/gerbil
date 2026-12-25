@@ -167,7 +167,7 @@ than the literal slot values.
   constructor: :init!)
 
 (defmethod {:init! Batch}
-  (lambda (self capacity)
+  (lambda (self (capacity : :fixnum))
     (set! self.items (make-vector capacity #f))
     (set! self.used 0)))
 
@@ -181,6 +181,27 @@ returns the receiver. The initializer's own result is immaterial.
 The expander knows the receiver type in an inline method, hence
 `self.used`. If a subclass needs additional initialization, arrange for
 the inherited part to run too.
+
+The initializer also gives the constructor its signature, so the
+compiler checks constructor calls like any other call. With the
+definitions above in the same module, `(Batch)` fails to compile with
+`signature arity mismatch` and `(Batch "big")` with `signature type
+mismatch`. Callers in other modules get the same checks.
+
+Every slot starts as `#f`. At both `-O0` and `-O1`, `gxc` checks custom
+initializers for slots whose contracts exclude that value. Remove the
+write to `self.used` above and compilation fails. A slot declared
+`(label :? :string)` can keep its initial value. An initializer that
+raises an exception need not finish constructing the object.
+
+The compiler follows direct writes and simple calls to helpers defined
+in the same module. If a write is conditional or the initializer passes
+the receiver to an imported helper, `gxc` can lose track of which slots
+were written. It reports `-Wconstructor` for obligations it cannot settle.
+After checking an imported helper, place `(declare (pragma -Wno-constructor))`
+at the start of the initializer body to suppress that warning locally.
+See [constructor analysis](../gerbil/core/objects.md#constructor-analysis)
+for an example. A proven omission remains an error.
 
 **Allocation alone does not establish the slot invariants.**
 `(new-instance Batch::t)` is the low-level allocation step. It skips

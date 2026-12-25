@@ -6,3 +6,5 @@
 :host([data-theme=dark]) .example-bar button { background: #1e293b; color: #e2e8f0; border-color: #475569; }
 :host([data-theme=dark]) .example-bar button:hover { background: #78350f; }
 summary::-webkit-details-marker { display: none; }
+/* The link under a signature block to where the module defines it (make-doc.ss). */
+.source-link { margin-top: -1rem !important; font-size: .8rem; text-align: right; }

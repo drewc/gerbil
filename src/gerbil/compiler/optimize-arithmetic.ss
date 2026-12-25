@@ -19,9 +19,11 @@ namespace: gxc
    (obligation :? :symbol))
   final: #t)
 (defstruct arithmetic-table
-  ((calls   : HashTable)
-   (results : HashTable)
-   (domains :- (List :symbol)))
+  ((calls      : HashTable)
+   (results    : HashTable)
+   (domains    :- (List :symbol))
+   (sums       :- (List :symbol))
+   (equalities :- (List :symbol)))
   final: #t)
 (defstruct arithmetic-loop
   (id
@@ -31,11 +33,12 @@ namespace: gxc
 ;; Index arithmetic declarations by operator. A lowering needs a matching
 ;; numeric domain and, for operations that can overflow, a suitable result
 ;; guarantee or a fallback. The receiver carries the facts valid on this path.
-(defcompile-method (apply-arithmetic table: table rules: rules predicates: predicates)
+(defcompile-method (apply-arithmetic table: table rules: rules predicates: predicates sources: sources)
   (::arithmetic ::basic-xform)
   ((table      : arithmetic-table)
    (rules      : HashTable)
    (predicates : (Fn (List) (Maybe List)))
+   (sources    :? HashTable := #f)
    (facts      :- (List inference-proof) := [])
    (loops      :- (List arithmetic-loop) := []))
   final:
@@ -43,7 +46,16 @@ namespace: gxc
   (%#call             arithmetic-call%)
   (%#begin-annotation arithmetic-annotation%))
 
-(def (make-arithmetic-context (rules : HashTable) predicates)
+(def (make-arithmetic-context (rules : HashTable) predicates (sources #f))
+  ;; Index the unconditional declarations once. An index sum admits
+  ;; either operand order, unlike an arbitrary ascending index step.
+  (def sums (loop-index-sums rules))
+  (def equalities
+    (filter-map (lambda (rule)
+                  (match rule
+                    ([_ ['index-equality op] []] op)
+                    (else #f)))
+      (hash-ref rules 'index-equality [])))
   (let ((calls (make-hash-table-eq)) (results (make-hash-table-eq)) (domains []))
     (for-each
      (lambda (rule)
@@ -66,12 +78,13 @@ namespace: gxc
          (else (void))))
      (hash-ref rules 'arithmetic-variant []))
     (and (pair? domains)
-         (::arithmetic table: (make-arithmetic-table calls results domains)
-                       rules: rules predicates: predicates))))
+         (::arithmetic table: (make-arithmetic-table calls results domains sums equalities)
+                       rules: rules predicates: predicates sources: sources))))
 
 (def (optimize-arithmetic stx rules predicates (pass (make-arithmetic-context rules predicates)))
   (if pass
-    (apply-arithmetic stx table: (::arithmetic-table pass) rules: rules predicates: predicates)
+    (apply-arithmetic stx table: (::arithmetic-table pass) rules: rules predicates: predicates
+                      sources: (::arithmetic-sources pass))
     stx))
 
 (def (arithmetic-class type)
@@ -141,19 +154,22 @@ namespace: gxc
 
 ;; Record a failed comparison as such. Only the rules may turn it into
 ;; an ordering, and only for domains where the complement is valid.
+(def (arithmetic-false-facts (self :- ::arithmetic) test facts)
+  (or (match (proof-call test)
+        ([op x y]
+         (and (hash-get (arithmetic-table-calls self.table) op)
+              (observe-arithmetic-operands [x y] (arithmetic-table-domains self.table) test
+                (observe ['false op x y] test facts))))
+        (else (computed-bound-facts self test 'false facts)))
+      facts))
+
 (def (arithmetic-false-context (self :- ::arithmetic) test)
-  (let (facts
-        (match (proof-call test)
-          ([op x y]
-           (and (hash-get (arithmetic-table-calls self.table) op)
-                (observe-arithmetic-operands [x y] (arithmetic-table-domains self.table) test
-                  (observe ['false op x y] test self.facts))))
-          (else (computed-bound-facts self test 'false self.facts))))
-    (if facts
+  (let (facts (arithmetic-false-facts self test self.facts))
+    (if (eq? facts self.facts)
+      self
       (let (other (struct-copy self) :- ::arithmetic)
         (set! other.facts facts)
-        other)
-      self)))
+        other))))
 
 ;; Refine types and numeric facts independently on each edge.
 (def (arithmetic-if% (self :- ::arithmetic) stx)
@@ -359,6 +375,98 @@ namespace: gxc
            (if type (observe [type (identifier-symbol id)] stx facts) facts))
          facts formals candidates))
 
+(def (arithmetic-constant (self :- ::arithmetic) term)
+  (cond
+   ((exact-integer? term) term)
+   ((and (symbol? term) self.sources)
+    (alet (rhs (hash-get self.sources term))
+      (ast-case rhs (%#quote)
+        ((%#quote v) (and (exact-integer? (stx-e #'v)) (stx-e #'v)))
+        (_ #f))))
+   (else #f)))
+
+;; Unwrap leading checked-input aliases introduced by typed loop formals so
+;; equality-exit induction sees the counter name used in the loop body.
+(def (loop-counter-aliases formals body)
+  (def aliases (make-hash-table-eq))
+  (for-each (lambda (id) (hash-put! aliases (identifier-symbol id) (identifier-symbol id))) formals)
+  (let walk ((expr body))
+    (ast-case expr (%#let-values %#begin-annotation)
+      ((%#begin-annotation _ inner) (walk #'inner))
+      ((%#let-values ((hd rhs) ...) inner)
+       (for-each
+        (lambda (hd rhs)
+          (ast-case hd ()
+            ((id)
+             (when (and (identifier? #'id) (not (mutable-binding? #'id)))
+               (alet* ((src (proof-result-reference rhs))
+                       (orig (hash-get aliases src)))
+                 (hash-put! aliases (identifier-symbol #'id) orig))))
+            (_ (void))))
+        #'(hd ...) #'(rhs ...))
+       (walk #'inner))
+      (_ (void))))
+  aliases)
+
+;; An immutable unit-increment counter starting at fixnum s whose every back
+;; edge requires (= i k) to be false for the same fixnum constant k >= s
+;; satisfies s <= i <= k at loop entry. The false branch of (= i k) refines
+;; (at-most i k) to (less i k), while the exit branch retains only i <= k.
+(def (eq-exit-loop-bounds (self :- ::arithmetic) stx formals init edges body)
+  ;; Untyped loops usually refer to the formal directly. Only inspect
+  ;; leading bindings if a step or guard refers to a possible alias.
+  (def aliases #f)
+  (def (same-counter? i x)
+    (or (eq? x i)
+        (and (symbol? x)
+             (begin
+               (unless aliases (set! aliases (loop-counter-aliases formals body)))
+               (eq? (hash-get aliases x) i)))))
+  (def (unit-increment? i arg)
+    (match (proof-call arg)
+      ([op x y]
+       (and (memq op (arithmetic-table-sums self.table))
+            (or (and (eqv? y 1) (same-counter? i x))
+                (and (eqv? x 1) (same-counter? i y)))))
+      (else #f)))
+  (def (eq-guard-bound i edge-facts)
+    (ormap
+     (lambda (p)
+       (match (inference-proof-goal p)
+         (['false op a b]
+          (and (memq op (arithmetic-table-equalities self.table))
+               (cond
+                ((same-counter? i a) (cons a b))
+                ((same-counter? i b) (cons b a))
+                (else #f))))
+         (else #f)))
+     edge-facts))
+  (and (pair? edges)
+       (andmap (lambda (e) (= (length (car e)) (length formals))) edges)
+       (foldl
+        (lambda (formal seed idx extra)
+          (let* ((s (and (proof-reference formal) (arithmetic-constant self (proof-operand seed))))
+                 (i (identifier-symbol formal)))
+            (if (and s (compile-target-fixnum? s)
+                     (andmap (lambda (e) (unit-increment? i (list-ref (car e) idx))) edges))
+              (let (matches
+                    (map (lambda (e)
+                           (alet* ((pair (eq-guard-bound i (cdr e)))
+                                   (kv (arithmetic-constant self (cdr pair))))
+                             (and (compile-target-fixnum? kv) (<= s kv)
+                                  (list (car pair) (cdr pair) kv))))
+                         edges))
+                (if (and (andmap identity matches)
+                         (let (kv0 (caddr (car matches)))
+                           (andmap (lambda (m) (= (caddr m) kv0)) (cdr matches))))
+                  (foldl (lambda (m acc)
+                           (observe ['at-most (car m) (cadr m)] stx
+                             (observe ['fixnum (cadr m)] stx acc)))
+                         extra matches)
+                  extra))
+              extra)))
+        [] formals init (iota (length formals)))))
+
 ;; Collect once, then retry only the edge operands whose hypotheses survive.
 ;; Nested loops are ordinary syntax during collection. Their own inference and
 ;; code generation run when the final transform reaches them.
@@ -367,15 +475,21 @@ namespace: gxc
                       formals init))
         (edges []))
     (def (record args tests)
-      (let (facts (foldl (lambda (test facts) (arithmetic-true-facts self test facts)) [] tests))
+      (let (facts (foldl (lambda (entry facts)
+                           (if (car entry)
+                             (arithmetic-true-facts self (cdr entry) facts)
+                             (arithmetic-false-facts self (cdr entry) facts)))
+                         [] tests))
         (set! edges (cons (cons args facts) edges))))
     (if (or (not (ormap identity initial))
             (find-loop-uses body id: id record: record))
       self.facts
       (let* ((related (and (pair? (cdr formals)) (not (ormap mutable-binding? formals))
-                           (loop-index-relations formals init (map car edges) self.rules
+                           (loop-index-relations formals init (map car edges) (arithmetic-table-sums self.table)
                              proof-operand proof-call)))
-             (entry (if related (append related self.facts) self.facts)))
+             (eq-bounds (eq-exit-loop-bounds self stx formals init edges body))
+             (entry (if related (append related self.facts) self.facts))
+             (entry (if (pair? eq-bounds) (append eq-bounds entry) entry)))
         (let retry ((candidates initial))
           (let* ((facts (arithmetic-loop-facts stx formals candidates entry))
                  (kept (foldl

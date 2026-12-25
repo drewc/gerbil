@@ -333,6 +333,16 @@ namespace: gxc
           type:
           (%#ref gerbil/compiler/optimize-arithmetic~0~types#arithmetic-table-domains))
          (%#define-runtime
+          arithmetic-table-sums
+          gxc#arithmetic-table-sums
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#arithmetic-table-sums))
+         (%#define-runtime
+          arithmetic-table-equalities
+          gxc#arithmetic-table-equalities
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#arithmetic-table-equalities))
+         (%#define-runtime
           arithmetic-table-unchecked-calls-set!
           gxc#arithmetic-table-unchecked-calls-set!
           type:
@@ -347,6 +357,16 @@ namespace: gxc
           gxc#arithmetic-table-domains-set!
           type:
           (%#ref gerbil/compiler/optimize-arithmetic~0~types#arithmetic-table-domains-set!))
+         (%#define-runtime
+          arithmetic-table-sums-set!
+          gxc#arithmetic-table-sums-set!
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#arithmetic-table-sums-set!))
+         (%#define-runtime
+          arithmetic-table-equalities-set!
+          gxc#arithmetic-table-equalities-set!
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#arithmetic-table-equalities-set!))
          (%#define-runtime
           &arithmetic-table-calls
           gxc#&arithmetic-table-calls
@@ -363,6 +383,16 @@ namespace: gxc
           type:
           (%#ref gerbil/compiler/optimize-arithmetic~0~types#&arithmetic-table-domains))
          (%#define-runtime
+          &arithmetic-table-sums
+          gxc#&arithmetic-table-sums
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#&arithmetic-table-sums))
+         (%#define-runtime
+          &arithmetic-table-equalities
+          gxc#&arithmetic-table-equalities
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#&arithmetic-table-equalities))
+         (%#define-runtime
           &arithmetic-table-unchecked-calls-set!
           gxc#&arithmetic-table-unchecked-calls-set!
           type:
@@ -377,6 +407,16 @@ namespace: gxc
           gxc#&arithmetic-table-domains-set!
           type:
           (%#ref gerbil/compiler/optimize-arithmetic~0~types#&arithmetic-table-domains-set!))
+         (%#define-runtime
+          &arithmetic-table-sums-set!
+          gxc#&arithmetic-table-sums-set!
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#&arithmetic-table-sums-set!))
+         (%#define-runtime
+          &arithmetic-table-equalities-set!
+          gxc#&arithmetic-table-equalities-set!
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#&arithmetic-table-equalities-set!))
          (%#define-syntax arithmetic-table |gxc[:0:]#arithmetic-table|)
          (%#define-syntax
           @make-arithmetic-table
@@ -490,6 +530,11 @@ namespace: gxc
           type:
           (%#ref gerbil/compiler/optimize-arithmetic~0~types#::arithmetic-predicates))
          (%#define-runtime
+          ::arithmetic-sources
+          gxc#::arithmetic-sources
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#::arithmetic-sources))
+         (%#define-runtime
           ::arithmetic-facts
           gxc#::arithmetic-facts
           type:
@@ -514,6 +559,11 @@ namespace: gxc
           gxc#::arithmetic-unchecked-predicates-set!
           type:
           (%#ref gerbil/compiler/optimize-arithmetic~0~types#::arithmetic-unchecked-predicates-set!))
+         (%#define-runtime
+          ::arithmetic-unchecked-sources-set!
+          gxc#::arithmetic-unchecked-sources-set!
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#::arithmetic-unchecked-sources-set!))
          (%#define-runtime
           ::arithmetic-facts-set!
           gxc#::arithmetic-facts-set!
@@ -540,6 +590,11 @@ namespace: gxc
           type:
           (%#ref gerbil/compiler/optimize-arithmetic~0~types#&::arithmetic-predicates))
          (%#define-runtime
+          &::arithmetic-sources
+          gxc#&::arithmetic-sources
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#&::arithmetic-sources))
+         (%#define-runtime
           &::arithmetic-facts
           gxc#&::arithmetic-facts
           type:
@@ -564,6 +619,11 @@ namespace: gxc
           gxc#&::arithmetic-unchecked-predicates-set!
           type:
           (%#ref gerbil/compiler/optimize-arithmetic~0~types#&::arithmetic-unchecked-predicates-set!))
+         (%#define-runtime
+          &::arithmetic-unchecked-sources-set!
+          gxc#&::arithmetic-unchecked-sources-set!
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#&::arithmetic-unchecked-sources-set!))
          (%#define-runtime
           &::arithmetic-facts-set!
           gxc#&::arithmetic-facts-set!
@@ -639,6 +699,19 @@ namespace: gxc
           (%#ref gerbil/compiler/optimize-arithmetic~0~types#::arithmetic-predicates-set!)
           macro:
           @::arithmetic-predicates-set!)
+         (%#define-syntax
+          @::arithmetic-sources-set!
+          |gxc[:0:]#@::arithmetic-sources-set!|)
+         (%#define-runtime
+          __::arithmetic-sources-set!
+          gxc#__::arithmetic-sources-set!)
+         (%#define-runtime
+          ::arithmetic-sources-set!
+          gxc#::arithmetic-sources-set!
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#::arithmetic-sources-set!)
+          macro:
+          @::arithmetic-sources-set!)
          (%#define-runtime
           ::arithmetic-bind-methods!
           gxc#::arithmetic-bind-methods!)
@@ -670,16 +743,28 @@ namespace: gxc
          (%#define-syntax
           @make-arithmetic-context
           |gxc[:0:]#@make-arithmetic-context|)
-         (%#define-runtime
-          __make-arithmetic-context
-          gxc#__make-arithmetic-context)
-         (%#define-runtime
-          make-arithmetic-context
-          gxc#make-arithmetic-context
-          type:
-          (%#ref gerbil/compiler/optimize-arithmetic~0~types#make-arithmetic-context)
-          macro:
-          @make-arithmetic-context)
+         (%#begin (%#define-runtime
+                   __make-arithmetic-context__%
+                   gxc#__make-arithmetic-context__%)
+                  (%#begin (%#define-runtime
+                            __make-arithmetic-context__0
+                            gxc#__make-arithmetic-context__0)
+                           (%#define-runtime
+                            __make-arithmetic-context
+                            gxc#__make-arithmetic-context)))
+         (%#begin (%#define-runtime
+                   make-arithmetic-context__%
+                   gxc#make-arithmetic-context__%)
+                  (%#begin (%#define-runtime
+                            make-arithmetic-context__0
+                            gxc#make-arithmetic-context__0)
+                           (%#define-runtime
+                            make-arithmetic-context
+                            gxc#make-arithmetic-context
+                            type:
+                            (%#ref gerbil/compiler/optimize-arithmetic~0~types#make-arithmetic-context)
+                            macro:
+                            @make-arithmetic-context)))
          (%#begin (%#define-runtime
                    optimize-arithmetic__%
                    gxc#optimize-arithmetic__%)
@@ -726,6 +811,19 @@ namespace: gxc
           (%#ref gerbil/compiler/optimize-arithmetic~0~types#arithmetic-true-facts)
           macro:
           @arithmetic-true-facts)
+         (%#define-syntax
+          @arithmetic-false-facts
+          |gxc[:0:]#@arithmetic-false-facts|)
+         (%#define-runtime
+          __arithmetic-false-facts
+          gxc#__arithmetic-false-facts)
+         (%#define-runtime
+          arithmetic-false-facts
+          gxc#arithmetic-false-facts
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#arithmetic-false-facts)
+          macro:
+          @arithmetic-false-facts)
          (%#define-syntax
           @arithmetic-false-context
           |gxc[:0:]#@arithmetic-false-context|)
@@ -860,6 +958,25 @@ namespace: gxc
          (%#define-runtime arithmetic-loop-args gxc#arithmetic-loop-args)
          (%#define-runtime asserted-formal-domain gxc#asserted-formal-domain)
          (%#define-runtime arithmetic-loop-facts gxc#arithmetic-loop-facts)
+         (%#define-syntax @arithmetic-constant |gxc[:0:]#@arithmetic-constant|)
+         (%#define-runtime __arithmetic-constant gxc#__arithmetic-constant)
+         (%#define-runtime
+          arithmetic-constant
+          gxc#arithmetic-constant
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#arithmetic-constant)
+          macro:
+          @arithmetic-constant)
+         (%#define-runtime loop-counter-aliases gxc#loop-counter-aliases)
+         (%#define-syntax @eq-exit-loop-bounds |gxc[:0:]#@eq-exit-loop-bounds|)
+         (%#define-runtime __eq-exit-loop-bounds gxc#__eq-exit-loop-bounds)
+         (%#define-runtime
+          eq-exit-loop-bounds
+          gxc#eq-exit-loop-bounds
+          type:
+          (%#ref gerbil/compiler/optimize-arithmetic~0~types#eq-exit-loop-bounds)
+          macro:
+          @eq-exit-loop-bounds)
          (%#define-syntax
           @infer-arithmetic-loop-facts
           |gxc[:0:]#@infer-arithmetic-loop-facts|)

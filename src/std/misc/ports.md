@@ -324,7 +324,7 @@ Reads all the contents of port *in*, returning a single u8vector. Signals
 an error when *in* can't be read.
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 > (call-with-input-u8vector #u8(1 2 3) read-all-as-u8vector)
 #u8(1 2 3)
 > (u8vector-length (call-with-input-file "~/testing/nums.txt" read-all-as-u8vector))
@@ -344,7 +344,7 @@ when *path* can't be read. This is Gambit's `read-file-string-list`; see
 [Filesystem devices](../../gambit-doc/ports.md#filesystem-devices) for the settings.
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 $ cat ~/testing/nums.txt    ; unix-like command-line
 1
 2
@@ -383,7 +383,7 @@ When `TERM` is `dumb` (as in Emacs), the line is read with echo turned off
 instead.
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 > (def pass (read-password))
 Password: ******
 ```

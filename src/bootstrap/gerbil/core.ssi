@@ -1008,6 +1008,10 @@ namespace: gerbil/core
            quantified-type-info-signature
            quantified-type-info-signature)
           (spec: 1 interface-info-method-offset interface-info-method-offset)
+          (spec:
+           1
+           interface-extension-interface-set!
+           interface-extension-interface-set!)
           (spec: 1 accessor-type-info accessor-type-info)
           (spec:
            1
@@ -1030,6 +1034,7 @@ namespace: gerbil/core
            interface-satisfiability-predicate-type-info?)
           (spec: 1 type-constructor-info? type-constructor-info?)
           (spec: 1 &mutator-type-info-meta-set! &mutator-type-info-meta-set!)
+          (spec: 1 interface-extension-interface interface-extension-interface)
           (spec: 1 procedure-type-info? procedure-type-info?)
           (spec:
            1
@@ -1128,6 +1133,7 @@ namespace: gerbil/core
            1
            &construction-result-type-set!
            &construction-result-type-set!)
+          (spec: 1 interface-extension-procedure interface-extension-procedure)
           (spec:
            1
            interface-satisfiability-predicate-type-info:::type
@@ -1180,6 +1186,10 @@ namespace: gerbil/core
           (spec: 1 fn-type-info fn-type-info)
           (spec:
            1
+           &interface-extension-interface-set!
+           &interface-extension-interface-set!)
+          (spec:
+           1
            interface-method-type-info-checked?-set!
            interface-method-type-info-checked?-set!)
           (spec:
@@ -1225,8 +1235,16 @@ namespace: gerbil/core
            &instantiated-interface-info-interface-descriptor)
           (spec:
            1
+           &interface-extension-procedure
+           &interface-extension-procedure)
+          (spec:
+           1
            &template-interface-info-id-set!
            &template-interface-info-id-set!)
+          (spec:
+           1
+           &template-interface-info-extension-methods-set!
+           &template-interface-info-extension-methods-set!)
           (spec:
            1
            &template-interface-info-instance-satisfies-predicate-set!
@@ -1256,6 +1274,10 @@ namespace: gerbil/core
            1
            &type-operation-component-set!
            &type-operation-component-set!)
+          (spec:
+           1
+           interface-info-extension-methods-set!
+           interface-info-extension-methods-set!)
           (spec:
            1
            &type-constructor-info-reduction
@@ -1300,6 +1322,7 @@ namespace: gerbil/core
            1
            &instantiated-interface-info-interface-methods-set!
            &instantiated-interface-info-interface-methods-set!)
+          (spec: 1 interface-extension? interface-extension?)
           (spec:
            1
            mop-procedure-type-info:::repr
@@ -1309,6 +1332,7 @@ namespace: gerbil/core
            1
            &template-interface-info-interface-mixin-set!
            &template-interface-info-interface-mixin-set!)
+          (spec: 1 interface-extension-method interface-extension-method)
           (spec: 1 parameter-syntax parameter-syntax)
           (spec: 1 type-parameter-info? type-parameter-info?)
           (spec:
@@ -1349,6 +1373,10 @@ namespace: gerbil/core
           (spec: 1 signature-arms-syntax signature-arms-syntax)
           (spec:
            1
+           &instantiated-interface-info-extension-methods
+           &instantiated-interface-info-extension-methods)
+          (spec:
+           1
            &default-type-constructor-info-runtime-set!
            &default-type-constructor-info-runtime-set!)
           (spec:
@@ -1359,6 +1387,7 @@ namespace: gerbil/core
            1
            &interface-info-prototype-call-macros
            &interface-info-prototype-call-macros)
+          (spec: 1 &interface-extension-method &interface-extension-method)
           (spec: 1 make-interface-method-specs make-interface-method-specs)
           (spec:
            1
@@ -1387,6 +1416,10 @@ namespace: gerbil/core
           (spec: 1 procedure-formal-info-kind procedure-formal-info-kind)
           (spec:
            1
+           &interface-info-extension-methods-set!
+           &interface-info-extension-methods-set!)
+          (spec:
+           1
            runtime-type-info:::same-type?
            runtime-type-info:::same-type?)
           (spec: 1 template-interface-info template-interface-info)
@@ -1413,6 +1446,10 @@ namespace: gerbil/core
            &instantiated-interface-info-interface-precedence-list)
           (spec: 1 union-type-info:::repr union-type-info:::repr)
           (spec: 1 &interface-info-namespace &interface-info-namespace)
+          (spec:
+           1
+           &interface-extension-method-set!
+           &interface-extension-method-set!)
           (spec:
            1
            &type-application-info-arguments
@@ -1574,6 +1611,10 @@ namespace: gerbil/core
            make-interface-method-type-info)
           (spec:
            1
+           template-interface-info-extension-methods-set!
+           template-interface-info-extension-methods-set!)
+          (spec:
+           1
            &type-constructor-info-runtime-set!
            &type-constructor-info-runtime-set!)
           (spec:
@@ -1596,6 +1637,7 @@ namespace: gerbil/core
            1
            &type-constructor-info-operations-set!
            &type-constructor-info-operations-set!)
+          (spec: 1 &interface-extension-receiver &interface-extension-receiver)
           (spec: 1 template-info-predicate-set! template-info-predicate-set!)
           (spec:
            1
@@ -1718,6 +1760,10 @@ namespace: gerbil/core
            template-interface-info-instance-satisfies-predicate
            template-interface-info-instance-satisfies-predicate)
           (spec: 1 lambda-type-info:::repr lambda-type-info:::repr)
+          (spec:
+           1
+           &instantiated-interface-info-extension-methods-set!
+           &instantiated-interface-info-extension-methods-set!)
           (spec: 1 local-signature-syntax? local-signature-syntax?)
           (spec: 1 instance-predicate-type-info? instance-predicate-type-info?)
           (spec: 1 &type-operation-value-set! &type-operation-value-set!)
@@ -1730,6 +1776,10 @@ namespace: gerbil/core
            &predicate-formal-info-keyword
            &predicate-formal-info-keyword)
           (spec: 1 variadic-parameter-info variadic-parameter-info)
+          (spec:
+           1
+           interface-extension-receiver-set!
+           interface-extension-receiver-set!)
           (spec:
            1
            &predicate-formal-info-kind-set!
@@ -1873,6 +1923,7 @@ namespace: gerbil/core
           (spec: 1 construction-result::t construction-result::t)
           (spec: 1 variadic-parameter-info-dots variadic-parameter-info-dots)
           (spec: 1 &template-info-builder-set! &template-info-builder-set!)
+          (spec: 1 make-interface-extension make-interface-extension)
           (spec:
            1
            &instantiated-interface-info-name
@@ -1992,6 +2043,7 @@ namespace: gerbil/core
            1
            &type-application-info-constructor-set!
            &type-application-info-constructor-set!)
+          (spec: 1 register-interface-extension! register-interface-extension!)
           (spec: 1 mop-procedure-type-info? mop-procedure-type-info?)
           (spec: 1 check-variadic-arm! check-variadic-arm!)
           (spec:
@@ -2014,6 +2066,7 @@ namespace: gerbil/core
            default-type-constructor-info-operations-set!)
           (spec: 1 union-type-info? union-type-info?)
           (spec: 1 &mutator-type-info-slot-set! &mutator-type-info-slot-set!)
+          (spec: 1 interface-extension interface-extension)
           (spec:
            1
            procedure-formal-info-keyword-set!
@@ -2097,6 +2150,10 @@ namespace: gerbil/core
           (spec: 1 values-type-info values-type-info)
           (spec:
            1
+           &interface-extension-procedure-set!
+           &interface-extension-procedure-set!)
+          (spec:
+           1
            &template-interface-info-interface-mixin
            &template-interface-info-interface-mixin)
           (spec:
@@ -2153,6 +2210,7 @@ namespace: gerbil/core
            1
            template-interface-info-interface-precedence-list
            template-interface-info-interface-precedence-list)
+          (spec: 1 interface-extension:::repr interface-extension:::repr)
           (spec: 1 &template-info-arity &template-info-arity)
           (spec: 1 &lambda-type-info-arms-set! &lambda-type-info-arms-set!)
           (spec: 1 template-interface-info-name template-interface-info-name)
@@ -2242,6 +2300,10 @@ namespace: gerbil/core
            1
            quantified-type-info-bindings-set!
            quantified-type-info-bindings-set!)
+          (spec:
+           1
+           interface-info-extension-methods
+           interface-info-extension-methods)
           (spec: 1 variadic-parameter-info? variadic-parameter-info?)
           (spec:
            1
@@ -2317,6 +2379,7 @@ namespace: gerbil/core
            1
            &interface-info-interface-precedence-list-set!
            &interface-info-interface-precedence-list-set!)
+          (spec: 1 interface-extension-receiver interface-extension-receiver)
           (spec: 1 &predicate-formal-info-kind &predicate-formal-info-kind)
           (spec:
            1
@@ -2421,6 +2484,10 @@ namespace: gerbil/core
            &instantiated-interface-info-prototype-call-macros-set!
            &instantiated-interface-info-prototype-call-macros-set!)
           (spec: 1 &type-operation-component &type-operation-component)
+          (spec:
+           1
+           &template-interface-info-extension-methods
+           &template-interface-info-extension-methods)
           (spec: 1 interface-info-id interface-info-id)
           (spec:
            1
@@ -2490,7 +2557,15 @@ namespace: gerbil/core
            1
            &template-interface-info-method-signatures
            &template-interface-info-method-signatures)
+          (spec:
+           1
+           interface-extension-procedure-set!
+           interface-extension-procedure-set!)
           (spec: 1 &template-info-predicate-set! &template-info-predicate-set!)
+          (spec:
+           1
+           template-interface-info-extension-methods
+           template-interface-info-extension-methods)
           (spec:
            1
            instantiated-interface-info-namespace
@@ -2575,6 +2650,10 @@ namespace: gerbil/core
            &template-info-parameters-set!)
           (spec: 1 type-application-info? type-application-info?)
           (spec: 1 procedure-arm-info::t procedure-arm-info::t)
+          (spec:
+           1
+           &interface-info-extension-methods
+           &interface-info-extension-methods)
           (spec: 1 &template-info-backing &template-info-backing)
           (spec: 1 mutator-type-info::t mutator-type-info::t)
           (spec:
@@ -2596,6 +2675,10 @@ namespace: gerbil/core
            1
            &predicate-formal-info-name-set!
            &predicate-formal-info-name-set!)
+          (spec:
+           1
+           instantiated-interface-info-extension-methods-set!
+           instantiated-interface-info-extension-methods-set!)
           (spec: 1 &procedure-arm-info-formals &procedure-arm-info-formals)
           (spec:
            1
@@ -2653,6 +2736,10 @@ namespace: gerbil/core
            procedure-type-info::apply-type-expander)
           (spec:
            1
+           interface-extension-method-set!
+           interface-extension-method-set!)
+          (spec:
+           1
            &construction-result-constructor-set!
            &construction-result-constructor-set!)
           (spec: 1 quantified-type-info? quantified-type-info?)
@@ -2670,6 +2757,18 @@ namespace: gerbil/core
            1
            &interface-info-implementation-methods
            &interface-info-implementation-methods)
+          (spec:
+           1
+           &interface-extension-receiver-set!
+           &interface-extension-receiver-set!)
+          (spec:
+           1
+           &interface-extension-interface
+           &interface-extension-interface)
+          (spec:
+           1
+           instantiated-interface-info-extension-methods
+           instantiated-interface-info-extension-methods)
           (spec:
            1
            interface-info-interface-methods
@@ -2695,11 +2794,11 @@ namespace: gerbil/core
            &template-interface-info-prototype-call-macros-set!)
           (spec: 1 &type-operation-operator-set! &type-operation-operator-set!)
           (spec: 1 interface-info? interface-info?)
+          (spec: 1 nullable-base-type nullable-base-type)
           (spec:
            1
            type-application-info-arguments
            type-application-info-arguments)
-          (spec: 1 nullable-base-type nullable-base-type)
           (spec:
            1
            &template-interface-info-interface-precedence-list
@@ -2713,6 +2812,7 @@ namespace: gerbil/core
            values-type-info:::runtime-type
            values-type-info:::runtime-type)
           (spec: 1 quantified-type-info:::type quantified-type-info:::type)
+          (spec: 1 interface-extension::t interface-extension::t)
           (spec: 1 source-fn-type-info? source-fn-type-info?)
           (spec: 0 PList PList)
           (spec: 0 U U)
@@ -2729,6 +2829,10 @@ namespace: gerbil/core
           (spec: 0 :list :list)
           (spec: 0 deftype deftype)
           (spec: 1 type-reference? type-reference?)
+          (spec:
+           1
+           class-type-info:::initializer-slots
+           class-type-info:::initializer-slots)
           (spec: 1 resolve-type-expression resolve-type-expression)
           (spec: 1 make-type-reference make-type-reference)
           (spec:
@@ -2835,9 +2939,11 @@ namespace: gerbil/core
            accessor-type-info:::declared-results
            accessor-type-info:::declared-results)
           (spec: 1 template-slot-domain template-slot-domain)
+          (spec: 1 extension-operands extension-operands)
           (spec: 1 !class-slot-type !class-slot-type)
           (spec: 1 checked-fn-operands checked-fn-operands)
           (spec: 1 align-call-operands align-call-operands)
+          (spec: 1 interface-extensions interface-extensions)
           (spec: 1 !class-slot-default !class-slot-default)
           (spec: 1 call-signature call-signature)
           (spec: 1 declared-arm-result declared-arm-result)
@@ -2846,6 +2952,7 @@ namespace: gerbil/core
           (spec: 1 dotted-identifier? dotted-identifier?)
           (spec: 1 declared-operation-result declared-operation-result)
           (spec: 1 get-slot-accessor get-slot-accessor)
+          (spec: 1 extension-keywords? extension-keywords?)
           (spec: 1 instantiated-arm-result instantiated-arm-result)
           (spec: 1 slot-result-type slot-result-type)
           (spec: 0 one-of one-of)
@@ -2860,7 +2967,6 @@ namespace: gerbil/core
           (spec: 0 wrap-procedure-result wrap-procedure-result)
           (spec: 0 definterface-method definterface-method)
           (spec: 0 template-argument template-argument)
-          (spec: 0 definterface-extension-method definterface-extension-method)
           (spec:
            0
            with-interface-unchecked-method-signature
@@ -2972,6 +3078,7 @@ namespace: gerbil/core
           (spec: 0 TypedMOP TypedMOP)
           (spec: 0 do-loop-step do-loop-step)
           (spec: 0 alet*/c alet*/c)
+          (spec: 0 definterface-extension-method definterface-extension-method)
           (spec: 0 do-loop-result do-loop-result)
           (spec: 0 defmethod/c defmethod/c)
           (spec: 0 with-receiver with-receiver)
@@ -5487,6 +5594,7 @@ namespace: gerbil/core
           (spec: 1 stx-foldr stx-foldr)
           (spec: 1 expander-e expander-e)
           (spec: 1 top-context? top-context?)
+          (spec: 1 core-runtime-module-distance core-runtime-module-distance)
           (spec: 1 syntax-pattern? syntax-pattern?)
           (spec: 1 module-context-export module-context-export)
           (spec: 1 alias-binding? alias-binding?)
@@ -5859,6 +5967,10 @@ namespace: gerbil/core
            quantified-type-info-signature
            quantified-type-info-signature)
           (spec: 2 interface-info-method-offset interface-info-method-offset)
+          (spec:
+           2
+           interface-extension-interface-set!
+           interface-extension-interface-set!)
           (spec: 2 accessor-type-info accessor-type-info)
           (spec:
            2
@@ -5881,6 +5993,7 @@ namespace: gerbil/core
            interface-satisfiability-predicate-type-info?)
           (spec: 2 type-constructor-info? type-constructor-info?)
           (spec: 2 &mutator-type-info-meta-set! &mutator-type-info-meta-set!)
+          (spec: 2 interface-extension-interface interface-extension-interface)
           (spec: 2 procedure-type-info? procedure-type-info?)
           (spec:
            2
@@ -5979,6 +6092,7 @@ namespace: gerbil/core
            2
            &construction-result-type-set!
            &construction-result-type-set!)
+          (spec: 2 interface-extension-procedure interface-extension-procedure)
           (spec:
            2
            interface-satisfiability-predicate-type-info:::type
@@ -6031,6 +6145,10 @@ namespace: gerbil/core
           (spec: 2 fn-type-info fn-type-info)
           (spec:
            2
+           &interface-extension-interface-set!
+           &interface-extension-interface-set!)
+          (spec:
+           2
            interface-method-type-info-checked?-set!
            interface-method-type-info-checked?-set!)
           (spec:
@@ -6076,8 +6194,16 @@ namespace: gerbil/core
            &instantiated-interface-info-interface-descriptor)
           (spec:
            2
+           &interface-extension-procedure
+           &interface-extension-procedure)
+          (spec:
+           2
            &template-interface-info-id-set!
            &template-interface-info-id-set!)
+          (spec:
+           2
+           &template-interface-info-extension-methods-set!
+           &template-interface-info-extension-methods-set!)
           (spec:
            2
            &template-interface-info-instance-satisfies-predicate-set!
@@ -6107,6 +6233,10 @@ namespace: gerbil/core
            2
            &type-operation-component-set!
            &type-operation-component-set!)
+          (spec:
+           2
+           interface-info-extension-methods-set!
+           interface-info-extension-methods-set!)
           (spec:
            2
            &type-constructor-info-reduction
@@ -6151,6 +6281,7 @@ namespace: gerbil/core
            2
            &instantiated-interface-info-interface-methods-set!
            &instantiated-interface-info-interface-methods-set!)
+          (spec: 2 interface-extension? interface-extension?)
           (spec:
            2
            mop-procedure-type-info:::repr
@@ -6160,6 +6291,7 @@ namespace: gerbil/core
            2
            &template-interface-info-interface-mixin-set!
            &template-interface-info-interface-mixin-set!)
+          (spec: 2 interface-extension-method interface-extension-method)
           (spec: 2 parameter-syntax parameter-syntax)
           (spec: 2 type-parameter-info? type-parameter-info?)
           (spec:
@@ -6200,6 +6332,10 @@ namespace: gerbil/core
           (spec: 2 signature-arms-syntax signature-arms-syntax)
           (spec:
            2
+           &instantiated-interface-info-extension-methods
+           &instantiated-interface-info-extension-methods)
+          (spec:
+           2
            &default-type-constructor-info-runtime-set!
            &default-type-constructor-info-runtime-set!)
           (spec:
@@ -6210,6 +6346,7 @@ namespace: gerbil/core
            2
            &interface-info-prototype-call-macros
            &interface-info-prototype-call-macros)
+          (spec: 2 &interface-extension-method &interface-extension-method)
           (spec: 2 make-interface-method-specs make-interface-method-specs)
           (spec:
            2
@@ -6238,6 +6375,10 @@ namespace: gerbil/core
           (spec: 2 procedure-formal-info-kind procedure-formal-info-kind)
           (spec:
            2
+           &interface-info-extension-methods-set!
+           &interface-info-extension-methods-set!)
+          (spec:
+           2
            runtime-type-info:::same-type?
            runtime-type-info:::same-type?)
           (spec: 2 template-interface-info template-interface-info)
@@ -6264,6 +6405,10 @@ namespace: gerbil/core
            &instantiated-interface-info-interface-precedence-list)
           (spec: 2 union-type-info:::repr union-type-info:::repr)
           (spec: 2 &interface-info-namespace &interface-info-namespace)
+          (spec:
+           2
+           &interface-extension-method-set!
+           &interface-extension-method-set!)
           (spec:
            2
            &type-application-info-arguments
@@ -6425,6 +6570,10 @@ namespace: gerbil/core
            make-interface-method-type-info)
           (spec:
            2
+           template-interface-info-extension-methods-set!
+           template-interface-info-extension-methods-set!)
+          (spec:
+           2
            &type-constructor-info-runtime-set!
            &type-constructor-info-runtime-set!)
           (spec:
@@ -6447,6 +6596,7 @@ namespace: gerbil/core
            2
            &type-constructor-info-operations-set!
            &type-constructor-info-operations-set!)
+          (spec: 2 &interface-extension-receiver &interface-extension-receiver)
           (spec: 2 template-info-predicate-set! template-info-predicate-set!)
           (spec:
            2
@@ -6569,6 +6719,10 @@ namespace: gerbil/core
            template-interface-info-instance-satisfies-predicate
            template-interface-info-instance-satisfies-predicate)
           (spec: 2 lambda-type-info:::repr lambda-type-info:::repr)
+          (spec:
+           2
+           &instantiated-interface-info-extension-methods-set!
+           &instantiated-interface-info-extension-methods-set!)
           (spec: 2 local-signature-syntax? local-signature-syntax?)
           (spec: 2 instance-predicate-type-info? instance-predicate-type-info?)
           (spec: 2 &type-operation-value-set! &type-operation-value-set!)
@@ -6581,6 +6735,10 @@ namespace: gerbil/core
            &predicate-formal-info-keyword
            &predicate-formal-info-keyword)
           (spec: 2 variadic-parameter-info variadic-parameter-info)
+          (spec:
+           2
+           interface-extension-receiver-set!
+           interface-extension-receiver-set!)
           (spec:
            2
            &predicate-formal-info-kind-set!
@@ -6724,6 +6882,7 @@ namespace: gerbil/core
           (spec: 2 construction-result::t construction-result::t)
           (spec: 2 variadic-parameter-info-dots variadic-parameter-info-dots)
           (spec: 2 &template-info-builder-set! &template-info-builder-set!)
+          (spec: 2 make-interface-extension make-interface-extension)
           (spec:
            2
            &instantiated-interface-info-name
@@ -6843,6 +7002,7 @@ namespace: gerbil/core
            2
            &type-application-info-constructor-set!
            &type-application-info-constructor-set!)
+          (spec: 2 register-interface-extension! register-interface-extension!)
           (spec: 2 mop-procedure-type-info? mop-procedure-type-info?)
           (spec: 2 check-variadic-arm! check-variadic-arm!)
           (spec:
@@ -6865,6 +7025,7 @@ namespace: gerbil/core
            default-type-constructor-info-operations-set!)
           (spec: 2 union-type-info? union-type-info?)
           (spec: 2 &mutator-type-info-slot-set! &mutator-type-info-slot-set!)
+          (spec: 2 interface-extension interface-extension)
           (spec:
            2
            procedure-formal-info-keyword-set!
@@ -6948,6 +7109,10 @@ namespace: gerbil/core
           (spec: 2 values-type-info values-type-info)
           (spec:
            2
+           &interface-extension-procedure-set!
+           &interface-extension-procedure-set!)
+          (spec:
+           2
            &template-interface-info-interface-mixin
            &template-interface-info-interface-mixin)
           (spec:
@@ -7004,6 +7169,7 @@ namespace: gerbil/core
            2
            template-interface-info-interface-precedence-list
            template-interface-info-interface-precedence-list)
+          (spec: 2 interface-extension:::repr interface-extension:::repr)
           (spec: 2 &template-info-arity &template-info-arity)
           (spec: 2 &lambda-type-info-arms-set! &lambda-type-info-arms-set!)
           (spec: 2 template-interface-info-name template-interface-info-name)
@@ -7093,6 +7259,10 @@ namespace: gerbil/core
            2
            quantified-type-info-bindings-set!
            quantified-type-info-bindings-set!)
+          (spec:
+           2
+           interface-info-extension-methods
+           interface-info-extension-methods)
           (spec: 2 variadic-parameter-info? variadic-parameter-info?)
           (spec:
            2
@@ -7168,6 +7338,7 @@ namespace: gerbil/core
            2
            &interface-info-interface-precedence-list-set!
            &interface-info-interface-precedence-list-set!)
+          (spec: 2 interface-extension-receiver interface-extension-receiver)
           (spec: 2 &predicate-formal-info-kind &predicate-formal-info-kind)
           (spec:
            2
@@ -7272,6 +7443,10 @@ namespace: gerbil/core
            &instantiated-interface-info-prototype-call-macros-set!
            &instantiated-interface-info-prototype-call-macros-set!)
           (spec: 2 &type-operation-component &type-operation-component)
+          (spec:
+           2
+           &template-interface-info-extension-methods
+           &template-interface-info-extension-methods)
           (spec: 2 interface-info-id interface-info-id)
           (spec:
            2
@@ -7341,7 +7516,15 @@ namespace: gerbil/core
            2
            &template-interface-info-method-signatures
            &template-interface-info-method-signatures)
+          (spec:
+           2
+           interface-extension-procedure-set!
+           interface-extension-procedure-set!)
           (spec: 2 &template-info-predicate-set! &template-info-predicate-set!)
+          (spec:
+           2
+           template-interface-info-extension-methods
+           template-interface-info-extension-methods)
           (spec:
            2
            instantiated-interface-info-namespace
@@ -7426,6 +7609,10 @@ namespace: gerbil/core
            &template-info-parameters-set!)
           (spec: 2 type-application-info? type-application-info?)
           (spec: 2 procedure-arm-info::t procedure-arm-info::t)
+          (spec:
+           2
+           &interface-info-extension-methods
+           &interface-info-extension-methods)
           (spec: 2 &template-info-backing &template-info-backing)
           (spec: 2 mutator-type-info::t mutator-type-info::t)
           (spec:
@@ -7447,6 +7634,10 @@ namespace: gerbil/core
            2
            &predicate-formal-info-name-set!
            &predicate-formal-info-name-set!)
+          (spec:
+           2
+           instantiated-interface-info-extension-methods-set!
+           instantiated-interface-info-extension-methods-set!)
           (spec: 2 &procedure-arm-info-formals &procedure-arm-info-formals)
           (spec:
            2
@@ -7504,6 +7695,10 @@ namespace: gerbil/core
            procedure-type-info::apply-type-expander)
           (spec:
            2
+           interface-extension-method-set!
+           interface-extension-method-set!)
+          (spec:
+           2
            &construction-result-constructor-set!
            &construction-result-constructor-set!)
           (spec: 2 quantified-type-info? quantified-type-info?)
@@ -7521,6 +7716,18 @@ namespace: gerbil/core
            2
            &interface-info-implementation-methods
            &interface-info-implementation-methods)
+          (spec:
+           2
+           &interface-extension-receiver-set!
+           &interface-extension-receiver-set!)
+          (spec:
+           2
+           &interface-extension-interface
+           &interface-extension-interface)
+          (spec:
+           2
+           instantiated-interface-info-extension-methods
+           instantiated-interface-info-extension-methods)
           (spec:
            2
            interface-info-interface-methods
@@ -7546,11 +7753,11 @@ namespace: gerbil/core
            &template-interface-info-prototype-call-macros-set!)
           (spec: 2 &type-operation-operator-set! &type-operation-operator-set!)
           (spec: 2 interface-info? interface-info?)
+          (spec: 2 nullable-base-type nullable-base-type)
           (spec:
            2
            type-application-info-arguments
            type-application-info-arguments)
-          (spec: 2 nullable-base-type nullable-base-type)
           (spec:
            2
            &template-interface-info-interface-precedence-list
@@ -7564,6 +7771,7 @@ namespace: gerbil/core
            values-type-info:::runtime-type
            values-type-info:::runtime-type)
           (spec: 2 quantified-type-info:::type quantified-type-info:::type)
+          (spec: 2 interface-extension::t interface-extension::t)
           (spec: 2 source-fn-type-info? source-fn-type-info?)
           (spec: 1 PList PList)
           (spec: 1 U U)
@@ -7580,6 +7788,10 @@ namespace: gerbil/core
           (spec: 1 :list :list)
           (spec: 1 deftype deftype)
           (spec: 2 type-reference? type-reference?)
+          (spec:
+           2
+           class-type-info:::initializer-slots
+           class-type-info:::initializer-slots)
           (spec: 2 resolve-type-expression resolve-type-expression)
           (spec: 2 make-type-reference make-type-reference)
           (spec:
@@ -7686,9 +7898,11 @@ namespace: gerbil/core
            accessor-type-info:::declared-results
            accessor-type-info:::declared-results)
           (spec: 2 template-slot-domain template-slot-domain)
+          (spec: 2 extension-operands extension-operands)
           (spec: 2 !class-slot-type !class-slot-type)
           (spec: 2 checked-fn-operands checked-fn-operands)
           (spec: 2 align-call-operands align-call-operands)
+          (spec: 2 interface-extensions interface-extensions)
           (spec: 2 !class-slot-default !class-slot-default)
           (spec: 2 call-signature call-signature)
           (spec: 2 declared-arm-result declared-arm-result)
@@ -7697,6 +7911,7 @@ namespace: gerbil/core
           (spec: 2 dotted-identifier? dotted-identifier?)
           (spec: 2 declared-operation-result declared-operation-result)
           (spec: 2 get-slot-accessor get-slot-accessor)
+          (spec: 2 extension-keywords? extension-keywords?)
           (spec: 2 instantiated-arm-result instantiated-arm-result)
           (spec: 2 slot-result-type slot-result-type)
           (spec: 1 one-of one-of)
@@ -7711,7 +7926,6 @@ namespace: gerbil/core
           (spec: 1 wrap-procedure-result wrap-procedure-result)
           (spec: 1 definterface-method definterface-method)
           (spec: 1 template-argument template-argument)
-          (spec: 1 definterface-extension-method definterface-extension-method)
           (spec:
            1
            with-interface-unchecked-method-signature
@@ -7823,6 +8037,7 @@ namespace: gerbil/core
           (spec: 1 TypedMOP TypedMOP)
           (spec: 1 do-loop-step do-loop-step)
           (spec: 1 alet*/c alet*/c)
+          (spec: 1 definterface-extension-method definterface-extension-method)
           (spec: 1 do-loop-result do-loop-result)
           (spec: 1 defmethod/c defmethod/c)
           (spec: 1 with-receiver with-receiver)

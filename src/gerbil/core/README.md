@@ -21,6 +21,7 @@ For a task, start with the corresponding group below.
 | [Instantiate templates](templates.md) | Nominal types, inheritance, nested types and constructor selection |
 | [Write transformers](transformers.md) | Pattern macros, procedural macros and lexical context |
 | [Compose modules](modules.md) | Imports, exports, phase shifts and module expanders |
+| [Control compiler warnings](core-expander-syntax.md#warning-pragmas) | Module and local declarations, warning groups and severity |
 | [Read an expansion](expansion.md) | Typed forms, dispatch helpers and metadata used by the prelude |
 | [Find procedures](runtime-bindings.md) | Runtime bindings, setter aliases and Scheme primitives |
 

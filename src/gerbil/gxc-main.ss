@@ -16,6 +16,7 @@
   (displayln " -o <file>                   set executable or build result output file")
   (displayln " -O0                         verify types and emit unoptimized Gerbil code")
   (displayln " -O1,-O                      verify and optimize Gerbil code (default)")
+  (displayln " -no-fast-call                call other modules' procedures through their checked entries")
   (displayln " -full-program-optimization  perform full program optimization")
   (displayln " -static                     link the executable's external library dependencies statically")
   (displayln " -s                          keep intermediate .scm files")
@@ -48,6 +49,7 @@
   (def warning-groups [])
   (def budgets [])
   (def optimize #t)
+  (def no-fast-call #f)
   (def full-program-optimization #f)
   (def debug #f)
   (def gsc-options #f)
@@ -76,6 +78,7 @@
      warnings-as-errors: warnings-as-errors
      verbose: verbose
      optimize: optimize
+     (if no-fast-call [fast-call: #f] []) ...
      full-program-optimization: full-program-optimization
      debug: debug
      static: #t
@@ -139,6 +142,9 @@
           (lp rest))
          (("-V")
           (set! verbose #t)
+          (lp rest))
+         (("-no-fast-call")
+          (set! no-fast-call #t)
           (lp rest))
          (("-O0")
           (set! optimize #f)

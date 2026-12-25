@@ -33,7 +33,10 @@
   (lambda (self port)
     (unless (macro-character-input-port? port)
       (raise-bad-argument make-char-stream "input source; character-input-port" port))
-    (struct-instance-init! self port [] (make-location port 0 0 0 0) [])))
+    (set! self.port port)
+    (set! self.buf [])
+    (set! self.loc (make-location port 0 0 0 0))
+    (set! self.lines [])))
 
 (def (char-stream-close cs)
   (close-input-port (char-stream-port cs)))

@@ -28,6 +28,7 @@
         :std/format
         :std/hash/misc
         :std/iter
+        :std/list/list-builder
         :std/misc/process
         :std/net/request
         :std/string/misc
@@ -43,6 +44,7 @@
         pkg-list
         pkg-retag
         pkg-plist pkg-dependents pkg-dependents*
+        pkg-compatible? pkg-search-results pkg-directory-urls
         valid-pkg-name?)
 
 ;; TODO: have a generic version command, and a DSL to describe the API
@@ -119,6 +121,10 @@
       global-env-flag
       (option 'directory "-d" "--directory"
         help: "A specific directory to use; by default the mighty-gerbils directory and all user configured directories are searched")
+      (flag 'contrib "--contrib"
+        help: "Include the Gerbil community directory in this search")
+      (flag 'all-versions "--all"
+        help: "Include all listed versions, even those for other Gerbil releases")
       (flag 'as-list "--list"
         help: "Print the results as a list, do not format it")
       (rest-arguments 'keywords help: "keywords to search for, as a boolean and")))
@@ -209,7 +215,7 @@
   (update => (action (update-pkgs .pkg .?global-env)))
   (list => (action (list-pkgs .?global-env)))
   (retag => (action (retag-pkgs .?global-env)))
-  (search => (action (search-pkgs .keywords .?directory .?as-list)))
+  (search => (action (pkg-search .keywords .?directory .?as-list .?all-versions .?contrib)))
   (dir (list => (action (manage-dirs .directories #f #f .?global-env)))
        (add => (action (manage-dirs .directories #t #f .?global-env)))
        (remove => (action (manage-dirs .directories #f #t .?global-env))))
@@ -275,15 +281,10 @@
    (unless global?
      (setup-local-pkg-env! #t))
    (when (fold-pkgs pkgs pkg-update)
-     ;; the package dependencies might have changed, so install them
-     (for-each
-       (lambda (pkg)
-         (if (equal? pkg "all")
-           (for-each pkg-install-deps (pkg-list))
-           (pkg-install-deps pkg)))
-       pkgs)
-     ;; rebuild packages
-     (for-each pkg-build pkgs)
+     ;; A tag selects the checkout. The package directory has no @tag suffix.
+     (let (names (map pkg-name pkgs))
+       (for-each pkg-install-deps (if (member "all" names) (pkg-list) names))
+       (pkg-build-selected names #f #f))
      (pkg-retag))))
 
 (def (link-pkg pkg src global?)
@@ -308,10 +309,7 @@
      (setenv "GERBIL_BUILD_OPTIMIZED" "t"))
    (when debug?
      (setenv "GERBIL_BUILD_DEBUG" "t"))
-   (if (null? pkgs)
-     ;; do local build
-     (pkg-build "." dependencies? dependents?)
-     (for-each pkg-build pkgs))))
+   (pkg-build-selected (if (null? pkgs) ["."] pkgs) dependencies? dependents?)))
 
 (def (clean-pkgs pkgs global?)
   (with-pkg-build-env
@@ -338,9 +336,6 @@
    (unless global?
      (setup-local-pkg-env! #t))
    (pkg-retag)))
-
-(def (search-pkgs keywords dir as-list?)
-  (pkg-search keywords dir as-list?))
 
 (def (manage-dirs dirs add? remove? global?)
   (with-pkg-build-env
@@ -434,7 +429,56 @@
                      (car kdr)))))
     (values pkg tag)))
 
-(def (pkg-install pkg)
+(def (pkg-name spec)
+  (let ((values name _) (pkg+tag spec)) name))
+
+(def +gerbil-release+
+  (compile-rx "^v?([0-9]+)[.]([0-9]+)([.]([0-9]+))?([-+].*)?$"))
+
+;; Compare numeric releases, ignoring git describe suffixes on the running
+;; Gerbil. Package tags have their own version scheme.
+(def (release-numbers version (build? #f))
+  (match (and (string? version) (rx-search +gerbil-release+ version))
+    ([_ major minor _ patch suffix]
+     (and (or build? (not suffix))
+          [(string->number major) (string->number minor)
+           (if patch (string->number patch) 0)]))
+    (else #f)))
+
+(def (release<? left right)
+  (and (pair? left)
+       (or (< (car left) (car right))
+           (and (= (car left) (car right))
+                (release<? (cdr left) (cdr right))))))
+
+;; gerbil: (from: "0.19" before: "1.0") includes the lower bound only.
+;; Check the whole range so a misspelled bound never silently widens it.
+(def (pkg-compatible? range (version (gerbil-version-string)))
+  (def (invalid) (error "Invalid Gerbil version range" range))
+  (let loop ((rest range) (from #f) (before #f))
+    (match rest
+      ([from: v . rest]
+       (when from (invalid))
+       (loop rest (or (release-numbers v) (invalid)) before))
+      ([before: v . rest]
+       (when before (invalid))
+       (loop rest from (or (release-numbers v) (invalid))))
+      ([]
+       (when (and from before (not (release<? from before))) (invalid))
+       (or (null? range)
+           (let (current (or (release-numbers version #t)
+                             (error "Cannot determine Gerbil release" version)))
+             (and (or (not from) (not (release<? current from)))
+                  (or (not before) (release<? current before))))))
+      (else (invalid)))))
+
+(def (check-pkg-version! pkg)
+  (let (range (pgetq gerbil: (pkg-plist pkg) []))
+    (unless (pkg-compatible? range)
+      (error "Package incompatible with this Gerbil release"
+             package: pkg requires: range running: (gerbil-version-string)))))
+
+(def (pkg-install pkg (dependency? #f))
   (with-pkg-build-env
    (let* (((values pkg tag) (pkg+tag pkg))
           (current-tag (pkg-tag-get pkg)))
@@ -443,21 +487,23 @@
         (pkg-install-deps pkg)
         (pkg-build pkg #f #f))
 
-     (if current-tag
+     ;; A direct request for a tag wins. Resolve competing transitive requests as before.
+     (if (and current-tag (or dependency? (not tag)))
        (cond
-        ((pkg-tag-incompatible?  current-tag tag)
+        ((pkg-tag-incompatible? current-tag tag)
          (error "Package already installed with an incompatible tag" pkg tag current-tag))
         ((pkg-tag-choose current-tag tag)
-         =>  install-it)
+         => install-it)
         (else
          (install-it tag)))
        (install-it tag)))))
 
 (def (pkg-install-deps pkg)
   (with-pkg-build-env
+   (check-pkg-version! pkg)
    (let* ((plist (pkg-plist pkg))
           (deps  (pgetq depend: plist [])))
-     (for-each pkg-install deps))))
+     (for-each (cut pkg-install <> #t) deps))))
 
 (def (pkg-uninstall pkg (force? #f))
   (with-pkg-build-env
@@ -523,6 +569,8 @@
                      directory: path
                      coprocess: void
                      stdout-redirection: #f)))
+    ;; Checkout and pull can both replace gerbil.pkg.
+    (hash-remove! +pkg-plist+ pkg)
     (when tag
       (displayln "... checking out " tag)
       (run-process ["git" "checkout" "-q" tag]
@@ -531,8 +579,9 @@
                    stdout-redirection: #f)
       (call-with-output-file (pkg-tag-file pkg)
         (cut write tag <>)))
-    (let (tag (pkg-tag-get pkg))
-      (when (not (pkg-tag-semver? tag))
+    ;; Pull only on a branch. A detached tag need not look like a version.
+    (let (tag (pkg-current-branch dest))
+      (when tag
         (displayln "... pulling")
         (run-process ["git" "pull" "-q" "origin" tag]
                      directory: dest
@@ -544,6 +593,12 @@
          (dest (pkg-dir pkg)))
     (string-append dest ".tag")))
 
+(def (pkg-current-branch path)
+  (let (branch (run-process ["git" "branch" "--show-current"]
+                            directory: path
+                            coprocess: read-line))
+    (and (string? branch) (not (string-empty? branch)) branch)))
+
 (def (pkg-tag-get pkg)
   (let ((tagf (pkg-tag-file pkg))
         (top (pkg-dir pkg)))
@@ -551,9 +606,7 @@
      ((file-exists? tagf)
       (call-with-input-file tagf read))
      ((file-exists? top)
-      (run-process ["git" "branch" "--show-current"]
-                   directory: top
-                   coprocess: read-line))
+      (pkg-current-branch top))
      (else #f))))
 
 (def (pkg-tag-incompatible? current other)
@@ -637,6 +690,20 @@
       (delete-file dest))))
 
 (def (pkg-build pkg (dependencies? #f) (dependents? #f))
+  (pkg-build-selected [pkg] dependencies? dependents?))
+
+;; Select all roots before sorting. A dependency can occur later on the
+;; command line, or be selected by a different root's -d or -r traversal.
+(def (pkg-build-selected pkgs dependencies? dependents?)
+  (def (select pkg rest)
+    (cond
+     ((equal? pkg "all") (append (pkg-list) rest))
+     (else
+      (append (if dependencies? (pkg-installed-dependencies* pkg) [])
+              [pkg]
+              (if (and dependents? (not (equal? pkg "."))) (pkg-dependents* pkg) [])
+              rest))))
+
   (def build-options
     (let* ((options [])
            (options (if (getenv "GERBIL_BUILD_RELEASE" #f)
@@ -649,44 +716,74 @@
                       (cons "--debug" options)
                       options)))
       options))
+
+  ;; build one installed package, without its dependencies or dependents
+  (def (build1 pkg)
+    (case (pkg-build-env-status pkg)
+      ((built) (void)) ;; already built, do not rebuild.
+      ((installing-dependencies building) (error "Circular dependency building" pkg))
+      ((#f dependencies-installed)
+       (pkg-build-env-status-set! pkg 'building)
+       (let* ((path (pkg-dir pkg))
+              (_ (unless (file-exists? path)
+                   (error "Cannot build unknown package" pkg)))
+              (build.ss (pkg-build-script pkg)))
+         (displayln "... build " pkg)
+         (pkg-manifest! pkg)
+         (run-process [(build-script-command build.ss) ... "compile" build-options ...]
+                      directory: path
+                      coprocess: void
+                      stdout-redirection: #f)
+         (pkg-build-env-status-set! pkg 'built)))))
+
   (with-pkg-build-env
-   (cond
-    ((equal? pkg "all")
-     (let* ((pkgs (pkg-list))
-            (deps (map (cut pkg-dependents* <> pkgs) pkgs))
-            (pkgs+deps (map cons pkgs deps))
-            (sorted (list-sort (lambda (pa pb) (member (car pb) (cdr pa))) pkgs+deps)))
-       (for-each (cut pkg-build <> #f) (map car sorted))))
-    ((equal? pkg ".")
-     (displayln "... build in current directory")
-     (pkg-manifest! pkg)
-     (let (build.ss (path-expand "build.ss" (current-directory)))
-       (run-process [(build-script-command build.ss) ... "compile" build-options ...]
-                    stdout-redirection: #f)))
-    (else
-     (case (pkg-build-env-status pkg)
-       ((built) (void)) ;; already built, do not rebuild.
-       ((installing-dependencies building) (error "Circular dependency building" pkg))
-       ((#f dependencies-installed)
-        (pkg-build-env-status-set! pkg 'building)
-        (let* ((root (pkg-root-dir))
-               (path (pkg-dir pkg))
-               (_ (unless (file-exists? path)
-                    (error "Cannot build unknown package" pkg)))
-               (build.ss (pkg-build-script pkg)))
-          (displayln "... build " pkg)
-          (pkg-manifest! pkg)
-          (run-process [(build-script-command build.ss) ... "compile" build-options ...]
-                       directory: path
-                       coprocess: void
-                       stdout-redirection: #f)
-          (pkg-build-env-status-set! pkg 'built)
-          (when dependents?
-            (for-each
-              (lambda (p)
-                (unless (pkg-build-env-status p)
-                  (pkg-build p #t #t)))
-              (pkg-dependents pkg))))))))))
+   (def selected (pkg-build-order (foldr select [] pkgs)))
+   (for-each check-pkg-version! selected)
+   (for (pkg selected)
+     (if (equal? pkg ".")
+       (begin
+         (displayln "... build in current directory")
+         (pkg-manifest! pkg)
+         (let (build.ss (path-expand "build.ss" (current-directory)))
+           (run-process [(build-script-command build.ss) ... "compile" build-options ...]
+                        stdout-redirection: #f)))
+       (build1 pkg)))))
+
+;; The packages named in a package's depend: list, without their tags.
+(def (pkg-direct-dependencies pkg)
+  (map pkg-name (pgetq depend: (pkg-plist pkg) [])))
+
+;; The installed packages that a package depends on, transitively.
+(def (pkg-installed-dependencies* pkg)
+  (let lp ((rest (pkg-direct-dependencies pkg)) (r []))
+    (match rest
+      ([dep . rest]
+       (cond
+        ((member dep r) (lp rest r))
+        ((file-exists? (pkg-plist-path dep))
+         (lp (append (pkg-direct-dependencies dep) rest) (cons dep r)))
+        (else (lp rest r))))
+      (else (reverse r)))))
+
+;; Order packages so that each comes after the packages it depends on among them.
+(def (pkg-build-order pkgs)
+  (let ((visiting (make-hash-table))
+        (done (make-hash-table))
+        (order []))
+    (def (visit pkg)
+      (cond
+       ((hash-get done pkg) (void))
+       ((hash-get visiting pkg)
+        (error "Circular package dependency" pkg))
+       (else
+        (hash-put! visiting pkg #t)
+        (for-each (lambda (dep) (when (member dep pkgs) (visit dep)))
+                  (pkg-direct-dependencies pkg))
+        (hash-remove! visiting pkg)
+        (hash-put! done pkg #t)
+        (set! order (cons pkg order)))))
+    (for-each visit pkgs)
+    (reverse order)))
 
 ;; A linked or unpacked package need not be in a git checkout.
 (def (pkg-source-version dir)
@@ -712,6 +809,7 @@
                  (if (file-exists? (pkg-plist-path dep))
                    (let* ((plist (pkg-plist dep))
                           (deps (pgetq depend: plist [])))
+                     (check-pkg-version! dep)
                      (recur rest (recur deps (cons dep result))))
                    ;; just record the dep, we don't have the pkg contents
                    ;; for transitive
@@ -819,44 +917,56 @@
     (run-process ["gxtags" dirs ...]
                  directory: root)))
 
-;; package directory search
-(def (pkg-search keywords dir as-list?)
-  (def (search lst)
-    (def (try-match kw)
-      (let (rx (compile-rx kw caseless: #t))
-        (lambda (pkg desc)
-          (or (rx-match? rx pkg) (rx-match? rx desc)))))
+;; Directory order expresses the maintainer's preference. Git tags are
+;; opaque names, not a second spelling of the Gerbil release number.
+(def (pkg-search-results entries keywords (all? #f) (version (gerbil-version-string)))
+  (search-entries entries (search-patterns keywords) all? version))
 
-    (def matching
-      (map try-match keywords))
+(def (search-patterns keywords)
+  (map (cut compile-rx <> caseless: #t) keywords))
 
-    (let lp ((rest lst) (result []))
-      (match rest
-        ([hd . rest]
-         (match hd
-           ([pkg . plist]
-            (let (description (pgetq description: plist))
-              (if (andmap (lambda (matches?) (matches? pkg description))
-                          matching)
-                (lp rest (cons (cons pkg description) result))
-                (lp rest result))))
-           (else
-            (lp rest result))))
-        (else
-         (reverse result)))))
+(def (search-entries entries patterns all? version)
+  (def (matches? name desc)
+    (andmap (lambda (rx) (or (rx-match? rx name) (rx-match? rx desc))) patterns))
+  (with-list-builder (collect!)
+    (for ([pkg . plist] entries)
+      (let ((desc (pgetq description: plist))
+            (versions (pgetq versions: plist)))
+        (cond
+         (versions
+          (let loop ((rest versions))
+            (match rest
+              ([[tag . range] . rest]
+               (cond
+                ((or all? (pkg-compatible? range version))
+                 (let (name (string-append pkg "@" tag))
+                   (when (matches? name desc)
+                     (collect! (cons name desc))))
+                 (when all? (loop rest)))
+                (else (loop rest))))
+              ([] (void)))))
+         ((and (or all? (pkg-compatible? (pgetq gerbil: plist []) version))
+               (matches? pkg desc))
+          (collect! (cons pkg desc))))))))
 
-  (def (display-pkgs alst)
+(def (pkg-search keywords dir as-list? all? contrib?)
+  (def patterns (search-patterns keywords))
+  (def (search entries) (search-entries entries patterns all? (gerbil-version-string)))
+  (when (and dir contrib?)
+    (error "Use either --directory or --contrib"))
+  (let (matches (if dir
+                 (search (pkg-directory-list dir))
+                 (pkg-directory-search-all contrib? search)))
     (if as-list?
-      (pretty-print alst)
-      (for ([pkg . desc] alst)
-        (displayln pkg ": " desc))))
-
-  (let (alst (if dir (pkg-directory-list dir) (pkg-directory-list-all)))
-    (let (matches (search alst))
-      (display-pkgs matches))))
+      (pretty-print matches)
+      (for ([pkg . desc] matches)
+        (displayln pkg ": " desc)))))
 
 (def +mighty-gerbils-pkg-directory+
   "git.cons.io/mighty-gerbils/gerbil-directory")
+
+(def +contrib-pkg-directory+
+  "git.cons.io/gerbil-contrib/gerbil-directory")
 
 (def (pkg-directory-url dir)
   (cond
@@ -944,40 +1054,30 @@
           (pkg-directory-local-dirs-path))
       (cut write new <>))))
 
-(def (pkg-directory-urls)
-  (let* ((default-dirs [+mighty-gerbils-pkg-directory+])
-         (other-dirs (pkg-directory-dirs))
-         (all-dirs (remove-duplicates (append default-dirs other-dirs))))
-    (map pkg-directory-url all-dirs)))
+(def (pkg-directory-urls (contrib? #f) (configured (pkg-directory-dirs)))
+  (let (defaults (if contrib?
+                   [+mighty-gerbils-pkg-directory+ +contrib-pkg-directory+]
+                   [+mighty-gerbils-pkg-directory+]))
+    (remove-duplicates
+     (map pkg-directory-url (append defaults configured)))))
 
-(def (pkg-directory-list-all)
+(def (pkg-directory-search-all contrib? search)
   (remove-duplicates
-   (for/fold (result []) (url (pkg-directory-urls))
-     (let (req (with-catch
-                (lambda (exn)
-                  (displayln/err "*** WARNING error retrieving packages from " url
-                                 ": " (or (error-message exn) "(unknown error)"))
-                  #f)
-                (cut http-get url)))
-       (if (and req (fx= (request-status req) 200))
-         (let (pkgs (with-catch
-                     (lambda (exn)
-                       (displayln/err "*** WARNING error retrieving packages from "
-                                      (request-url req)
-                                      ": " (or (error-message exn) "(unknown error)"))
-                       [])
-                     (lambda () (call-with-input-string (request-text req) read))))
-           (append result pkgs))
-         (begin
-           (displayln/err "error retrieving packages from " url
-                          ": " (request-status-text req))
-           result))))))
+   (for/fold (result []) (url (pkg-directory-urls contrib?))
+     (with-catch
+      (lambda (exn)
+        (displayln/err "*** WARNING error retrieving packages from " url
+                       ": " (or (error-message exn) "(unknown error)"))
+        result)
+      (lambda () (append result (search (pkg-directory-list url))))))))
 
 (def (pkg-directory-list dir)
   (let* ((url (pkg-directory-url dir))
          (req (http-get url)))
     (if (fx= (request-status req) 200)
-      (call-with-input-string (request-text req) read)
+      (let (entries (call-with-input-string (request-text req) read))
+        (unless (list? entries) (error "Invalid package directory" url))
+        entries)
       (error "error retrieving packages" url (request-status-text req)))))
 
 ;; package directory management
@@ -1004,6 +1104,7 @@
 
 ;; package dependency management
 (def (pkg-deps-manage deps add? install? update? remove?)
+  (when (or install? update?) (check-pkg-version! "."))
   (let* ((plist (pkg-plist "."))
          (current-deps (pgetq depend: plist [])))
 

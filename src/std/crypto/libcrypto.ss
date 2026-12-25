@@ -31,6 +31,25 @@ static char *ffi_openssl_error_string(unsigned long err)
 }
 
 /* digests */
+/* OpenSSL 3 has no function component in error codes, and renames EVP_MD_CTX_md */
+static const char *ffi_ERR_func_error_string (unsigned long err)
+{
+#ifdef LIBRESSL_VERSION_NUMBER
+  return ERR_func_error_string (err);
+#else
+  return NULL;
+#endif
+}
+
+static EVP_MD *ffi_EVP_MD_CTX_md (EVP_MD_CTX *ctx)
+{
+#ifdef LIBRESSL_VERSION_NUMBER
+  return (EVP_MD*) EVP_MD_CTX_md (ctx);
+#else
+  return (EVP_MD*) EVP_MD_CTX_get0_md (ctx);
+#endif
+}
+
 static ___SCMOBJ ffi_release_EVP_MD_CTX (void *ptr)
 {
   EVP_MD_CTX_free ((EVP_MD_CTX*)ptr);
@@ -154,27 +173,107 @@ static int ffi_EVP_DecryptFinal (EVP_CIPHER_CTX *ctx, ___SCMOBJ out, int start)
   }
 }
 
-/* hmac */
+/* AEAD ciphers whose tag is read after and set before finalization;
+   CCM is excluded because it needs the message length up front. */
+static int ffi_EVP_CIPHER_aead_p (EVP_CIPHER *type)
+{
+  return (EVP_CIPHER_flags (type) & EVP_CIPH_FLAG_AEAD_CIPHER)
+    && EVP_CIPHER_mode (type) != EVP_CIPH_CCM_MODE;
+}
+
+/* additional authenticated data: an update without output */
+static int ffi_EVP_CipherUpdateAAD (EVP_CIPHER_CTX *ctx,
+                                    ___SCMOBJ in, int start, int end)
+{
+  int olen;
+  if (EVP_CipherUpdate (ctx, NULL, &olen, U8_DATA (in) + start, end - start)) {
+    return olen;
+  } else {
+    return -1;
+  }
+}
+
+static int ffi_EVP_CIPHER_CTX_get_tag (EVP_CIPHER_CTX *ctx, ___SCMOBJ tag)
+{
+  return EVP_CIPHER_CTX_ctrl (ctx, EVP_CTRL_AEAD_GET_TAG,
+                              U8_LEN (tag), U8_DATA (tag));
+}
+
+static int ffi_EVP_CIPHER_CTX_set_tag (EVP_CIPHER_CTX *ctx, ___SCMOBJ tag)
+{
+  return EVP_CIPHER_CTX_ctrl (ctx, EVP_CTRL_AEAD_SET_TAG,
+                              U8_LEN (tag), U8_DATA (tag));
+}
+
+/* hmac: OpenSSL 3 deprecates HMAC_CTX for EVP_MAC, which LibreSSL lacks */
+#ifdef LIBRESSL_VERSION_NUMBER
+typedef HMAC_CTX ffi_HMAC_CTX;
+
+static ffi_HMAC_CTX *ffi_HMAC_CTX_new (void)
+{
+  return HMAC_CTX_new ();
+}
+
 static ___SCMOBJ ffi_release_HMAC_CTX (void *ptr)
 {
   HMAC_CTX_free ((HMAC_CTX*) ptr);
   return ___FIX (___NO_ERR);
 }
 
-static int ffi_HMAC_Init (HMAC_CTX *ctx, ___SCMOBJ key, EVP_MD *type)
+static int ffi_HMAC_Init (ffi_HMAC_CTX *ctx, ___SCMOBJ key, EVP_MD *type)
 {
   return HMAC_Init_ex (ctx, U8_DATA (key), U8_LEN (key), type, NULL);
 }
 
-static int ffi_HMAC_Update (HMAC_CTX *ctx, ___SCMOBJ bytes, int start, int end)
+static int ffi_HMAC_Update (ffi_HMAC_CTX *ctx, ___SCMOBJ bytes, int start, int end)
 {
   return HMAC_Update (ctx, U8_DATA (bytes) + start, end - start);
 }
 
-static int ffi_HMAC_Final (HMAC_CTX *ctx, ___SCMOBJ bytes)
+static int ffi_HMAC_Final (ffi_HMAC_CTX *ctx, ___SCMOBJ bytes)
 {
   return HMAC_Final (ctx, U8_DATA (bytes), NULL);
 }
+#else
+#include <openssl/core_names.h>
+#include <openssl/params.h>
+typedef EVP_MAC_CTX ffi_HMAC_CTX;
+
+static ffi_HMAC_CTX *ffi_HMAC_CTX_new (void)
+{
+  EVP_MAC *mac = EVP_MAC_fetch (NULL, OSSL_MAC_NAME_HMAC, NULL);
+  EVP_MAC_CTX *ctx = mac ? EVP_MAC_CTX_new (mac) : NULL;
+  /* the context holds its own reference to the algorithm */
+  EVP_MAC_free (mac);
+  return ctx;
+}
+
+static ___SCMOBJ ffi_release_HMAC_CTX (void *ptr)
+{
+  EVP_MAC_CTX_free ((EVP_MAC_CTX*) ptr);
+  return ___FIX (___NO_ERR);
+}
+
+static int ffi_HMAC_Init (ffi_HMAC_CTX *ctx, ___SCMOBJ key, EVP_MD *type)
+{
+  OSSL_PARAM params[2];
+  params[0] = OSSL_PARAM_construct_utf8_string (OSSL_MAC_PARAM_DIGEST,
+                                                (char*) EVP_MD_get0_name (type), 0);
+  params[1] = OSSL_PARAM_construct_end ();
+  return EVP_MAC_init (ctx, U8_DATA (key), U8_LEN (key), params);
+}
+
+static int ffi_HMAC_Update (ffi_HMAC_CTX *ctx, ___SCMOBJ bytes, int start, int end)
+{
+  return EVP_MAC_update (ctx, U8_DATA (bytes) + start, end - start);
+}
+
+static int ffi_HMAC_Final (ffi_HMAC_CTX *ctx, ___SCMOBJ bytes)
+{
+  size_t len;
+  return EVP_MAC_final (ctx, U8_DATA (bytes), &len, U8_LEN (bytes));
+}
+#endif
 
 static int ffi_HMAC (EVP_MD *type, ___SCMOBJ key, ___SCMOBJ bytes, int start, int end, ___SCMOBJ digest)
 {
@@ -526,7 +625,7 @@ END-C
 (def-C-lambda ERR_get_error () unsigned-long)
 (def-C-lambda ERR_peek_last_error () unsigned-long)
 (def-C-lambda ERR_lib_error_string (unsigned-long) char-string)
-(def-C-lambda ERR_func_error_string (unsigned-long) char-string)
+(def-C-lambda ERR_func_error_string (unsigned-long) char-string "ffi_ERR_func_error_string")
 (def-C-lambda ERR_reason_error_string (unsigned-long) char-string)
 (def-C-lambda ERR_error_string (unsigned-long) char-string "ffi_openssl_error_string")
 
@@ -591,7 +690,7 @@ END-C
 (def-C-lambda EVP_MD_xof (EVP_MD*) bool
   "___return ((EVP_MD_flags (___arg1) & EVP_MD_FLAG_XOF) != 0);")
 
-(def-C-lambda EVP_MD_CTX_md (EVP_MD_CTX*) EVP_MD*)
+(def-C-lambda EVP_MD_CTX_md (EVP_MD_CTX*) EVP_MD* "ffi_EVP_MD_CTX_md")
 (def-C-lambda EVP_MD_CTX_type (EVP_MD_CTX*) int)
 (def-C-lambda EVP_MD_CTX_size (EVP_MD_CTX*) int)
 (def-C-lambda EVP_MD_CTX_block_size (EVP_MD_CTX*) int)
@@ -612,6 +711,10 @@ END-C
 (def-C-lambda EVP_DecryptUpdate (EVP_CIPHER_CTX* scheme-object int scheme-object int int) int "ffi_EVP_DecryptUpdate")
 (def-C-lambda EVP_DecryptFinal (EVP_CIPHER_CTX* scheme-object int) int "ffi_EVP_DecryptFinal")
 (def-C-lambda EVP_CIPHER_CTX_copy (EVP_CIPHER_CTX* EVP_CIPHER_CTX*) int "EVP_CIPHER_CTX_copy")
+(def-C-lambda EVP_CIPHER_aead? (EVP_CIPHER*) bool "ffi_EVP_CIPHER_aead_p")
+(def-C-lambda EVP_CipherUpdateAAD (EVP_CIPHER_CTX* scheme-object int int) int "ffi_EVP_CipherUpdateAAD")
+(def-C-lambda EVP_CIPHER_CTX_get_tag (EVP_CIPHER_CTX* scheme-object) int "ffi_EVP_CIPHER_CTX_get_tag")
+(def-C-lambda EVP_CIPHER_CTX_set_tag (EVP_CIPHER_CTX* scheme-object) int "ffi_EVP_CIPHER_CTX_set_tag")
 
 (def-C-lambda EVP_rc4 () EVP_CIPHER*)
 
@@ -683,9 +786,9 @@ END-C
 
 ;;; HMAC
 
-(def-C-type/pointer HMAC_CTX release: "ffi_release_HMAC_CTX")
+(def-C-type/pointer HMAC_CTX "ffi_HMAC_CTX" release: "ffi_release_HMAC_CTX")
 
-(def-C-lambda HMAC_CTX_new () HMAC_CTX*)
+(def-C-lambda HMAC_CTX_new () HMAC_CTX* "ffi_HMAC_CTX_new")
 (def-C-lambda HMAC_Init (HMAC_CTX* scheme-object EVP_MD*) int "ffi_HMAC_Init")
 (def-C-lambda HMAC_Update (HMAC_CTX* scheme-object int int) int "ffi_HMAC_Update")
 (def-C-lambda HMAC_Final (HMAC_CTX* scheme-object) int "ffi_HMAC_Final")

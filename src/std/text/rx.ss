@@ -1,13 +1,24 @@
 ;;; -*- Gerbil -*-
 ;;; © Gerbil contributors
-;;; Regular expressions that never backtrack
+;;; Regular expressions with linear matching by default
 ;;;
 ;;; Thompson automaton with lazy deterministic transitions for predicates and
 ;;; a Pike VM for captures. Both machines step by Unicode scalar in text mode
 ;;; and by byte in binary mode. Positions are always byte offsets.
+;;; Lookaround doesn't backtrack either: each lookahead and lookbehind is a
+;;; pattern of its own, run once over the subject to find where it holds. Only
+;;; patterns that have one pay for it.
+;;; Backreferences in general do need backtracking. Who asks for them gets a
+;;; matcher of their own, which counts its steps and gives up with an error.
 (import :std/error)
 (export compile-rx rx? rx-source rx-groups rx-match? rx-match rx-search
-        rx-match-octets? rx-match-octets rx-state-count)
+        rx-match-octets? rx-match-octets rx-state-count
+        RxLimitExceeded RxLimitExceeded? rx-limit-exceeded?)
+
+;; a search with backreferences took more steps than it may: whether there is a match isn't known
+(deferror-class RxLimitExceeded () rx-limit-exceeded?)
+(defraise/context (raise-rx-limit-exceeded where message irritants ...)
+  (RxLimitExceeded message irritants: [irritants ...]))
 
 ;;; Syntax tree
 ;; ['set bits ranges negated?]   direct membership up to 255, ranges above
@@ -15,6 +26,8 @@
 ;; ['rep node min max greedy?]   max #f: no limit
 ;; ['group n node]       the nth capturing group, 0 the whole match
 ;; ['assert kind]        kind: 'bot 'eot 'bol 'eol 'word 'not-word
+;; ['look look negated?] lookahead or lookbehind
+;; ['ref n flags]        what group n matched; `expand-refs` leaves only those that need backtracking
 ;; ['empty]
 
 (def caseless-flag 1)
@@ -24,6 +37,15 @@
 (def bytes-flag 8)
 
 (def (flag? flags flag) (fx= (fxand flags flag) flag))
+
+;; A lookahead or lookbehind: the pattern inside, and once something needs it, its number and its
+;; own automaton, which reads the subject backwards for a lookahead (see `compile-look!`).
+(defstruct look
+  ((tree    :- :t)
+   (ahead?  :- :boolean)
+   (number  :- :t)
+   (machine :- :t))
+  final: #t)
 
 (def (make-set) (make-u8vector 256 0))
 
@@ -110,11 +132,15 @@
     ("xdigit" (48 . 57) (65 . 70) (97 . 102))))
 
 ;;; Parser
-(def (parse-rx (str : :string) (flags : :fixnum))
+;; any-refs?: a backreference may be to any group
+(def (parse-rx (str : :string) (flags : :fixnum) (any-refs? #f))
   (def size (string-length str))
   (def i 0)
   (def groups 0)
+  (def open-groups [])
   (def bytes? (flag? flags bytes-flag))
+  (def looking? #f)                     ; inside lookaround
+  (def refs? #f)
   (def (fail what)
     (raise-bad-argument compile-rx what str i))
   (def (peek (k 0))
@@ -172,11 +198,12 @@
         ((#\e) ['char 27])
         ((#\x) ['char (hex-value!)])
         ((#\0) ['char (octal-value! c)])
-        ;; one digit is a backreference, which RE2 doesn't have
-        ((#\1 #\2 #\3 #\4 #\5 #\6 #\7)
+        ;; one digit is a backreference, two or three a character
+        ((#\1 #\2 #\3 #\4 #\5 #\6 #\7 #\8 #\9)
          (let (d (peek))
-           (unless (and d (char<=? #\0 d #\7)) (fail "no backreference"))
-           ['char (octal-value! c)]))
+           (if (and d (char<=? #\0 d #\7) (char<=? c #\7))
+             ['char (octal-value! c)]
+             ['ref (fx- (char->integer c) 48)])))
         ((#\Q) ['quote (quoted!)])
         (else
          (if (or (char-alphabetic? c) (char-numeric? c))
@@ -281,7 +308,7 @@
         (if bounds
           (with ([lo hi] bounds)
             (when (and hi (fx> lo hi)) (fail "a count in order"))
-            (when (fx> (or hi lo) 1000) (fail "a count up to 1000"))
+            (when (fx> (or hi lo) max-count) (fail (string-append "a count up to " (number->string max-count))))
             ;; lazy takes as little as it can; possessive is greedy here, nothing backtracks
             (let (greedy? (not (eat? #\?)))
               (when greedy? (eat? #\+))
@@ -304,14 +331,27 @@
           ((#\:) (values flags #t))
           (else (fail "a group RE2 knows"))))))
 
+  ;; what a lookahead or lookbehind holds, after its opening
+  (def (look! ahead? negated? flags)
+    (let (outer? looking?)
+      (set! looking? #t)
+      (let (tree (alternation! flags))
+        (expect! #\))
+        (set! looking? outer?)
+        ['look (make-look tree ahead? #f #f) negated?])))
+
   (def (group! flags)
     (cond
      ((eat? #\?)
       (cond
+       ((eat? #\=) (look! #t #f flags))
+       ((eat? #\!) (look! #t #t flags))
+       ((and (eqv? (peek) #\<) (memv (peek 1) '(#\= #\!)))
+        (next!)
+        (look! #f (eqv? (next!) #\!) flags))
        ((or (eqv? (peek) #\<) (and (eqv? (peek) #\P) (eqv? (peek 1) #\<)))
         (when (eqv? (peek) #\P) (next!))
         (next!)
-        (when (memv (peek) '(#\= #\!)) (fail "a group RE2 knows: no lookbehind"))
         (let loop () (unless (eqv? (next!) #\>) (loop)))
         (capture! flags))
        (else
@@ -322,9 +362,13 @@
      (else (capture! flags))))
 
   (def (capture! flags)
+    (when looking? (fail "a group that doesn't capture, (?:...), inside lookaround"))
     (set! groups (fx+ groups 1))
     (let (n groups)
-      (begin0 ['group n (alternation! flags)] (expect! #\)))))
+      (set! open-groups (cons n open-groups))
+      (begin0 ['group n (alternation! flags)]
+        (expect! #\))
+        (set! open-groups (cdr open-groups)))))
 
   (def (atom! flags)
     (let (c (next!))
@@ -342,6 +386,12 @@
              ((char) (char-node value flags))
              ((class) (class-node value flags))
              ((assert) ['assert value])
+             ((ref)
+              (when looking? (fail "no backreference inside lookaround"))
+              (unless (and (fx<= value groups) (not (memv value open-groups)))
+                (fail "a backreference to a completed group before it"))
+              (set! refs? #t)
+              ['ref value flags])
              ((quote) (cons 'cat (map (cut char-node <> flags) value))))))
         ((#\* #\+ #\?) (fail "something to repeat"))
         (else (char-node (char->integer c) flags)))))
@@ -365,14 +415,151 @@
 
   (let (tree (alternation! flags))
     (when (fx< i size) (fail "a balanced \")\""))
-    (values tree groups)))
+    (values (if refs? (expand-refs tree str any-refs?) tree) groups)))
+
+;;; Backreferences
+;; What a backreference matches depends on the subject, which no automaton can follow; but if its
+;; group can only match a few texts, such as a quote or a tag's name out of a list, what follows
+;; the group is compiled once for each: (['"])x\1 is as (?:(')x'|(")x"). Texts in the order the
+;; group prefers them, so the match is the one Perl finds.
+(def max-texts 64)
+(def max-text 256)
+
+(def (append-map f lst) (apply append (map f lst)))
+
+;; the texts a node matches, each a list of codes, or #f: they are too many, or can't be listed
+(def (node-texts node)
+  (def (few texts) (and (fx<= (length texts) max-texts) texts))
+  (def (both a b) (few (foldr (lambda (x out) (foldr (lambda (y out) (cons (append x y) out)) out b)) [] a)))
+  (def (without-doubles texts)
+    (let loop ((rest texts) (out []))
+      (cond ((null? rest) (reverse out))
+            ((member (car rest) out) (loop (cdr rest) out))
+            (else (loop (cdr rest) (cons (car rest) out))))))
+  (let (texts
+        (case (car node)
+          ((empty) [[]])
+          ((set)
+           (with (['set set ranges negated?] node)
+             (and (not negated?)
+                  (let loop ((b 255) (out (append-map (lambda (r) (if (fx> (fx- (cdr r) (car r)) max-texts) (iota (fx+ max-texts 1)) (iota (fx+ 1 (fx- (cdr r) (car r))) (car r)))) ranges)))
+                    (if (fx< b 0) (few (map list out)) (loop (fx- b 1) (if (set-has? set b) (cons b out) out)))))))
+          ((cat)
+           (let loop ((rest (cdr node)) (texts [[]]))
+             (if (or (not texts) (null? rest)) texts
+               (let (more (node-texts (car rest))) (loop (cdr rest) (and more (both texts more)))))))
+          ((alt)
+           (let (all (map node-texts (cdr node))) (and (andmap values all) (few (append-map values all)))))
+          ((rep)
+           (with (['rep x lo hi greedy?] node)
+             (let (once (and hi (fx<= hi max-text) (node-texts x)))
+               (and once
+                    (let more ((k 0))      ; the texts of k repetitions or more
+                      (let* ((next (if (fx< k hi) (more (fx+ k 1)) []))
+                             (longer (and next (if (fx< k hi) (both once next) [])))
+                             (here (if (fx>= k lo) [[]] [])))
+                        (and longer (few (if greedy? (append longer here) (append here longer))))))))))
+          (else #f)))
+    (and texts (andmap (lambda (t) (fx<= (length t) max-text)) texts) (few (without-doubles texts)))))
+
+;; any?: what can't be expanded stays as it is
+(def (expand-refs tree source any?)
+  (def (fail n)
+    (raise-bad-argument compile-rx "a backreference only to a group that can match no more than a few short texts, before it in the same group" source n))
+  ;; Overlapping references can multiply the tree before the NFA emitter
+  ;; sees it. Bound the work of copying branches and materializing literals.
+  (def remaining max-instructions)
+  (def (charge! n)
+    (set! remaining (fx- remaining n))
+    (when (fxnegative? remaining)
+      (raise-bad-argument compile-rx "a smaller backreference expansion" source)))
+  (def (text-node codes flags)
+    (charge! (fx+ 1 (length codes)))
+    (cons 'cat (map (cut char-node <> flags) codes)))
+  (def (refers? node n)
+    (case (car node)
+      ((ref) (fx= (cadr node) n))
+      ((cat alt) (ormap (cut refers? <> n) (cdr node)))
+      ((rep) (refers? (cadr node) n))
+      ((group) (refers? (caddr node) n))
+      (else #f)))
+  ;; Include the last use of every capture opened before the end of
+  ;; the current span. In (a)(b)\1\2 the second capture crosses \1.
+  ;; The suffix after that span can be compiled once for all alternatives.
+  (def (last-use nodes n)
+    (if (fx> n 9) 0
+      (let loop ((rest nodes) (k 1) (last 0))
+        (if (null? rest) last
+          (loop (cdr rest) (fx+ k 1) (if (refers? (car rest) n) k last))))))
+  (def (split-span nodes count)
+    (let loop ((rest nodes) (left count) (inside []))
+      (if (fxzero? left)
+        (values (reverse inside) rest)
+        (let* ((node (car rest))
+               (more (if (eq? (car node) 'group) (last-use (cdr rest) (cadr node)) 0)))
+          (loop (cdr rest) (max (fx- left 1) more) (cons node inside))))))
+  (def (instead node n codes)           ; the references to group n in the node, as this text
+    (charge! 1)
+    (case (car node)
+      ((ref) (if (fx= (cadr node) n) (text-node codes (caddr node)) node))
+      ((cat alt) (cons (car node) (map (cut instead <> n codes) (cdr node))))
+      ((rep) (cons* 'rep (instead (cadr node) n codes) (cddr node)))
+      ((group) ['group (cadr node) (instead (caddr node) n codes)])
+      (else node)))
+  (def (sequence nodes)                 ; the nodes of a 'cat, as others
+    (if (null? nodes) []
+      (let* ((node (car nodes))
+             (rest (cdr nodes))
+             (n (and (eq? (car node) 'group) (cadr node)))
+             (count (if n (last-use rest n) 0))
+             (texts (and (fxpositive? count) (node-texts (caddr node)))))
+        (if texts
+          (let-values (((inside after) (split-span rest count)))
+            (def (branch codes)
+              (let (body (map (cut instead <> n codes) inside))
+                (cons* 'cat ['group n (text-node codes 0)] (sequence body))))
+            (cons (cons 'alt (map branch texts)) (sequence after)))
+          (cons (expand node) (sequence rest))))))
+  (def (expand node)
+    (case (car node)
+      ((ref) (if any? node (fail (cadr node))))
+      ((cat) (cons 'cat (sequence (cdr node))))
+      ((alt) (cons 'alt (map expand (cdr node))))
+      ((rep) (cons* 'rep (expand (cadr node)) (cddr node)))
+      ((group) ['group (cadr node) (expand (caddr node))])
+      (else node)))
+  (expand tree))
 
 ;;; Automaton: a vector of instructions
 ;; #(set bits next ranges negated?) #(split a b) #(assert kind next) #(save slot next) #(match)
+;; #(peek bits next ranges negated? no?): the next character is one of the set (no?: isn't)
+;; #(look mask next no?): the lookaround of that bit holds here (no?: doesn't)
+;; #(ref n next flags): what group n matched comes again; only `backtrack` knows it
 ;; A split prefers a: what a match with groups takes first.
 (def max-instructions 100000)
+(def max-count 10000)
+;; A transition key packs the scalar (or end marker) and the lookaround
+;; bits into one fixnum, including its sign bit.
+(def max-looks (- (+ 1 (integer-length (##greatest-fixnum))) 21))
 
-(def (compile-nfa tree)
+;; the same pattern for a subject read from its end
+(def (backwards node)
+  (case (car node)
+    ((cat) (cons 'cat (reverse (map backwards (cdr node)))))
+    ((alt) (cons 'alt (map backwards (cdr node))))
+    ((rep) (cons* 'rep (backwards (cadr node)) (cddr node)))
+    ((assert) ['assert (case (cadr node) ((bot) 'eot) ((eot) 'bot) ((bol) 'eol) ((eol) 'bol) (else (cadr node)))])
+    (else node)))
+
+;; the one character a lookaround asks for, as its 'set node, or #f
+(def (single node)
+  (case (car node)
+    ((set) node)
+    ((cat alt) (and (pair? (cdr node)) (null? (cddr node)) (single (cadr node))))
+    (else #f)))
+
+;; number-look!: (lambda (look)), gives a lookaround its number and automaton; backwards?: the subject is read from its end
+(def (compile-nfa tree number-look! (backwards? #f))
   (def code [])
   (def count 0)
   (def (emit! instruction)
@@ -393,6 +580,13 @@
                        ((not acc) (fold (cdr rest) (car rest)))
                        (else (fold (cdr rest) (emit! (vector 'split (car rest) acc))))))))
       ((assert) (emit! (vector 'assert (cadr node) next)))
+      ((look)
+       (with (['look this negated?] node)
+         (let* ((this (:- this look)) (set (and (not (eq? this.ahead? backwards?)) (single this.tree))))
+           (if set                      ; only what is read next: no more than \b costs
+             (emit! (vector 'peek (cadr set) next (caddr set) (cadddr set) negated?))
+             (emit! (vector 'look (fxarithmetic-shift-left 1 (number-look! this)) next negated?))))))
+      ((ref) (emit! (vector 'ref (cadr node) next (caddr node))))
       ((empty) next)
       ((group) (with (['group n x] node)
                  (let* ((close (emit! (vector 'save (fx+ (fx* 2 n) 1) next)))
@@ -456,7 +650,12 @@
    (mutex    :- :mutex)
    ;; closure's marks, one per instruction, and the current one; used under the mutex
    (marks    :- :vector)
-   (mark     :- :fixnum))
+   (mark     :- :fixnum)
+   ;; its lookarounds in the order they are worked out in, those inside another first; #f: none,
+   ;; the ordinary searches do
+   (looks    :- :t)
+   ;; how many steps a search may take that has to backtrack; #f: none does
+   (limit    :- :t))
   final: #t)
 
 (def max-states 10000)
@@ -477,9 +676,18 @@
     ((not-word) (eq? (fx= before 2) (and after (fx= (byte-kind after) 2))))
     (else #f)))
 
+;; is the next character (#f at the end) what a 'peek asks for
+(def (peek-holds? (ins :- :vector) after)
+  (if (and after (let (b (:- after :fixnum)) (accepts? ins b)))
+    (not (vector-ref ins 5))
+    (vector-ref ins 5)))
+;; bits: the lookarounds that hold here
+(def (look-holds? (ins :- :vector) (bits :- :fixnum))
+  (eq? (fx= 0 (fxand bits (vector-ref ins 1))) (vector-ref ins 3)))
+
 ;; The instructions reached from `pcs` without reading: splits are followed, and asserts too if
 ;; `decide?`, between `before` and `after`. A sorted list. Called under the mutex.
-(def (closure (re :- rx) (pcs :- (List :fixnum)) decide? (before :- :fixnum) after)
+(def (closure (re :- rx) (pcs :- (List :fixnum)) decide? (before :- :fixnum) after (bits :- :fixnum := 0))
   => (:- (List :fixnum))
   (let* ((code re.code)
          (marks re.marks)
@@ -499,6 +707,14 @@
                  (if decide?
                    (when (assert-holds? (vector-ref ins 1) before after)
                      (visit [(vector-ref ins 2)]))
+                   (set! out (cons pc out))))
+                ((peek)
+                 (if decide?
+                   (when (peek-holds? ins after) (visit [(vector-ref ins 2)]))
+                   (set! out (cons pc out))))
+                ((look)
+                 (if decide?
+                   (when (look-holds? ins bits) (visit [(vector-ref ins 2)]))
                    (set! out (cons pc out))))
                 (else (set! out (cons pc out))))))
           (visit (cdr pcs)))))
@@ -532,7 +748,10 @@
 
 (def (has-assert? (code :- :vector) (pcs :- (List :fixnum)))
   => :boolean
-  (has-op? code pcs 'assert))
+  (or (has-op? code pcs 'assert)
+      ;; an assert may follow these
+      (has-op? code pcs 'peek)
+      (has-op? code pcs 'look)))
 
 (def (cache-state! (re :- rx) key state)
   (let (states re.states)
@@ -607,21 +826,47 @@
 ;; Options: `caseless:`, `dotall:` (`.` matches a newline), `multiline:` (`^` and `$` at each
 ;; line); a pattern may set them too, as (?i), (?s) and (?m), for all or part of it. `bytes:` reads
 ;; the pattern's characters as bytes (up to \xff), with no UTF-8: `.` and classes take one byte,
-;; and caseless folds Latin-1's letters too, as Go's binaryregexp.
+;; and caseless folds Latin-1's letters too, as Go's binaryregexp. `backreferences:` allows \\1 to
+;; any group: such a pattern backtracks, for so many steps at most (#t: default-limit).
+(def default-limit 10000000)
 (def (compile-rx (pattern : :string)
                  caseless: (caseless? #f)
                  dotall: (dotall? #f)
                  multiline: (multiline? #f)
-                 bytes: (bytes? #f))
+                 bytes: (bytes? #f)
+                 backreferences: (backreferences #f))
   => rx
   (let (flags (fxior (if caseless? caseless-flag 0)
                      (if dotall? dotall-flag 0)
                      (if multiline? multiline-flag 0)
                      (if bytes? bytes-flag 0)))
-    (let*-values (((tree groups) (parse-rx pattern flags))
-                  ((code start) (compile-nfa tree)))
-      (make-rx pattern (and bytes? #t) code start groups (make-hash-table) #f #f (make-mutex 'rx)
-               (make-vector (vector-length code) 0) 0))))
+    (let ((looks []) (count 0))
+      (def (automaton tree groups backwards?)
+        (let-values (((code start) (compile-nfa tree number-look! backwards?)))
+          (make-rx pattern (and bytes? #t) code start groups (make-hash-table) #f #f (make-mutex 'rx)
+                   (make-vector (vector-length code) 0) 0 #f #f)))
+      ;; those inside it get theirs first
+      (def (number-look! (this :- look))
+        (or this.number
+            (let* ((tree (if this.ahead? (backwards this.tree) this.tree))
+                   (machine (automaton tree 0 this.ahead?))
+                   (n count))
+              (when (fx>= n max-looks)
+                (raise-bad-argument compile-rx (string-append "no more than " (number->string max-looks) " lookarounds") pattern))
+              (set! count (fx+ n 1))
+              (set! this.machine machine)
+              (set! this.number n)
+              (set! looks (cons this looks))
+              n)))
+      (unless (or (boolean? backreferences) (and (fixnum? backreferences) (fxpositive? backreferences)))
+        (raise-bad-argument compile-rx "a boolean or a number of steps for backreferences:" backreferences))
+      (let*-values (((tree groups) (parse-rx pattern flags (and backreferences #t)))
+                    ((re) (automaton tree groups #f)))
+        (when (let (code (rx-code re)) (let loop ((k 0)) (and (fx< k (vector-length code)) (or (eq? 'ref (vector-ref (vector-ref code k) 0)) (loop (fx+ k 1))))))
+          (set! (rx-limit re) (if (fixnum? backreferences) backreferences default-limit)))
+        ;; the search for one with either isn't the ordinary one
+        (when (or (pair? looks) (rx-limit re)) (set! (rx-looks re) (reverse looks)))
+        re))))
 
 ;; Decode only on the non-ASCII path. An ill-formed byte represents one
 ;; replacement character and consumes exactly one byte. Both machines must
@@ -703,14 +948,18 @@
   (let* ((bytes (subject-bytes rx-match? subject))
          (end (or end (u8vector-length bytes))))
     (check-range rx-match? start end (u8vector-length bytes))
-    (search-bytes re bytes start end)))
+    (if re.looks
+      (look-match? re (place-bytes re bytes start end))
+      (search-bytes re bytes start end))))
 
 ;; As rx-match?, for an octet string: a string whose characters are bytes (codes up to 255)
 (def (rx-match-octets? (re : rx) (subject : :string) (start : :fixnum := 0) (end : (Maybe :fixnum) := #f))
   => :boolean
   (let (end (or end (string-length subject)))
     (check-range rx-match-octets? start end (string-length subject))
-    (search-octets re subject start end)))
+    (if re.looks
+      (look-match? re (place-octets re subject start end))
+      (search-octets re subject start end))))
 
 ;; how many states the pattern has made so far
 (def (rx-state-count (re : rx))
@@ -724,15 +973,21 @@
   => (Maybe :vector)
   (let* ((bytes (subject-bytes rx-match subject))
          (end (or end (u8vector-length bytes))))
-    (and (rx-match? re bytes start end)
-         (pike-bytes re bytes start end))))
+    (check-range rx-match start end (u8vector-length bytes))
+    (if re.looks
+      (look-match re (place-bytes re bytes start end))
+      (and (search-bytes re bytes start end)
+           (pike-bytes re bytes start end)))))
 
 ;; As rx-match, for an octet string
 (def (rx-match-octets (re : rx) (subject : :string) (start : :fixnum := 0) (end : (Maybe :fixnum) := #f))
   => (Maybe :vector)
   (let (end (or end (string-length subject)))
-    (and (rx-match-octets? re subject start end)
-         (pike-octets re subject start end))))
+    (check-range rx-match-octets start end (string-length subject))
+    (if re.looks
+      (look-match re (place-octets re subject start end))
+      (and (search-octets re subject start end)
+           (pike-octets re subject start end)))))
 
 ;; Match units and result representation are independent. Byte patterns
 ;; may split a character, so they default to byte vectors even on strings.
@@ -807,7 +1062,7 @@
 ;; Visit each instruction once, keeping the first path to it. A match
 ;; cuts off lower priorities and further starts. Higher-priority threads
 ;; already queued can still improve it, as in a greedy repetition.
-(def (capture-step! (re :- rx) (state :- capture-state) b)
+(def (capture-step! (re :- rx) (state :- capture-state) b (bits :- :fixnum := 0))
   (with-lock re.mutex
     (lambda ()
       (let* ((code re.code)
@@ -830,6 +1085,10 @@
                    ((assert)
                     (and (assert-holds? (vector-ref ins 1) state.before b)
                          (visit (vector-ref ins 2) source saves)))
+                   ((peek)
+                    (and (peek-holds? ins b) (visit (vector-ref ins 2) source saves)))
+                   ((look)
+                    (and (look-holds? ins bits) (visit (vector-ref ins 2) source saves)))
                    ((set)
                     (when (and b (accepts? ins b))
                       (unless (and (eq? count source) (null? saves))
@@ -849,6 +1108,7 @@
                           (capture-state! re (reverse pcs) (byte-kind b) search?)))
                (step (make-capture-step (and (not identity?) (list->vector (reverse moves))) winner next)))
           (cond
+           (re.looks (let (key (look-key b bits)) (vector-set! state.next (look-index key) (cons key step))))
            ((not b) (vector-set! state.next 256 step))
            ((or (fx< b 128) re.binary?) (vector-set! state.next b step))
            (else (vector-set! state.next (wide-index b) (cons b step))))
@@ -870,8 +1130,23 @@
           (loop (cdr rest))))
       out)))
 
+;; how each goes on from the state it is in: `advance` gets the step and where the next character is
+(defrules read-step ()
+  ((_ ref decode re state bytes i end binary? advance)
+   (if (fx= i end)
+     (advance (or (##vector-ref (capture-state-next state) 256) (capture-step! re state #f)) i)
+     (let (b (ref bytes i))
+       (if (or (fx< b 128) binary?)
+         (advance (or (##vector-ref (capture-state-next state) b) (capture-step! re state b)) (fx+ i 1))
+         (let-values (((code j) (decode bytes i end b)))
+           (let (entry (vector-ref (capture-state-next state) (wide-index code)))
+             (advance (if (and entry (eq? code (car entry)))
+                        (cdr entry)
+                        (capture-step! re state code))
+                      j))))))))
+
 (defrules define-pike ()
-  ((_ name type ref decode)
+  ((_ name type (proceed arg ...))
    (def (name (re :- rx) (bytes :- type) (start :- :fixnum) (end :- :fixnum))
      (let ((slots (fx* 2 (fx+ re.groups 1)))
            (binary? re.binary?))
@@ -903,17 +1178,221 @@
                      (vector-set! next k (move-captures current (vector-ref moves k) i slots))
                      (fill (fx+ k 1))))
                  (loop j dest next current best pending at))))))
-         (if (fx= i end)
-           (advance (or (##vector-ref state.next 256) (capture-step! re state #f)) i)
-           (let (b (ref bytes i))
-             (if (or (fx< b 128) binary?)
-               (advance (or (##vector-ref state.next b) (capture-step! re state b)) (fx+ i 1))
-               (let-values (((code j) (decode bytes i end b)))
-                 (let (entry (vector-ref state.next (wide-index code)))
-                   (advance (if (and entry (eq? code (car entry)))
-                              (cdr entry)
-                              (capture-step! re state code))
-                            j)))))))))))
+         (proceed arg ... re state bytes i end binary? advance))))))
 
-(define-pike pike-bytes :u8vector unchecked-u8vector-ref decode-bytes)
-(define-pike pike-octets :string unchecked-octet-ref decode-octets)
+(define-pike pike-bytes :u8vector (read-step unchecked-u8vector-ref decode-bytes))
+(define-pike pike-octets :string (read-step unchecked-octet-ref decode-octets))
+
+;;; Lookaround
+;; A subject for a pattern with lookaround: its characters, where each begins (and the last ends),
+;; and for each place a bit for each lookaround that holds there.
+(defstruct placed
+  ((codes   :- :vector)
+   (offsets :- :vector)
+   (size    :- :fixnum)
+   (bits    :- :vector))
+  final: #t)
+
+;; Whatever is known of a character at a place with these lookarounds is kept under both
+(def (look-key b (bits :- :fixnum)) => :fixnum
+  (fxior (fxwraparithmetic-shift-left bits 21) (or b #x110000)))
+(def (look-index (key :- :fixnum)) => :fixnum
+  (fxand 255 (fxxor key (fxarithmetic-shift-right key 21))))
+
+(defrules define-placer ()
+  ((_ name type ref decode)
+   (def (name (re :- rx) (subject :- type) (start :- :fixnum) (end :- :fixnum))
+     (let ((codes (make-vector (fx- end start) 0))
+           (offsets (make-vector (fx+ 1 (fx- end start)) end))
+           (binary? re.binary?))
+       (let loop ((i start :- :fixnum) (n 0 :- :fixnum))
+         (vector-set! offsets n i)
+         (if (fx< i end)
+           (let (b (ref subject i))
+             (if (or (fx< b 128) binary?)
+               (begin (vector-set! codes n b) (loop (fx+ i 1) (fx+ n 1)))
+               (let-values (((code j) (decode subject i end b)))
+                 (vector-set! codes n code)
+                 (loop j (fx+ n 1)))))
+           (let (p (make-placed codes offsets n (make-vector (fx+ n 1) 0)))
+             (for-each (lambda (look) (mark-look! look p)) re.looks)
+             p)))))))
+(define-placer place-bytes :u8vector unchecked-u8vector-ref decode-bytes)
+(define-placer place-octets :string unchecked-octet-ref decode-octets)
+
+;; A state of the predicate for these, unlike the ordinary one's, goes on after a match: to know
+;; every place where there is one. `next` holds #(key match? state).
+(def (look-state! (re :- rx) (pcs :- (List :fixnum)) (before :- :fixnum))
+  (let* ((before (if (has-assert? re.code pcs) before 3))
+         (key (cons before pcs))
+         (states re.states))
+    (or (states.ref key #f)
+        (cache-state! re key (make-dstate pcs before (make-vector 256 #f) 'unknown)))))
+
+(def (look-start! (re :- rx))
+  (or re.initial
+      (with-lock re.mutex
+        (lambda ()
+          (or re.initial
+              (let (state (look-state! re (closure re [re.start] #f 0 #f) 0))
+                (set! re.initial state)
+                state))))))
+
+(def (look-step! (re :- rx) (state :- dstate) b (bits :- :fixnum) (key :- :fixnum))
+  (with-lock re.mutex
+    (lambda ()
+      (let* ((code re.code)
+             (here (closure re state.pcs #t state.before b bits))
+             (next (and b
+                        (let (moved (filter-map (lambda (pc)
+                                                  (let (ins (:- (vector-ref code pc) :vector))
+                                                    (and (eq? (vector-ref ins 0) 'set)
+                                                         (let (b (:- b :fixnum)) (accepts? ins b))
+                                                         (vector-ref ins 2))))
+                                                here))
+                          (look-state! re (closure re (cons re.start moved) #f 0 #f) (byte-kind b)))))
+             (entry (vector key (has-match? code here) next)))
+        (vector-set! state.next (look-index key) entry)
+        entry))))
+
+(defrule (look-next re state b bits)
+  (let* ((key (look-key b bits))
+         (entry (vector-ref (dstate-next state) (look-index key))))
+    (if (and entry (eq? key (vector-ref entry 0))) entry (look-step! re state b bits key))))
+
+;; Marks where a lookaround holds. A lookbehind matches up to a place; so does a lookahead, for who
+;; reads from the end.
+(def (mark-look! (this :- look) (p :- placed))
+  (let* ((re this.machine :- rx) (codes p.codes) (bits p.bits) (n p.size)
+         (mask (fxarithmetic-shift-left 1 this.number)))
+    (defrule (run from to place read)
+      (let loop ((k 0 :- :fixnum) (state (look-start! re) :- dstate))
+        (let* ((at (place k))
+               (entry (look-next re state (and (fx< k n) (vector-ref codes (read k))) (vector-ref bits at))))
+          (when (vector-ref entry 1)
+            (vector-set! bits at (fxior mask (vector-ref bits at))))
+          (when (fx< k n)
+            (loop (fx+ k 1) (vector-ref entry 2))))))
+    (if this.ahead?
+      (run n 0 (lambda (k) (fx- n k)) (lambda (k) (fx- n (fx+ k 1))))
+      (run 0 n (lambda (k) k) (lambda (k) k)))))
+
+(def (look-match? (re :- rx) (p :- placed))
+  => :boolean
+  (if re.limit
+    (and (backtrack re p) #t)
+    (look-search? re p)))
+(def (look-search? (re :- rx) (p :- placed))
+  => :boolean
+  (let ((codes p.codes) (bits p.bits) (n p.size))
+    (let loop ((k 0 :- :fixnum) (state (look-start! re) :- dstate))
+      => :boolean
+      (let (entry (look-next re state (and (fx< k n) (vector-ref codes k)) (vector-ref bits k)))
+        (cond ((vector-ref entry 1) #t)
+              ((fx< k n) (loop (fx+ k 1) (vector-ref entry 2)))
+              (else #f))))))
+
+(defrules placed-step ()
+  ((_ re state p i end binary? advance)
+   (let* ((b (and (fx< i end) (vector-ref (placed-codes p) i)))
+          (bits (vector-ref (placed-bits p) i))
+          (key (look-key b bits))
+          (entry (vector-ref (capture-state-next state) (look-index key))))
+     (advance (if (and entry (eq? key (car entry))) (cdr entry) (capture-step! re state b bits))
+              (fx+ i 1)))))
+(define-pike pike-placed placed (placed-step))
+
+;; as `rx-match`: the places the machine counts in are characters
+(def (look-match (re :- rx) (p :- placed))
+  (let (slots (if re.limit (backtrack re p) (and (look-search? re p) (pike-placed re p 0 p.size))))
+    (when slots
+      (let loop ((k 0))
+        (when (fx< k (vector-length slots))
+          (let (at (vector-ref slots k))
+            (when at (vector-set! slots k (vector-ref p.offsets at))))
+          (loop (fx+ k 1)))))
+    slots))
+
+;;; Backreferences to any group
+;; Follows one path at a time through the same instructions, as Perl does, and goes back to the
+;; last split when it ends. `trail` holds what to go back to: (pc . place), or what to undo
+;; on the way: #(captures-or-loops slot old).
+(def (backtrack (re :- rx) (p :- placed))
+  (let* ((code re.code)
+         (codes p.codes) (bits p.bits) (n p.size)
+         (limit (:- re.limit :fixnum))
+         (slots (fx* 2 (fx+ re.groups 1)))
+         ;; where a split was last come to: at the same place again, a repetition of nothing goes round
+         (loops (make-vector (vector-length code) -1))
+         (caps (make-vector slots #f)))
+    ;; Share the budget across all start positions and alternatives. A ref
+    ;; instruction can compare an entire capture before it succeeds or fails.
+    (def remaining limit)
+    (def (step!)
+      (when (fxzero? remaining)
+        (raise-rx-limit-exceeded rx-match "backreferences took too many steps" re.source limit))
+      (set! remaining (fx- remaining 1)))
+    (def (fold (c :- :fixnum) (flags :- :fixnum)) => :fixnum
+      (if (and (flag? flags caseless-flag)
+               (or (fx<= 65 c 90)
+                   (and (flag? flags bytes-flag) (fx<= #xC0 c #xDE) (not (fx= c #xD7)))))
+        (fx+ c 32)
+        c))
+    ;; the place after the text of the captured group, when that is at i; or #f
+    (def (again group (i :- :fixnum) (flags :- :fixnum))
+      (let ((from (vector-ref caps (fx* 2 group))) (to (vector-ref caps (fx+ (fx* 2 group) 1))))
+        (and from to
+             (let* ((from (:- from :fixnum)) (to (:- to :fixnum)) (size (fx- to from)))
+               (and (fx<= (fx+ i size) n)
+                    (let loop ((k 0))
+                      (cond
+                       ((fx= k size) (fx+ i size))
+                       (else
+                        (step!)
+                        (and (fx= (fold (vector-ref codes (fx+ from k)) flags)
+                                  (fold (vector-ref codes (fx+ i k)) flags))
+                             (loop (fx+ k 1)))))))))))
+    ;; a path that ends undoes all it did: the next start finds both vectors as new
+    (let search ((start 0))
+      (if (fx> start n)
+        #f
+        (let ()
+          (let go ((pc re.start :- :fixnum) (i start :- :fixnum) (trail []))
+            (def (back trail)
+              (if (null? trail)
+                (search (fx+ start 1))
+                (let (last (car trail))
+                  (if (pair? last)
+                    (go (car last) (cdr last) (cdr trail))
+                    (begin
+                      (vector-set! (vector-ref last 0) (vector-ref last 1) (vector-ref last 2))
+                      (back (cdr trail)))))))
+            (step!)
+            (let (ins (:- (vector-ref code pc) :vector))
+              (case (vector-ref ins 0)
+                ((set)
+                 (if (and (fx< i n) (let (b (:- (vector-ref codes i) :fixnum)) (accepts? ins b)))
+                   (go (vector-ref ins 2) (fx+ i 1) trail)
+                   (back trail)))
+                ((split)
+                 (if (eq? (vector-ref loops pc) i)
+                   (back trail)
+                   (let (undo (vector loops pc (vector-ref loops pc)))
+                     (vector-set! loops pc i)
+                     (go (vector-ref ins 1) i (cons* (cons (vector-ref ins 2) i) undo trail)))))
+                ((save)
+                 (let* ((slot (vector-ref ins 1)) (undo (vector caps slot (vector-ref caps slot))))
+                   (vector-set! caps slot i)
+                   (go (vector-ref ins 2) i (cons undo trail))))
+                ((ref)
+                 (let (next (again (vector-ref ins 1) i (vector-ref ins 3)))
+                   (if next (go (vector-ref ins 2) next trail) (back trail))))
+                ((match) caps)
+                (else
+                 (let (after (and (fx< i n) (vector-ref codes i)))
+                   (if (case (vector-ref ins 0)
+                         ((assert) (assert-holds? (vector-ref ins 1) (if (fx= i 0) 0 (byte-kind (vector-ref codes (fx- i 1)))) after))
+                         ((peek) (peek-holds? ins after))
+                         (else (look-holds? ins (vector-ref bits i))))
+                     (go (vector-ref ins 2) i trail)
+                     (back trail))))))))))))

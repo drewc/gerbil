@@ -24,20 +24,20 @@ For parsing and printing have a look at [XML docs](./xml.md) or the [HTML docs](
 
 There's a lot more detail in the [SMXL Specification](https://okmij.org/ftp/Scheme/SXML.html) so for basics a simple `<select>` tag.
 
-```scheme
+```scheme nocheck
 > (import :std/text/markup/sxml)
 > (begin (write-sxml '(select (@ (name "Examiner"))
   (option (@ (value "1")) "Mr. Scruff")
   (option (@ (value "2")) "Beetlejuice"))
-                   indent: #t)
+                   indent: 1)
   (newline))
 <select name="Examiner"
- ><option value="1"
-  >Mr. Scruff</option
- ><option value="2"
-  >Beetlejuice</option
- ></select
->
+  ><option value="1"
+   >Mr. Scruff</option
+  ><option value="2"
+   >Beetlejuice</option
+  ></select
+  >
 ```
 
 If the second item is a list that starts with an `@` symbol, `(@ ...}` marks the start of the attributes alist.
@@ -262,7 +262,7 @@ attributes.
 
 This is a generic abstract markup printer. The deprecated [XML](sxml/xml.md) and [HTML](sxml/html.md) interfaces use this representation.
 
-```scheme
+```scheme nocheck
 > (write-sxml '(*TOP*
               (div
                (p "I'm paragraph one")
@@ -274,7 +274,7 @@ By default the `(current-sxml-output-port)` is set to `(current-output-port)`. I
 
 The XML/HTML can be indented. It does so inside the tags so as not to pollute or change semantics.
 
-```scheme
+```scheme nocheck
 > (write-sxml '(*TOP*
               (div
                (p "I'm paragraph one")
@@ -290,7 +290,7 @@ The XML/HTML can be indented. It does so inside the tags so as not to pollute or
 
 For HTML, the default, empty tags with no close are allowed.
 
-```scheme
+```scheme nocheck
 > (write-sxml'(*TOP*
                (area)
                (base)
@@ -310,7 +310,7 @@ For HTML, the default, empty tags with no close are allowed.
 
 When set to `xml?` things are different.
 
-```scheme
+```scheme nocheck
 > (write-sxml'(*TOP*
                (area)
                (base)

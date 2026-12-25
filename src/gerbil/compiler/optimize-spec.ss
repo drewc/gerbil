@@ -75,8 +75,9 @@ namespace: gxc
    (slots : HashTable)
    (classes : HashTable))
   final:
-  (%#begin xform-begin%)
-  (%#call  subst-object-refs-call%))
+  (%#begin            xform-begin%)
+  (%#begin-annotation subst-object-refs-begin-annotation%)
+  (%#call             subst-object-refs-call%))
 
 ;;; apply-generate-method-specializers
 ;; Keep the original definition as the general entry. Generate a companion only
@@ -489,6 +490,14 @@ namespace: gxc
 ;;; Substitute delayed method targets and precomputed offsets. For a checked
 ;;; access, record the declaring class so the specializer can validate the
 ;;; receiver once before using the offset.
+;; The general entry keeps the constructor check. Its specialized copy rewrites
+;; receiver writes into struct stores that the check doesn't follow, so drop the
+;; annotation there rather than check the same initializer twice.
+(def (subst-object-refs-begin-annotation% self stx)
+  (ast-case stx (@initializer)
+    ((_ (@initializer . _) expr) (compile-e self #'expr))
+    (_ (xform-begin-annotation% self stx))))
+
 (def (subst-object-refs-call% (self :- ::subst-object-refs) stx)
   (def (field-for-slot slot owner checked?)
     (when checked?

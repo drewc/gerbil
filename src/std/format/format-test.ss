@@ -288,7 +288,17 @@
     (test-case "format hashes"
       (check-format
         "%a" (make-hash-1-2) => "#{HashTable object: #:{hash-table::t ((b . 2) (a . 1))}}"
-        "%s" (make-hash-1-2) => "#{HashTable::t object: #:{hash-table::t ((b . 2) (a . 1))}}")))))
+        "%s" (make-hash-1-2) => "#{HashTable::t object: #:{hash-table::t ((b . 2) (a . 1))}}"))
+    (test-case "format Gambit records"
+      (def (raw-exception thunk)
+        (call/cc (lambda (k) (with-exception-handler k thunk))))
+      (check-format
+        "%a" (make-mutex) => "#{mutex}"
+        "%s" (make-mutex) => "#{mutex::t}"
+        "%a" (make-condition-variable) => "#{condition-variable}"
+        "%a" (raw-exception (lambda () (car 1))) => "#{type-exception}"
+        "%a" (raw-exception (lambda () (/ 1 0))) => "#{divide-by-zero-exception}"
+        "%a" [1 (make-mutex) 2] => "(1 #{mutex} 2)")))))
 
 (def printf-test
   (test-suite "printing"

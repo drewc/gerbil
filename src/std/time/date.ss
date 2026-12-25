@@ -125,6 +125,12 @@
    (def-C-lambda (___strptime (str : scheme-object) (fmt : char-string) (tm : scheme-object)) => long
      "char *begin = (char*)(U8_DATA(___arg1)); char *end = strptime(begin, ___arg2, ((struct tm*)(U8_DATA(___arg3)))); ___result = end ? (long)(end - begin) : -1;")
 
+   ;; libc needs a terminator. Compare the byte count against the original
+   ;; input length so an embedded NUL cannot hide trailing data.
+   (def (parse-date str fmt tm)
+     (let (input (string->c-string str))
+       (values (___strptime input fmt tm) (fx1- (u8vector-length input)))))
+
    ;; timegm(struct tm*) -> time_t
    (def-C-lambda (___timegm (tm : scheme-object)) => long
      "___result = timegm((struct tm*)(U8_DATA(___arg1)));"))
@@ -143,13 +149,9 @@
          (begin (subu8vector-move! bytes 0 n buf 0) n)
          0)))
 
-   ;; => bytes consumed, or -1 on failure
-   (def (___strptime bytes fmt tm)
-     (let* ((str (utf8->string bytes))
-            (end (strptime! str fmt tm)))
-       (if end
-         (u8vector-length (string->utf8 (substring str 0 end)))
-         -1)))))
+   ;; The Scheme parser returns a character index into the input string.
+   (def (parse-date str fmt tm)
+     (values (or (strptime! str fmt tm) -1) (string-length str)))))
 
 ;;; Public API
 
@@ -168,12 +170,11 @@
 (def (string->date (str : :string) (fmt : :string := "%Y-%m-%d %H:%M:%S"))
   => Date
   (using (date (tm) : Date)
-    (let* ((input (string->utf8 str))
-           (consumed (___strptime input fmt date.body)))
+    (let ((values consumed size) (parse-date str fmt date.body))
       (cond
        ((negative? consumed)
         (raise-bad-argument string->date "date string does not match format" str fmt))
-       ((= consumed (u8vector-length input))
+       ((= consumed size)
         date)
        (else
         (raise-bad-argument string->date "unparsed input at end of date string" str fmt))))))

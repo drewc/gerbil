@@ -291,6 +291,10 @@
           "-cc-options" ,(cppflags "libssl" "")
           "-ld-options" ,(append-options (ldflags "libssl" "-lssl")
                                         (ldflags "libcrypto" "-lcrypto")))
+    (gxc: "net/ssl/authority"
+          "-cc-options" ,(cppflags "libssl" "")
+          "-ld-options" ,(append-options (ldflags "libssl" "-lssl")
+                                        (ldflags "libcrypto" "-lcrypto")))
     "net/ssl/interface"
     "net/ssl/socket"
     "net/ssl/client"
@@ -303,6 +307,7 @@
     "net/smtp/session"
     "net/smtp/client"
     "net/smtp/connection"
+    "net/smtp/auth"
     "net/smtp/headers"
     "net/smtp/api"
     "net/smtp"

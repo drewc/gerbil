@@ -204,9 +204,11 @@
                     (client.set-sink-level! "capture" DEBUG)
                     (client.set-sink-level! sink:/system/log/rotate DEBUG)
                     (check-exception (client.remove-sink! sink:/system/log/rotate) actor-error?)
-                    ;; The live file is removed while open. Rotation then fails,
-                    ;; exercising a real filesystem failure in the required sink.
-                    (delete-file (path-expand "log/test.log" dir))
+                    ;; A missing log is recoverable. Replace its parent directory
+                    ;; with a file so the required sink cannot reopen the log.
+                    (let (log-dir (path-expand "log" dir))
+                      (rename-file log-dir (path-expand "old-log" dir))
+                      (call-with-output-file log-dir (cut display "file" <>)))
                     (test-log.info "fail rotation")
                     (check (channel-get alerts 5 'timeout) ? exception?)
                     (check (LoggerStatus-state (client.status)) => 'failed)

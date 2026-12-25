@@ -64,6 +64,7 @@
    (port     :- :fixnum)
    (resolved :- (List InetAddress)))
   transparent: #t
+  equal: (host port)
   acyclic: #t
   constructor: :init!
   final: #t)

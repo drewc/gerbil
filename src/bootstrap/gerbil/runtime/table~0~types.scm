@@ -1,25 +1,25 @@
-(declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
+(declare (block) (standard-bindings) (extended-bindings))
 (begin
-  (define |[1]#_g185969_|
+  (define |[1]#_g188888_|
     (gx#core-deserialize-mark
      '(0
-       (size-hint . _%size-hint184595%_)
-       (table . _%table184302%_)
-       (default . _%default184345%_)
-       (seed . _%seed184304%_)
-       (tab . _%tab184269%_)
-       (value . _%value184439%_)
-       (key . _%key184271%_))
+       (key . _%key187190%_)
+       (default . _%default187264%_)
+       (tab . _%tab187188%_)
+       (seed . _%seed187223%_)
+       (value . _%value187358%_)
+       (size-hint . _%size-hint187514%_)
+       (table . _%table187221%_))
      (gx#current-expander-context)))
-  (define |[1]#_g185970_|
+  (define |[1]#_g188889_|
     (##structure
      gx#syntax-quote::t
      'size-hint
      #f
      (gx#current-expander-context)
-     (list |[1]#_g185969_|)
+     (list |[1]#_g188888_|)
      #f))
-  (define |[1]#_g185971_|
+  (define |[1]#_g188890_|
     (##structure
      gx#syntax-quote::t
      'optional
@@ -27,121 +27,121 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g185972_|
+  (define |[1]#_g188891_|
     (##structure
      gx#syntax-quote::t
      'seed
      #f
      (gx#current-expander-context)
-     (list |[1]#_g185969_|)
+     (list |[1]#_g188888_|)
      #f))
-  (define |[1]#_g185973_|
+  (define |[1]#_g188892_|
     (gx#core-deserialize-mark
      '(0
-       (size-hint . _%size-hint184231%_)
-       (table . _%table183938%_)
-       (default . _%default183981%_)
-       (seed . _%seed183940%_)
-       (tab . _%tab183905%_)
-       (value . _%value184075%_)
-       (key . _%key183907%_))
+       (key . _%key186826%_)
+       (default . _%default186900%_)
+       (tab . _%tab186824%_)
+       (seed . _%seed186859%_)
+       (value . _%value186994%_)
+       (size-hint . _%size-hint187150%_)
+       (table . _%table186857%_))
      (gx#current-expander-context)))
-  (define |[1]#_g185974_|
+  (define |[1]#_g188893_|
     (##structure
      gx#syntax-quote::t
      'size-hint
      #f
      (gx#current-expander-context)
-     (list |[1]#_g185973_|)
+     (list |[1]#_g188892_|)
      #f))
-  (define |[1]#_g185975_|
+  (define |[1]#_g188894_|
     (##structure
      gx#syntax-quote::t
      'seed
      #f
      (gx#current-expander-context)
-     (list |[1]#_g185973_|)
+     (list |[1]#_g188892_|)
      #f))
-  (define |[1]#_g185976_|
+  (define |[1]#_g188895_|
     (gx#core-deserialize-mark
      '(0
-       (size-hint . _%size-hint183867%_)
-       (table . _%table183574%_)
-       (default . _%default183617%_)
-       (seed . _%seed183576%_)
-       (tab . _%tab183541%_)
-       (value . _%value183711%_)
-       (key . _%key183543%_))
+       (key . _%key186462%_)
+       (default . _%default186536%_)
+       (tab . _%tab186460%_)
+       (seed . _%seed186495%_)
+       (value . _%value186630%_)
+       (size-hint . _%size-hint186786%_)
+       (table . _%table186493%_))
      (gx#current-expander-context)))
-  (define |[1]#_g185977_|
+  (define |[1]#_g188896_|
     (##structure
      gx#syntax-quote::t
      'size-hint
      #f
      (gx#current-expander-context)
-     (list |[1]#_g185976_|)
+     (list |[1]#_g188895_|)
      #f))
-  (define |[1]#_g185978_|
+  (define |[1]#_g188897_|
     (##structure
      gx#syntax-quote::t
      'seed
      #f
      (gx#current-expander-context)
-     (list |[1]#_g185976_|)
+     (list |[1]#_g188895_|)
      #f))
-  (define |[1]#_g185979_|
+  (define |[1]#_g188898_|
     (gx#core-deserialize-mark
      '(0
-       (size-hint . _%size-hint183503%_)
-       (table . _%table183210%_)
-       (default . _%default183253%_)
-       (seed . _%seed183212%_)
-       (tab . _%tab183177%_)
-       (value . _%value183347%_)
-       (key . _%key183179%_))
+       (key . _%key186098%_)
+       (default . _%default186172%_)
+       (tab . _%tab186096%_)
+       (seed . _%seed186131%_)
+       (value . _%value186266%_)
+       (size-hint . _%size-hint186422%_)
+       (table . _%table186129%_))
      (gx#current-expander-context)))
-  (define |[1]#_g185980_|
+  (define |[1]#_g188899_|
     (##structure
      gx#syntax-quote::t
      'size-hint
      #f
      (gx#current-expander-context)
-     (list |[1]#_g185979_|)
+     (list |[1]#_g188898_|)
      #f))
-  (define |[1]#_g185981_|
+  (define |[1]#_g188900_|
     (##structure
      gx#syntax-quote::t
      'seed
      #f
      (gx#current-expander-context)
-     (list |[1]#_g185979_|)
+     (list |[1]#_g188898_|)
      #f))
-  (define |[1]#_g185982_|
+  (define |[1]#_g188901_|
     (gx#core-deserialize-mark
      '(0
-       (size-hint . _%size-hint183139%_)
-       (table . _%table182846%_)
-       (default . _%default182889%_)
-       (seed . _%seed182848%_)
-       (tab . _%tab182813%_)
-       (value . _%value182983%_)
-       (key . _%key182815%_))
+       (key . _%key185734%_)
+       (default . _%default185808%_)
+       (tab . _%tab185732%_)
+       (seed . _%seed185767%_)
+       (value . _%value185902%_)
+       (size-hint . _%size-hint186058%_)
+       (table . _%table185765%_))
      (gx#current-expander-context)))
-  (define |[1]#_g185983_|
+  (define |[1]#_g188902_|
     (##structure
      gx#syntax-quote::t
      'size-hint
      #f
      (gx#current-expander-context)
-     (list |[1]#_g185982_|)
+     (list |[1]#_g188901_|)
      #f))
-  (define |[1]#_g185984_|
+  (define |[1]#_g188903_|
     (##structure
      gx#syntax-quote::t
      'seed
      #f
      (gx#current-expander-context)
-     (list |[1]#_g185982_|)
+     (list |[1]#_g188901_|)
      #f))
   (begin
     (define gerbil/runtime/table~0~types#&raw-table-count
@@ -180,12 +180,12 @@
        'lambda))
     (define gerbil/runtime/table~0~types#make-eq-table
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g185970_| 'size-hint)
-                               |[1]#_g185971_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g188889_| 'size-hint)
+                               |[1]#_g188890_|
                                '#f
                                '())
-                         (list (gx#datum->syntax |[1]#_g185972_| 'seed)
-                               |[1]#_g185971_|
+                         (list (gx#datum->syntax |[1]#_g188891_| 'seed)
+                               |[1]#_g188890_|
                                '#f
                                '()))
                    '#f))
@@ -193,12 +193,12 @@
        'lambda))
     (define gerbil/runtime/table~0~types#make-eq-table/lock
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g185970_| 'size-hint)
-                               |[1]#_g185971_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g188889_| 'size-hint)
+                               |[1]#_g188890_|
                                '#f
                                '())
-                         (list (gx#datum->syntax |[1]#_g185972_| 'seed)
-                               |[1]#_g185971_|
+                         (list (gx#datum->syntax |[1]#_g188891_| 'seed)
+                               |[1]#_g188890_|
                                '#f
                                '()))
                    '#f))
@@ -206,12 +206,12 @@
        'lambda))
     (define gerbil/runtime/table~0~types#make-eqv-table
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g185974_| 'size-hint)
-                               |[1]#_g185971_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g188893_| 'size-hint)
+                               |[1]#_g188890_|
                                '#f
                                '())
-                         (list (gx#datum->syntax |[1]#_g185975_| 'seed)
-                               |[1]#_g185971_|
+                         (list (gx#datum->syntax |[1]#_g188894_| 'seed)
+                               |[1]#_g188890_|
                                '#f
                                '()))
                    '#f))
@@ -219,12 +219,12 @@
        'lambda))
     (define gerbil/runtime/table~0~types#make-eqv-table/lock
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g185974_| 'size-hint)
-                               |[1]#_g185971_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g188893_| 'size-hint)
+                               |[1]#_g188890_|
                                '#f
                                '())
-                         (list (gx#datum->syntax |[1]#_g185975_| 'seed)
-                               |[1]#_g185971_|
+                         (list (gx#datum->syntax |[1]#_g188894_| 'seed)
+                               |[1]#_g188890_|
                                '#f
                                '()))
                    '#f))
@@ -232,12 +232,12 @@
        'lambda))
     (define gerbil/runtime/table~0~types#make-symbolic-table
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g185977_| 'size-hint)
-                               |[1]#_g185971_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g188896_| 'size-hint)
+                               |[1]#_g188890_|
                                '#f
                                '())
-                         (list (gx#datum->syntax |[1]#_g185978_| 'seed)
-                               |[1]#_g185971_|
+                         (list (gx#datum->syntax |[1]#_g188897_| 'seed)
+                               |[1]#_g188890_|
                                '#f
                                '()))
                    '#f))
@@ -245,12 +245,12 @@
        'lambda))
     (define gerbil/runtime/table~0~types#make-symbolic-table/lock
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g185977_| 'size-hint)
-                               |[1]#_g185971_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g188896_| 'size-hint)
+                               |[1]#_g188890_|
                                '#f
                                '())
-                         (list (gx#datum->syntax |[1]#_g185978_| 'seed)
-                               |[1]#_g185971_|
+                         (list (gx#datum->syntax |[1]#_g188897_| 'seed)
+                               |[1]#_g188890_|
                                '#f
                                '()))
                    '#f))
@@ -258,12 +258,12 @@
        'lambda))
     (define gerbil/runtime/table~0~types#make-string-table
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g185980_| 'size-hint)
-                               |[1]#_g185971_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g188899_| 'size-hint)
+                               |[1]#_g188890_|
                                '#f
                                '())
-                         (list (gx#datum->syntax |[1]#_g185981_| 'seed)
-                               |[1]#_g185971_|
+                         (list (gx#datum->syntax |[1]#_g188900_| 'seed)
+                               |[1]#_g188890_|
                                '#f
                                '()))
                    '#f))
@@ -271,12 +271,12 @@
        'lambda))
     (define gerbil/runtime/table~0~types#make-string-table/lock
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g185980_| 'size-hint)
-                               |[1]#_g185971_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g188899_| 'size-hint)
+                               |[1]#_g188890_|
                                '#f
                                '())
-                         (list (gx#datum->syntax |[1]#_g185981_| 'seed)
-                               |[1]#_g185971_|
+                         (list (gx#datum->syntax |[1]#_g188900_| 'seed)
+                               |[1]#_g188890_|
                                '#f
                                '()))
                    '#f))
@@ -284,12 +284,12 @@
        'lambda))
     (define gerbil/runtime/table~0~types#make-immediate-table
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g185983_| 'size-hint)
-                               |[1]#_g185971_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g188902_| 'size-hint)
+                               |[1]#_g188890_|
                                '#f
                                '())
-                         (list (gx#datum->syntax |[1]#_g185984_| 'seed)
-                               |[1]#_g185971_|
+                         (list (gx#datum->syntax |[1]#_g188903_| 'seed)
+                               |[1]#_g188890_|
                                '#f
                                '()))
                    '#f))
@@ -297,12 +297,12 @@
        'lambda))
     (define gerbil/runtime/table~0~types#make-immediate-table/lock
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g185983_| 'size-hint)
-                               |[1]#_g185971_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g188902_| 'size-hint)
+                               |[1]#_g188890_|
                                '#f
                                '())
-                         (list (gx#datum->syntax |[1]#_g185984_| 'seed)
-                               |[1]#_g185971_|
+                         (list (gx#datum->syntax |[1]#_g188903_| 'seed)
+                               |[1]#_g188890_|
                                '#f
                                '()))
                    '#f))

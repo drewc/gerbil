@@ -38,6 +38,12 @@ that site's certificate.
                            [["blog.pem" . "blog.key"] ["shop.pem" . "shop.key"]]))
 ```
 
+### A certificate for any name
+
+For development and internal networks, [`:std/net/ssl/authority`](ssl/authority.md)
+makes a certificate authority of your own, and a server context that issues a
+certificate for each name as a client asks for it.
+
 ## Migration notes
 
 Use [make-mutual-tls-context](#make-mutual-tls-context) for mutual TLS.

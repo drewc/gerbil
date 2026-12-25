@@ -278,7 +278,7 @@ page has no `@sqlite.org/sqlite-wasm`.
 1. See if the `_async_call` in `loader.js` is still needed, as `03-js-deep-return` does almost the
    same.
 2. A podman image with node, pnpm, bun, deno, gjs, quickjs, Chromium and Firefox for all the
-   tests, next to the others in `dist/podman`, and the tests in browsers into the repository.
+   tests, next to the others in `dist/container`, and the tests in browsers into the repository.
 3. SQLite in bun, deno and browsers, and saving databases.
 4. Make the first import of `:std` in the REPL faster. It takes 4 to 7 seconds, the ones after it
    less than one.

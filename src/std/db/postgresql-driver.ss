@@ -124,7 +124,7 @@
                               (passwd : :string)
                               (db     : :string)
                               ssl:   (ssl?   :~ (one-of #t #f maybe) := #f)
-                              ssl-context: (ssl-context :~ (? (not SSL_CTX?)) := #f)
+                              ssl-context: (ssl-context :~ (? (or not SSL_CTX?)) := #f)
                               timeout: (timeo  : IOTimeout := default-connect-timeout))
   => LocalActor
   (def sock
@@ -151,7 +151,7 @@
         ((= response 83) ;; (char->integer #\S)
          (set! sock (ssl-client-upgrade sock
                                         timeout: timeo
-                                        context: ssl-context
+                                        context: (or ssl-context (default-client-ssl-context))
                                         host: (resolve->host address))))
         (else
          ;; read as much as we can from the server response to give the best error context

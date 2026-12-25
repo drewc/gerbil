@@ -2,7 +2,6 @@
 (begin
   (define gxc#default-gerbil-gsc
     (path-expand '"gsc" (path-expand '"bin" (path-expand '"~~"))))
-  (define gxc#default-gerbil-gcc '"gcc")
   (define gxc#default-gerbil-ar '"ar")
   (define gxc#+driver-mutex+ (make-mutex 'compiler/driver))
   (define gxc#compile-timestamp
@@ -14,37 +13,37 @@
   (define gxc#current-compile-output-collector (make-parameter '#f))
   (define gxc#current-compile-native-job-collector (make-parameter '#f))
   (define gxc#collect-compile-output!
-    (lambda (_%path467015%_)
+    (lambda (_%path479126%_)
       (if (let () (declare (not safe)) (gxc#current-compile-output-collector))
           ((let () (declare (not safe)) (gxc#current-compile-output-collector))
-           _%path467015%_)
+           _%path479126%_)
           '#!void)))
   (define gxc#with-output-to-scheme-file
-    (lambda (_%path467012%_ _%fun467013%_)
+    (lambda (_%path479123%_ _%fun479124%_)
       (with-output-to-file
-       (cons 'path: (cons _%path467012%_ gxc#scheme-file-settings))
-       _%fun467013%_)
-      (gxc#collect-compile-output! _%path467012%_)))
+       (cons 'path: (cons _%path479123%_ gxc#scheme-file-settings))
+       _%fun479124%_)
+      (gxc#collect-compile-output! _%path479123%_)))
   (define gxc#copy-scheme-file
-    (lambda (_%from467008%_ _%to467009%_)
-      (copy-file _%from467008%_ _%to467009%_)))
+    (lambda (_%from479119%_ _%to479120%_)
+      (copy-file _%from479119%_ _%to479120%_)))
   (define gxc#ModuleDependencies::t
-    (let ((__tmp467184 (list))
-          (__tmp467183
+    (let ((__tmp479301 (list))
+          (__tmp479300
            (cons (cons 'struct: '#t) (cons (cons 'final: '#t) '()))))
       (##fast-call
        make-class-type
        'gxc#ModuleDependencies::t
        'ModuleDependencies
-       __tmp467184
+       __tmp479301
        '(id imports)
-       __tmp467183
+       __tmp479300
        '#f)))
   (define gxc#ModuleDependencies?
     (let () (##fast-call __make-class-predicate gxc#ModuleDependencies::t)))
   (define gxc#make-ModuleDependencies
-    (lambda _%$args467005%_
-      (##apply make-instance gxc#ModuleDependencies::t _%$args467005%_)))
+    (lambda _%$args479116%_
+      (##apply make-instance gxc#ModuleDependencies::t _%$args479116%_)))
   (define gxc#ModuleDependencies-id
     (let ()
       (##fast-call __make-class-slot-accessor gxc#ModuleDependencies::t 'id)))
@@ -88,22 +87,22 @@
        gxc#ModuleDependencies::t
        'imports)))
   (define gxc#__module-file-id
-    (lambda (_%id466976%_)
-      (let* ((_%id466985%_ _%id466976%_)
-             (_%name466997%_ (##symbol->string _%id466985%_))
-             (_%$e466999%_
-              (let () (##fast-call string-index__0 _%name466997%_ '#\~))))
-        (if _%$e466999%_
-            (let* ((_%ix467002%_ _%$e466999%_)
-                   (__tmp467185 (substring _%name466997%_ '0 _%ix467002%_)))
-              (##fast-call make-symbol__0 __tmp467185))
-            _%id466985%_))))
+    (lambda (_%id479087%_)
+      (let* ((_%id479096%_ _%id479087%_)
+             (_%name479108%_ (##symbol->string _%id479096%_))
+             (_%$e479110%_
+              (let () (##fast-call string-index__0 _%name479108%_ '#\~))))
+        (if _%$e479110%_
+            (let* ((_%ix479113%_ _%$e479110%_)
+                   (__tmp479302 (substring _%name479108%_ '0 _%ix479113%_)))
+              (##fast-call make-symbol__0 __tmp479302))
+            _%id479096%_))))
   (define gxc#module-file-id
-    (lambda (_%id466952%_)
-      (let ((_%id466964%_
-             (let ((_%val466961%_ _%id466952%_))
-               (if (symbol? _%val466961%_)
-                   _%val466961%_
+    (lambda (_%id479063%_)
+      (let ((_%id479075%_
+             (let ((_%val479072%_ _%id479063%_))
+               (if (symbol? _%val479072%_)
+                   _%val479072%_
                    (begin
                      (let ()
                        (declare (not safe))
@@ -114,24 +113,24 @@
                         'contract:
                         '(symbol? val)
                         'value:
-                        _%val466961%_))
+                        _%val479072%_))
                      '#!void)))))
-        (gxc#__module-file-id _%id466964%_))))
+        (gxc#__module-file-id _%id479075%_))))
   (define gxc#dependency-source-contents
     (let () (declare (not safe)) (make-hash-table-eq 'weak-keys: '#t)))
   (define gxc#for-each-module-dependency
-    (lambda (_%ctx466808%_ _%proc466809%_)
-      (let ((_%id466825%_
-             (let* ((_%id466811%_
+    (lambda (_%ctx478919%_ _%proc478920%_)
+      (let ((_%id478936%_
+             (let* ((_%id478922%_
                      (##structure-ref
-                      _%ctx466808%_
+                      _%ctx478919%_
                       '1
                       gx#expander-context::t
                       '#f))
-                    (_%id466818%_
-                     (let ((_%val466815%_ _%id466811%_))
-                       (if (symbol? _%val466815%_)
-                           _%val466815%_
+                    (_%id478929%_
+                     (let ((_%val478926%_ _%id478922%_))
+                       (if (symbol? _%val478926%_)
+                           _%val478926%_
                            (begin
                              (let ()
                                (declare (not safe))
@@ -142,88 +141,88 @@
                                 'contract:
                                 '(symbol? val)
                                 'value:
-                                _%val466815%_))
+                                _%val478926%_))
                              '#!void)))))
-               (gxc#__module-file-id _%id466818%_)))
-            (_%seen466827%_
+               (gxc#__module-file-id _%id478929%_)))
+            (_%seen478938%_
              (let () (declare (not safe)) (make-hash-table-eq))))
-        (letrec ((_%visit-module466829%_
-                  (lambda (_%mod466868%_)
-                    (if (let* ((_%h466876%_ _%seen466827%_)
-                               (_%key466879%_ _%mod466868%_)
-                               (_%key466900%_
-                                (let ((_%owner466892%_ _%h466876%_)
-                                      (_%candidate466894%_ _%key466879%_))
-                                  _%candidate466894%_)))
-                          (##fast-call __hash-get _%h466876%_ _%key466900%_))
+        (letrec ((_%visit-module478940%_
+                  (lambda (_%mod478979%_)
+                    (if (let* ((_%h478987%_ _%seen478938%_)
+                               (_%key478990%_ _%mod478979%_)
+                               (_%key479011%_
+                                (let ((_%owner479003%_ _%h478987%_)
+                                      (_%candidate479005%_ _%key478990%_))
+                                  _%candidate479005%_)))
+                          (##fast-call __hash-get _%h478987%_ _%key479011%_))
                         '#!void
                         (begin
-                          (let* ((_%h466907%_ _%seen466827%_)
-                                 (_%key466910%_ _%mod466868%_)
-                                 (_%value466913%_ '#t)
-                                 (_%key466935%_
-                                  (let ((_%owner466927%_ _%h466907%_)
-                                        (_%candidate466929%_ _%key466910%_))
-                                    _%candidate466929%_))
-                                 (_%value466945%_
-                                  (let ((_%owner466937%_ _%h466907%_)
-                                        (_%candidate466939%_ _%value466913%_))
-                                    _%candidate466939%_)))
+                          (let* ((_%h479018%_ _%seen478938%_)
+                                 (_%key479021%_ _%mod478979%_)
+                                 (_%value479024%_ '#t)
+                                 (_%key479046%_
+                                  (let ((_%owner479038%_ _%h479018%_)
+                                        (_%candidate479040%_ _%key479021%_))
+                                    _%candidate479040%_))
+                                 (_%value479056%_
+                                  (let ((_%owner479048%_ _%h479018%_)
+                                        (_%candidate479050%_ _%value479024%_))
+                                    _%candidate479050%_)))
                             (##fast-call
                              __hash-put!
-                             _%h466907%_
-                             _%key466935%_
-                             _%value466945%_))
-                          (let ((_%$%prelude466946466948%_
+                             _%h479018%_
+                             _%key479046%_
+                             _%value479056%_))
+                          (let ((_%$%prelude479057479059%_
                                  (let ()
                                    (##fast-call
                                     gx#core-context-prelude__%
-                                    _%mod466868%_))))
-                            (if _%$%prelude466946466948%_
-                                (let ((_%prelude466950%_
-                                       _%$%prelude466946466948%_))
+                                    _%mod478979%_))))
+                            (if _%$%prelude479057479059%_
+                                (let ((_%prelude479061%_
+                                       _%$%prelude479057479059%_))
                                   (declare (not safe))
-                                  (_%visit466830%_ _%prelude466950%_))
+                                  (_%visit478941%_ _%prelude479061%_))
                                 '#f))
                           (for-each
-                           _%visit466830%_
+                           _%visit478941%_
                            (##structure-ref
-                            _%mod466868%_
+                            _%mod478979%_
                             '8
                             gx#module-context::t
                             '#f))
                           (for-each
-                           _%visit-module466829%_
+                           _%visit-module478940%_
                            (##structure-ref
-                            _%mod466868%_
+                            _%mod478979%_
                             '12
                             gx#module-context::t
                             '#f))))))
-                 (_%visit466830%_
-                  (lambda (_%in466832%_)
+                 (_%visit478941%_
+                  (lambda (_%in478943%_)
                     (if (or (##structure-instance-of?
-                             _%in466832%_
+                             _%in478943%_
                              'gx#module-context::t)
                             (##structure-instance-of?
-                             _%in466832%_
+                             _%in478943%_
                              'gx#prelude-context::t))
-                        (let ((_%$%dependency466837466839%_
+                        (let ((_%$%dependency478948478950%_
                                (##structure-ref
-                                _%in466832%_
+                                _%in478943%_
                                 '1
                                 gx#expander-context::t
                                 '#f)))
-                          (if _%$%dependency466837466839%_
-                              (let* ((_%dependency466841%_
-                                      _%$%dependency466837466839%_)
-                                     (_%owner466861%_
-                                      (let* ((_%id466843%_
-                                              _%dependency466841%_)
-                                             (_%id466850%_
-                                              (let ((_%val466847%_
-                                                     _%id466843%_))
-                                                (if (symbol? _%val466847%_)
-                                                    _%val466847%_
+                          (if _%$%dependency478948478950%_
+                              (let* ((_%dependency478952%_
+                                      _%$%dependency478948478950%_)
+                                     (_%owner478972%_
+                                      (let* ((_%id478954%_
+                                              _%dependency478952%_)
+                                             (_%id478961%_
+                                              (let ((_%val478958%_
+                                                     _%id478954%_))
+                                                (if (symbol? _%val478958%_)
+                                                    _%val478958%_
                                                     (begin
                                                       (let ()
                                                         (declare (not safe))
@@ -234,75 +233,75 @@
                                                          'contract:
                                                          '(symbol? val)
                                                          'value:
-                                                         _%val466847%_))
+                                                         _%val478958%_))
                                                       '#!void)))))
-                                        (gxc#__module-file-id _%id466850%_))))
-                                (if (eq? _%owner466861%_ _%id466825%_)
+                                        (gxc#__module-file-id _%id478961%_))))
+                                (if (eq? _%owner478972%_ _%id478936%_)
                                     (if (##structure-instance-of?
-                                         _%in466832%_
+                                         _%in478943%_
                                          'gx#module-context::t)
                                         (let ()
                                           (declare (not safe))
-                                          (_%visit-module466829%_
-                                           _%in466832%_))
+                                          (_%visit-module478940%_
+                                           _%in478943%_))
                                         '#!void)
-                                    (_%proc466809%_
-                                     _%owner466861%_
-                                     _%in466832%_)))
+                                    (_%proc478920%_
+                                     _%owner478972%_
+                                     _%in478943%_)))
                               '#f))
                         (if (##structure-direct-instance-of?
-                             _%in466832%_
+                             _%in478943%_
                              'gx#module-import::t)
-                            (let ((__tmp467186
+                            (let ((__tmp479303
                                    (##unchecked-structure-ref
-                                    _%in466832%_
+                                    _%in478943%_
                                     '1
                                     '#f
                                     '#f)))
                               (declare (not safe))
-                              (_%visit466830%_ __tmp467186))
+                              (_%visit478941%_ __tmp479303))
                             (if (##structure-direct-instance-of?
-                                 _%in466832%_
+                                 _%in478943%_
                                  'gx#module-export::t)
-                                (let ((__tmp467187
+                                (let ((__tmp479304
                                        (##unchecked-structure-ref
-                                        _%in466832%_
+                                        _%in478943%_
                                         '1
                                         '#f
                                         '#f)))
                                   (declare (not safe))
-                                  (_%visit466830%_ __tmp467187))
+                                  (_%visit478941%_ __tmp479304))
                                 (if (##structure-direct-instance-of?
-                                     _%in466832%_
+                                     _%in478943%_
                                      'gx#import-set::t)
-                                    (let ((__tmp467188
+                                    (let ((__tmp479305
                                            (##unchecked-structure-ref
-                                            _%in466832%_
+                                            _%in478943%_
                                             '1
                                             '#f
                                             '#f)))
                                       (declare (not safe))
-                                      (_%visit466830%_ __tmp467188))
+                                      (_%visit478941%_ __tmp479305))
                                     (let ()
                                       (declare (not safe))
                                       (gxc#raise-compile-error
                                        '"unexpected module import"
-                                       _%in466832%_)))))))))
+                                       _%in478943%_)))))))))
           (let ()
             (declare (not safe))
-            (_%visit-module466829%_ _%ctx466808%_))))))
+            (_%visit-module478940%_ _%ctx478919%_))))))
   (define gxc#__module-source-file?
-    (lambda (_%path466782%_)
-      (let* ((_%path466791%_ _%path466782%_)
-             (_%ext466803%_ (path-extension _%path466791%_))
-             (_%$e466805%_ (equal? _%ext466803%_ '".ss")))
-        (if _%$e466805%_ _%$e466805%_ (equal? _%ext466803%_ '".sld")))))
+    (lambda (_%path478893%_)
+      (let* ((_%path478902%_ _%path478893%_)
+             (_%ext478914%_ (path-extension _%path478902%_))
+             (_%$e478916%_ (equal? _%ext478914%_ '".ss")))
+        (if _%$e478916%_ _%$e478916%_ (equal? _%ext478914%_ '".sld")))))
   (define gxc#module-source-file?
-    (lambda (_%path466758%_)
-      (let ((_%path466770%_
-             (let ((_%val466767%_ _%path466758%_))
-               (if (string? _%val466767%_)
-                   _%val466767%_
+    (lambda (_%path478869%_)
+      (let ((_%path478881%_
+             (let ((_%val478878%_ _%path478869%_))
+               (if (string? _%val478878%_)
+                   _%val478878%_
                    (begin
                      (let ()
                        (declare (not safe))
@@ -313,59 +312,59 @@
                         'contract:
                         '(string? val)
                         'value:
-                        _%val466767%_))
+                        _%val478878%_))
                      '#!void)))))
-        (gxc#__module-source-file? _%path466770%_))))
+        (gxc#__module-source-file? _%path478881%_))))
   (define gxc#__module-source-changed?
-    (lambda (_%ctx466643%_ _%file466644%_)
-      (let* ((_%file466653%_ _%file466644%_)
-             (_%text466669%_
-              (if (##file-exists? _%file466653%_)
-                  (let ((__tmp467189
-                         (lambda (_%$%g466664466666%_)
-                           (read-line _%$%g466664466666%_ '#f))))
+    (lambda (_%ctx478754%_ _%file478755%_)
+      (let* ((_%file478764%_ _%file478755%_)
+             (_%text478780%_
+              (if (##file-exists? _%file478764%_)
+                  (let ((__tmp479306
+                         (lambda (_%$%g478775478777%_)
+                           (read-line _%$%g478775478777%_ '#f))))
                     (##fast-call
                      gx#call-with-input-source-file
-                     _%file466653%_
-                     __tmp467189))
+                     _%file478764%_
+                     __tmp479306))
                   '#f)))
-        (if _%text466669%_
-            (let ((_%$e466705%_
-                   (let* ((_%h466679%_ gxc#dependency-source-contents)
-                          (_%key466682%_ _%ctx466643%_)
-                          (_%key466703%_
-                           (let ((_%owner466695%_ _%h466679%_)
-                                 (_%candidate466697%_ _%key466682%_))
-                             _%candidate466697%_)))
-                     (##fast-call __hash-get _%h466679%_ _%key466703%_))))
-              (if _%$e466705%_
-                  (let ((_%old466708%_ _%$e466705%_))
-                    (not (equal? _%old466708%_ _%text466669%_)))
+        (if _%text478780%_
+            (let ((_%$e478816%_
+                   (let* ((_%h478790%_ gxc#dependency-source-contents)
+                          (_%key478793%_ _%ctx478754%_)
+                          (_%key478814%_
+                           (let ((_%owner478806%_ _%h478790%_)
+                                 (_%candidate478808%_ _%key478793%_))
+                             _%candidate478808%_)))
+                     (##fast-call __hash-get _%h478790%_ _%key478814%_))))
+              (if _%$e478816%_
+                  (let ((_%old478819%_ _%$e478816%_))
+                    (not (equal? _%old478819%_ _%text478780%_)))
                   (let ()
-                    (let* ((_%h466718%_ gxc#dependency-source-contents)
-                           (_%key466721%_ _%ctx466643%_)
-                           (_%value466724%_ _%text466669%_)
-                           (_%key466746%_
-                            (let ((_%owner466738%_ _%h466718%_)
-                                  (_%candidate466740%_ _%key466721%_))
-                              _%candidate466740%_))
-                           (_%value466756%_
-                            (let ((_%owner466748%_ _%h466718%_)
-                                  (_%candidate466750%_ _%value466724%_))
-                              _%candidate466750%_)))
+                    (let* ((_%h478829%_ gxc#dependency-source-contents)
+                           (_%key478832%_ _%ctx478754%_)
+                           (_%value478835%_ _%text478780%_)
+                           (_%key478857%_
+                            (let ((_%owner478849%_ _%h478829%_)
+                                  (_%candidate478851%_ _%key478832%_))
+                              _%candidate478851%_))
+                           (_%value478867%_
+                            (let ((_%owner478859%_ _%h478829%_)
+                                  (_%candidate478861%_ _%value478835%_))
+                              _%candidate478861%_)))
                       (##fast-call
                        __hash-put!
-                       _%h466718%_
-                       _%key466746%_
-                       _%value466756%_))
+                       _%h478829%_
+                       _%key478857%_
+                       _%value478867%_))
                     '#f)))
             '#t))))
   (define gxc#module-source-changed?
-    (lambda (_%ctx466618%_ _%file466619%_)
-      (let ((_%file466631%_
-             (let ((_%val466628%_ _%file466619%_))
-               (if (string? _%val466628%_)
-                   _%val466628%_
+    (lambda (_%ctx478729%_ _%file478730%_)
+      (let ((_%file478742%_
+             (let ((_%val478739%_ _%file478730%_))
+               (if (string? _%val478739%_)
+                   _%val478739%_
                    (begin
                      (let ()
                        (declare (not safe))
@@ -376,52 +375,52 @@
                         'contract:
                         '(string? val)
                         'value:
-                        _%val466628%_))
+                        _%val478739%_))
                      '#!void)))))
-        (gxc#__module-source-changed? _%ctx466618%_ _%file466631%_))))
+        (gxc#__module-source-changed? _%ctx478729%_ _%file478742%_))))
   (define gxc#__module-stale-source
-    (lambda (_%ctx466364%_
-             _%path466365%_
-             _%checked466366%_
-             _%import-source466367%_)
-      (let ((_%val466602%_
-             (let ((_%path466376%_ _%path466365%_))
-               (letrec ((_%visit466388%_
-                         (lambda (_%ctx466390%_)
-                           (if (let* ((_%h466400%_ _%checked466366%_)
-                                      (_%key466403%_ _%ctx466390%_))
+    (lambda (_%ctx478475%_
+             _%path478476%_
+             _%checked478477%_
+             _%import-source478478%_)
+      (let ((_%val478713%_
+             (let ((_%path478487%_ _%path478476%_))
+               (letrec ((_%visit478499%_
+                         (lambda (_%ctx478501%_)
+                           (if (let* ((_%h478511%_ _%checked478477%_)
+                                      (_%key478514%_ _%ctx478501%_))
                                  (if (##structure-instance-of?
-                                      _%h466400%_
+                                      _%h478511%_
                                       'Table::template::t)
-                                     (let ((_%key466424%_
-                                            (let ((_%owner466416%_ _%h466400%_)
-                                                  (_%candidate466418%_
-                                                   _%key466403%_))
-                                              ((let* ((_%obj466421%_
-                                                       _%owner466416%_)
-                                                      (__method467169
+                                     (let ((_%key478535%_
+                                            (let ((_%owner478527%_ _%h478511%_)
+                                                  (_%candidate478529%_
+                                                   _%key478514%_))
+                                              ((let* ((_%obj478532%_
+                                                       _%owner478527%_)
+                                                      (__method479286
                                                        (let ()
                                                          (##fast-call
                                                           method-ref
-                                                          _%obj466421%_
+                                                          _%obj478532%_
                                                           '|[:0:]#Table::check-argument-0|))))
-                                                 (if __method467169
+                                                 (if __method479286
                                                      (let ()
                                                        (declare (not safe))
-                                                       (__method467169
-                                                        _%obj466421%_))
+                                                       (__method479286
+                                                        _%obj478532%_))
                                                      (begin
                                                        (let ()
                                                          (declare (not safe))
                                                          (error '"Missing method"
-                                                                _%obj466421%_
+                                                                _%obj478532%_
                                                                 '|[:0:]#Table::check-argument-0|))
                                                        '#!void)))
-                                               _%candidate466418%_))))
+                                               _%candidate478529%_))))
                                        (##fast-call
                                         __hash-key?
-                                        _%h466400%_
-                                        _%key466424%_))
+                                        _%h478511%_
+                                        _%key478535%_))
                                      (begin
                                        (let ()
                                          (declare (not safe))
@@ -432,42 +431,42 @@
                                           'contract:
                                           '(Table::template? h)
                                           'value:
-                                          _%h466400%_))
+                                          _%h478511%_))
                                        '#!void)))
-                               (let* ((_%h466433%_ _%checked466366%_)
-                                      (_%key466436%_ _%ctx466390%_))
+                               (let* ((_%h478544%_ _%checked478477%_)
+                                      (_%key478547%_ _%ctx478501%_))
                                  (if (##structure-instance-of?
-                                      _%h466433%_
+                                      _%h478544%_
                                       'Table::template::t)
-                                     (let ((_%key466457%_
-                                            (let ((_%owner466449%_ _%h466433%_)
-                                                  (_%candidate466451%_
-                                                   _%key466436%_))
-                                              ((let* ((_%obj466454%_
-                                                       _%owner466449%_)
-                                                      (__method467174
+                                     (let ((_%key478568%_
+                                            (let ((_%owner478560%_ _%h478544%_)
+                                                  (_%candidate478562%_
+                                                   _%key478547%_))
+                                              ((let* ((_%obj478565%_
+                                                       _%owner478560%_)
+                                                      (__method479291
                                                        (let ()
                                                          (##fast-call
                                                           method-ref
-                                                          _%obj466454%_
+                                                          _%obj478565%_
                                                           '|[:0:]#Table::check-argument-0|))))
-                                                 (if __method467174
+                                                 (if __method479291
                                                      (let ()
                                                        (declare (not safe))
-                                                       (__method467174
-                                                        _%obj466454%_))
+                                                       (__method479291
+                                                        _%obj478565%_))
                                                      (begin
                                                        (let ()
                                                          (declare (not safe))
                                                          (error '"Missing method"
-                                                                _%obj466454%_
+                                                                _%obj478565%_
                                                                 '|[:0:]#Table::check-argument-0|))
                                                        '#!void)))
-                                               _%candidate466451%_))))
+                                               _%candidate478562%_))))
                                        (##fast-call
                                         __hash-ref__case0
-                                        _%h466433%_
-                                        _%key466457%_))
+                                        _%h478544%_
+                                        _%key478568%_))
                                      (begin
                                        (let ()
                                          (declare (not safe))
@@ -478,90 +477,90 @@
                                           'contract:
                                           '(Table::template? h)
                                           'value:
-                                          _%h466433%_))
+                                          _%h478544%_))
                                        '#!void)))
-                               (let ((_%file466459%_
+                               (let ((_%file478570%_
                                       (if (##structure-instance-of?
-                                           _%ctx466390%_
+                                           _%ctx478501%_
                                            'gx#prelude-context::t)
                                           (##unchecked-structure-ref
-                                           _%ctx466390%_
+                                           _%ctx478501%_
                                            '6
                                            '#f
                                            '#f)
                                           (let ()
                                             (##fast-call
                                              gx#module-source-path
-                                             _%ctx466390%_)))))
-                                 (let* ((_%h466467%_ _%checked466366%_)
-                                        (_%key466470%_ _%ctx466390%_)
-                                        (_%value466473%_ '#f))
+                                             _%ctx478501%_)))))
+                                 (let* ((_%h478578%_ _%checked478477%_)
+                                        (_%key478581%_ _%ctx478501%_)
+                                        (_%value478584%_ '#f))
                                    (if (##structure-instance-of?
-                                        _%h466467%_
+                                        _%h478578%_
                                         'Table::template::t)
-                                       (let* ((_%key466495%_
-                                               (let ((_%owner466487%_
-                                                      _%h466467%_)
-                                                     (_%candidate466489%_
-                                                      _%key466470%_))
-                                                 ((let* ((_%obj466492%_
-                                                          _%owner466487%_)
-                                                         (__method467170
+                                       (let* ((_%key478606%_
+                                               (let ((_%owner478598%_
+                                                      _%h478578%_)
+                                                     (_%candidate478600%_
+                                                      _%key478581%_))
+                                                 ((let* ((_%obj478603%_
+                                                          _%owner478598%_)
+                                                         (__method479287
                                                           (let ()
                                                             (##fast-call
                                                              method-ref
-                                                             _%obj466492%_
+                                                             _%obj478603%_
                                                              '|[:0:]#Table::check-argument-0|))))
-                                                    (if __method467170
+                                                    (if __method479287
                                                         (let ()
                                                           (declare (not safe))
-                                                          (__method467170
-                                                           _%obj466492%_))
+                                                          (__method479287
+                                                           _%obj478603%_))
                                                         (begin
                                                           (let ()
                                                             (declare
                                                               (not safe))
                                                             (error '"Missing method"
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                           _%obj466492%_
+                           _%obj478603%_
                            '|[:0:]#Table::check-argument-0|))
                   '#!void)))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                  _%candidate466489%_)))
-                                              (_%value466505%_
-                                               (let ((_%owner466497%_
-                                                      _%h466467%_)
-                                                     (_%candidate466499%_
-                                                      _%value466473%_))
-                                                 ((let* ((_%obj466502%_
-                                                          _%owner466497%_)
-                                                         (__method467171
+                                                  _%candidate478600%_)))
+                                              (_%value478616%_
+                                               (let ((_%owner478608%_
+                                                      _%h478578%_)
+                                                     (_%candidate478610%_
+                                                      _%value478584%_))
+                                                 ((let* ((_%obj478613%_
+                                                          _%owner478608%_)
+                                                         (__method479288
                                                           (let ()
                                                             (##fast-call
                                                              method-ref
-                                                             _%obj466502%_
+                                                             _%obj478613%_
                                                              '|[:0:]#Table::check-argument-1|))))
-                                                    (if __method467171
+                                                    (if __method479288
                                                         (let ()
                                                           (declare (not safe))
-                                                          (__method467171
-                                                           _%obj466502%_))
+                                                          (__method479288
+                                                           _%obj478613%_))
                                                         (begin
                                                           (let ()
                                                             (declare
                                                               (not safe))
                                                             (error '"Missing method"
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                           _%obj466502%_
+                           _%obj478613%_
                            '|[:0:]#Table::check-argument-1|))
                   '#!void)))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                  _%candidate466499%_))))
+                                                  _%candidate478610%_))))
                                          (##fast-call
                                           __hash-put!
-                                          _%h466467%_
-                                          _%key466495%_
-                                          _%value466505%_))
+                                          _%h478578%_
+                                          _%key478606%_
+                                          _%value478616%_))
                                        (begin
                                          (let ()
                                            (declare (not safe))
@@ -572,121 +571,121 @@
                                             'contract:
                                             '(Table::template? h)
                                             'value:
-                                            _%h466467%_))
+                                            _%h478578%_))
                                          '#!void)))
-                                 (if (string? _%file466459%_)
-                                     (if (or (equal? _%file466459%_
-                                                     _%path466376%_)
-                                             (let* ((_%path466510%_
-                                                     _%file466459%_)
-                                                    (_%path466517%_
-                                                     (let ((_%val466514%_
-                                                            _%path466510%_))
-                                                       _%val466514%_)))
+                                 (if (string? _%file478570%_)
+                                     (if (or (equal? _%file478570%_
+                                                     _%path478487%_)
+                                             (let* ((_%path478621%_
+                                                     _%file478570%_)
+                                                    (_%path478628%_
+                                                     (let ((_%val478625%_
+                                                            _%path478621%_))
+                                                       _%val478625%_)))
                                                (gxc#__module-source-file?
-                                                _%path466517%_)))
-                                         (let ((_%changed466554%_
-                                                (if (let* ((_%ctx466524%_
-                                                            _%ctx466390%_)
-                                                           (_%file466527%_
-                                                            _%file466459%_)
-                                                           (_%file466534%_
-                                                            (let ((_%val466531%_
+                                                _%path478628%_)))
+                                         (let ((_%changed478665%_
+                                                (if (let* ((_%ctx478635%_
+                                                            _%ctx478501%_)
+                                                           (_%file478638%_
+                                                            _%file478570%_)
+                                                           (_%file478645%_
+                                                            (let ((_%val478642%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                           _%file466527%_))
-                      _%val466531%_)))
-              (gxc#__module-source-changed? _%ctx466524%_ _%file466534%_))
+                           _%file478638%_))
+                      _%val478642%_)))
+              (gxc#__module-source-changed? _%ctx478635%_ _%file478645%_))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                    _%file466459%_
+                                                    _%file478570%_
                                                     (if (##structure-instance-of?
-                                                         _%ctx466390%_
+                                                         _%ctx478501%_
                                                          'gx#prelude-context::t)
-                                                        (let ((__tmp467190
-                                                               (_%import-source466367%_
-                                                                _%file466459%_
+                                                        (let ((__tmp479307
+                                                               (_%import-source478478%_
+                                                                _%file478570%_
                                                                 '#f)))
                                                           (declare (not safe))
-                                                          (_%visit466388%_
-                                                           __tmp467190))
+                                                          (_%visit478499%_
+                                                           __tmp479307))
                                                         (##call-with-current-continuation
-                                                         (lambda (_%return466544%_)
+                                                         (lambda (_%return478655%_)
                                                            (gxc#for-each-module-dependency
-                                                            _%ctx466390%_
-                                                            (lambda (_%_466546%_
+                                                            _%ctx478501%_
+                                                            (lambda (_%_478657%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                             _%dep466547%_)
-                      (let ((_%$%source466548466550%_
+                             _%dep478658%_)
+                      (let ((_%$%source478659478661%_
                              (let ()
                                (declare (not safe))
-                               (_%visit466388%_ _%dep466547%_))))
-                        (if _%$%source466548466550%_
-                            (let ((_%source466552%_ _%$%source466548466550%_))
-                              (_%return466544%_ _%source466552%_))
+                               (_%visit478499%_ _%dep478658%_))))
+                        (if _%$%source478659478661%_
+                            (let ((_%source478663%_ _%$%source478659478661%_))
+                              (_%return478655%_ _%source478663%_))
                             '#f))))
                    '#f))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                           (let* ((_%h466562%_
-                                                   _%checked466366%_)
-                                                  (_%key466565%_ _%ctx466390%_)
-                                                  (_%value466568%_
-                                                   _%changed466554%_))
+                                           (let* ((_%h478673%_
+                                                   _%checked478477%_)
+                                                  (_%key478676%_ _%ctx478501%_)
+                                                  (_%value478679%_
+                                                   _%changed478665%_))
                                              (if (##structure-instance-of?
-                                                  _%h466562%_
+                                                  _%h478673%_
                                                   'Table::template::t)
-                                                 (let* ((_%key466590%_
-                                                         (let ((_%owner466582%_
-                                                                _%h466562%_)
-                                                               (_%candidate466584%_
-                                                                _%key466565%_))
-                                                           ((let* ((_%obj466587%_
+                                                 (let* ((_%key478701%_
+                                                         (let ((_%owner478693%_
+                                                                _%h478673%_)
+                                                               (_%candidate478695%_
+                                                                _%key478676%_))
+                                                           ((let* ((_%obj478698%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                            _%owner466582%_)
-                           (__method467172
+                            _%owner478693%_)
+                           (__method479289
                             (let ()
                               (##fast-call
                                method-ref
-                               _%obj466587%_
+                               _%obj478698%_
                                '|[:0:]#Table::check-argument-0|))))
-                      (if __method467172
+                      (if __method479289
                           (let ()
                             (declare (not safe))
-                            (__method467172 _%obj466587%_))
+                            (__method479289 _%obj478698%_))
                           (begin
                             (let ()
                               (declare (not safe))
                               (error '"Missing method"
-                                     _%obj466587%_
+                                     _%obj478698%_
                                      '|[:0:]#Table::check-argument-0|))
                             '#!void)))
-                    _%candidate466584%_)))
-                (_%value466600%_
-                 (let ((_%owner466592%_ _%h466562%_)
-                       (_%candidate466594%_ _%value466568%_))
-                   ((let* ((_%obj466597%_ _%owner466592%_)
-                           (__method467173
+                    _%candidate478695%_)))
+                (_%value478711%_
+                 (let ((_%owner478703%_ _%h478673%_)
+                       (_%candidate478705%_ _%value478679%_))
+                   ((let* ((_%obj478708%_ _%owner478703%_)
+                           (__method479290
                             (let ()
                               (##fast-call
                                method-ref
-                               _%obj466597%_
+                               _%obj478708%_
                                '|[:0:]#Table::check-argument-1|))))
-                      (if __method467173
+                      (if __method479290
                           (let ()
                             (declare (not safe))
-                            (__method467173 _%obj466597%_))
+                            (__method479290 _%obj478708%_))
                           (begin
                             (let ()
                               (declare (not safe))
                               (error '"Missing method"
-                                     _%obj466597%_
+                                     _%obj478708%_
                                      '|[:0:]#Table::check-argument-1|))
                             '#!void)))
-                    _%candidate466594%_))))
+                    _%candidate478705%_))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                    (##fast-call
                                                     __hash-put!
-                                                    _%h466562%_
-                                                    _%key466590%_
-                                                    _%value466600%_))
+                                                    _%h478673%_
+                                                    _%key478701%_
+                                                    _%value478711%_))
                                                  (begin
                                                    (let ()
                                                      (declare (not safe))
@@ -697,16 +696,16 @@
                                                       'contract:
                                                       '(Table::template? h)
                                                       'value:
-                                                      _%h466562%_))
+                                                      _%h478673%_))
                                                    '#!void)))
-                                           _%changed466554%_)
+                                           _%changed478665%_)
                                          '#f)
                                      '#f))))))
                  (let ()
                    (declare (not safe))
-                   (_%visit466388%_ _%ctx466364%_))))))
-        (if (or (not _%val466602%_) (string? _%val466602%_))
-            _%val466602%_
+                   (_%visit478499%_ _%ctx478475%_))))))
+        (if (or (not _%val478713%_) (string? _%val478713%_))
+            _%val478713%_
             (begin
               (let ()
                 (declare (not safe))
@@ -717,17 +716,17 @@
                  'contract:
                  '((lambda (val) (or (not val) (string? val))) val)
                  'value:
-                 _%val466602%_))
+                 _%val478713%_))
               '#!void)))))
   (define gxc#module-stale-source
-    (lambda (_%ctx466329%_
-             _%path466330%_
-             _%checked466331%_
-             _%import-source466332%_)
-      (let ((_%path466344%_
-             (let ((_%val466341%_ _%path466330%_))
-               (if (string? _%val466341%_)
-                   _%val466341%_
+    (lambda (_%ctx478440%_
+             _%path478441%_
+             _%checked478442%_
+             _%import-source478443%_)
+      (let ((_%path478455%_
+             (let ((_%val478452%_ _%path478441%_))
+               (if (string? _%val478452%_)
+                   _%val478452%_
                    (begin
                      (let ()
                        (declare (not safe))
@@ -738,157 +737,157 @@
                         'contract:
                         '(string? val)
                         'value:
-                        _%val466341%_))
+                        _%val478452%_))
                      '#!void)))))
         (gxc#__module-stale-source
-         _%ctx466329%_
-         _%path466344%_
-         _%checked466331%_
-         _%import-source466332%_))))
+         _%ctx478440%_
+         _%path478455%_
+         _%checked478442%_
+         _%import-source478443%_))))
   (define gxc#__module-build-dependencies__%
-    (lambda (_%path466154%_ _%checked466155%_)
-      (let* ((_%path466164%_ _%path466154%_)
-             (_%checked466169%_ _%checked466155%_))
-        (if (or (let* ((_%path466179%_ _%path466164%_)
-                       (_%path466186%_
-                        (let ((_%val466183%_ _%path466179%_)) _%val466183%_)))
-                  (gxc#__module-source-file? _%path466186%_))
-                (equal? (path-extension _%path466164%_) '".ssi"))
-            (let ((_%import466196%_
+    (lambda (_%path478265%_ _%checked478266%_)
+      (let* ((_%path478275%_ _%path478265%_)
+             (_%checked478280%_ _%checked478266%_))
+        (if (or (let* ((_%path478290%_ _%path478275%_)
+                       (_%path478297%_
+                        (let ((_%val478294%_ _%path478290%_)) _%val478294%_)))
+                  (gxc#__module-source-file? _%path478297%_))
+                (equal? (path-extension _%path478275%_) '".ssi"))
+            (let ((_%import478307%_
                    (let ()
                      (declare (not safe))
                      (gx#current-expander-module-import)))
-                  (_%imports466197%_
+                  (_%imports478308%_
                    (let () (declare (not safe)) (make-hash-table-eq))))
-              (letrec ((_%stale?466199%_
-                        (lambda (_%ctx466291%_)
-                          (let* ((_%ctx466293%_ _%ctx466291%_)
-                                 (_%path466296%_ _%path466164%_)
-                                 (_%checked466299%_ _%checked466169%_)
-                                 (_%import-source466302%_ _%import466196%_)
-                                 (_%path466309%_
-                                  (let ((_%val466306%_ _%path466296%_))
-                                    _%val466306%_)))
+              (letrec ((_%stale?478310%_
+                        (lambda (_%ctx478402%_)
+                          (let* ((_%ctx478404%_ _%ctx478402%_)
+                                 (_%path478407%_ _%path478275%_)
+                                 (_%checked478410%_ _%checked478280%_)
+                                 (_%import-source478413%_ _%import478307%_)
+                                 (_%path478420%_
+                                  (let ((_%val478417%_ _%path478407%_))
+                                    _%val478417%_)))
                             (gxc#__module-stale-source
-                             _%ctx466293%_
-                             _%path466309%_
-                             _%checked466299%_
-                             _%import-source466302%_))))
-                       (_%fresh-import466200%_
-                        (lambda (_%source466281%_ _%reload?466282%_)
-                          (let ((_%ctx466284%_
-                                 (_%import466196%_
-                                  _%source466281%_
-                                  _%reload?466282%_)))
-                            (if (and (string? _%source466281%_)
-                                     (if _%reload?466282%_
+                             _%ctx478404%_
+                             _%path478420%_
+                             _%checked478410%_
+                             _%import-source478413%_))))
+                       (_%fresh-import478311%_
+                        (lambda (_%source478392%_ _%reload?478393%_)
+                          (let ((_%ctx478395%_
+                                 (_%import478307%_
+                                  _%source478392%_
+                                  _%reload?478393%_)))
+                            (if (and (string? _%source478392%_)
+                                     (if _%reload?478393%_
                                          '#f
                                          (let ()
                                            (declare (not safe))
-                                           (_%stale?466199%_ _%ctx466284%_))))
+                                           (_%stale?478310%_ _%ctx478395%_))))
                                 (begin
-                                  (let ((_%$%prelude466285466287%_
+                                  (let ((_%$%prelude478396478398%_
                                          (let ()
                                            (##fast-call
                                             gx#core-context-prelude__%
-                                            _%ctx466284%_))))
-                                    (if _%$%prelude466285466287%_
-                                        (let ((_%prelude466289%_
-                                               _%$%prelude466285466287%_))
+                                            _%ctx478395%_))))
+                                    (if _%$%prelude478396478398%_
+                                        (let ((_%prelude478400%_
+                                               _%$%prelude478396478398%_))
                                           (if (let ()
                                                 (declare (not safe))
-                                                (_%stale?466199%_
-                                                 _%prelude466289%_))
-                                              (let ((__tmp467191
+                                                (_%stale?478310%_
+                                                 _%prelude478400%_))
+                                              (let ((__tmp479308
                                                      (##unchecked-structure-ref
-                                                      _%prelude466289%_
+                                                      _%prelude478400%_
                                                       '6
                                                       '#f
                                                       '#f)))
                                                 (declare (not safe))
-                                                (_%fresh-import466200%_
-                                                 __tmp467191
+                                                (_%fresh-import478311%_
+                                                 __tmp479308
                                                  '#f))
                                               '#!void))
                                         '#f))
-                                  (_%import466196%_ _%source466281%_ '#t))
-                                _%ctx466284%_)))))
-                (let ((_%id466258%_
-                       (let ((__tmp467192
+                                  (_%import478307%_ _%source478392%_ '#t))
+                                _%ctx478395%_)))))
+                (let ((_%id478369%_
+                       (let ((__tmp479309
                               (lambda ()
-                                (let ((_%ctx466203%_
+                                (let ((_%ctx478314%_
                                        (let ()
                                          (##fast-call
                                           gx#import-module__0
-                                          _%path466164%_))))
+                                          _%path478275%_))))
                                   (let ()
                                     (declare (not safe))
-                                    (_%stale?466199%_ _%ctx466203%_))
+                                    (_%stale?478310%_ _%ctx478314%_))
                                   (gxc#for-each-module-dependency
-                                   _%ctx466203%_
-                                   (lambda (_%owner466205%_ _%_466206%_)
-                                     (let* ((_%h466218%_ _%imports466197%_)
-                                            (_%key466221%_ _%owner466205%_)
-                                            (_%value466224%_ '#t)
-                                            (_%key466246%_
-                                             (let ((_%owner466238%_
-                                                    _%h466218%_)
-                                                   (_%candidate466240%_
-                                                    _%key466221%_))
-                                               _%candidate466240%_))
-                                            (_%value466256%_
-                                             (let ((_%owner466248%_
-                                                    _%h466218%_)
-                                                   (_%candidate466250%_
-                                                    _%value466224%_))
-                                               _%candidate466250%_)))
+                                   _%ctx478314%_
+                                   (lambda (_%owner478316%_ _%_478317%_)
+                                     (let* ((_%h478329%_ _%imports478308%_)
+                                            (_%key478332%_ _%owner478316%_)
+                                            (_%value478335%_ '#t)
+                                            (_%key478357%_
+                                             (let ((_%owner478349%_
+                                                    _%h478329%_)
+                                                   (_%candidate478351%_
+                                                    _%key478332%_))
+                                               _%candidate478351%_))
+                                            (_%value478367%_
+                                             (let ((_%owner478359%_
+                                                    _%h478329%_)
+                                                   (_%candidate478361%_
+                                                    _%value478335%_))
+                                               _%candidate478361%_)))
                                        (##fast-call
                                         __hash-put!
-                                        _%h466218%_
-                                        _%key466246%_
-                                        _%value466256%_))))
+                                        _%h478329%_
+                                        _%key478357%_
+                                        _%value478367%_))))
                                   (##structure-ref
-                                   _%ctx466203%_
+                                   _%ctx478314%_
                                    '1
                                    gx#expander-context::t
                                    '#f)))))
                          (##fast-call
                           call-with-parameters__1
-                          __tmp467192
+                          __tmp479309
                           gx#current-expander-module-import
-                          _%fresh-import466200%_))))
+                          _%fresh-import478311%_))))
                   (##structure
                    gxc#ModuleDependencies::t
-                   _%id466258%_
+                   _%id478369%_
                    (list-sort
-                    (lambda (_%a466260%_ _%b466261%_)
+                    (lambda (_%a478371%_ _%b478372%_)
                       (##string<?
-                       (symbol->string _%a466260%_)
-                       (symbol->string _%b466261%_)))
-                    (let ((_%h466269%_ _%imports466197%_))
-                      (##fast-call __hash-keys _%h466269%_)))))))
+                       (symbol->string _%a478371%_)
+                       (symbol->string _%b478372%_)))
+                    (let ((_%h478380%_ _%imports478308%_))
+                      (##fast-call __hash-keys _%h478380%_)))))))
             (##structure
              gxc#ModuleDependencies::t
-             (let () (##fast-call make-symbol__0 _%path466164%_))
+             (let () (##fast-call make-symbol__0 _%path478275%_))
              '())))))
   (define gxc#__module-build-dependencies__0
-    (lambda (_%path466322%_)
-      (let ((_%checked466324%_
+    (lambda (_%path478433%_)
+      (let ((_%checked478435%_
              (let () (declare (not safe)) (make-hash-table-eq))))
         (gxc#__module-build-dependencies__%
-         _%path466322%_
-         _%checked466324%_))))
+         _%path478433%_
+         _%checked478435%_))))
   (define gxc#__module-build-dependencies
-    (lambda (_g467193_ #!optional (_g467194_ '#!missing-argument))
-      (cond ((##eq? _g467194_ '#!missing-argument)
-             (gxc#__module-build-dependencies__0 _g467193_))
-            (else (gxc#__module-build-dependencies__% _g467193_ _g467194_)))))
+    (lambda (_g479310_ #!optional (_g479311_ '#!missing-argument))
+      (cond ((##eq? _g479311_ '#!missing-argument)
+             (gxc#__module-build-dependencies__0 _g479310_))
+            (else (gxc#__module-build-dependencies__% _g479310_ _g479311_)))))
   (define gxc#module-build-dependencies__%
-    (lambda (_%path466115%_ _%checked466116%_)
-      (let* ((_%path466128%_
-              (let ((_%val466125%_ _%path466115%_))
-                (if (string? _%val466125%_)
-                    _%val466125%_
+    (lambda (_%path478226%_ _%checked478227%_)
+      (let* ((_%path478239%_
+              (let ((_%val478236%_ _%path478226%_))
+                (if (string? _%val478236%_)
+                    _%val478236%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -899,54 +898,54 @@
                          'contract:
                          '(string? val)
                          'value:
-                         _%val466125%_))
+                         _%val478236%_))
                       '#!void))))
-             (_%checked466133%_
-              (let ((_g467175_ _%checked466116%_))
-                (if (##structure-direct-instance-of? _g467175_ 'HashTable::t)
-                    _g467175_
+             (_%checked478244%_
+              (let ((_g479292_ _%checked478227%_))
+                (if (##structure-direct-instance-of? _g479292_ 'HashTable::t)
+                    _g479292_
                     (let ()
                       (##fast-call
                        cast-adapt
                        HashTable::interface
-                       _g467175_))))))
+                       _g479292_))))))
         (gxc#__module-build-dependencies__%
-         _%path466128%_
-         _%checked466133%_))))
+         _%path478239%_
+         _%checked478244%_))))
   (define gxc#module-build-dependencies__0
-    (lambda (_%path466146%_)
-      (let ((_%checked466148%_
+    (lambda (_%path478257%_)
+      (let ((_%checked478259%_
              (let () (declare (not safe)) (make-hash-table-eq))))
-        (gxc#module-build-dependencies__% _%path466146%_ _%checked466148%_))))
+        (gxc#module-build-dependencies__% _%path478257%_ _%checked478259%_))))
   (define gxc#module-build-dependencies
-    (lambda (_g467195_ #!optional (_g467196_ '#!missing-argument))
-      (cond ((##eq? _g467196_ '#!missing-argument)
-             (gxc#module-build-dependencies__0 _g467195_))
-            (else (gxc#module-build-dependencies__% _g467195_ _g467196_)))))
+    (lambda (_g479312_ #!optional (_g479313_ '#!missing-argument))
+      (cond ((##eq? _g479313_ '#!missing-argument)
+             (gxc#module-build-dependencies__0 _g479312_))
+            (else (gxc#module-build-dependencies__% _g479312_ _g479313_)))))
   (define gxc#__module-dependencies->datum
-    (lambda (_%dependencies466083%_)
-      (let ((_%dependencies466092%_ _%dependencies466083%_))
+    (lambda (_%dependencies478194%_)
+      (let ((_%dependencies478203%_ _%dependencies478194%_))
         (cons 'module-dependencies
               (cons '1
                     (cons (##unchecked-structure-ref
-                           _%dependencies466092%_
+                           _%dependencies478203%_
                            '1
                            '#f
                            '#f)
                           (cons (##unchecked-structure-ref
-                                 _%dependencies466092%_
+                                 _%dependencies478203%_
                                  '2
                                  '#f
                                  '#f)
                                 '())))))))
   (define gxc#module-dependencies->datum
-    (lambda (_%dependencies466054%_)
-      (let ((_%dependencies466066%_
-             (let ((_%val466063%_ _%dependencies466054%_))
+    (lambda (_%dependencies478165%_)
+      (let ((_%dependencies478177%_
+             (let ((_%val478174%_ _%dependencies478165%_))
                (if (##structure-direct-instance-of?
-                    _%val466063%_
+                    _%val478174%_
                     'gxc#ModuleDependencies::t)
-                   _%val466063%_
+                   _%val478174%_
                    (begin
                      (let ()
                        (declare (not safe))
@@ -957,105 +956,105 @@
                         'contract:
                         '(ModuleDependencies? val)
                         'value:
-                        _%val466063%_))
+                        _%val478174%_))
                      '#!void)))))
-        (gxc#__module-dependencies->datum _%dependencies466066%_))))
+        (gxc#__module-dependencies->datum _%dependencies478177%_))))
   (define gxc#datum->module-dependencies
-    (lambda (_%datum465998%_)
-      (let* ((_%$%datum465999466013%_ _%datum465998%_)
-             (_%$%else466001466021%_
+    (lambda (_%datum478109%_)
+      (let* ((_%$%datum478110478124%_ _%datum478109%_)
+             (_%$%else478112478132%_
               (lambda ()
                 (let ()
                   (declare (not safe))
-                  (error '"invalid module dependencies" _%datum465998%_))))
-             (_%$%K466003466027%_
-              (lambda (_%imports466024%_ _%id466025%_)
-                (if (let () (##fast-call andmap__0 symbol? _%imports466024%_))
+                  (error '"invalid module dependencies" _%datum478109%_))))
+             (_%$%K478114478138%_
+              (lambda (_%imports478135%_ _%id478136%_)
+                (if (let () (##fast-call andmap__0 symbol? _%imports478135%_))
                     '#!void
                     (let ()
                       (declare (not safe))
-                      (error '"invalid module dependencies" _%datum465998%_)))
+                      (error '"invalid module dependencies" _%datum478109%_)))
                 (##structure
                  gxc#ModuleDependencies::t
-                 _%id466025%_
-                 _%imports466024%_))))
-        (if (pair? _%$%datum465999466013%_)
-            (let ((_%$%hd466004466030%_ (##car _%$%datum465999466013%_))
-                  (_%$%tl466005466032%_ (##cdr _%$%datum465999466013%_)))
-              (if (##eq? _%$%hd466004466030%_ 'module-dependencies)
-                  (if (pair? _%$%tl466005466032%_)
-                      (let ((_%$%hd466006466035%_ (##car _%$%tl466005466032%_))
-                            (_%$%tl466007466037%_
-                             (##cdr _%$%tl466005466032%_)))
-                        (if (##eq? _%$%hd466006466035%_ '1)
-                            (if (pair? _%$%tl466007466037%_)
-                                (let ((_%$%hd466008466040%_
-                                       (##car _%$%tl466007466037%_))
-                                      (_%$%tl466009466042%_
-                                       (##cdr _%$%tl466007466037%_)))
-                                  (if (symbol? _%$%hd466008466040%_)
-                                      (let ((_%id466045%_
-                                             _%$%hd466008466040%_))
-                                        (if (pair? _%$%tl466009466042%_)
-                                            (let ((_%$%hd466010466047%_
-                                                   (##car _%$%tl466009466042%_))
-                                                  (_%$%tl466011466049%_
-                                                   (##cdr _%$%tl466009466042%_)))
-                                              (if (list? _%$%hd466010466047%_)
-                                                  (let ((_%imports466052%_
-                                                         _%$%hd466010466047%_))
-                                                    (if (null? _%$%tl466011466049%_)
+                 _%id478136%_
+                 _%imports478135%_))))
+        (if (pair? _%$%datum478110478124%_)
+            (let ((_%$%hd478115478141%_ (##car _%$%datum478110478124%_))
+                  (_%$%tl478116478143%_ (##cdr _%$%datum478110478124%_)))
+              (if (##eq? _%$%hd478115478141%_ 'module-dependencies)
+                  (if (pair? _%$%tl478116478143%_)
+                      (let ((_%$%hd478117478146%_ (##car _%$%tl478116478143%_))
+                            (_%$%tl478118478148%_
+                             (##cdr _%$%tl478116478143%_)))
+                        (if (##eq? _%$%hd478117478146%_ '1)
+                            (if (pair? _%$%tl478118478148%_)
+                                (let ((_%$%hd478119478151%_
+                                       (##car _%$%tl478118478148%_))
+                                      (_%$%tl478120478153%_
+                                       (##cdr _%$%tl478118478148%_)))
+                                  (if (symbol? _%$%hd478119478151%_)
+                                      (let ((_%id478156%_
+                                             _%$%hd478119478151%_))
+                                        (if (pair? _%$%tl478120478153%_)
+                                            (let ((_%$%hd478121478158%_
+                                                   (##car _%$%tl478120478153%_))
+                                                  (_%$%tl478122478160%_
+                                                   (##cdr _%$%tl478120478153%_)))
+                                              (if (list? _%$%hd478121478158%_)
+                                                  (let ((_%imports478163%_
+                                                         _%$%hd478121478158%_))
+                                                    (if (null? _%$%tl478122478160%_)
                                                         (let ()
                                                           (declare (not safe))
-                                                          (_%$%K466003466027%_
-                                                           _%imports466052%_
-                                                           _%id466045%_))
+                                                          (_%$%K478114478138%_
+                                                           _%imports478163%_
+                                                           _%id478156%_))
                                                         (let ()
                                                           (declare (not safe))
-                                                          (_%$%else466001466021%_))))
+                                                          (_%$%else478112478132%_))))
                                                   (let ()
                                                     (declare (not safe))
-                                                    (_%$%else466001466021%_))))
+                                                    (_%$%else478112478132%_))))
                                             (let ()
                                               (declare (not safe))
-                                              (_%$%else466001466021%_))))
+                                              (_%$%else478112478132%_))))
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%else466001466021%_))))
+                                        (_%$%else478112478132%_))))
                                 (let ()
                                   (declare (not safe))
-                                  (_%$%else466001466021%_)))
+                                  (_%$%else478112478132%_)))
                             (let ()
                               (declare (not safe))
-                              (_%$%else466001466021%_))))
-                      (let () (declare (not safe)) (_%$%else466001466021%_)))
-                  (let () (declare (not safe)) (_%$%else466001466021%_))))
-            (let () (declare (not safe)) (_%$%else466001466021%_))))))
+                              (_%$%else478112478132%_))))
+                      (let () (declare (not safe)) (_%$%else478112478132%_)))
+                  (let () (declare (not safe)) (_%$%else478112478132%_))))
+            (let () (declare (not safe)) (_%$%else478112478132%_))))))
   (define gxc#__compile-dependency-graph__%
-    (lambda (_%paths465908%_ _%opts465909%_)
-      (let ((_%paths465918%_ _%paths465908%_))
+    (lambda (_%paths478019%_ _%opts478020%_)
+      (let ((_%paths478029%_ _%paths478019%_))
         (cons 'dependency-graph
               (cons '1
-                    (cons (let ((__tmp467198
+                    (cons (let ((__tmp479315
                                  (lambda ()
-                                   (let ((__tmp467200
+                                   (let ((__tmp479317
                                           (lambda ()
-                                            (let ((__tmp467201
+                                            (let ((__tmp479318
                                                    (lambda ()
-                                                     (let ((_%checked465933%_
+                                                     (let ((_%checked478044%_
                                                             (let ()
                                                               (declare
                                                                 (not safe))
                                                               (make-hash-table-eq))))
-                                                       (map (lambda (_%path465935%_)
-                                                              (let* ((_%dependencies465965%_
+                                                       (map (lambda (_%path478046%_)
+                                                              (let* ((_%dependencies478076%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                              (let* ((_%path465945%_ _%path465935%_)
-                                     (_%checked465948%_ _%checked465933%_)
-                                     (_%path465955%_
-                                      (let ((_%val465952%_ _%path465945%_))
-                                        (if (string? _%val465952%_)
-                                            _%val465952%_
+                              (let* ((_%path478056%_ _%path478046%_)
+                                     (_%checked478059%_ _%checked478044%_)
+                                     (_%path478066%_
+                                      (let ((_%val478063%_ _%path478056%_))
+                                        (if (string? _%val478063%_)
+                                            _%val478063%_
                                             (begin
                                               (let ()
                                                 (declare (not safe))
@@ -1066,56 +1065,56 @@
                                                  'contract:
                                                  '(string? val)
                                                  'value:
-                                                 _%val465952%_))
+                                                 _%val478063%_))
                                               '#!void))))
-                                     (_%checked465961%_ _%checked465948%_))
+                                     (_%checked478072%_ _%checked478059%_))
                                 (gxc#__module-build-dependencies__%
-                                 _%path465955%_
-                                 _%checked465961%_)))
-                             (_%dependencies465972%_
-                              (let ((_%val465969%_ _%dependencies465965%_))
-                                _%val465969%_)))
+                                 _%path478066%_
+                                 _%checked478072%_)))
+                             (_%dependencies478083%_
+                              (let ((_%val478080%_ _%dependencies478076%_))
+                                _%val478080%_)))
                         (gxc#__module-dependencies->datum
-                         _%dependencies465972%_)))
-                    _%paths465918%_)))))
+                         _%dependencies478083%_)))
+                    _%paths478029%_)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                               (##fast-call
                                                call-with-parameters__1
-                                               __tmp467201
+                                               __tmp479318
                                                gx#current-expander-compiling?
                                                '#t))))
-                                         (__tmp467199
+                                         (__tmp479316
                                           (gxc#option-portable-fixnums?
-                                           _%opts465909%_)))
+                                           _%opts478020%_)))
                                      (##fast-call
                                       call-with-parameters__1
-                                      __tmp467200
+                                      __tmp479317
                                       gx#current-portable-fixnums?
-                                      __tmp467199))))
-                                (__tmp467197
+                                      __tmp479316))))
+                                (__tmp479314
                                  (gxc#option-compilation-target
-                                  _%opts465909%_)))
+                                  _%opts478020%_)))
                             (##fast-call
                              call-with-parameters__1
-                             __tmp467198
+                             __tmp479315
                              gx#current-compilation-target
-                             __tmp467197))
+                             __tmp479314))
                           '()))))))
   (define gxc#__compile-dependency-graph__0
-    (lambda (_%paths465991%_)
-      (let ((_%opts465993%_ '()))
-        (gxc#__compile-dependency-graph__% _%paths465991%_ _%opts465993%_))))
+    (lambda (_%paths478102%_)
+      (let ((_%opts478104%_ '()))
+        (gxc#__compile-dependency-graph__% _%paths478102%_ _%opts478104%_))))
   (define gxc#__compile-dependency-graph
-    (lambda (_g467202_ #!optional (_g467203_ '#!missing-argument))
-      (cond ((##eq? _g467203_ '#!missing-argument)
-             (gxc#__compile-dependency-graph__0 _g467202_))
-            (else (gxc#__compile-dependency-graph__% _g467202_ _g467203_)))))
+    (lambda (_g479319_ #!optional (_g479320_ '#!missing-argument))
+      (cond ((##eq? _g479320_ '#!missing-argument)
+             (gxc#__compile-dependency-graph__0 _g479319_))
+            (else (gxc#__compile-dependency-graph__% _g479319_ _g479320_)))))
   (define gxc#compile-dependency-graph__%
-    (lambda (_%paths465865%_ _%opts465866%_)
-      (let ((_%paths465880%_
-             (let ((_%val465875%_ _%paths465865%_))
-               (if (let () (##fast-call list-of?__1 true _%val465875%_))
-                   _%val465875%_
+    (lambda (_%paths477976%_ _%opts477977%_)
+      (let ((_%paths477991%_
+             (let ((_%val477986%_ _%paths477976%_))
+               (if (let () (##fast-call list-of?__1 true _%val477986%_))
+                   _%val477986%_
                    (begin
                      (let ()
                        (declare (not safe))
@@ -1127,108 +1126,108 @@
                         '((lambda (val) (and (true val) (list-of? true val)))
                           val)
                         'value:
-                        _%val465875%_))
+                        _%val477986%_))
                      '#!void)))))
-        (gxc#__compile-dependency-graph__% _%paths465880%_ _%opts465866%_))))
+        (gxc#__compile-dependency-graph__% _%paths477991%_ _%opts477977%_))))
   (define gxc#compile-dependency-graph__0
-    (lambda (_%paths465900%_)
-      (let ((_%opts465902%_ '()))
-        (gxc#compile-dependency-graph__% _%paths465900%_ _%opts465902%_))))
+    (lambda (_%paths478011%_)
+      (let ((_%opts478013%_ '()))
+        (gxc#compile-dependency-graph__% _%paths478011%_ _%opts478013%_))))
   (define gxc#compile-dependency-graph
-    (lambda (_g467204_ #!optional (_g467205_ '#!missing-argument))
-      (cond ((##eq? _g467205_ '#!missing-argument)
-             (gxc#compile-dependency-graph__0 _g467204_))
-            (else (gxc#compile-dependency-graph__% _g467204_ _g467205_)))))
+    (lambda (_g479321_ #!optional (_g479322_ '#!missing-argument))
+      (cond ((##eq? _g479322_ '#!missing-argument)
+             (gxc#compile-dependency-graph__0 _g479321_))
+            (else (gxc#compile-dependency-graph__% _g479321_ _g479322_)))))
   (define gxc#dependency-graph-modules
-    (lambda (_%packet465818%_)
-      (let* ((_%$%packet465819465831%_ _%packet465818%_)
-             (_%$%else465821465839%_
+    (lambda (_%packet477929%_)
+      (let* ((_%$%packet477930477942%_ _%packet477929%_)
+             (_%$%else477932477950%_
               (lambda ()
                 (let ()
                   (declare (not safe))
                   (error '"invalid dependency graph from worker"
-                         _%packet465818%_))))
-             (_%$%K465823465844%_
-              (lambda (_%records465842%_)
-                (map gxc#datum->module-dependencies _%records465842%_))))
-        (if (pair? _%$%packet465819465831%_)
-            (let ((_%$%hd465824465847%_ (##car _%$%packet465819465831%_))
-                  (_%$%tl465825465849%_ (##cdr _%$%packet465819465831%_)))
-              (if (##eq? _%$%hd465824465847%_ 'dependency-graph)
-                  (if (pair? _%$%tl465825465849%_)
-                      (let ((_%$%hd465826465852%_ (##car _%$%tl465825465849%_))
-                            (_%$%tl465827465854%_
-                             (##cdr _%$%tl465825465849%_)))
-                        (if (##eq? _%$%hd465826465852%_ '1)
-                            (if (pair? _%$%tl465827465854%_)
-                                (let ((_%$%hd465828465857%_
-                                       (##car _%$%tl465827465854%_))
-                                      (_%$%tl465829465859%_
-                                       (##cdr _%$%tl465827465854%_)))
-                                  (if (list? _%$%hd465828465857%_)
-                                      (let ((_%records465862%_
-                                             _%$%hd465828465857%_))
-                                        (if (null? _%$%tl465829465859%_)
+                         _%packet477929%_))))
+             (_%$%K477934477955%_
+              (lambda (_%records477953%_)
+                (map gxc#datum->module-dependencies _%records477953%_))))
+        (if (pair? _%$%packet477930477942%_)
+            (let ((_%$%hd477935477958%_ (##car _%$%packet477930477942%_))
+                  (_%$%tl477936477960%_ (##cdr _%$%packet477930477942%_)))
+              (if (##eq? _%$%hd477935477958%_ 'dependency-graph)
+                  (if (pair? _%$%tl477936477960%_)
+                      (let ((_%$%hd477937477963%_ (##car _%$%tl477936477960%_))
+                            (_%$%tl477938477965%_
+                             (##cdr _%$%tl477936477960%_)))
+                        (if (##eq? _%$%hd477937477963%_ '1)
+                            (if (pair? _%$%tl477938477965%_)
+                                (let ((_%$%hd477939477968%_
+                                       (##car _%$%tl477938477965%_))
+                                      (_%$%tl477940477970%_
+                                       (##cdr _%$%tl477938477965%_)))
+                                  (if (list? _%$%hd477939477968%_)
+                                      (let ((_%records477973%_
+                                             _%$%hd477939477968%_))
+                                        (if (null? _%$%tl477940477970%_)
                                             (let ()
                                               (declare (not safe))
-                                              (_%$%K465823465844%_
-                                               _%records465862%_))
+                                              (_%$%K477934477955%_
+                                               _%records477973%_))
                                             (let ()
                                               (declare (not safe))
-                                              (_%$%else465821465839%_))))
+                                              (_%$%else477932477950%_))))
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%else465821465839%_))))
+                                        (_%$%else477932477950%_))))
                                 (let ()
                                   (declare (not safe))
-                                  (_%$%else465821465839%_)))
+                                  (_%$%else477932477950%_)))
                             (let ()
                               (declare (not safe))
-                              (_%$%else465821465839%_))))
-                      (let () (declare (not safe)) (_%$%else465821465839%_)))
-                  (let () (declare (not safe)) (_%$%else465821465839%_))))
-            (let () (declare (not safe)) (_%$%else465821465839%_))))))
+                              (_%$%else477932477950%_))))
+                      (let () (declare (not safe)) (_%$%else477932477950%_)))
+                  (let () (declare (not safe)) (_%$%else477932477950%_))))
+            (let () (declare (not safe)) (_%$%else477932477950%_))))))
   (define gxc#__compile-module-source__%
-    (lambda (_%srcpath465767%_ _%opts465768%_)
-      (let ((_%val465798%_
-             (let ((_%srcpath465777%_ _%srcpath465767%_))
-               (let ((_%outputs465789%_ '()) (_%jobs465790%_ '()))
-                 (let ((__tmp467207
+    (lambda (_%srcpath477878%_ _%opts477879%_)
+      (let ((_%val477909%_
+             (let ((_%srcpath477888%_ _%srcpath477878%_))
+               (let ((_%outputs477900%_ '()) (_%jobs477901%_ '()))
+                 (let ((__tmp479324
                         (lambda ()
-                          (let ((__tmp467209
+                          (let ((__tmp479326
                                  (lambda ()
                                    (gxc#compile-module__%
-                                    _%srcpath465777%_
+                                    _%srcpath477888%_
                                     (cons 'invoke-gsc:
                                           (cons '#f
                                                 (cons 'keep-scm:
                                                       (cons '#t
-                                                            _%opts465768%_)))))))
-                                (__tmp467208
-                                 (lambda (_%job465794%_)
-                                   (set! _%jobs465790%_
-                                         (cons _%job465794%_
-                                               _%jobs465790%_)))))
+                                                            _%opts477879%_)))))))
+                                (__tmp479325
+                                 (lambda (_%job477905%_)
+                                   (set! _%jobs477901%_
+                                         (cons _%job477905%_
+                                               _%jobs477901%_)))))
                             (##fast-call
                              call-with-parameters__1
-                             __tmp467209
+                             __tmp479326
                              gxc#current-compile-native-job-collector
-                             __tmp467208))))
-                       (__tmp467206
-                        (lambda (_%path465796%_)
-                          (set! _%outputs465789%_
-                                (cons _%path465796%_ _%outputs465789%_)))))
+                             __tmp479325))))
+                       (__tmp479323
+                        (lambda (_%path477907%_)
+                          (set! _%outputs477900%_
+                                (cons _%path477907%_ _%outputs477900%_)))))
                    (##fast-call
                     call-with-parameters__1
-                    __tmp467207
+                    __tmp479324
                     gxc#current-compile-output-collector
-                    __tmp467206))
+                    __tmp479323))
                  (cons 'source-build
                        (cons '1
-                             (cons (reverse _%outputs465789%_)
-                                   (cons (reverse _%jobs465790%_) '()))))))))
-        (if (let () (##fast-call list-of?__1 true _%val465798%_))
-            _%val465798%_
+                             (cons (reverse _%outputs477900%_)
+                                   (cons (reverse _%jobs477901%_) '()))))))))
+        (if (let () (##fast-call list-of?__1 true _%val477909%_))
+            _%val477909%_
             (begin
               (let ()
                 (declare (not safe))
@@ -1239,23 +1238,23 @@
                  'contract:
                  '((lambda (val) (and (true val) (list-of? true val))) val)
                  'value:
-                 _%val465798%_))
+                 _%val477909%_))
               '#!void)))))
   (define gxc#__compile-module-source__0
-    (lambda (_%srcpath465811%_)
-      (let ((_%opts465813%_ '()))
-        (gxc#__compile-module-source__% _%srcpath465811%_ _%opts465813%_))))
+    (lambda (_%srcpath477922%_)
+      (let ((_%opts477924%_ '()))
+        (gxc#__compile-module-source__% _%srcpath477922%_ _%opts477924%_))))
   (define gxc#__compile-module-source
-    (lambda (_g467210_ #!optional (_g467211_ '#!missing-argument))
-      (cond ((##eq? _g467211_ '#!missing-argument)
-             (gxc#__compile-module-source__0 _g467210_))
-            (else (gxc#__compile-module-source__% _g467210_ _g467211_)))))
+    (lambda (_g479327_ #!optional (_g479328_ '#!missing-argument))
+      (cond ((##eq? _g479328_ '#!missing-argument)
+             (gxc#__compile-module-source__0 _g479327_))
+            (else (gxc#__compile-module-source__% _g479327_ _g479328_)))))
   (define gxc#compile-module-source__%
-    (lambda (_%srcpath465726%_ _%opts465727%_)
-      (let ((_%srcpath465739%_
-             (let ((_%val465736%_ _%srcpath465726%_))
-               (if (string? _%val465736%_)
-                   _%val465736%_
+    (lambda (_%srcpath477837%_ _%opts477838%_)
+      (let ((_%srcpath477850%_
+             (let ((_%val477847%_ _%srcpath477837%_))
+               (if (string? _%val477847%_)
+                   _%val477847%_
                    (begin
                      (let ()
                        (declare (not safe))
@@ -1266,31 +1265,31 @@
                         'contract:
                         '(string? val)
                         'value:
-                        _%val465736%_))
+                        _%val477847%_))
                      '#!void)))))
-        (gxc#__compile-module-source__% _%srcpath465739%_ _%opts465727%_))))
+        (gxc#__compile-module-source__% _%srcpath477850%_ _%opts477838%_))))
   (define gxc#compile-module-source__0
-    (lambda (_%srcpath465759%_)
-      (let ((_%opts465761%_ '()))
-        (gxc#compile-module-source__% _%srcpath465759%_ _%opts465761%_))))
+    (lambda (_%srcpath477870%_)
+      (let ((_%opts477872%_ '()))
+        (gxc#compile-module-source__% _%srcpath477870%_ _%opts477872%_))))
   (define gxc#compile-module-source
-    (lambda (_g467212_ #!optional (_g467213_ '#!missing-argument))
-      (cond ((##eq? _g467213_ '#!missing-argument)
-             (gxc#compile-module-source__0 _g467212_))
-            (else (gxc#compile-module-source__% _g467212_ _g467213_)))))
+    (lambda (_g479329_ #!optional (_g479330_ '#!missing-argument))
+      (cond ((##eq? _g479330_ '#!missing-argument)
+             (gxc#compile-module-source__0 _g479329_))
+            (else (gxc#compile-module-source__% _g479329_ _g479330_)))))
   (define gxc#source-build-outputs
-    (lambda (_%result465669%_)
-      (let* ((_%$%result465670465684%_ _%result465669%_)
-             (_%$%else465672465692%_
+    (lambda (_%result477780%_)
+      (let* ((_%$%result477781477795%_ _%result477780%_)
+             (_%$%else477783477803%_
               (lambda ()
                 (let ()
                   (declare (not safe))
-                  (error '"invalid source build result" _%result465669%_))))
-             (_%$%K465674465702%_
-              (lambda (_%outputs465695%_)
-                (let ((_%val465697%_ _%outputs465695%_))
-                  (if (let () (##fast-call list-of?__1 true _%val465697%_))
-                      _%val465697%_
+                  (error '"invalid source build result" _%result477780%_))))
+             (_%$%K477785477813%_
+              (lambda (_%outputs477806%_)
+                (let ((_%val477808%_ _%outputs477806%_))
+                  (if (let () (##fast-call list-of?__1 true _%val477808%_))
+                      _%val477808%_
                       (begin
                         (let ()
                           (declare (not safe))
@@ -1303,60 +1302,60 @@
                                (and (true val) (list-of? true val)))
                              val)
                            'value:
-                           _%val465697%_))
+                           _%val477808%_))
                         '#!void))))))
-        (if (pair? _%$%result465670465684%_)
-            (let ((_%$%hd465675465705%_ (##car _%$%result465670465684%_))
-                  (_%$%tl465676465707%_ (##cdr _%$%result465670465684%_)))
-              (if (##eq? _%$%hd465675465705%_ 'source-build)
-                  (if (pair? _%$%tl465676465707%_)
-                      (let ((_%$%hd465677465710%_ (##car _%$%tl465676465707%_))
-                            (_%$%tl465678465712%_
-                             (##cdr _%$%tl465676465707%_)))
-                        (if (##eq? _%$%hd465677465710%_ '1)
-                            (if (pair? _%$%tl465678465712%_)
-                                (let ((_%$%hd465679465715%_
-                                       (##car _%$%tl465678465712%_))
-                                      (_%$%tl465680465717%_
-                                       (##cdr _%$%tl465678465712%_)))
-                                  (let ((_%outputs465720%_
-                                         _%$%hd465679465715%_))
-                                    (if (pair? _%$%tl465680465717%_)
-                                        (let ((_%$%tl465682465722%_
-                                               (##cdr _%$%tl465680465717%_)))
-                                          (if (null? _%$%tl465682465722%_)
+        (if (pair? _%$%result477781477795%_)
+            (let ((_%$%hd477786477816%_ (##car _%$%result477781477795%_))
+                  (_%$%tl477787477818%_ (##cdr _%$%result477781477795%_)))
+              (if (##eq? _%$%hd477786477816%_ 'source-build)
+                  (if (pair? _%$%tl477787477818%_)
+                      (let ((_%$%hd477788477821%_ (##car _%$%tl477787477818%_))
+                            (_%$%tl477789477823%_
+                             (##cdr _%$%tl477787477818%_)))
+                        (if (##eq? _%$%hd477788477821%_ '1)
+                            (if (pair? _%$%tl477789477823%_)
+                                (let ((_%$%hd477790477826%_
+                                       (##car _%$%tl477789477823%_))
+                                      (_%$%tl477791477828%_
+                                       (##cdr _%$%tl477789477823%_)))
+                                  (let ((_%outputs477831%_
+                                         _%$%hd477790477826%_))
+                                    (if (pair? _%$%tl477791477828%_)
+                                        (let ((_%$%tl477793477833%_
+                                               (##cdr _%$%tl477791477828%_)))
+                                          (if (null? _%$%tl477793477833%_)
                                               (let ()
                                                 (declare (not safe))
-                                                (_%$%K465674465702%_
-                                                 _%outputs465720%_))
+                                                (_%$%K477785477813%_
+                                                 _%outputs477831%_))
                                               (let ()
                                                 (declare (not safe))
-                                                (_%$%else465672465692%_))))
+                                                (_%$%else477783477803%_))))
                                         (let ()
                                           (declare (not safe))
-                                          (_%$%else465672465692%_)))))
+                                          (_%$%else477783477803%_)))))
                                 (let ()
                                   (declare (not safe))
-                                  (_%$%else465672465692%_)))
+                                  (_%$%else477783477803%_)))
                             (let ()
                               (declare (not safe))
-                              (_%$%else465672465692%_))))
-                      (let () (declare (not safe)) (_%$%else465672465692%_)))
-                  (let () (declare (not safe)) (_%$%else465672465692%_))))
-            (let () (declare (not safe)) (_%$%else465672465692%_))))))
+                              (_%$%else477783477803%_))))
+                      (let () (declare (not safe)) (_%$%else477783477803%_)))
+                  (let () (declare (not safe)) (_%$%else477783477803%_))))
+            (let () (declare (not safe)) (_%$%else477783477803%_))))))
   (define gxc#source-build-native-jobs
-    (lambda (_%result465613%_)
-      (let* ((_%$%result465614465628%_ _%result465613%_)
-             (_%$%else465616465636%_
+    (lambda (_%result477724%_)
+      (let* ((_%$%result477725477739%_ _%result477724%_)
+             (_%$%else477727477747%_
               (lambda ()
                 (let ()
                   (declare (not safe))
-                  (error '"invalid source build result" _%result465613%_))))
-             (_%$%K465618465646%_
-              (lambda (_%jobs465639%_)
-                (let ((_%val465641%_ _%jobs465639%_))
-                  (if (let () (##fast-call list-of?__1 true _%val465641%_))
-                      _%val465641%_
+                  (error '"invalid source build result" _%result477724%_))))
+             (_%$%K477729477757%_
+              (lambda (_%jobs477750%_)
+                (let ((_%val477752%_ _%jobs477750%_))
+                  (if (let () (##fast-call list-of?__1 true _%val477752%_))
+                      _%val477752%_
                       (begin
                         (let ()
                           (declare (not safe))
@@ -1369,47 +1368,47 @@
                                (and (true val) (list-of? true val)))
                              val)
                            'value:
-                           _%val465641%_))
+                           _%val477752%_))
                         '#!void))))))
-        (if (pair? _%$%result465614465628%_)
-            (let ((_%$%hd465619465649%_ (##car _%$%result465614465628%_))
-                  (_%$%tl465620465651%_ (##cdr _%$%result465614465628%_)))
-              (if (##eq? _%$%hd465619465649%_ 'source-build)
-                  (if (pair? _%$%tl465620465651%_)
-                      (let ((_%$%hd465621465654%_ (##car _%$%tl465620465651%_))
-                            (_%$%tl465622465656%_
-                             (##cdr _%$%tl465620465651%_)))
-                        (if (##eq? _%$%hd465621465654%_ '1)
-                            (if (pair? _%$%tl465622465656%_)
-                                (let ((_%$%tl465624465659%_
-                                       (##cdr _%$%tl465622465656%_)))
-                                  (if (pair? _%$%tl465624465659%_)
-                                      (let ((_%$%hd465625465662%_
-                                             (##car _%$%tl465624465659%_))
-                                            (_%$%tl465626465664%_
-                                             (##cdr _%$%tl465624465659%_)))
-                                        (let ((_%jobs465667%_
-                                               _%$%hd465625465662%_))
-                                          (if (null? _%$%tl465626465664%_)
+        (if (pair? _%$%result477725477739%_)
+            (let ((_%$%hd477730477760%_ (##car _%$%result477725477739%_))
+                  (_%$%tl477731477762%_ (##cdr _%$%result477725477739%_)))
+              (if (##eq? _%$%hd477730477760%_ 'source-build)
+                  (if (pair? _%$%tl477731477762%_)
+                      (let ((_%$%hd477732477765%_ (##car _%$%tl477731477762%_))
+                            (_%$%tl477733477767%_
+                             (##cdr _%$%tl477731477762%_)))
+                        (if (##eq? _%$%hd477732477765%_ '1)
+                            (if (pair? _%$%tl477733477767%_)
+                                (let ((_%$%tl477735477770%_
+                                       (##cdr _%$%tl477733477767%_)))
+                                  (if (pair? _%$%tl477735477770%_)
+                                      (let ((_%$%hd477736477773%_
+                                             (##car _%$%tl477735477770%_))
+                                            (_%$%tl477737477775%_
+                                             (##cdr _%$%tl477735477770%_)))
+                                        (let ((_%jobs477778%_
+                                               _%$%hd477736477773%_))
+                                          (if (null? _%$%tl477737477775%_)
                                               (let ()
                                                 (declare (not safe))
-                                                (_%$%K465618465646%_
-                                                 _%jobs465667%_))
+                                                (_%$%K477729477757%_
+                                                 _%jobs477778%_))
                                               (let ()
                                                 (declare (not safe))
-                                                (_%$%else465616465636%_)))))
+                                                (_%$%else477727477747%_)))))
                                       (let ()
                                         (declare (not safe))
-                                        (_%$%else465616465636%_))))
+                                        (_%$%else477727477747%_))))
                                 (let ()
                                   (declare (not safe))
-                                  (_%$%else465616465636%_)))
+                                  (_%$%else477727477747%_)))
                             (let ()
                               (declare (not safe))
-                              (_%$%else465616465636%_))))
-                      (let () (declare (not safe)) (_%$%else465616465636%_)))
-                  (let () (declare (not safe)) (_%$%else465616465636%_))))
-            (let () (declare (not safe)) (_%$%else465616465636%_))))))
+                              (_%$%else477727477747%_))))
+                      (let () (declare (not safe)) (_%$%else477727477747%_)))
+                  (let () (declare (not safe)) (_%$%else477727477747%_))))
+            (let () (declare (not safe)) (_%$%else477727477747%_))))))
   (define gxc#+gerbil-gsc+ '#f)
   (define gxc#gerbil-gsc
     (lambda ()
@@ -1424,8 +1423,62 @@
       (if gxc#+gerbil-gcc+
           '#!void
           (set! gxc#+gerbil-gcc+
-                (##getenv '"GERBIL_GCC" gxc#default-gerbil-gcc)))
+                (let ((_%$e477720%_ (##getenv '"GERBIL_GCC" '#f)))
+                  (if _%$e477720%_ _%$e477720%_ (gxc#gambit-c-compiler__0)))))
       gxc#+gerbil-gcc+))
+  (define gxc#gambit-c-compiler__%
+    (lambda (_%gsc477706%_)
+      (let ((_%$e477708%_
+             (gxc#gambuild-c-compiler
+              (path-expand '"gambuild-C" (path-directory _%gsc477706%_)))))
+        (if _%$e477708%_ _%$e477708%_ '"gcc"))))
+  (define gxc#gambit-c-compiler__0
+    (lambda ()
+      (let ((_%gsc477715%_ (gxc#gerbil-gsc)))
+        (gxc#gambit-c-compiler__% _%gsc477715%_))))
+  (define gxc#gambit-c-compiler
+    (lambda (#!optional (_g479331_ '#!missing-argument))
+      (cond ((##eq? _g479331_ '#!missing-argument) (gxc#gambit-c-compiler__0))
+            (else (gxc#gambit-c-compiler__% _g479331_)))))
+  (define gxc#gambuild-c-compiler
+    (lambda (_%script477684%_)
+      (letrec* ((_%prefix477686%_ '"C_COMPILER=\""))
+        (if (file-exists? _%script477684%_)
+            (##call-with-input-file
+             _%script477684%_
+             (lambda (_%port477688%_)
+               (let _%lp477695%_ ()
+                 (let ((_%line477698%_ (read-line _%port477688%_)))
+                   (if (eof-object? _%line477698%_)
+                       '#f
+                       (if (and (string-prefix?
+                                 _%prefix477686%_
+                                 _%line477698%_)
+                                (string-suffix? '"\"" _%line477698%_))
+                           (let ((_%cc477702%_
+                                  (substring
+                                   _%line477698%_
+                                   (##string-length _%prefix477686%_)
+                                   (let ((_g479145_
+                                          (string-length _%line477698%_))
+                                         (_g479146_ '1))
+                                     (let ((_g479147_
+                                            (##fx-? _g479145_ _g479146_)))
+                                       (if _g479147_
+                                           _g479147_
+                                           (fx- _g479145_ _g479146_)))))))
+                             (if (let ()
+                                   (##fast-call __string-empty? _%cc477702%_))
+                                 '#f
+                                 (if (let ()
+                                       (##fast-call
+                                        string-index__0
+                                        _%cc477702%_
+                                        '#\space))
+                                     '#f
+                                     _%cc477702%_)))
+                           (let () (declare (not safe)) (_%lp477695%_))))))))
+            '#f))))
   (define gxc#+gerbil-ar+ '#f)
   (define gxc#gerbil-ar
     (lambda ()
@@ -1434,12 +1487,58 @@
           (set! gxc#+gerbil-ar+ (##getenv '"GERBIL_AR" gxc#default-gerbil-ar)))
       gxc#+gerbil-ar+))
   (define gxc#gerbil-rpath
-    (lambda (_%gerbil-libdir465608%_)
-      (string-append '"-Wl,-rpath=" _%gerbil-libdir465608%_)))
+    (lambda (_%gerbil-libdir477681%_)
+      (string-append '"-Wl,-rpath=" _%gerbil-libdir477681%_)))
+  (define gxc#gerbil-configured-ld-options__%
+    (lambda (_%command477634%_)
+      (let _%loop477636%_ ((_%parts477638%_
+                            (let ()
+                              (##fast-call
+                               string-split
+                               _%command477634%_
+                               '#\'))))
+        (let* ((_%$%parts477639477647%_ _%parts477638%_)
+               (_%$%else477641477655%_ (lambda () '()))
+               (_%$%K477643477661%_
+                (lambda (_%rest477658%_ _%part477659%_)
+                  (if (and (##fx> (string-length _%part477659%_) '8)
+                           (##string=?
+                            (substring _%part477659%_ '0 '8)
+                            '"LDFLAGS="))
+                      (filter gxc#not-string-empty?
+                              (let ((__tmp479332
+                                     (substring
+                                      _%part477659%_
+                                      '8
+                                      (string-length _%part477659%_))))
+                                (##fast-call
+                                 __string-split
+                                 __tmp479332
+                                 '#\space)))
+                      (let ()
+                        (declare (not safe))
+                        (_%loop477636%_ _%rest477658%_))))))
+          (if (pair? _%$%parts477639477647%_)
+              (let ((_%$%hd477644477664%_ (##car _%$%parts477639477647%_))
+                    (_%$%tl477645477666%_ (##cdr _%$%parts477639477647%_)))
+                (let* ((_%part477669%_ _%$%hd477644477664%_)
+                       (_%rest477671%_ _%$%tl477645477666%_))
+                  (declare (not safe))
+                  (_%$%K477643477661%_ _%rest477671%_ _%part477669%_)))
+              (let () (declare (not safe)) (_%$%else477641477655%_)))))))
+  (define gxc#gerbil-configured-ld-options__0
+    (lambda ()
+      (let ((_%command477677%_ (configure-command-string)))
+        (gxc#gerbil-configured-ld-options__% _%command477677%_))))
+  (define gxc#gerbil-configured-ld-options
+    (lambda (#!optional (_g479333_ '#!missing-argument))
+      (cond ((##eq? _g479333_ '#!missing-argument)
+             (gxc#gerbil-configured-ld-options__0))
+            (else (gxc#gerbil-configured-ld-options__% _g479333_)))))
   (define gxc#compiler-obj-suffix '".o")
   (define gxc#include-source
-    (lambda (_%path465606%_)
-      (##string-append '"(include " (object->string _%path465606%_) '")")))
+    (lambda (_%path477631%_)
+      (##string-append '"(include " (object->string _%path477631%_) '")")))
   (define gxc#gerbil-runtime-modules
     '("gerbil/runtime/gambit"
       "gerbil/runtime/util"
@@ -1459,668 +1558,755 @@
       "gerbil/runtime/init"
       "gerbil/runtime"))
   (define gxc#delete-directory*
-    (lambda (_%dir465604%_) (delete-file-or-directory _%dir465604%_ '#t)))
+    (lambda (_%dir477629%_) (delete-file-or-directory _%dir477629%_ '#t)))
   (define gxc#compilation-targets '(C js))
   (define gxc#option-compilation-target
-    (lambda (_%opts465597%_)
-      (let ((_%target465602%_
-             (let ((_%$e465599%_
-                    (let () (##fast-call pgetq__0 'target: _%opts465597%_))))
-               (if _%$e465599%_ _%$e465599%_ 'C))))
-        (if (memq _%target465602%_ gxc#compilation-targets)
-            _%target465602%_
+    (lambda (_%opts477622%_)
+      (let ((_%target477627%_
+             (let ((_%$e477624%_
+                    (let () (##fast-call pgetq__0 'target: _%opts477622%_))))
+               (if _%$e477624%_ _%$e477624%_ 'C))))
+        (if (memq _%target477627%_ gxc#compilation-targets)
+            _%target477627%_
             (let ()
               (declare (not safe))
               (gxc#raise-compile-error
                '"unsupported compilation target"
-               _%target465602%_))))))
+               _%target477627%_))))))
   (define gxc#option-portable-fixnums?
-    (lambda (_%opts465592%_)
-      (if (or (let () (##fast-call pgetq__0 'portable: _%opts465592%_))
+    (lambda (_%opts477617%_)
+      (if (or (let () (##fast-call pgetq__0 'portable: _%opts477617%_))
               (let ()
-                (##fast-call pgetq__0 'portable-fixnums: _%opts465592%_)))
+                (##fast-call pgetq__0 'portable-fixnums: _%opts477617%_)))
           '#t
           '#f)))
   (define gxc#target-fixnum-bounds
-    (lambda (_%target465586%_ _%opts465587%_)
-      (if (and (eq? _%target465586%_ 'C)
+    (lambda (_%target477611%_ _%opts477612%_)
+      (if (and (eq? _%target477611%_ 'C)
                (not (or (let ()
-                          (##fast-call pgetq__0 'portable: _%opts465587%_))
+                          (##fast-call pgetq__0 'portable: _%opts477612%_))
                         (let ()
                           (##fast-call
                            pgetq__0
                            'portable-fixnums:
-                           _%opts465587%_)))))
+                           _%opts477612%_)))))
           gxc#native-fixnum-bounds
           gxc#portable-fixnum-bounds)))
   (define gxc#compile-module__%
-    (lambda (_%srcpath465530%_ _%opts465531%_)
-      (if (string? _%srcpath465530%_)
+    (lambda (_%srcpath477552%_ _%opts477553%_)
+      (if (string? _%srcpath477552%_)
           '#!void
           (let ()
             (declare (not safe))
             (gxc#raise-compile-error
              '"Invalid module source path"
-             _%srcpath465530%_)))
-      (let* ((_%outdir465533%_
-              (let () (##fast-call pgetq__0 'output-dir: _%opts465531%_)))
-             (_%invoke-gsc?465535%_
-              (let () (##fast-call pgetq__0 'invoke-gsc: _%opts465531%_)))
-             (_%target465537%_ (gxc#option-compilation-target _%opts465531%_))
-             (_%gsc-options465542%_
+             _%srcpath477552%_)))
+      (let* ((_%outdir477555%_
+              (let () (##fast-call pgetq__0 'output-dir: _%opts477553%_)))
+             (_%invoke-gsc?477557%_
+              (let () (##fast-call pgetq__0 'invoke-gsc: _%opts477553%_)))
+             (_%target477559%_ (gxc#option-compilation-target _%opts477553%_))
+             (_%gsc-options477564%_
               (append (cons '"-target"
-                            (cons (symbol->string _%target465537%_) '()))
-                      (let ((_%$e465539%_
+                            (cons (symbol->string _%target477559%_) '()))
+                      (let ((_%$e477561%_
                              (let ()
                                (##fast-call
                                 pgetq__0
                                 'gsc-options:
-                                _%opts465531%_))))
-                        (if _%$e465539%_ _%$e465539%_ '()))))
-             (_%keep-scm?465544%_
-              (let () (##fast-call pgetq__0 'keep-scm: _%opts465531%_)))
-             (_%verbosity465546%_
-              (let () (##fast-call pgetq__0 'verbose: _%opts465531%_)))
-             (_%optimize465548%_
+                                _%opts477553%_))))
+                        (if _%$e477561%_ _%$e477561%_ '()))))
+             (_%keep-scm?477566%_
+              (let () (##fast-call pgetq__0 'keep-scm: _%opts477553%_)))
+             (_%verbosity477568%_
+              (let () (##fast-call pgetq__0 'verbose: _%opts477553%_)))
+             (_%optimize477570%_
               (let ()
-                (##fast-call pgetq__case1 'optimize: _%opts465531%_ '#t)))
-             (_%debug465550%_
-              (let () (##fast-call pgetq__0 'debug: _%opts465531%_)))
-             (_%parallel?465552%_
-              (let () (##fast-call pgetq__0 'parallel: _%opts465531%_))))
-        (if _%outdir465533%_
-            (let ((__tmp467214
+                (##fast-call pgetq__case1 'optimize: _%opts477553%_ '#t)))
+             (_%fast-call477572%_
+              (let ((__tmp479334
+                     (let ()
+                       (declare (not safe))
+                       (gxc#current-compile-fast-call))))
+                (##fast-call
+                 pgetq__case1
+                 'fast-call:
+                 _%opts477553%_
+                 __tmp479334)))
+             (_%debug477574%_
+              (let () (##fast-call pgetq__0 'debug: _%opts477553%_)))
+             (_%parallel?477576%_
+              (let () (##fast-call pgetq__0 'parallel: _%opts477553%_))))
+        (if _%outdir477555%_
+            (let ((__tmp479335
                    (lambda ()
                      (let ()
-                       (##fast-call create-directory*__0 _%outdir465533%_)))))
-              (##fast-call with-lock gxc#+driver-mutex+ __tmp467214))
+                       (##fast-call create-directory*__0 _%outdir477555%_)))))
+              (##fast-call with-lock gxc#+driver-mutex+ __tmp479335))
             '#!void)
-        (if _%optimize465548%_
-            (let ((__tmp467215
+        (if _%optimize477570%_
+            (let ((__tmp479336
                    (lambda ()
                      (let () (##fast-call gxc#optimizer-info-init!)))))
-              (##fast-call with-lock gxc#+driver-mutex+ __tmp467215))
+              (##fast-call with-lock gxc#+driver-mutex+ __tmp479336))
             '#!void)
-        (let ((__tmp467216
+        (let ((__tmp479337
                (lambda ()
-                 (let ((__tmp467217
+                 (let ((__tmp479338
                         (lambda ()
-                          (let ((__tmp467218
+                          (let ((__tmp479339
                                  (lambda ()
-                                   (let ((__tmp467219
+                                   (let ((__tmp479340
                                           (lambda ()
-                                            (let ((__tmp467220
+                                            (let ((__tmp479341
                                                    (lambda ()
-                                                     (let ((__tmp467222
+                                                     (let ((__tmp479343
                                                             (lambda ()
-                                                              (let ((__tmp467224
+                                                              (let ((__tmp479345
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                              (lambda ()
-                               (let ((__tmp467226
+                               (let ((__tmp479347
                                       (lambda ()
-                                        (let ((__tmp467227
+                                        (let ((__tmp479348
                                                (lambda ()
-                                                 (let ((__tmp467229
+                                                 (let ((__tmp479349
                                                         (lambda ()
-                                                          (let ((__tmp467230
+                                                          (let ((__tmp479351
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                          (lambda ()
-                           (let ((__tmp467232
+                           (let ((__tmp479352
                                   (lambda ()
-                                    (let ((__tmp467234
+                                    (let ((__tmp479354
                                            (lambda ()
-                                             (let ((__tmp467236
+                                             (let ((__tmp479356
                                                     (lambda ()
-                                                      (let ((__tmp467237
+                                                      (let ((__tmp479358
                                                              (lambda ()
-                                                               (let ((__tmp467238
+                                                               (let ((__tmp479359
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                               (lambda ()
-                                (let ((__tmp467240
+                                (let ((__tmp479360
                                        (lambda ()
-                                         (let ((__tmp467241
+                                         (let ((__tmp479362
                                                 (lambda ()
-                                                  (let ()
-                                                    (declare (not safe))
-                                                    (gxc#verbose
-                                                     '"compile "
-                                                     _%srcpath465530%_))
-                                                  (gxc#compile-top-module
-                                                   (let ((__tmp467242
-                                                          (lambda ()
-                                                            (let ()
-                                                              (##fast-call
-                                                               gx#import-module__0
-                                                               _%srcpath465530%_)))))
-                                                     (##fast-call
-                                                      with-lock
-                                                      gxc#+driver-mutex+
-                                                      __tmp467242))
-                                                   _%opts465531%_))))
+                                                  (let ((__tmp479363
+                                                         (lambda ()
+                                                           (let ()
+                                                             (declare
+                                                               (not safe))
+                                                             (gxc#verbose
+                                                              '"compile "
+                                                              _%srcpath477552%_))
+                                                           (gxc#compile-top-module
+                                                            (let ((__tmp479364
+;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                           (lambda ()
+                             (let ()
+                               (##fast-call
+                                gx#import-module__0
+                                _%srcpath477552%_)))))
+                      (##fast-call with-lock gxc#+driver-mutex+ __tmp479364))
+                    _%opts477553%_))))
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+                                                    (##fast-call
+                                                     call-with-parameters__1
+                                                     __tmp479363
+                                                     gx#current-expander-compiling?
+                                                     '#t))))
+                                               (__tmp479361
+                                                (gxc#option-portable-fixnums?
+                                                 _%opts477553%_)))
                                            (##fast-call
                                             call-with-parameters__1
-                                            __tmp467241
-                                            gx#current-expander-compiling?
-                                            '#t))))
-                                      (__tmp467239
-                                       (gxc#option-portable-fixnums?
-                                        _%opts465531%_)))
+                                            __tmp479362
+                                            gx#current-portable-fixnums?
+                                            __tmp479361)))))
                                   (##fast-call
                                    call-with-parameters__1
-                                   __tmp467240
-                                   gx#current-portable-fixnums?
-                                   __tmp467239)))))
+                                   __tmp479360
+                                   gx#current-compilation-target
+                                   _%target477559%_)))))
                          (##fast-call
                           call-with-parameters__1
-                          __tmp467238
-                          gx#current-compilation-target
-                          _%target465537%_)))))
+                          __tmp479359
+                          gxc#current-compile-parallel
+                          _%parallel?477576%_))))
+                    (__tmp479357
+                     (let () (##fast-call gxc#make-bound-identifier-table))))
                 (##fast-call
                  call-with-parameters__1
-                 __tmp467237
-                 gxc#current-compile-parallel
-                 _%parallel?465552%_))))
+                 __tmp479358
+                 gxc#current-compile-identifiers
+                 __tmp479357))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                   (__tmp467235
-                                                    (let ()
-                                                      (##fast-call
-                                                       gxc#make-bound-identifier-table))))
+                                                   (__tmp479355
+                                                    (list (list 'compile-module
+                                                                _%srcpath477552%_))))
                                                (##fast-call
                                                 call-with-parameters__1
-                                                __tmp467236
-                                                gxc#current-compile-identifiers
-                                                __tmp467235))))
-                                          (__tmp467233
-                                           (list (list 'compile-module
-                                                       _%srcpath465530%_))))
+                                                __tmp479356
+                                                gxc#current-compile-context
+                                                __tmp479355))))
+                                          (__tmp479353
+                                           (gxc#compile-timestamp)))
                                       (##fast-call
                                        call-with-parameters__1
-                                       __tmp467234
-                                       gxc#current-compile-context
-                                       __tmp467233))))
-                                 (__tmp467231 (gxc#compile-timestamp)))
+                                       __tmp479354
+                                       gxc#current-compile-timestamp
+                                       __tmp479353)))))
                              (##fast-call
                               call-with-parameters__1
-                              __tmp467232
-                              gxc#current-compile-timestamp
-                              __tmp467231)))))
+                              __tmp479352
+                              gxc#current-compile-debug
+                              _%debug477574%_))))
+                        (__tmp479350
+                         (gxc#target-fixnum-bounds
+                          _%target477559%_
+                          _%opts477553%_)))
                     (##fast-call
                      call-with-parameters__1
-                     __tmp467230
-                     gxc#current-compile-debug
-                     _%debug465550%_))))
-               (__tmp467228
-                (gxc#target-fixnum-bounds _%target465537%_ _%opts465531%_)))
+                     __tmp479351
+                     gxc#current-compile-fixnum-bounds
+                     __tmp479350)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                    (##fast-call
                                                     call-with-parameters__1
-                                                    __tmp467229
-                                                    gxc#current-compile-fixnum-bounds
-                                                    __tmp467228)))))
+                                                    __tmp479349
+                                                    gxc#current-compile-fast-call
+                                                    _%fast-call477572%_)))))
                                           (##fast-call
                                            call-with-parameters__1
-                                           __tmp467227
+                                           __tmp479348
                                            gxc#current-compile-optimize
-                                           _%optimize465548%_))))
-                                     (__tmp467225
+                                           _%optimize477570%_))))
+                                     (__tmp479346
                                       (append (map gxc#compiler-warning-option
                                                    (let ()
                                                      (##fast-call
                                                       pgetq__case1
                                                       'warning-groups:
-                                                      _%opts465531%_
+                                                      _%opts477553%_
                                                       '())))
                                               gxc#compiler-warning-groups)))
                                  (##fast-call
                                   call-with-parameters__1
-                                  __tmp467226
+                                  __tmp479347
                                   gxc#current-compile-warning-groups
-                                  __tmp467225))))
-                            (__tmp467223
+                                  __tmp479346))))
+                            (__tmp479344
                              (let ()
                                (##fast-call
                                 pgetq__0
                                 'warnings-as-errors:
-                                _%opts465531%_))))
+                                _%opts477553%_))))
                         (##fast-call
                          call-with-parameters__1
-                         __tmp467224
+                         __tmp479345
                          gxc#current-compile-warnings-as-errors
-                         __tmp467223))))
-                   (__tmp467221
+                         __tmp479344))))
+                   (__tmp479342
                     (let ()
-                      (##fast-call gxc#compiler-budgets _%opts465531%_))))
+                      (##fast-call gxc#compiler-budgets _%opts477553%_))))
                (##fast-call
                 call-with-parameters__1
-                __tmp467222
+                __tmp479343
                 gxc#current-compile-budgets
-                __tmp467221)))))
+                __tmp479342)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                               (##fast-call
                                                call-with-parameters__1
-                                               __tmp467220
+                                               __tmp479341
                                                gxc#current-compile-verbose
-                                               _%verbosity465546%_)))))
+                                               _%verbosity477568%_)))))
                                      (##fast-call
                                       call-with-parameters__1
-                                      __tmp467219
+                                      __tmp479340
                                       gxc#current-compile-keep-scm
-                                      _%keep-scm?465544%_)))))
+                                      _%keep-scm?477566%_)))))
                             (##fast-call
                              call-with-parameters__1
-                             __tmp467218
+                             __tmp479339
                              gxc#current-compile-gsc-options
-                             _%gsc-options465542%_)))))
+                             _%gsc-options477564%_)))))
                    (##fast-call
                     call-with-parameters__1
-                    __tmp467217
+                    __tmp479338
                     gxc#current-compile-invoke-gsc
-                    _%invoke-gsc?465535%_)))))
+                    _%invoke-gsc?477557%_)))))
           (##fast-call
            call-with-parameters__1
-           __tmp467216
+           __tmp479337
            gxc#current-compile-output-dir
-           _%outdir465533%_)))))
+           _%outdir477555%_)))))
   (define gxc#compile-module__0
-    (lambda (_%srcpath465579%_)
-      (let ((_%opts465581%_ '()))
-        (gxc#compile-module__% _%srcpath465579%_ _%opts465581%_))))
+    (lambda (_%srcpath477604%_)
+      (let ((_%opts477606%_ '()))
+        (gxc#compile-module__% _%srcpath477604%_ _%opts477606%_))))
   (define gxc#compile-module
-    (lambda (_g467243_ #!optional (_g467244_ '#!missing-argument))
-      (cond ((##eq? _g467244_ '#!missing-argument)
-             (gxc#compile-module__0 _g467243_))
-            (else (gxc#compile-module__% _g467243_ _g467244_)))))
+    (lambda (_g479365_ #!optional (_g479366_ '#!missing-argument))
+      (cond ((##eq? _g479366_ '#!missing-argument)
+             (gxc#compile-module__0 _g479365_))
+            (else (gxc#compile-module__% _g479365_ _g479366_)))))
   (define gxc#compile-exe__%
-    (lambda (_%srcpath465477%_ _%opts465478%_)
-      (if (string? _%srcpath465477%_)
+    (lambda (_%srcpath477499%_ _%opts477500%_)
+      (if (string? _%srcpath477499%_)
           '#!void
           (let ()
             (declare (not safe))
             (gxc#raise-compile-error
              '"Invalid module source path"
-             _%srcpath465477%_)))
-      (let* ((_%outdir465480%_
-              (let () (##fast-call pgetq__0 'output-dir: _%opts465478%_)))
-             (_%invoke-gsc?465482%_
-              (let () (##fast-call pgetq__0 'invoke-gsc: _%opts465478%_)))
-             (_%target465484%_ (gxc#option-compilation-target _%opts465478%_))
-             (_%gsc-options465489%_
+             _%srcpath477499%_)))
+      (let* ((_%outdir477502%_
+              (let () (##fast-call pgetq__0 'output-dir: _%opts477500%_)))
+             (_%invoke-gsc?477504%_
+              (let () (##fast-call pgetq__0 'invoke-gsc: _%opts477500%_)))
+             (_%target477506%_ (gxc#option-compilation-target _%opts477500%_))
+             (_%gsc-options477511%_
               (append (cons '"-target"
-                            (cons (symbol->string _%target465484%_) '()))
-                      (let ((_%$e465486%_
+                            (cons (symbol->string _%target477506%_) '()))
+                      (let ((_%$e477508%_
                              (let ()
                                (##fast-call
                                 pgetq__0
                                 'gsc-options:
-                                _%opts465478%_))))
-                        (if _%$e465486%_ _%$e465486%_ '()))))
-             (_%keep-scm?465491%_
-              (let () (##fast-call pgetq__0 'keep-scm: _%opts465478%_)))
-             (_%verbosity465493%_
-              (let () (##fast-call pgetq__0 'verbose: _%opts465478%_)))
-             (_%debug465495%_
-              (let () (##fast-call pgetq__0 'debug: _%opts465478%_)))
-             (_%parallel?465497%_
-              (let () (##fast-call pgetq__0 'parallel: _%opts465478%_))))
-        (if _%outdir465480%_
-            (let ((__tmp467245
+                                _%opts477500%_))))
+                        (if _%$e477508%_ _%$e477508%_ '()))))
+             (_%keep-scm?477513%_
+              (let () (##fast-call pgetq__0 'keep-scm: _%opts477500%_)))
+             (_%verbosity477515%_
+              (let () (##fast-call pgetq__0 'verbose: _%opts477500%_)))
+             (_%debug477517%_
+              (let () (##fast-call pgetq__0 'debug: _%opts477500%_)))
+             (_%parallel?477519%_
+              (let () (##fast-call pgetq__0 'parallel: _%opts477500%_))))
+        (if _%outdir477502%_
+            (let ((__tmp479367
                    (lambda ()
                      (let ()
-                       (##fast-call create-directory*__0 _%outdir465480%_)))))
-              (##fast-call with-lock gxc#+driver-mutex+ __tmp467245))
+                       (##fast-call create-directory*__0 _%outdir477502%_)))))
+              (##fast-call with-lock gxc#+driver-mutex+ __tmp479367))
             '#!void)
-        (let ((__tmp467246
+        (let ((__tmp479368
                (lambda ()
-                 (let ((__tmp467247
+                 (let ((__tmp479369
                         (lambda ()
-                          (let ((__tmp467248
+                          (let ((__tmp479370
                                  (lambda ()
-                                   (let ((__tmp467250
+                                   (let ((__tmp479372
                                           (lambda ()
-                                            (let ((__tmp467252
+                                            (let ((__tmp479374
                                                    (lambda ()
-                                                     (let ((__tmp467253
+                                                     (let ((__tmp479375
                                                             (lambda ()
-                                                              (let ((__tmp467254
+                                                              (let ((__tmp479376
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                              (lambda ()
-                               (let ((__tmp467255
+                               (let ((__tmp479377
                                       (lambda ()
-                                        (let ((__tmp467257
+                                        (let ((__tmp479379
                                                (lambda ()
-                                                 (let ((__tmp467259
+                                                 (let ((__tmp479381
                                                         (lambda ()
-                                                          (let ((__tmp467261
+                                                          (let ((__tmp479383
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                          (lambda ()
-                           (let ((__tmp467262
+                           (let ((__tmp479384
                                   (lambda ()
-                                    (let ((__tmp467264
+                                    (let ((__tmp479386
                                            (lambda ()
-                                             (let ((__tmp467266
+                                             (let ((__tmp479388
                                                     (lambda ()
-                                                      (let ((__tmp467268
+                                                      (let ((__tmp479390
                                                              (lambda ()
-                                                               (let ((__tmp467269
+                                                               (let ((__tmp479391
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                               (lambda ()
-                                (let ((__tmp467270
+                                (let ((__tmp479392
                                        (lambda ()
                                          (let ()
                                            (declare (not safe))
                                            (gxc#verbose
                                             '"compile exe "
-                                            _%srcpath465477%_))
+                                            _%srcpath477499%_))
                                          (gxc#compile-executable-module
-                                          (let ((__tmp467271
+                                          (let ((__tmp479393
                                                  (lambda ()
                                                    (let ()
                                                      (##fast-call
                                                       gx#import-module__0
-                                                      _%srcpath465477%_)))))
+                                                      _%srcpath477499%_)))))
                                             (##fast-call
                                              with-lock
                                              gxc#+driver-mutex+
-                                             __tmp467271))
-                                          _%opts465478%_))))
+                                             __tmp479393))
+                                          _%opts477500%_))))
                                   (##fast-call
                                    call-with-parameters__1
-                                   __tmp467270
+                                   __tmp479392
                                    gx#current-expander-compiling?
                                    '#t)))))
                          (##fast-call
                           call-with-parameters__1
-                          __tmp467269
+                          __tmp479391
                           gxc#current-compile-parallel
-                          _%parallel?465497%_))))
-                    (__tmp467267
+                          _%parallel?477519%_))))
+                    (__tmp479389
                      (let () (##fast-call gxc#make-bound-identifier-table))))
                 (##fast-call
                  call-with-parameters__1
-                 __tmp467268
+                 __tmp479390
                  gxc#current-compile-identifiers
-                 __tmp467267))))
+                 __tmp479389))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                   (__tmp467265
+                                                   (__tmp479387
                                                     (list (list 'compile-exe
-                                                                _%srcpath465477%_))))
+                                                                _%srcpath477499%_))))
                                                (##fast-call
                                                 call-with-parameters__1
-                                                __tmp467266
+                                                __tmp479388
                                                 gxc#current-compile-context
-                                                __tmp467265))))
-                                          (__tmp467263
+                                                __tmp479387))))
+                                          (__tmp479385
                                            (gxc#compile-timestamp)))
                                       (##fast-call
                                        call-with-parameters__1
-                                       __tmp467264
+                                       __tmp479386
                                        gxc#current-compile-timestamp
-                                       __tmp467263)))))
+                                       __tmp479385)))))
                              (##fast-call
                               call-with-parameters__1
-                              __tmp467262
+                              __tmp479384
                               gxc#current-compile-debug
-                              _%debug465495%_))))
-                        (__tmp467260
+                              _%debug477517%_))))
+                        (__tmp479382
                          (append (map gxc#compiler-warning-option
                                       (let ()
                                         (##fast-call
                                          pgetq__case1
                                          'warning-groups:
-                                         _%opts465478%_
+                                         _%opts477500%_
                                          '())))
                                  gxc#compiler-warning-groups)))
                     (##fast-call
                      call-with-parameters__1
-                     __tmp467261
+                     __tmp479383
                      gxc#current-compile-warning-groups
-                     __tmp467260))))
-               (__tmp467258
+                     __tmp479382))))
+               (__tmp479380
                 (let ()
-                  (##fast-call pgetq__0 'warnings-as-errors: _%opts465478%_))))
+                  (##fast-call pgetq__0 'warnings-as-errors: _%opts477500%_))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                    (##fast-call
                                                     call-with-parameters__1
-                                                    __tmp467259
+                                                    __tmp479381
                                                     gxc#current-compile-warnings-as-errors
-                                                    __tmp467258))))
-                                              (__tmp467256
+                                                    __tmp479380))))
+                                              (__tmp479378
                                                (let ()
                                                  (##fast-call
                                                   gxc#compiler-budgets
-                                                  _%opts465478%_))))
+                                                  _%opts477500%_))))
                                           (##fast-call
                                            call-with-parameters__1
-                                           __tmp467257
+                                           __tmp479379
                                            gxc#current-compile-budgets
-                                           __tmp467256)))))
+                                           __tmp479378)))))
                                  (##fast-call
                                   call-with-parameters__1
-                                  __tmp467255
+                                  __tmp479377
                                   gxc#current-compile-verbose
-                                  _%verbosity465493%_)))))
+                                  _%verbosity477515%_)))))
                         (##fast-call
                          call-with-parameters__1
-                         __tmp467254
+                         __tmp479376
                          gxc#current-compile-keep-scm
-                         _%keep-scm?465491%_)))))
+                         _%keep-scm?477513%_)))))
                (##fast-call
                 call-with-parameters__1
-                __tmp467253
+                __tmp479375
                 gxc#current-compile-gsc-options
-                _%gsc-options465489%_))))
+                _%gsc-options477511%_))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                  (__tmp467251
+                                                  (__tmp479373
                                                    (gxc#target-fixnum-bounds
-                                                    _%target465484%_
-                                                    _%opts465478%_)))
+                                                    _%target477506%_
+                                                    _%opts477500%_)))
                                               (##fast-call
                                                call-with-parameters__1
-                                               __tmp467252
+                                               __tmp479374
                                                gxc#current-compile-fixnum-bounds
-                                               __tmp467251))))
-                                         (__tmp467249
+                                               __tmp479373))))
+                                         (__tmp479371
                                           (gxc#option-portable-fixnums?
-                                           _%opts465478%_)))
+                                           _%opts477500%_)))
                                      (##fast-call
                                       call-with-parameters__1
-                                      __tmp467250
+                                      __tmp479372
                                       gx#current-portable-fixnums?
-                                      __tmp467249)))))
+                                      __tmp479371)))))
                             (##fast-call
                              call-with-parameters__1
-                             __tmp467248
+                             __tmp479370
                              gx#current-compilation-target
-                             _%target465484%_)))))
+                             _%target477506%_)))))
                    (##fast-call
                     call-with-parameters__1
-                    __tmp467247
+                    __tmp479369
                     gxc#current-compile-invoke-gsc
-                    _%invoke-gsc?465482%_)))))
+                    _%invoke-gsc?477504%_)))))
           (##fast-call
            call-with-parameters__1
-           __tmp467246
+           __tmp479368
            gxc#current-compile-output-dir
-           _%outdir465480%_)))))
+           _%outdir477502%_)))))
   (define gxc#compile-exe__0
-    (lambda (_%srcpath465522%_)
-      (let ((_%opts465524%_ '()))
-        (gxc#compile-exe__% _%srcpath465522%_ _%opts465524%_))))
+    (lambda (_%srcpath477544%_)
+      (let ((_%opts477546%_ '()))
+        (gxc#compile-exe__% _%srcpath477544%_ _%opts477546%_))))
   (define gxc#compile-exe
-    (lambda (_g467272_ #!optional (_g467273_ '#!missing-argument))
-      (cond ((##eq? _g467273_ '#!missing-argument)
-             (gxc#compile-exe__0 _g467272_))
-            (else (gxc#compile-exe__% _g467272_ _g467273_)))))
+    (lambda (_g479394_ #!optional (_g479395_ '#!missing-argument))
+      (cond ((##eq? _g479395_ '#!missing-argument)
+             (gxc#compile-exe__0 _g479394_))
+            (else (gxc#compile-exe__% _g479394_ _g479395_)))))
   (define gxc#compile-executable-module
-    (lambda (_%ctx465473%_ _%opts465474%_)
+    (lambda (_%ctx477495%_ _%opts477496%_)
       (if (let ()
-            (##fast-call pgetq__0 'full-program-optimization: _%opts465474%_))
+            (##fast-call pgetq__0 'full-program-optimization: _%opts477496%_))
           (gxc#compile-executable-module/full-program-optimization
-           _%ctx465473%_
-           _%opts465474%_)
+           _%ctx477495%_
+           _%opts477496%_)
           (gxc#compile-executable-module/separate
-           _%ctx465473%_
-           _%opts465474%_))))
-  (define gxc#__module-link-options
-    (lambda (_%modules465341%_)
-      (let ((_%modules465350%_ _%modules465341%_))
-        (letrec* ((_%system-options465362%_ (cons '"-ldl" (cons '"-lm" '()))))
-          (let ((_%options465401%_
-                 (let ((__tmp467274
-                        (lambda (_%scm465366%_ _%options465367%_)
-                          (let* ((_%scm465379%_
-                                  (let ((_%val465376%_ _%scm465366%_))
-                                    (if (string? _%val465376%_)
-                                        _%val465376%_
-                                        (begin
-                                          (let ()
-                                            (declare (not safe))
-                                            (raise-contract-violation-error
-                                             '"contract violation"
-                                             'context:
-                                             '"\"gerbil/compiler/driver.ss\"@401.20-401.23"
-                                             'contract:
-                                             '(string? val)
-                                             'value:
-                                             _%val465376%_))
-                                          '#!void))))
-                                 (_%options465389%_
-                                  (let ((_%val465384%_ _%options465367%_))
-                                    (if (let ()
-                                          (##fast-call
-                                           list-of?__1
-                                           true
-                                           _%val465384%_))
-                                        _%val465384%_
-                                        (begin
-                                          (let ()
-                                            (declare (not safe))
-                                            (raise-contract-violation-error
-                                             '"contract violation"
-                                             'context:
-                                             '"\"gerbil/compiler/driver.ss\"@401.36-401.43"
-                                             'contract:
-                                             '((lambda (val)
-                                                 (and (true val)
-                                                      (list-of? true val)))
-                                               val)
-                                             'value:
-                                             _%val465384%_))
-                                          '#!void))))
-                                 (_%path465399%_
-                                  (##string-append
-                                   (path-strip-extension _%scm465379%_)
-                                   '".ldd")))
-                            (if (##file-exists? _%path465399%_)
-                                (append (##call-with-input-file
-                                         _%path465399%_
-                                         read)
-                                        _%options465389%_)
-                                _%options465389%_)))))
-                   (##fast-call
-                    foldl__0
-                    __tmp467274
-                    _%system-options465362%_
-                    _%modules465350%_))))
-            (if (let ((__tmp467275
-                       (lambda (_%opt465403%_)
-                         (let ((_%opt465416%_
-                                (let ((_%val465413%_ _%opt465403%_))
-                                  (if (string? _%val465413%_)
-                                      _%val465413%_
-                                      (begin
-                                        (let ()
-                                          (declare (not safe))
-                                          (raise-contract-violation-error
-                                           '"contract violation"
-                                           'context:
-                                           '"\"gerbil/compiler/driver.ss\"@408.27-408.30"
-                                           'contract:
-                                           '(string? val)
-                                           'value:
-                                           _%val465413%_))
-                                        '#!void)))))
-                           (or (##string-prefix? '"-l" _%opt465416%_)
-                               (##string-prefix? '"-L" _%opt465416%_))))))
-                  (##fast-call andmap__0 __tmp467275 _%options465401%_))
-                (let _%loop465431%_ ((_%rest465433%_ _%options465401%_)
-                                     (_%dirs465434%_ '())
-                                     (_%result465435%_ '()))
-                  (let* ((_%$%rest465436465444%_ _%rest465433%_)
-                         (_%$%else465438465452%_
-                          (lambda () (reverse _%result465435%_)))
-                         (_%$%K465440465461%_
-                          (lambda (_%rest465455%_ _%opt465456%_)
-                            (if (string-prefix? '"-L" _%opt465456%_)
-                                (if (member _%opt465456%_ _%dirs465434%_)
-                                    (let ()
-                                      (declare (not safe))
-                                      (_%loop465431%_
-                                       _%rest465455%_
-                                       _%dirs465434%_
-                                       _%result465435%_))
-                                    (let ((__tmp467277
-                                           (cons _%opt465456%_ _%dirs465434%_))
-                                          (__tmp467276
-                                           (cons _%opt465456%_
-                                                 _%result465435%_)))
-                                      (declare (not safe))
-                                      (_%loop465431%_
-                                       _%rest465455%_
-                                       __tmp467277
-                                       __tmp467276)))
-                                (if (member _%opt465456%_ _%rest465455%_)
-                                    (let ()
-                                      (declare (not safe))
-                                      (_%loop465431%_
-                                       _%rest465455%_
-                                       _%dirs465434%_
-                                       _%result465435%_))
-                                    (let ((__tmp467278
-                                           (cons _%opt465456%_
-                                                 _%result465435%_)))
-                                      (declare (not safe))
-                                      (_%loop465431%_
-                                       _%rest465455%_
-                                       _%dirs465434%_
-                                       __tmp467278)))))))
-                    (if (pair? _%$%rest465436465444%_)
-                        (let ((_%$%hd465441465464%_
-                               (##car _%$%rest465436465444%_))
-                              (_%$%tl465442465466%_
-                               (##cdr _%$%rest465436465444%_)))
-                          (let* ((_%opt465469%_ _%$%hd465441465464%_)
-                                 (_%rest465471%_ _%$%tl465442465466%_))
-                            (declare (not safe))
-                            (_%$%K465440465461%_
-                             _%rest465471%_
-                             _%opt465469%_)))
-                        (let ()
-                          (declare (not safe))
-                          (_%$%else465438465452%_)))))
-                _%options465401%_))))))
-  (define gxc#module-link-options
-    (lambda (_%modules465315%_)
-      (let ((_%modules465329%_
-             (let ((_%val465324%_ _%modules465315%_))
-               (if (let () (##fast-call list-of?__1 true _%val465324%_))
-                   _%val465324%_
+           _%ctx477495%_
+           _%opts477496%_))))
+  (define gxc#__module-build-options
+    (lambda (_%modules477396%_)
+      (let ((_%modules477405%_ _%modules477396%_))
+        (letrec* ((_%system-options477417%_ (cons '"-ldl" (cons '"-lm" '()))))
+          (let _%loop477421%_ ((_%rest477423%_ _%modules477405%_)
+                               (_%cc477424%_ '())
+                               (_%ld477425%_ _%system-options477417%_))
+            (let* ((_%$%rest477426477434%_ _%rest477423%_)
+                   (_%$%else477428477462%_
+                    (lambda ()
+                      (values (reverse _%cc477424%_)
+                              (let* ((_%options477442%_ _%ld477425%_)
+                                     (_%options477451%_
+                                      (let ((_%val477446%_ _%options477442%_))
+                                        (if (let ()
+                                              (##fast-call
+                                               list-of?__1
+                                               true
+                                               _%val477446%_))
+                                            _%val477446%_
+                                            (begin
+                                              (let ()
+                                                (declare (not safe))
+                                                (raise-contract-violation-error
+                                                 '"contract violation"
+                                                 'context:
+                                                 'gerbil/compiler/driver
+                                                 'contract:
+                                                 '((lambda (val)
+                                                     (and (true val)
+                                                          (list-of? true val)))
+                                                   val)
+                                                 'value:
+                                                 _%val477446%_))
+                                              '#!void)))))
+                                (gxc#__order-link-options
+                                 _%options477451%_)))))
+                   (_%$%K477430477483%_
+                    (lambda (_%rest477465%_ _%scm477466%_)
+                      (let ((_%path477468%_
+                             (##string-append
+                              (path-strip-extension _%scm477466%_)
+                              '".ldd")))
+                        (if (##file-exists? _%path477468%_)
+                            (let ((_g479396_
+                                   (##call-with-input-file
+                                    _%path477468%_
+                                    (lambda (_%port477470%_)
+                                      (let ((_%libs477478%_
+                                             (read _%port477470%_)))
+                                        (values _%libs477478%_
+                                                (read _%port477470%_)))))))
+                              (begin
+                                #!void
+                                (let ((_%libs477480%_
+                                       (##values-ref _g479396_ 0))
+                                      (_%flags477481%_
+                                       (##values-ref _g479396_ 1)))
+                                  (let ((__tmp479398
+                                         (if (eof-object? _%flags477481%_)
+                                             _%cc477424%_
+                                             (cons _%flags477481%_
+                                                   (cons '"-cc-options"
+                                                         _%cc477424%_))))
+                                        (__tmp479397
+                                         (append _%libs477480%_ _%ld477425%_)))
+                                    (declare (not safe))
+                                    (_%loop477421%_
+                                     _%rest477465%_
+                                     __tmp479398
+                                     __tmp479397)))))
+                            (let ()
+                              (declare (not safe))
+                              (_%loop477421%_
+                               _%rest477465%_
+                               _%cc477424%_
+                               _%ld477425%_)))))))
+              (if (pair? _%$%rest477426477434%_)
+                  (let ((_%$%hd477431477486%_ (##car _%$%rest477426477434%_))
+                        (_%$%tl477432477488%_ (##cdr _%$%rest477426477434%_)))
+                    (let* ((_%scm477491%_ _%$%hd477431477486%_)
+                           (_%rest477493%_ _%$%tl477432477488%_))
+                      (declare (not safe))
+                      (_%$%K477430477483%_ _%rest477493%_ _%scm477491%_)))
+                  (let () (declare (not safe)) (_%$%else477428477462%_)))))))))
+  (define gxc#module-build-options
+    (lambda (_%modules477370%_)
+      (let ((_%modules477384%_
+             (let ((_%val477379%_ _%modules477370%_))
+               (if (let () (##fast-call list-of?__1 true _%val477379%_))
+                   _%val477379%_
                    (begin
                      (let ()
                        (declare (not safe))
                        (raise-contract-violation-error
                         '"contract violation"
                         'context:
-                        '"\"gerbil/compiler/driver.ss\"@392.28-392.35"
+                        '"\"gerbil/compiler/driver.ss\"@433.29-433.36"
                         'contract:
                         '((lambda (val) (and (true val) (list-of? true val)))
                           val)
                         'value:
-                        _%val465324%_))
+                        _%val477379%_))
                      '#!void)))))
-        (gxc#__module-link-options _%modules465329%_))))
+        (gxc#__module-build-options _%modules477384%_))))
+  (define gxc#module-link-options
+    (lambda (_%modules477349%_)
+      (let ((_g479399_
+             (let* ((_%modules477351%_ _%modules477349%_)
+                    (_%modules477360%_
+                     (let ((_%val477355%_ _%modules477351%_))
+                       (if (let ()
+                             (##fast-call list-of?__1 true _%val477355%_))
+                           _%val477355%_
+                           (begin
+                             (let ()
+                               (declare (not safe))
+                               (raise-contract-violation-error
+                                '"contract violation"
+                                'context:
+                                'gerbil/compiler/driver
+                                'contract:
+                                '((lambda (val)
+                                    (and (true val) (list-of? true val)))
+                                  val)
+                                'value:
+                                _%val477355%_))
+                             '#!void)))))
+               (gxc#__module-build-options _%modules477360%_))))
+        (begin
+          #!void
+          (let ((_%cc477367%_ (##values-ref _g479399_ 0))
+                (_%ld477368%_ (##values-ref _g479399_ 1)))
+            _%ld477368%_)))))
+  (define gxc#__order-link-options
+    (lambda (_%options477258%_)
+      (let ((_%options477267%_ _%options477258%_))
+        (if (let ((__tmp479400
+                   (lambda (_%opt477279%_)
+                     (let ((_%opt477292%_
+                            (let ((_%val477289%_ _%opt477279%_))
+                              (if (string? _%val477289%_)
+                                  _%val477289%_
+                                  (begin
+                                    (let ()
+                                      (declare (not safe))
+                                      (raise-contract-violation-error
+                                       '"contract violation"
+                                       'context:
+                                       '"\"gerbil/compiler/driver.ss\"@464.25-464.28"
+                                       'contract:
+                                       '(string? val)
+                                       'value:
+                                       _%val477289%_))
+                                    '#!void)))))
+                       (or (##string-prefix? '"-l" _%opt477292%_)
+                           (##string-prefix? '"-L" _%opt477292%_))))))
+              (##fast-call andmap__0 __tmp479400 _%options477267%_))
+            (let _%loop477307%_ ((_%rest477309%_ _%options477267%_)
+                                 (_%dirs477310%_ '())
+                                 (_%result477311%_ '()))
+              (let* ((_%$%rest477312477320%_ _%rest477309%_)
+                     (_%$%else477314477328%_
+                      (lambda () (reverse _%result477311%_)))
+                     (_%$%K477316477337%_
+                      (lambda (_%rest477331%_ _%opt477332%_)
+                        (if (string-prefix? '"-L" _%opt477332%_)
+                            (if (member _%opt477332%_ _%dirs477310%_)
+                                (let ()
+                                  (declare (not safe))
+                                  (_%loop477307%_
+                                   _%rest477331%_
+                                   _%dirs477310%_
+                                   _%result477311%_))
+                                (let ((__tmp479402
+                                       (cons _%opt477332%_ _%dirs477310%_))
+                                      (__tmp479401
+                                       (cons _%opt477332%_ _%result477311%_)))
+                                  (declare (not safe))
+                                  (_%loop477307%_
+                                   _%rest477331%_
+                                   __tmp479402
+                                   __tmp479401)))
+                            (if (member _%opt477332%_ _%rest477331%_)
+                                (let ()
+                                  (declare (not safe))
+                                  (_%loop477307%_
+                                   _%rest477331%_
+                                   _%dirs477310%_
+                                   _%result477311%_))
+                                (let ((__tmp479403
+                                       (cons _%opt477332%_ _%result477311%_)))
+                                  (declare (not safe))
+                                  (_%loop477307%_
+                                   _%rest477331%_
+                                   _%dirs477310%_
+                                   __tmp479403)))))))
+                (if (pair? _%$%rest477312477320%_)
+                    (let ((_%$%hd477317477340%_ (##car _%$%rest477312477320%_))
+                          (_%$%tl477318477342%_
+                           (##cdr _%$%rest477312477320%_)))
+                      (let* ((_%opt477345%_ _%$%hd477317477340%_)
+                             (_%rest477347%_ _%$%tl477318477342%_))
+                        (declare (not safe))
+                        (_%$%K477316477337%_ _%rest477347%_ _%opt477345%_)))
+                    (let () (declare (not safe)) (_%$%else477314477328%_)))))
+            _%options477267%_))))
+  (define gxc#order-link-options
+    (lambda (_%options477232%_)
+      (let ((_%options477246%_
+             (let ((_%val477241%_ _%options477232%_))
+               (if (let () (##fast-call list-of?__1 true _%val477241%_))
+                   _%val477241%_
+                   (begin
+                     (let ()
+                       (declare (not safe))
+                       (raise-contract-violation-error
+                        '"contract violation"
+                        'context:
+                        '"\"gerbil/compiler/driver.ss\"@460.27-460.34"
+                        'contract:
+                        '((lambda (val) (and (true val) (list-of? true val)))
+                          val)
+                        'value:
+                        _%val477241%_))
+                     '#!void)))))
+        (gxc#__order-link-options _%options477246%_))))
   (define gxc#object-file-lock-command
-    (let ((__tmp467279
+    (let ((__tmp479404
            (lambda ()
              (if (zero? (##shell-command '"command -v flock >/dev/null 2>&1"))
                  '("flock")
@@ -2132,43 +2318,128 @@
                        (gxc#raise-compile-error
                         '"Object compilation requires flock or lockf on PATH"
                         '#f)))))))
-      (##fast-call make-atomic-promise __tmp467279)))
+      (##fast-call make-atomic-promise __tmp479404)))
+  (define gxc#make-atomic-temp-path
+    (lambda (_%target477226%_)
+      (##string-append
+       (path-strip-extension _%target477226%_)
+       '".tmp."
+       (number->string (##os-getpid))
+       '"."
+       (##symbol->string (##gensym))
+       (path-extension _%target477226%_))))
   (define gxc#invoke-with-object-file-lock
-    (lambda (_%object465301%_
-             _%source465302%_
-             _%program465303%_
-             _%args465304%_)
-      (let ((_%command465306%_ (force gxc#object-file-lock-command)))
+    (lambda (_%lock-path477217%_
+             _%target477218%_
+             _%source477219%_
+             _%program477220%_
+             _%arguments477221%_)
+      (let ((_%command477223%_ (force gxc#object-file-lock-command))
+            (_%tmp477224%_ (gxc#make-atomic-temp-path _%target477218%_)))
         (gxc#invoke__%
          '#f
          absent-value
          absent-value
-         (##car _%command465306%_)
-         (append (##cdr _%command465306%_)
-                 (cons (string-append _%object465301%_ '".lock")
+         (##car _%command477223%_)
+         (append (##cdr _%command477223%_)
+                 (cons _%lock-path477217%_
                        (cons '"/bin/sh"
                              (cons '"-c"
-                                   (cons '"[ -z \"$1\" ] || [ ! -f \"$2\" ] || [ \"$1\" -nt \"$2\" ] || exit 0; shift 2; exec \"$@\""
+                                   (cons '"src=$1; dst=$2; tmp=$3; shift 3\n        [ ! -f \"$dst\" ] || [ \"$src\" -nt \"$dst\" ] || exit 0\n        trap 'rm -f \"$tmp\"' EXIT\n        \"$@\" && mv -f \"$tmp\" \"$dst\""
                                          (cons '"sh"
-                                               (cons (let ((_%$e465308%_
-                                                            _%source465302%_))
-                                                       (if _%$e465308%_
-                                                           _%$e465308%_
-                                                           '""))
-                                                     (cons _%object465301%_
-                                                           (cons _%program465303%_
+                                               (cons _%source477219%_
+                                                     (cons _%target477218%_
+                                                           (cons _%tmp477224%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         _%args465304%_)))))))))))))
+                         (cons _%program477220%_
+                               (_%arguments477221%_
+                                _%tmp477224%_)))))))))))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+  (define gxc#writable-lock-path?
+    (lambda (_%lock-path477188%_)
+      (let* ((_%handler477202%_ (lambda (_%_477196%_) '#f))
+             (_%thunk477210%_
+              (lambda ()
+                (let ((_%dir477206%_ (path-directory _%lock-path477188%_)))
+                  (if (##fxzero?
+                       (##fxand (##file-info-mode (##file-info _%dir477206%_))
+                                '146))
+                      '#f
+                      (let ((_%port477208%_
+                             (open-output-file
+                              (cons 'path:
+                                    (cons _%lock-path477188%_
+                                          (cons 'append:
+                                                (cons '#t
+                                                      (cons 'create:
+                                                            (cons 'maybe
+;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                          '())))))))))
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+                        (close-output-port _%port477208%_)
+                        '#t))))))
+        (##fast-call __with-catch _%handler477202%_ _%thunk477210%_))))
+  (define gxc#__delete-exe-stub-files
+    (lambda (_%output-scm477156%_ _%keep-scm?477157%_ _%files477158%_)
+      (let* ((_%output-scm477167%_ _%output-scm477156%_)
+             (_%files477172%_ _%files477158%_))
+        (for-each
+         (lambda (_%file477182%_)
+           (if (file-exists? _%file477182%_)
+               (delete-file _%file477182%_)
+               '#!void))
+         _%files477172%_)
+        (if _%keep-scm?477157%_
+            '#!void
+            (##delete-file _%output-scm477167%_)))))
+  (define gxc#delete-exe-stub-files
+    (lambda (_%output-scm477122%_ _%keep-scm?477123%_ _%files477124%_)
+      (let* ((_%output-scm477136%_
+              (let ((_%val477133%_ _%output-scm477122%_))
+                (if (string? _%val477133%_)
+                    _%val477133%_
+                    (begin
+                      (let ()
+                        (declare (not safe))
+                        (raise-contract-violation-error
+                         '"contract violation"
+                         'context:
+                         '"\"gerbil/compiler/driver.ss\"@524.30-524.40"
+                         'contract:
+                         '(string? val)
+                         'value:
+                         _%val477133%_))
+                      '#!void))))
+             (_%files477146%_
+              (let ((_%val477141%_ _%files477124%_))
+                (if (let () (##fast-call list-of?__1 true _%val477141%_))
+                    _%val477141%_
+                    (begin
+                      (let ()
+                        (declare (not safe))
+                        (raise-contract-violation-error
+                         '"contract violation"
+                         'context:
+                         '"\"gerbil/compiler/driver.ss\"@524.63-524.68"
+                         'contract:
+                         '((lambda (val) (and (true val) (list-of? true val)))
+                           val)
+                         'value:
+                         _%val477141%_))
+                      '#!void)))))
+        (gxc#__delete-exe-stub-files
+         _%output-scm477136%_
+         _%keep-scm?477123%_
+         _%files477146%_))))
   (define gxc#compile-executable-module/separate
-    (lambda (_%ctx465078%_ _%opts465079%_)
-      (letrec ((_%generate-stub465081%_
-                (lambda (_%builtin-modules465297%_)
-                  (let ((_%mod-main465299%_
-                         (gxc#find-runtime-symbol _%ctx465078%_ 'main)))
+    (lambda (_%ctx476896%_ _%opts476897%_)
+      (letrec ((_%generate-stub476899%_
+                (lambda (_%builtin-modules477118%_)
+                  (let ((_%mod-main477120%_
+                         (gxc#find-runtime-symbol _%ctx476896%_ 'main)))
                     (##write (list 'define
                                    'builtin-modules
-                                   (list 'quote _%builtin-modules465297%_)))
+                                   (list 'quote _%builtin-modules477118%_)))
                     (##write (list 'define
                                    '(gerbil-main)
                                    (cons 'with-unwind-protect
@@ -2177,7 +2448,7 @@
                                                      '(gerbil-runtime-init!
                                                        builtin-modules)
                                                      (cons 'apply
-                                                           (cons _%mod-main465299%_
+                                                           (cons _%mod-main477120%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                          '((cdr (command-line))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -2194,358 +2465,395 @@
                                                        (current-error-port))))))))))
                     (##write '(gerbil-main))
                     (newline))))
-               (_%replace-extension465082%_
-                (lambda (_%path465294%_ _%ext465295%_)
+               (_%replace-extension476900%_
+                (lambda (_%path477115%_ _%ext477116%_)
                   (string-append
-                   (path-strip-extension _%path465294%_)
-                   _%ext465295%_)))
-               (_%replace-extension-with-c465083%_
-                (lambda (_%path465292%_)
+                   (path-strip-extension _%path477115%_)
+                   _%ext477116%_)))
+               (_%replace-extension-with-c476901%_
+                (lambda (_%path477113%_)
                   (let ()
                     (declare (not safe))
-                    (_%replace-extension465082%_ _%path465292%_ '".c"))))
-               (_%replace-extension-with-object465084%_
-                (lambda (_%path465290%_)
+                    (_%replace-extension476900%_ _%path477113%_ '".c"))))
+               (_%replace-extension-with-object476902%_
+                (lambda (_%path477111%_)
                   (let ()
                     (declare (not safe))
-                    (_%replace-extension465082%_
-                     _%path465290%_
+                    (_%replace-extension476900%_
+                     _%path477111%_
                      gxc#compiler-obj-suffix))))
-               (_%userlib-module?465085%_
-                (lambda (_%ctx465288%_)
-                  (if (let ()
-                        (declare (not safe))
-                        (_%exclude-module?465087%_ _%ctx465288%_))
-                      '#f
-                      (not (let ()
-                             (declare (not safe))
-                             (_%libgerbil-module?465086%_ _%ctx465288%_))))))
-               (_%libgerbil-module?465086%_
-                (lambda (_%ctx465281%_)
-                  (let ((_%id-str465283%_
-                         (symbol->string
-                          (##structure-ref
-                           _%ctx465281%_
-                           '1
-                           gx#expander-context::t
-                           '#f))))
-                    (if (let ()
-                          (declare (not safe))
-                          (_%exclude-module?465087%_ _%id-str465283%_))
-                        '#f
-                        (let ((_%$e465285%_
-                               (##string-prefix? '"gerbil/" _%id-str465283%_)))
-                          (if _%$e465285%_
-                              _%$e465285%_
-                              (##string-prefix? '"std/" _%id-str465283%_)))))))
-               (_%exclude-module?465087%_
-                (lambda (_%ctx-or-str465277%_)
-                  (let ((_%str465279%_
-                         (if (string? _%ctx-or-str465277%_)
-                             _%ctx-or-str465277%_
-                             (symbol->string
-                              (##structure-ref
-                               _%ctx-or-str465277%_
-                               '1
-                               gx#expander-context::t
-                               '#f)))))
-                    (##string-prefix? '"gerbil/core" _%str465279%_))))
-               (_%not-file-empty?465088%_
-                (lambda (_%path465275%_)
-                  (not (gxc#file-empty? _%path465275%_))))
-               (_%fold-libgerbil-runtime-scm465089%_
-                (lambda (_%gerbil-staticdir465268%_ _%libgerbil-scm465269%_)
-                  (let* ((_%gerbil-runtime-scm465273%_
-                          (map (lambda (_%rtm465271%_)
-                                 (path-expand
-                                  (##string-append
-                                   (let ((__tmp467280
-                                          (let ()
-                                            (##fast-call
-                                             string-split
-                                             _%rtm465271%_
-                                             '#\/))))
-                                     (##fast-call
-                                      __string-join
-                                      __tmp467280
-                                      '"__"))
-                                   '".scm")
-                                  _%gerbil-staticdir465268%_))
-                               gxc#gerbil-runtime-modules))
-                         (__tmp467281
-                          (##append
-                           _%gerbil-runtime-scm465273%_
-                           _%libgerbil-scm465269%_)))
-                    (declare (not safe))
-                    (_%remove-duplicates465090%_ __tmp467281))))
-               (_%remove-duplicates465090%_
-                (lambda (_%strlst465228%_)
-                  (let _%loop465230%_ ((_%rest465232%_ _%strlst465228%_)
-                                       (_%result465233%_ '()))
-                    (let* ((_%$%rest465234465242%_ _%rest465232%_)
-                           (_%$%else465236465250%_
-                            (lambda () (reverse! _%result465233%_)))
-                           (_%$%K465238465256%_
-                            (lambda (_%rest465253%_ _%path465254%_)
-                              (if (member _%path465254%_ _%result465233%_)
-                                  (let ()
-                                    (declare (not safe))
-                                    (_%loop465230%_
-                                     _%rest465253%_
-                                     _%result465233%_))
-                                  (let ((__tmp467282
-                                         (cons _%path465254%_
-                                               _%result465233%_)))
-                                    (declare (not safe))
-                                    (_%loop465230%_
-                                     _%rest465253%_
-                                     __tmp467282))))))
-                      (if (pair? _%$%rest465234465242%_)
-                          (let ((_%$%hd465239465259%_
-                                 (##car _%$%rest465234465242%_))
-                                (_%$%tl465240465261%_
-                                 (##cdr _%$%rest465234465242%_)))
-                            (let* ((_%path465264%_ _%$%hd465239465259%_)
-                                   (_%rest465266%_ _%$%tl465240465261%_))
-                              (declare (not safe))
-                              (_%$%K465238465256%_
-                               _%rest465266%_
-                               _%path465264%_)))
+               (_%compile-stub476903%_
+                (lambda (_%output-scm476910%_ _%output-bin476911%_)
+                  (let* ((_%keep-scm?476913%_
                           (let ()
                             (declare (not safe))
-                            (_%$%else465236465250%_)))))))
-               (_%compile-stub465091%_
-                (lambda (_%output-scm465098%_ _%output-bin465099%_)
-                  (let* ((_%gerbil-home465101%_
+                            (gxc#current-compile-keep-scm)))
+                         (_%gerbil-home476915%_
                           (##getenv
                            '"GERBIL_BUILD_PREFIX"
                            (let () (##fast-call gerbil-home))))
-                         (_%gerbil-libdir465103%_
-                          (path-expand '"lib" _%gerbil-home465101%_))
-                         (_%gerbil-staticdir465105%_
-                          (path-expand '"static" _%gerbil-libdir465103%_))
-                         (_%deps465107%_
-                          (gxc#find-runtime-module-deps _%ctx465078%_))
-                         (_%libgerbil-deps465109%_
-                          (filter _%libgerbil-module?465086%_ _%deps465107%_))
-                         (_%libgerbil-scm465111%_
-                          (map gxc#find-static-module-file
-                               _%libgerbil-deps465109%_))
-                         (_%libgerbil-scm465113%_
+                         (_%gerbil-libdir476917%_
+                          (path-expand '"lib" _%gerbil-home476915%_))
+                         (_%gerbil-staticdir476919%_
+                          (path-expand '"static" _%gerbil-libdir476917%_))
+                         (_%modules476921%_
+                          (gxc#resolve-link-modules
+                           _%ctx476896%_
+                           _%gerbil-libdir476917%_
+                           '#t))
+                         (_%link-modules476923%_
+                          (let ()
+                            (##fast-call filter-map__0 cdr _%modules476921%_)))
+                         (_%output-bin476925%_
+                          (path-expand _%output-bin476911%_))
+                         (_%output-scm476927%_
+                          (path-expand _%output-scm476910%_))
+                         (_%output-c476929%_
                           (let ()
                             (declare (not safe))
-                            (_%fold-libgerbil-runtime-scm465089%_
-                             _%gerbil-staticdir465105%_
-                             _%libgerbil-scm465111%_)))
-                         (_%libgerbil-c465115%_
-                          (map _%replace-extension-with-c465083%_
-                               _%libgerbil-scm465113%_))
-                         (_%libgerbil-o465117%_
-                          (map _%replace-extension-with-object465084%_
-                               _%libgerbil-scm465113%_))
-                         (_%src-deps465119%_
-                          (filter _%userlib-module?465085%_ _%deps465107%_))
-                         (_%src-deps-scm465121%_
-                          (map gxc#find-static-module-file _%src-deps465119%_))
-                         (_%src-deps-scm465123%_
-                          (filter _%not-file-empty?465088%_
-                                  _%src-deps-scm465121%_))
-                         (_%src-deps-scm465125%_
-                          (map path-expand _%src-deps-scm465123%_))
-                         (_%src-deps-c465127%_
-                          (map _%replace-extension-with-c465083%_
-                               _%src-deps-scm465125%_))
-                         (_%src-deps-o465129%_
-                          (map _%replace-extension-with-object465084%_
-                               _%src-deps-scm465125%_))
-                         (_%src-bin-scm465131%_
-                          (gxc#find-static-module-file _%ctx465078%_))
-                         (_%src-bin-scm465133%_
-                          (path-expand _%src-bin-scm465131%_))
-                         (_%src-bin-c465135%_
+                            (_%replace-extension-with-c476901%_
+                             _%output-scm476927%_)))
+                         (_%output-o476931%_
                           (let ()
                             (declare (not safe))
-                            (_%replace-extension-with-c465083%_
-                             _%src-bin-scm465133%_)))
-                         (_%src-bin-o465137%_
+                            (_%replace-extension-with-object476902%_
+                             _%output-scm476927%_)))
+                         (_%output_-c476933%_
                           (let ()
                             (declare (not safe))
-                            (_%replace-extension-with-object465084%_
-                             _%src-bin-scm465133%_)))
-                         (_%output-bin465139%_
-                          (path-expand _%output-bin465099%_))
-                         (_%output-scm465141%_
-                          (path-expand _%output-scm465098%_))
-                         (_%output-c465143%_
-                          (let ()
-                            (declare (not safe))
-                            (_%replace-extension-with-c465083%_
-                             _%output-scm465141%_)))
-                         (_%output-o465145%_
-                          (let ()
-                            (declare (not safe))
-                            (_%replace-extension-with-object465084%_
-                             _%output-scm465141%_)))
-                         (_%output_-c465147%_
-                          (let ()
-                            (declare (not safe))
-                            (_%replace-extension465082%_
-                             _%output-scm465141%_
+                            (_%replace-extension476900%_
+                             _%output-scm476927%_
                              '"_.c")))
-                         (_%output_-o465149%_
-                          (let ((__tmp467283
+                         (_%output_-o476935%_
+                          (let ((__tmp479405
                                  (##string-append
                                   '"_"
                                   gxc#compiler-obj-suffix)))
                             (declare (not safe))
-                            (_%replace-extension465082%_
-                             _%output-scm465141%_
-                             __tmp467283)))
-                         (_%gsc-link-opts465151%_ (gxc#gsc-link-options__0))
-                         (_%gsc-cc-opts465153%_
+                            (_%replace-extension476900%_
+                             _%output-scm476927%_
+                             __tmp479405)))
+                         (_%gsc-link-opts476937%_ (gxc#gsc-link-options__0))
+                         (_%gambit-sharp476939%_
+                          (path-expand
+                           '"lib/_gambit#.scm"
+                           _%gerbil-home476915%_))
+                         (_%include-gambit-sharp476941%_
+                          (gxc#include-source _%gambit-sharp476939%_))
+                         (_%gsc-gx-macros476945%_
+                          (let ((_%base476943%_
+                                 (cons '"-e"
+                                       (cons _%include-gambit-sharp476941%_
+                                             (cons '"-e"
+                                                   (cons '"(define-cond-expand-feature|gerbil-separate-compilation|)"
+                                                         '()))))))
+                            (if (let () (##fast-call gerbil-runtime-smp?))
+                                (cons '"-e"
+                                      (cons '"(define-cond-expand-feature|enable-smp|)"
+                                            _%base476943%_))
+                                _%base476943%_)))
+                         (_%gsc-c-opts476947%_
+                          (append _%gsc-link-opts476937%_
+                                  _%gsc-gx-macros476945%_))
+                         (_%gsc-cc-opts476949%_
                           (gxc#gsc-cc-options__%__0 '#f '#f))
-                         (_%gsc-static-opts465155%_
+                         (_%gsc-static-opts476951%_
                           (gxc#gsc-static-include-options
-                           _%gerbil-staticdir465105%_))
-                         (_%output-ld-opts465157%_ (gxc#gcc-ld-options))
-                         (_%rpath465159%_
-                          (gxc#gerbil-rpath _%gerbil-libdir465103%_))
-                         (_%builtin-modules465163%_
-                          (let ((__tmp467284
-                                 (append gxc#gerbil-runtime-modules
-                                         (map (lambda (_%mod465161%_)
-                                                (symbol->string
-                                                 (##structure-ref
-                                                  _%mod465161%_
-                                                  '1
-                                                  gx#expander-context::t
-                                                  '#f)))
-                                              (cons _%ctx465078%_
-                                                    _%deps465107%_)))))
-                            (declare (not safe))
-                            (_%remove-duplicates465090%_ __tmp467284))))
-                    (letrec ((_%compile-obj465166%_
-                              (lambda (_%scm-path465225%_ _%c-path465226%_)
-                                (gxc#invoke-with-object-file-lock
-                                 (let ()
-                                   (declare (not safe))
-                                   (_%replace-extension465082%_
-                                    _%c-path465226%_
-                                    gxc#compiler-obj-suffix))
-                                 _%scm-path465225%_
+                           _%gerbil-staticdir476919%_))
+                         (_%output-ld-opts476953%_ (gxc#gcc-ld-options))
+                         (_%configured-ld-opts476955%_
+                          (gxc#gerbil-configured-ld-options__0))
+                         (_%rpath476957%_
+                          (gxc#gerbil-rpath _%gerbil-libdir476917%_))
+                         (_%builtin-modules476959%_
+                          (map car _%modules476921%_)))
+                    (letrec ((_%compile-stub-obj476962%_
+                              (lambda (_%c-path477109%_)
+                                (gxc#invoke__%
+                                 '#f
+                                 absent-value
+                                 absent-value
                                  (gxc#gerbil-gsc)
                                  (cons '"-obj"
-                                       (append _%gsc-cc-opts465153%_
-                                               (append _%gsc-static-opts465155%_
-                                                       (cons _%c-path465226%_
+                                       (append _%gsc-cc-opts476949%_
+                                               (append _%gsc-static-opts476951%_
+                                                       (cons _%c-path477109%_
                                                              '()))))))))
-                      (let ((__tmp467285
+                      (let ((__tmp479406
                              (lambda ()
-                               (let ((__tmp467286
-                                      (path-directory _%output-bin465139%_)))
+                               (let ((__tmp479407
+                                      (path-directory _%output-bin476925%_)))
                                  (##fast-call
                                   create-directory*__0
-                                  __tmp467286)))))
-                        (##fast-call with-lock gxc#+driver-mutex+ __tmp467285))
+                                  __tmp479407)))))
+                        (##fast-call with-lock gxc#+driver-mutex+ __tmp479406))
                       (gxc#with-output-to-scheme-file
-                       _%output-scm465141%_
+                       _%output-scm476927%_
                        (lambda ()
                          (let ()
                            (declare (not safe))
-                           (_%generate-stub465081%_
-                            _%builtin-modules465163%_))))
+                           (_%generate-stub476899%_
+                            _%builtin-modules476959%_))))
                       (if (let ()
                             (declare (not safe))
                             (gxc#current-compile-invoke-gsc))
-                          (let ((_%compile-it465223%_
+                          (let ((_%compile-it477107%_
                                  (lambda ()
-                                   (gxc#invoke__%
-                                    '#f
-                                    absent-value
-                                    absent-value
-                                    (gxc#gerbil-gsc)
-                                    (cons '"-link"
-                                          (append _%gsc-link-opts465151%_
-                                                  (append _%libgerbil-c465115%_
-                                                          (append _%src-deps-scm465125%_
+                                   (let ((_%private476967%_ '#f))
+                                     (letrec ((_%ensure-private!476999%_
+                                               (lambda ()
+                                                 (if _%private476967%_
+                                                     '#!void
+                                                     (set! _%private476967%_
+                                                           (create-temporary-directory
+                                                            (cons 'path:
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                          (cons _%src-bin-scm465133%_
-                                (cons _%output-scm465141%_ '())))))))
+                          (cons (##string-append
+                                 _%output-scm476927%_
+                                 '".objects")
+                                (cons 'permissions: (cons '448 '())))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                   (for-each
-                                    _%compile-obj465166%_
-                                    (append _%src-deps-scm465125%_
-                                            (cons _%src-bin-scm465133%_
-                                                  (cons _%output-scm465141%_
-                                                        (cons '#f '()))))
-                                    (append _%src-deps-c465127%_
-                                            (cons _%src-bin-c465135%_
-                                                  (cons _%output-c465143%_
-                                                        (cons _%output_-c465147%_
-                                                              '())))))
-                                   (gxc#invoke__%
-                                    '#f
-                                    absent-value
-                                    absent-value
-                                    (gxc#gerbil-gcc)
-                                    (cons '"-w"
-                                          (cons '"-o"
-                                                (cons _%output-bin465139%_
-                                                      (append _%src-deps-o465129%_
-                                                              (cons _%src-bin-o465137%_
+                                                 _%private476967%_))
+                                              (_%prepare-module477000%_
+                                               (lambda (_%scm477049%_)
+                                                 (let* ((_%c477051%_
+                                                         (let ()
+                                                           (declare (not safe))
+                                                           (_%replace-extension-with-c476901%_
+                                                            _%scm477049%_)))
+                                                        (_%o477053%_
+                                                         (let ()
+                                                           (declare (not safe))
+                                                           (_%replace-extension-with-object476902%_
+                                                            _%scm477049%_)))
+                                                        (_%lock477055%_
+                                                         (##string-append
+                                                          _%o477053%_
+                                                          '".lock"))
+                                                        (_%ref477057%_
+                                                         (path-strip-directory
+                                                          (path-strip-extension
+                                                           _%scm477049%_))))
+                                                   (letrec ((_%compile-c477060%_
+                                                             (lambda (_%output477104%_)
+                                                               (cons '"-c"
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                            (cons _%output-o465145%_
-                                  (cons _%output_-o465149%_
-                                        (append _%libgerbil-o465117%_
-                                                (append _%output-ld-opts465157%_
-                                                        (append (if (gxc#gerbil-enable-shared?)
+                             (cons '"-o"
+                                   (cons _%output477104%_
+                                         (cons '"-module-ref"
+                                               (cons _%ref477057%_
+                                                     (cons '"-linker-name"
+                                                           (cons _%ref477057%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                            (cons _%rpath465159%_ '())
-                            '())
-                        (cons '"-L"
-                              (cons _%gerbil-libdir465103%_
-                                    (cons '"-lgambit"
-                                          (let* ((_%modules465171%_
-                                                  (append _%libgerbil-scm465113%_
-                                                          (append _%src-deps-scm465125%_
+                         (append _%gsc-c-opts476947%_
+                                 (cons _%scm477049%_ '())))))))))))
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+                    (_%compile-object477061%_
+                     (lambda (_%input477075%_ _%output477076%_)
+                       (let ((_g479408_
+                              (let* ((_%modules477078%_
+                                      (cons _%scm477049%_ '()))
+                                     (_%modules477087%_ _%modules477078%_))
+                                (gxc#__module-build-options
+                                 _%modules477087%_))))
+                         (begin
+                           #!void
+                           (let ((_%cc477101%_ (##values-ref _g479408_ 0))
+                                 (_%_477102%_ (##values-ref _g479408_ 1)))
+                             (cons '"-obj"
+                                   (cons '"-o"
+                                         (cons _%output477076%_
+                                               (append _%cc477101%_
+                                                       (append _%gsc-cc-opts476949%_
+                                                               (append _%gsc-static-opts476951%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                          (cons _%src-bin-scm465133%_ '()))))
-;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                 (_%modules465180%_
-                                                  _%modules465171%_))
-                                            (gxc#__module-link-options
-                                             _%modules465180%_))))))))))))))))
+                               (cons _%input477075%_ '())))))))))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                   (for-each
-                                    delete-file
-                                    (cons _%output-c465143%_
-                                          (cons _%output_-c465147%_
-                                                (cons _%output-o465145%_
-                                                      (cons _%output_-o465149%_
-                                                            '()))))))))
+                                                     (if (and (##file-exists?
+                                                               _%c477051%_)
+                                                              (##file-exists?
+                                                               _%o477053%_)
+                                                              (if (let ()
+;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                            (##fast-call
+                             file-newer?
+                             _%scm477049%_
+                             _%c477051%_))
+                          '#f
+                          (not (let ()
+                                 (##fast-call
+                                  __file-newer?
+                                  _%c477051%_
+                                  _%o477053%_)))))
+                 (cons _%scm477049%_ (cons _%c477051%_ (cons _%o477053%_ '())))
+                 (if (gxc#writable-lock-path? _%lock477055%_)
+                     (let ()
+                       (gxc#invoke-with-object-file-lock
+                        _%lock477055%_
+                        _%c477051%_
+                        _%scm477049%_
+                        (gxc#gerbil-gsc)
+                        _%compile-c477060%_)
+                       (gxc#invoke-with-object-file-lock
+                        _%lock477055%_
+                        _%o477053%_
+                        _%c477051%_
+                        (gxc#gerbil-gsc)
+                        (lambda (_%$%g477064477066%_)
+                          (let ()
+                            (declare (not safe))
+                            (_%compile-object477061%_
+                             _%c477051%_
+                             _%$%g477064477066%_))))
+                       (cons _%scm477049%_
+                             (cons _%c477051%_ (cons _%o477053%_ '()))))
+                     (let* ((_%tmp477070%_
+                             (path-expand
+                              (path-strip-directory _%c477051%_)
+                              (let ()
+                                (declare (not safe))
+                                (_%ensure-private!476999%_))))
+                            (_%obj477072%_
+                             (let ()
+                               (declare (not safe))
+                               (_%replace-extension-with-object476902%_
+                                _%tmp477070%_))))
+                       (gxc#invoke__%
+                        '#f
+                        absent-value
+                        absent-value
+                        (gxc#gerbil-gsc)
+                        (let ()
+                          (declare (not safe))
+                          (_%compile-c477060%_ _%tmp477070%_)))
+                       (gxc#invoke__%
+                        '#f
+                        absent-value
+                        absent-value
+                        (gxc#gerbil-gsc)
+                        (let ()
+                          (declare (not safe))
+                          (_%compile-object477061%_
+                           _%tmp477070%_
+                           _%obj477072%_)))
+                       (cons _%scm477049%_
+                             (cons _%tmp477070%_
+                                   (cons _%obj477072%_ '())))))))))))
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+                                       (let ((__tmp479410
+                                              (lambda ()
+                                                (let* ((_%resolved477003%_
+                                                        (map _%prepare-module477000%_
+                                                             _%link-modules476923%_))
+                                                       (_%all-scm477005%_
+                                                        (map car
+                                                             _%resolved477003%_))
+                                                       (_%all-c477007%_
+                                                        (map cadr
+                                                             _%resolved477003%_))
+                                                       (_%all-o477009%_
+                                                        (map caddr
+                                                             _%resolved477003%_)))
+                                                  (gxc#invoke__%
+                                                   '#f
+                                                   absent-value
+                                                   absent-value
+                                                   (gxc#gerbil-gsc)
+                                                   (cons '"-link"
+                                                         (append _%gsc-link-opts476937%_
+;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                         (append _%all-c477007%_
+                                 (cons _%output-scm476927%_ '())))))
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+                                                  (for-each
+                                                   _%compile-stub-obj476962%_
+                                                   (cons _%output-c476929%_
+                                                         (cons _%output_-c476933%_
+                                                               '())))
+                                                  (gxc#invoke__%
+                                                   '#f
+                                                   absent-value
+                                                   absent-value
+                                                   (gxc#gerbil-gcc)
+                                                   (cons '"-w"
+                                                         (cons '"-o"
+                                                               (cons _%output-bin476925%_
+;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                             (append _%all-o477009%_
+                                     (cons _%output-o476931%_
+                                           (cons _%output_-o476935%_
+                                                 (append _%output-ld-opts476953%_
+                                                         (append _%configured-ld-opts476955%_
+;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                         (append (if (gxc#gerbil-enable-shared?)
+                                     (cons _%rpath476957%_ '())
+                                     '())
+                                 (cons '"-L"
+                                       (cons _%gerbil-libdir476917%_
+                                             (cons '"-lgambit"
+                                                   (gxc#module-link-options
+                                                    _%all-scm477005%_))))))))))))))
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+                                                  (for-each
+                                                   delete-file
+                                                   (cons _%output-c476929%_
+                                                         (cons _%output_-c476933%_
+                                                               (cons _%output-o476931%_
+;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                             (cons _%output_-o476935%_ '())))))
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+                                                  (let* ((_%output-scm477012%_
+                                                          _%output-scm476927%_)
+                                                         (_%keep-scm?477015%_
+                                                          _%keep-scm?476913%_)
+                                                         (_%files477018%_ '())
+                                                         (_%output-scm477025%_
+                                                          (let ((_%val477022%_
+;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                         _%output-scm477012%_))
+                    _%val477022%_))
+                 (_%files477044%_ _%files477018%_))
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+                                                    (gxc#__delete-exe-stub-files
+                                                     _%output-scm477025%_
+                                                     _%keep-scm?477015%_
+                                                     _%files477044%_)))))
+                                             (__tmp479409
+                                              (lambda ()
+                                                (if (and _%private476967%_
+                                                         (file-exists?
+                                                          _%private476967%_))
+                                                    (gxc#delete-directory*
+                                                     _%private476967%_)
+                                                    '#!void))))
+                                         (##fast-call
+                                          with-unwind-protect
+                                          __tmp479410
+                                          __tmp479409)))))))
                             (if (let ()
                                   (declare (not safe))
                                   (gxc#current-compile-parallel))
                                 (let ()
                                   (##fast-call
                                    gxc#add-compile-job!__0
-                                   _%compile-it465223%_))
+                                   _%compile-it477107%_))
                                 (let ()
                                   (declare (not safe))
-                                  (_%compile-it465223%_))))
+                                  (_%compile-it477107%_))))
                           '#!void))))))
-        (let* ((_%output-bin465093%_
-                (gxc#compile-exe-output-file _%ctx465078%_ _%opts465079%_))
-               (_%output-scm465095%_
-                (string-append _%output-bin465093%_ '"__exe.scm")))
+        (let* ((_%output-bin476905%_
+                (gxc#compile-exe-output-file _%ctx476896%_ _%opts476897%_))
+               (_%output-scm476907%_
+                (string-append _%output-bin476905%_ '"__exe.scm")))
           (declare (not safe))
-          (_%compile-stub465091%_
-           _%output-scm465095%_
-           _%output-bin465093%_)))))
+          (_%compile-stub476903%_
+           _%output-scm476907%_
+           _%output-bin476905%_)))))
   (define gxc#compile-executable-module/full-program-optimization
-    (lambda (_%ctx464860%_ _%opts464861%_)
-      (letrec ((_%reset-declare464863%_
+    (lambda (_%ctx476660%_ _%opts476661%_)
+      (letrec ((_%reset-declare476663%_
                 (lambda ()
                   '(declare
                      (gambit-scheme)
@@ -2567,226 +2875,218 @@
                      (optimize-dead-definitions)
                      (generic)
                      (mostly-fixnum-flonum))))
-               (_%generate-stub464864%_
-                (lambda (_%deps465069%_)
-                  (let ((_%mod-main465071%_
-                         (gxc#find-runtime-symbol _%ctx464860%_ 'main))
-                        (_%reset-decl465072%_
+               (_%generate-stub476664%_
+                (lambda (_%deps476887%_)
+                  (let ((_%mod-main476889%_
+                         (gxc#find-runtime-symbol _%ctx476660%_ 'main))
+                        (_%reset-decl476890%_
                          (let ()
                            (declare (not safe))
-                           (_%reset-declare464863%_)))
-                        (_%user-decl465073%_
+                           (_%reset-declare476663%_)))
+                        (_%user-decl476891%_
                          (let ()
                            (declare (not safe))
-                           (_%user-declare464865%_))))
+                           (_%user-declare476665%_))))
                     (for-each
-                     (lambda (_%dep465075%_)
+                     (lambda (_%dep476893%_)
                        (##write '(##namespace ("")))
                        (newline)
-                       (##write _%reset-decl465072%_)
+                       (##write _%reset-decl476890%_)
                        (newline)
-                       (if _%user-decl465073%_
-                           (begin (##write _%user-decl465073%_) (newline))
+                       (if _%user-decl476891%_
+                           (begin (##write _%user-decl476891%_) (newline))
                            '#!void)
-                       (##write (list 'include _%dep465075%_))
+                       (##write (list 'include _%dep476893%_))
                        (newline))
-                     _%deps465069%_)
+                     _%deps476887%_)
                     (##write (list 'define
                                    '(gerbil-main)
                                    '(gerbil-runtime-init! '())
                                    (cons 'apply
-                                         (cons _%mod-main465071%_
+                                         (cons _%mod-main476889%_
                                                '((cdr (command-line)))))))
                     (##write '(gerbil-main))
                     (newline))))
-               (_%user-declare464865%_
+               (_%user-declare476665%_
                 (lambda ()
-                  (let* ((_%gsc-opts464974%_
+                  (let* ((_%gsc-opts476792%_
                           (let ()
                             (##fast-call
                              pgetq__0
                              'gsc-options:
-                             _%opts464861%_)))
-                         (_%gsc-prelude464976%_
-                          (if _%gsc-opts464974%_
-                              (member '"-prelude" _%gsc-opts464974%_)
+                             _%opts476661%_)))
+                         (_%gsc-prelude476794%_
+                          (if _%gsc-opts476792%_
+                              (member '"-prelude" _%gsc-opts476792%_)
                               '#f))
-                         (_%gsc-prelude464978%_
-                          (if _%gsc-prelude464976%_
+                         (_%gsc-prelude476796%_
+                          (if _%gsc-prelude476794%_
                               (read (open-input-string
-                                     (cadr _%gsc-prelude464976%_)))
+                                     (cadr _%gsc-prelude476794%_)))
                               '#f)))
-                    (let _%lp464981%_ ((_%rest464983%_
-                                        (cons _%gsc-prelude464978%_ '()))
-                                       (_%user-decls464984%_ '()))
-                      (let* ((_%$%rest464985464993%_ _%rest464983%_)
-                             (_%$%else464987465001%_
+                    (let _%lp476799%_ ((_%rest476801%_
+                                        (cons _%gsc-prelude476796%_ '()))
+                                       (_%user-decls476802%_ '()))
+                      (let* ((_%$%rest476803476811%_ _%rest476801%_)
+                             (_%$%else476805476819%_
                               (lambda ()
-                                (if (null? _%user-decls464984%_)
+                                (if (null? _%user-decls476802%_)
                                     '#f
                                     (cons 'declare
-                                          (reverse _%user-decls464984%_)))))
-                             (_%$%K464989465057%_
-                              (lambda (_%rest465004%_ _%expr465005%_)
-                                (let* ((_%$%expr465006465018%_ _%expr465005%_)
-                                       (_%$%else465009465026%_
+                                          (reverse _%user-decls476802%_)))))
+                             (_%$%K476807476875%_
+                              (lambda (_%rest476822%_ _%expr476823%_)
+                                (let* ((_%$%expr476824476836%_ _%expr476823%_)
+                                       (_%$%else476827476844%_
                                         (lambda ()
                                           (let ()
                                             (declare (not safe))
-                                            (_%lp464981%_
-                                             _%rest465004%_
-                                             _%user-decls464984%_)))))
-                                  (let ((_%$%K465014465047%_
-                                         (lambda (_%decls465045%_)
-                                           (let ((__tmp467287
+                                            (_%lp476799%_
+                                             _%rest476822%_
+                                             _%user-decls476802%_)))))
+                                  (let ((_%$%K476832476865%_
+                                         (lambda (_%decls476863%_)
+                                           (let ((__tmp479411
                                                   (let ()
                                                     (##fast-call
                                                      foldl__0
                                                      cons
-                                                     _%user-decls464984%_
-                                                     _%decls465045%_))))
+                                                     _%user-decls476802%_
+                                                     _%decls476863%_))))
                                              (declare (not safe))
-                                             (_%lp464981%_
-                                              _%rest465004%_
-                                              __tmp467287))))
-                                        (_%$%K465011465032%_
-                                         (lambda (_%exprs465030%_)
-                                           (let ((__tmp467288
-                                                  (append _%exprs465030%_
-                                                          _%rest465004%_)))
+                                             (_%lp476799%_
+                                              _%rest476822%_
+                                              __tmp479411))))
+                                        (_%$%K476829476850%_
+                                         (lambda (_%exprs476848%_)
+                                           (let ((__tmp479412
+                                                  (append _%exprs476848%_
+                                                          _%rest476822%_)))
                                              (declare (not safe))
-                                             (_%lp464981%_
-                                              __tmp467288
-                                              _%user-decls464984%_)))))
-                                    (if (pair? _%$%expr465006465018%_)
-                                        (let ((_%$%tl465016465052%_
-                                               (##cdr _%$%expr465006465018%_))
-                                              (_%$%hd465015465050%_
-                                               (##car _%$%expr465006465018%_)))
-                                          (if (##eq? _%$%hd465015465050%_
+                                             (_%lp476799%_
+                                              __tmp479412
+                                              _%user-decls476802%_)))))
+                                    (if (pair? _%$%expr476824476836%_)
+                                        (let ((_%$%tl476834476870%_
+                                               (##cdr _%$%expr476824476836%_))
+                                              (_%$%hd476833476868%_
+                                               (##car _%$%expr476824476836%_)))
+                                          (if (##eq? _%$%hd476833476868%_
                                                      'declare)
-                                              (let ((_%decls465055%_
-                                                     _%$%tl465016465052%_))
+                                              (let ((_%decls476873%_
+                                                     _%$%tl476834476870%_))
                                                 (declare (not safe))
-                                                (_%$%K465014465047%_
-                                                 _%decls465055%_))
-                                              (if (##eq? _%$%hd465015465050%_
+                                                (_%$%K476832476865%_
+                                                 _%decls476873%_))
+                                              (if (##eq? _%$%hd476833476868%_
                                                          'begin)
-                                                  (let ((_%exprs465040%_
-                                                         _%$%tl465016465052%_))
+                                                  (let ((_%exprs476858%_
+                                                         _%$%tl476834476870%_))
                                                     (declare (not safe))
-                                                    (_%$%K465011465032%_
-                                                     _%exprs465040%_))
+                                                    (_%$%K476829476850%_
+                                                     _%exprs476858%_))
                                                   (let ()
                                                     (declare (not safe))
-                                                    (_%$%else465009465026%_)))))
+                                                    (_%$%else476827476844%_)))))
                                         (let ()
                                           (declare (not safe))
-                                          (_%$%else465009465026%_))))))))
-                        (if (pair? _%$%rest464985464993%_)
-                            (let ((_%$%hd464990465060%_
-                                   (##car _%$%rest464985464993%_))
-                                  (_%$%tl464991465062%_
-                                   (##cdr _%$%rest464985464993%_)))
-                              (let* ((_%expr465065%_ _%$%hd464990465060%_)
-                                     (_%rest465067%_ _%$%tl464991465062%_))
+                                          (_%$%else476827476844%_))))))))
+                        (if (pair? _%$%rest476803476811%_)
+                            (let ((_%$%hd476808476878%_
+                                   (##car _%$%rest476803476811%_))
+                                  (_%$%tl476809476880%_
+                                   (##cdr _%$%rest476803476811%_)))
+                              (let* ((_%expr476883%_ _%$%hd476808476878%_)
+                                     (_%rest476885%_ _%$%tl476809476880%_))
                                 (declare (not safe))
-                                (_%$%K464989465057%_
-                                 _%rest465067%_
-                                 _%expr465065%_)))
+                                (_%$%K476807476875%_
+                                 _%rest476885%_
+                                 _%expr476883%_)))
                             (let ()
                               (declare (not safe))
-                              (_%$%else464987465001%_))))))))
-               (_%compile-stub464866%_
-                (lambda (_%output-scm464873%_ _%output-bin464874%_)
-                  (let* ((_%gerbil-home464876%_
+                              (_%$%else476805476819%_))))))))
+               (_%compile-stub476666%_
+                (lambda (_%output-scm476673%_ _%output-bin476674%_)
+                  (let* ((_%keep-scm?476676%_
+                          (let ()
+                            (declare (not safe))
+                            (gxc#current-compile-keep-scm)))
+                         (_%gerbil-home476678%_
                           (##getenv
                            '"GERBIL_BUILD_PREFIX"
                            (let () (##fast-call gerbil-home))))
-                         (_%gerbil-libdir464878%_
-                          (path-expand '"lib" _%gerbil-home464876%_))
-                         (_%runtime464880%_
-                          (map gxc#find-static-module-file
-                               gxc#gerbil-runtime-modules))
-                         (_%gambit-sharp464882%_
+                         (_%gerbil-libdir476680%_
+                          (path-expand '"lib" _%gerbil-home476678%_))
+                         (_%sources476682%_
+                          (let ((__tmp479413
+                                 (gxc#resolve-link-modules
+                                  _%ctx476660%_
+                                  _%gerbil-libdir476680%_
+                                  '#f)))
+                            (##fast-call filter-map__0 cdr __tmp479413)))
+                         (_%gambit-sharp476684%_
                           (path-expand
                            '"lib/_gambit#.scm"
-                           _%gerbil-home464876%_))
-                         (_%include-gambit-sharp464884%_
-                          (gxc#include-source _%gambit-sharp464882%_))
-                         (_%bin-scm464886%_
-                          (gxc#find-static-module-file _%ctx464860%_))
-                         (_%deps464888%_
-                          (gxc#find-runtime-module-deps _%ctx464860%_))
-                         (_%deps464890%_
-                          (map gxc#find-static-module-file _%deps464888%_))
-                         (_%deps464895%_
-                          (filter (lambda (_%$obj464892%_)
-                                    (not (gxc#file-empty? _%$obj464892%_)))
-                                  _%deps464890%_))
-                         (_%deps464899%_
-                          (filter (lambda (_%f464897%_)
-                                    (not (member _%f464897%_
-                                                 _%runtime464880%_)))
-                                  _%deps464895%_))
-                         (_%output-base464901%_
+                           _%gerbil-home476678%_))
+                         (_%include-gambit-sharp476686%_
+                          (gxc#include-source _%gambit-sharp476684%_))
+                         (_%output-base476688%_
                           (##string-append
-                           (path-strip-extension _%output-scm464873%_)))
-                         (_%output-c464903%_
-                          (##string-append _%output-base464901%_ '".c"))
-                         (_%output-o464905%_
+                           (path-strip-extension _%output-scm476673%_)))
+                         (_%output-c476690%_
+                          (##string-append _%output-base476688%_ '".c"))
+                         (_%output-o476692%_
                           (##string-append
-                           _%output-base464901%_
+                           _%output-base476688%_
                            gxc#compiler-obj-suffix))
-                         (_%output-c_464907%_
-                          (##string-append _%output-base464901%_ '"_.c"))
-                         (_%output-o_464909%_
+                         (_%output-c_476694%_
+                          (##string-append _%output-base476688%_ '"_.c"))
+                         (_%output-o_476696%_
                           (##string-append
-                           _%output-base464901%_
+                           _%output-base476688%_
                            (##string-append '"_" gxc#compiler-obj-suffix)))
-                         (_%gsc-link-opts464911%_ (gxc#gsc-link-options__0))
-                         (_%gsc-cc-opts464913%_
+                         (_%gsc-link-opts476698%_ (gxc#gsc-link-options__0))
+                         (_%gsc-cc-opts476700%_
                           (gxc#gsc-cc-options__%__0 '#f '#t))
-                         (_%gsc-static-opts464915%_
+                         (_%gsc-static-opts476702%_
                           (gxc#gsc-static-include-options
-                           (path-expand '"static" _%gerbil-libdir464878%_)))
-                         (_%output-ld-opts464917%_ (gxc#gcc-ld-options))
-                         (_%gsc-gx-macros464919%_
+                           (path-expand '"static" _%gerbil-libdir476680%_)))
+                         (_%output-ld-opts476704%_ (gxc#gcc-ld-options))
+                         (_%configured-ld-opts476706%_
+                          (gxc#gerbil-configured-ld-options__0))
+                         (_%gsc-gx-macros476708%_
                           (if (let () (##fast-call gerbil-runtime-smp?))
                               (cons '"-e"
                                     (cons '"(define-cond-expand-feature|enable-smp|)"
                                           (cons '"-e"
-                                                (cons _%include-gambit-sharp464884%_
+                                                (cons _%include-gambit-sharp476686%_
                                                       '()))))
                               (cons '"-e"
-                                    (cons _%include-gambit-sharp464884%_
+                                    (cons _%include-gambit-sharp476686%_
                                           '()))))
-                         (_%gsc-link-opts464921%_
-                          (append _%gsc-link-opts464911%_
-                                  _%gsc-gx-macros464919%_))
-                         (_%rpath464923%_
-                          (gxc#gerbil-rpath _%gerbil-libdir464878%_)))
-                    (let ((__tmp467289
+                         (_%gsc-link-opts476710%_
+                          (append _%gsc-link-opts476698%_
+                                  _%gsc-gx-macros476708%_))
+                         (_%rpath476712%_
+                          (gxc#gerbil-rpath _%gerbil-libdir476680%_)))
+                    (let ((__tmp479414
                            (lambda ()
-                             (let ((__tmp467290
-                                    (path-directory _%output-bin464874%_)))
+                             (let ((__tmp479415
+                                    (path-directory _%output-bin476674%_)))
                                (##fast-call
                                 create-directory*__0
-                                __tmp467290)))))
-                      (##fast-call with-lock gxc#+driver-mutex+ __tmp467289))
+                                __tmp479415)))))
+                      (##fast-call with-lock gxc#+driver-mutex+ __tmp479414))
                     (gxc#with-output-to-scheme-file
-                     _%output-scm464873%_
+                     _%output-scm476673%_
                      (lambda ()
-                       (let ((__tmp467291
-                              (append _%runtime464880%_
-                                      (append _%deps464899%_
-                                              (cons _%bin-scm464886%_ '())))))
+                       (let ()
                          (declare (not safe))
-                         (_%generate-stub464864%_ __tmp467291))))
+                         (_%generate-stub476664%_ _%sources476682%_))))
                     (if (let ()
                           (declare (not safe))
                           (gxc#current-compile-invoke-gsc))
-                        (let ((_%compile-it464971%_
+                        (let ((_%compile-it476789%_
                                (lambda ()
                                  (gxc#invoke__%
                                   '#f
@@ -2795,710 +3095,509 @@
                                   (gxc#gerbil-gsc)
                                   (cons '"-link"
                                         (cons '"-o"
-                                              (cons _%output-c_464907%_
-                                                    (append _%gsc-link-opts464921%_
-                                                            (cons _%output-scm464873%_
+                                              (cons _%output-c_476694%_
+                                                    (append _%gsc-link-opts476710%_
+                                                            (cons _%output-scm476673%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                           '()))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                 (gxc#invoke__%
-                                  '#f
-                                  absent-value
-                                  absent-value
-                                  (gxc#gerbil-gsc)
-                                  (cons '"-obj"
-                                        (append _%gsc-cc-opts464913%_
-                                                (append _%gsc-static-opts464915%_
-                                                        (cons _%output-c464903%_
-                                                              (cons _%output-c_464907%_
+                                 (let ((_g479416_
+                                        (let* ((_%modules476718%_
+                                                _%sources476682%_)
+                                               (_%modules476727%_
+                                                (let ((_%val476722%_
+                                                       _%modules476718%_))
+                                                  (if (let ()
+                                                        (##fast-call
+                                                         list-of?__1
+                                                         true
+                                                         _%val476722%_))
+                                                      _%val476722%_
+                                                      (begin
+                                                        (let ()
+                                                          (declare (not safe))
+                                                          (raise-contract-violation-error
+                                                           '"contract violation"
+                                                           'context:
+                                                           'gerbil/compiler/driver
+                                                           'contract:
+                                                           '((lambda (val)
+                                                               (and (true val)
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                            '()))))))
+                            (list-of? true val)))
+                     val)
+                   'value:
+                   _%val476722%_))
+                '#!void)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                 (gxc#invoke__%
-                                  '#f
-                                  absent-value
-                                  absent-value
-                                  (gxc#gerbil-gcc)
-                                  (cons '"-w"
-                                        (cons '"-o"
-                                              (cons _%output-bin464874%_
-                                                    (cons _%output-o464905%_
-                                                          (cons _%output-o_464909%_
-                                                                (append _%output-ld-opts464917%_
+                                          (gxc#__module-build-options
+                                           _%modules476727%_))))
+                                   (begin
+                                     #!void
+                                     (let ((_%cc476757%_
+                                            (##values-ref _g479416_ 0))
+                                           (_%ld476758%_
+                                            (##values-ref _g479416_ 1)))
+                                       (begin
+                                         (gxc#invoke__%
+                                          '#f
+                                          absent-value
+                                          absent-value
+                                          (gxc#gerbil-gsc)
+                                          (cons '"-obj"
+                                                (append _%cc476757%_
+                                                        (append _%gsc-cc-opts476700%_
+                                                                (append _%gsc-static-opts476702%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                                (append (if (gxc#gerbil-enable-shared?)
-                                            (cons _%rpath464923%_ '())
-                                            '())
-                                        (cons '"-L"
-                                              (cons _%gerbil-libdir464878%_
-                                                    (cons '"-lgambit"
-                                                          (let* ((_%modules464929%_
+                                (cons _%output-c476690%_
+                                      (cons _%output-c_476694%_ '())))))))
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+                                         (gxc#invoke__%
+                                          '#f
+                                          absent-value
+                                          absent-value
+                                          (gxc#gerbil-gcc)
+                                          (cons '"-w"
+                                                (cons '"-o"
+                                                      (cons _%output-bin476674%_
+                                                            (cons _%output-o476692%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                          (append _%runtime464880%_
-                                  (append _%deps464899%_
-                                          (cons _%bin-scm464886%_ '()))))
-                         (_%modules464938%_ _%modules464929%_))
-                    (gxc#__module-link-options
-                     _%modules464938%_))))))))))))))))
+                          (cons _%output-o_476696%_
+                                (append _%output-ld-opts476704%_
+                                        (append _%configured-ld-opts476706%_
+                                                (append (if (gxc#gerbil-enable-shared?)
+                                                            (cons _%rpath476712%_
+;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                          '())
+                    '())
+                (cons '"-L"
+                      (cons _%gerbil-libdir476680%_
+                            (cons '"-lgambit" _%ld476758%_))))))))))))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+                                 (let* ((_%output-scm476760%_
+                                         _%output-scm476673%_)
+                                        (_%keep-scm?476763%_
+                                         _%keep-scm?476676%_)
+                                        (_%files476766%_
+                                         (cons _%output-c476690%_
+                                               (cons _%output-c_476694%_
+                                                     (cons _%output-o476692%_
+                                                           (cons _%output-o_476696%_
+;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                         '())))))
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+                                        (_%output-scm476773%_
+                                         (let ((_%val476770%_
+                                                _%output-scm476760%_))
+                                           (if (string? _%val476770%_)
+                                               _%val476770%_
+                                               (begin
+                                                 (let ()
+                                                   (declare (not safe))
+                                                   (raise-contract-violation-error
+                                                    '"contract violation"
+                                                    'context:
+                                                    'gerbil/compiler/driver
+                                                    'contract:
+                                                    '(string? val)
+                                                    'value:
+                                                    _%val476770%_))
+                                                 '#!void))))
+                                        (_%files476785%_ _%files476766%_))
+                                   (gxc#__delete-exe-stub-files
+                                    _%output-scm476773%_
+                                    _%keep-scm?476763%_
+                                    _%files476785%_)))))
                           (if (let ()
                                 (declare (not safe))
                                 (gxc#current-compile-parallel))
                               (let ()
                                 (##fast-call
                                  gxc#add-compile-job!__0
-                                 _%compile-it464971%_))
+                                 _%compile-it476789%_))
                               (let ()
                                 (declare (not safe))
-                                (_%compile-it464971%_))))
+                                (_%compile-it476789%_))))
                         '#!void)))))
-        (let* ((_%output-bin464868%_
-                (gxc#compile-exe-output-file _%ctx464860%_ _%opts464861%_))
-               (_%output-scm464870%_
-                (string-append _%output-bin464868%_ '"__exe.scm")))
+        (let* ((_%output-bin476668%_
+                (gxc#compile-exe-output-file _%ctx476660%_ _%opts476661%_))
+               (_%output-scm476670%_
+                (string-append _%output-bin476668%_ '"__exe.scm")))
           (declare (not safe))
-          (_%compile-stub464866%_
-           _%output-scm464870%_
-           _%output-bin464868%_)))))
+          (_%compile-stub476666%_
+           _%output-scm476670%_
+           _%output-bin476668%_)))))
   (define gxc#find-export-binding
-    (lambda (_%ctx464809%_ _%id464810%_)
-      (let ((_%$e464856%_
-             (let ((__tmp467293
-                    (lambda (_%$%e464811464813%_)
-                      (let* ((_%$%$%e464811464815464825%_ _%$%e464811464813%_)
-                             (_%$%else464817464833%_ (lambda () '#f))
-                             (_%$%K464819464837%_ (lambda () '#t)))
+    (lambda (_%ctx476609%_ _%id476610%_)
+      (let ((_%$e476656%_
+             (let ((__tmp479418
+                    (lambda (_%$%e476611476613%_)
+                      (let* ((_%$%$%e476611476615476625%_ _%$%e476611476613%_)
+                             (_%$%else476617476633%_ (lambda () '#f))
+                             (_%$%K476619476637%_ (lambda () '#t)))
                         (if (##structure-direct-instance-of?
-                             _%$%$%e464811464815464825%_
+                             _%$%$%e476611476615476625%_
                              'gx#module-export::t)
-                            (let* ((_%$%e464820464840%_
+                            (let* ((_%$%e476620476640%_
                                     (##unchecked-structure-ref
-                                     _%$%$%e464811464815464825%_
+                                     _%$%$%e476611476615476625%_
                                      '1
                                      '#f
                                      '#f))
-                                   (_%$%e464821464843%_
+                                   (_%$%e476621476643%_
                                     (##unchecked-structure-ref
-                                     _%$%$%e464811464815464825%_
+                                     _%$%$%e476611476615476625%_
                                      '2
                                      '#f
                                      '#f))
-                                   (_%$%e464822464846%_
+                                   (_%$%e476622476646%_
                                     (##unchecked-structure-ref
-                                     _%$%$%e464811464815464825%_
+                                     _%$%$%e476611476615476625%_
                                      '3
                                      '#f
                                      '#f)))
-                              (if (##eq? _%$%e464822464846%_ '0)
-                                  (let ((_%$%e464823464849%_
+                              (if (##eq? _%$%e476622476646%_ '0)
+                                  (let ((_%$%e476623476649%_
                                          (##unchecked-structure-ref
-                                          _%$%$%e464811464815464825%_
+                                          _%$%$%e476611476615476625%_
                                           '4
                                           '#f
                                           '#f)))
-                                    (if (eq? _%$%e464823464849%_ _%id464810%_)
+                                    (if (eq? _%$%e476623476649%_ _%id476610%_)
                                         (let ()
                                           (declare (not safe))
-                                          (_%$%K464819464837%_))
+                                          (_%$%K476619476637%_))
                                         (let ()
                                           (declare (not safe))
-                                          (_%$%else464817464833%_))))
+                                          (_%$%else476617476633%_))))
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%else464817464833%_))))
+                                    (_%$%else476617476633%_))))
                             (let ()
                               (declare (not safe))
-                              (_%$%else464817464833%_))))))
-                   (__tmp467292
+                              (_%$%else476617476633%_))))))
+                   (__tmp479417
                     (##structure-ref
-                     _%ctx464809%_
+                     _%ctx476609%_
                      '9
                      gx#module-context::t
                      '#f)))
-               (##fast-call find __tmp467293 __tmp467292))))
-        (if _%$e464856%_
-            (let () (##fast-call gx#core-resolve-module-export _%$e464856%_))
+               (##fast-call find __tmp479418 __tmp479417))))
+        (if _%$e476656%_
+            (let () (##fast-call gx#core-resolve-module-export _%$e476656%_))
             '#f))))
   (define gxc#find-runtime-symbol
-    (lambda (_%ctx464800%_ _%id464801%_)
-      (let ((_%$e464803%_
-             (gxc#find-export-binding _%ctx464800%_ _%id464801%_)))
-        (if _%$e464803%_
-            (let ((_%bind464806%_ _%$e464803%_))
+    (lambda (_%ctx476600%_ _%id476601%_)
+      (let ((_%$e476603%_
+             (gxc#find-export-binding _%ctx476600%_ _%id476601%_)))
+        (if _%$e476603%_
+            (let ((_%bind476606%_ _%$e476603%_))
               (if (##structure-instance-of?
-                   _%bind464806%_
+                   _%bind476606%_
                    'gx#runtime-binding::t)
                   '#!void
                   (let ()
                     (declare (not safe))
                     (gxc#raise-compile-error
                      '"export is not a runtime binding"
-                     _%id464801%_)))
-              (##unchecked-structure-ref _%bind464806%_ '1 '#f '#f))
-            (let ((__tmp467294
+                     _%id476601%_)))
+              (##unchecked-structure-ref _%bind476606%_ '1 '#f '#f))
+            (let ((__tmp479419
                    (##structure-ref
-                    _%ctx464800%_
+                    _%ctx476600%_
                     '1
                     gx#expander-context::t
                     '#f)))
               (declare (not safe))
               (gxc#raise-compile-error
                '"module does not export symbol"
-               __tmp467294
-               _%id464801%_))))))
-  (define gxc#find-runtime-module-deps
-    (lambda (_%ctx464420%_)
-      (letrec* ((_%ht464422%_
-                 (let () (declare (not safe)) (make-hash-table-eq)))
-                (_%import-set-template464425%_
-                 (lambda (_%in464745%_ _%phi464746%_)
-                   (let ((_%iphi464748%_
-                          (fx+ _%phi464746%_
-                               (##direct-structure-ref
-                                _%in464745%_
-                                '2
-                                gx#import-set::t
-                                '#f)))
-                         (_%imports464749%_
-                          (##structure-ref
-                           (##direct-structure-ref
-                            _%in464745%_
-                            '1
-                            gx#import-set::t
-                            '#f)
-                           '8
-                           gx#module-context::t
-                           '#f)))
-                     (let _%lp464751%_ ((_%rest464753%_ _%imports464749%_)
-                                        (_%r464754%_ '()))
-                       (let* ((_%$%rest464755464763%_ _%rest464753%_)
-                              (_%$%else464757464771%_ (lambda () _%r464754%_))
-                              (_%$%K464759464788%_
-                               (lambda (_%rest464774%_ _%in464775%_)
-                                 (if (##structure-instance-of?
-                                      _%in464775%_
-                                      'gx#module-context::t)
-                                     (if (##fxzero? _%iphi464748%_)
-                                         (let ((__tmp467295
-                                                (cons _%in464775%_
-                                                      _%r464754%_)))
-                                           (declare (not safe))
-                                           (_%lp464751%_
-                                            _%rest464774%_
-                                            __tmp467295))
-                                         (let ()
-                                           (declare (not safe))
-                                           (_%lp464751%_
-                                            _%rest464774%_
-                                            _%r464754%_)))
-                                     (if (##structure-direct-instance-of?
-                                          _%in464775%_
-                                          'gx#module-import::t)
-                                         (let ((_%iphi464779%_
-                                                (fx+ _%phi464746%_
-                                                     (##unchecked-structure-ref
-                                                      _%in464775%_
-                                                      '3
-                                                      '#f
-                                                      '#f))))
-                                           (if (##fxzero? _%iphi464779%_)
-                                               (let ((__tmp467296
-                                                      (cons (##direct-structure-ref
-                                                             (##unchecked-structure-ref
-                                                              _%in464775%_
-                                                              '1
-                                                              '#f
-                                                              '#f)
-                                                             '1
-                                                             gx#module-export::t
-                                                             '#f)
-                                                            _%r464754%_)))
-                                                 (declare (not safe))
-                                                 (_%lp464751%_
-                                                  _%rest464774%_
-                                                  __tmp467296))
-                                               (let ()
-                                                 (declare (not safe))
-                                                 (_%lp464751%_
-                                                  _%rest464774%_
-                                                  _%r464754%_))))
-                                         (if (##structure-direct-instance-of?
-                                              _%in464775%_
-                                              'gx#import-set::t)
-                                             (let ((_%xphi464782%_
-                                                    (fx+ _%iphi464748%_
-                                                         (##unchecked-structure-ref
-                                                          _%in464775%_
-                                                          '2
-                                                          '#f
-                                                          '#f))))
-                                               (if (##fxzero? _%xphi464782%_)
-                                                   (let ((__tmp467297
-                                                          (cons (##unchecked-structure-ref
-;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         _%in464775%_
-                         '1
-                         '#f
-                         '#f)
-                        _%r464754%_)))
-;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                     (declare (not safe))
-                                                     (_%lp464751%_
-                                                      _%rest464774%_
-                                                      __tmp467297))
-                                                   (if (##fxpositive?
-                                                        _%xphi464782%_)
-                                                       (let ((__tmp467298
-                                                              (let ((__tmp467299
-;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                             (let ()
-                               (declare (not safe))
-                               (_%import-set-template464425%_
-                                _%in464775%_
-                                _%iphi464748%_))))
-                        (##fast-call foldl__0 cons _%r464754%_ __tmp467299))))
-                 (declare (not safe))
-                 (_%lp464751%_ _%rest464774%_ __tmp467298))
-               (let ()
-                 (declare (not safe))
-                 (_%lp464751%_ _%rest464774%_ _%r464754%_)))))
-;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                             (let ()
-                                               (declare (not safe))
-                                               (_%lp464751%_
-                                                _%rest464774%_
-                                                _%r464754%_))))))))
-                         (if (pair? _%$%rest464755464763%_)
-                             (let ((_%$%hd464760464791%_
-                                    (##car _%$%rest464755464763%_))
-                                   (_%$%tl464761464793%_
-                                    (##cdr _%$%rest464755464763%_)))
-                               (let* ((_%in464796%_ _%$%hd464760464791%_)
-                                      (_%rest464798%_ _%$%tl464761464793%_))
-                                 (declare (not safe))
-                                 (_%$%K464759464788%_
-                                  _%rest464798%_
-                                  _%in464796%_)))
-                             (let ()
-                               (declare (not safe))
-                               (_%$%else464757464771%_))))))))
-                (_%find-deps464426%_
-                 (lambda (_%rest464434%_ _%deps464435%_)
-                   (let* ((_%$%rest464436464444%_ _%rest464434%_)
-                          (_%$%else464438464452%_ (lambda () _%deps464435%_))
-                          (_%$%K464440464733%_
-                           (lambda (_%rest464455%_ _%hd464456%_)
-                             (if (##structure-instance-of?
-                                  _%hd464456%_
-                                  'gx#module-context::t)
-                                 (let ((_%id464459%_
-                                        (##unchecked-structure-ref
-                                         _%hd464456%_
-                                         '1
-                                         '#f
-                                         '#f))
-                                       (_%imports464460%_
-                                        (##unchecked-structure-ref
-                                         _%hd464456%_
-                                         '8
-                                         '#f
-                                         '#f)))
-                                   (if (let* ((_%h464474%_ _%ht464422%_)
-                                              (_%key464477%_ _%id464459%_)
-                                              (_%key464498%_
-                                               (let ((_%owner464490%_
-                                                      _%h464474%_)
-                                                     (_%candidate464492%_
-                                                      _%key464477%_))
-                                                 _%candidate464492%_)))
-                                         (##fast-call
-                                          __hash-get
-                                          _%h464474%_
-                                          _%key464498%_))
-                                       (let ()
-                                         (declare (not safe))
-                                         (_%find-deps464426%_
-                                          _%rest464455%_
-                                          _%deps464435%_))
-                                       (let ((_%$e464501%_
-                                              (let ()
-                                                (##fast-call
-                                                 gx#core-context-prelude__%
-                                                 _%hd464456%_))))
-                                         (if _%$e464501%_
-                                             (let* ((_%pre464504%_
-                                                     _%$e464501%_)
-                                                    (_%xdeps464506%_
-                                                     (let ((__tmp467300
-                                                            (cons _%pre464504%_
-;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                          _%imports464460%_)))
-               (declare (not safe))
-               (_%find-deps464426%_ __tmp467300 _%deps464435%_))))
-;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                               (let* ((_%h464516%_
-                                                       _%ht464422%_)
-                                                      (_%key464519%_
-                                                       _%id464459%_)
-                                                      (_%value464522%_
-                                                       _%hd464456%_)
-                                                      (_%key464544%_
-                                                       (let ((_%owner464536%_
-                                                              _%h464516%_)
-                                                             (_%candidate464538%_
-                                                              _%key464519%_))
-                                                         _%candidate464538%_))
-                                                      (_%value464554%_
-                                                       (let ((_%owner464546%_
-                                                              _%h464516%_)
-                                                             (_%candidate464548%_
-                                                              _%value464522%_))
-                                                         _%candidate464548%_)))
-                                                 (##fast-call
-                                                  __hash-put!
-                                                  _%h464516%_
-                                                  _%key464544%_
-                                                  _%value464554%_))
-                                               (let ((__tmp467301
-                                                      (cons _%hd464456%_
-                                                            _%xdeps464506%_)))
-                                                 (declare (not safe))
-                                                 (_%find-deps464426%_
-                                                  _%rest464455%_
-                                                  __tmp467301)))
-                                             (let ((_%xdeps464557%_
-                                                    (let ()
-                                                      (declare (not safe))
-                                                      (_%find-deps464426%_
-                                                       _%imports464460%_
-                                                       _%deps464435%_))))
-                                               (let* ((_%h464566%_
-                                                       _%ht464422%_)
-                                                      (_%key464569%_
-                                                       _%id464459%_)
-                                                      (_%value464572%_
-                                                       _%hd464456%_)
-                                                      (_%key464594%_
-                                                       (let ((_%owner464586%_
-                                                              _%h464566%_)
-                                                             (_%candidate464588%_
-                                                              _%key464569%_))
-                                                         _%candidate464588%_))
-                                                      (_%value464604%_
-                                                       (let ((_%owner464596%_
-                                                              _%h464566%_)
-                                                             (_%candidate464598%_
-                                                              _%value464572%_))
-                                                         _%candidate464598%_)))
-                                                 (##fast-call
-                                                  __hash-put!
-                                                  _%h464566%_
-                                                  _%key464594%_
-                                                  _%value464604%_))
-                                               (let ((__tmp467302
-                                                      (cons _%hd464456%_
-                                                            _%xdeps464557%_)))
-                                                 (declare (not safe))
-                                                 (_%find-deps464426%_
-                                                  _%rest464455%_
-                                                  __tmp467302)))))))
-                                 (if (##structure-instance-of?
-                                      _%hd464456%_
-                                      'gx#prelude-context::t)
-                                     (let ((_%id464607%_
-                                            (##unchecked-structure-ref
-                                             _%hd464456%_
-                                             '1
-                                             '#f
-                                             '#f)))
-                                       (if (let* ((_%h464616%_ _%ht464422%_)
-                                                  (_%key464619%_ _%id464607%_)
-                                                  (_%key464640%_
-                                                   (let ((_%owner464632%_
-                                                          _%h464616%_)
-                                                         (_%candidate464634%_
-                                                          _%key464619%_))
-                                                     _%candidate464634%_)))
-                                             (##fast-call
-                                              __hash-get
-                                              _%h464616%_
-                                              _%key464640%_))
-                                           (let ()
-                                             (declare (not safe))
-                                             (_%find-deps464426%_
-                                              _%rest464455%_
-                                              _%deps464435%_))
-                                           (let ((_%xdeps464644%_
-                                                  (let ((__tmp467303
-                                                         (##unchecked-structure-ref
-                                                          _%hd464456%_
-                                                          '7
-                                                          '#f
-                                                          '#f)))
-                                                    (declare (not safe))
-                                                    (_%find-deps464426%_
-                                                     __tmp467303
-                                                     _%deps464435%_))))
-                                             (if (let* ((_%h464653%_
-                                                         _%ht464422%_)
-                                                        (_%key464656%_
-                                                         _%id464607%_)
-                                                        (_%key464677%_
-                                                         (let ((_%owner464669%_
-                                                                _%h464653%_)
-                                                               (_%candidate464671%_
-                                                                _%key464656%_))
-                                                           _%candidate464671%_)))
-                                                   (##fast-call
-                                                    __hash-get
-                                                    _%h464653%_
-                                                    _%key464677%_))
-                                                 (let ()
-                                                   (declare (not safe))
-                                                   (_%find-deps464426%_
-                                                    _%rest464455%_
-                                                    _%xdeps464644%_))
-                                                 (begin
-                                                   (let* ((_%h464684%_
-                                                           _%ht464422%_)
-                                                          (_%key464687%_
-                                                           _%id464607%_)
-                                                          (_%value464690%_
-                                                           _%hd464456%_)
-                                                          (_%key464712%_
-                                                           (let ((_%owner464704%_
-;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                          _%h464684%_)
-                         (_%candidate464706%_ _%key464687%_))
-                     _%candidate464706%_))
-                  (_%value464722%_
-                   (let ((_%owner464714%_ _%h464684%_)
-                         (_%candidate464716%_ _%value464690%_))
-                     _%candidate464716%_)))
-;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                     (##fast-call
-                                                      __hash-put!
-                                                      _%h464684%_
-                                                      _%key464712%_
-                                                      _%value464722%_))
-                                                   (let ((__tmp467304
-                                                          (cons _%hd464456%_
-                                                                _%xdeps464644%_)))
-                                                     (declare (not safe))
-                                                     (_%find-deps464426%_
-                                                      _%rest464455%_
-                                                      __tmp467304)))))))
-                                     (if (##structure-direct-instance-of?
-                                          _%hd464456%_
-                                          'gx#module-import::t)
-                                         (if (fxzero? (##unchecked-structure-ref
-                                                       _%hd464456%_
-                                                       '3
-                                                       '#f
-                                                       '#f))
-                                             (let ((__tmp467305
-                                                    (cons (##unchecked-structure-ref
-                                                           _%hd464456%_
-                                                           '1
-                                                           '#f
-                                                           '#f)
-                                                          _%rest464455%_)))
-                                               (declare (not safe))
-                                               (_%find-deps464426%_
-                                                __tmp467305
-                                                _%deps464435%_))
-                                             (let ()
-                                               (declare (not safe))
-                                               (_%find-deps464426%_
-                                                _%rest464455%_
-                                                _%deps464435%_)))
-                                         (if (##structure-direct-instance-of?
-                                              _%hd464456%_
-                                              'gx#module-export::t)
-                                             (let ((__tmp467306
-                                                    (cons (##unchecked-structure-ref
-                                                           _%hd464456%_
-                                                           '1
-                                                           '#f
-                                                           '#f)
-                                                          _%rest464455%_)))
-                                               (declare (not safe))
-                                               (_%find-deps464426%_
-                                                __tmp467306
-                                                _%deps464435%_))
-                                             (if (##structure-direct-instance-of?
-                                                  _%hd464456%_
-                                                  'gx#import-set::t)
-                                                 (if (fxzero? (##unchecked-structure-ref
-                                                               _%hd464456%_
-                                                               '2
-                                                               '#f
-                                                               '#f))
-                                                     (let ((__tmp467307
-                                                            (cons (##unchecked-structure-ref
-;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                           _%hd464456%_
-                           '1
-                           '#f
-                           '#f)
-                          _%rest464455%_)))
-               (declare (not safe))
-               (_%find-deps464426%_ __tmp467307 _%deps464435%_))
-;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                     (if (fxpositive?
-                                                          (##unchecked-structure-ref
-                                                           _%hd464456%_
-                                                           '2
-                                                           '#f
-                                                           '#f))
-                                                         (let* ((_%xdeps464729%_
-;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         (let ()
-                           (declare (not safe))
-                           (_%import-set-template464425%_ _%hd464456%_ '0)))
-                        (__tmp467308
-                         (let ()
-                           (##fast-call
-                            foldl__0
-                            cons
-                            _%rest464455%_
-                            _%xdeps464729%_))))
-                   (declare (not safe))
-                   (_%find-deps464426%_ __tmp467308 _%deps464435%_))
-                 (let ()
-                   (declare (not safe))
-                   (_%find-deps464426%_ _%rest464455%_ _%deps464435%_))))
-;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                                 (let ()
-                                                   (declare (not safe))
-                                                   (error '"Unexpected module import"
-                                                          _%hd464456%_))))))))))
-                     (if (pair? _%$%rest464436464444%_)
-                         (let ((_%$%hd464441464736%_
-                                (##car _%$%rest464436464444%_))
-                               (_%$%tl464442464738%_
-                                (##cdr _%$%rest464436464444%_)))
-                           (let* ((_%hd464741%_ _%$%hd464441464736%_)
-                                  (_%rest464743%_ _%$%tl464442464738%_))
-                             (declare (not safe))
-                             (_%$%K464440464733%_
-                              _%rest464743%_
-                              _%hd464741%_)))
-                         (let ()
-                           (declare (not safe))
-                           (_%$%else464438464452%_)))))))
-        (reverse (filter gx#expander-context-id
-                         (let ((__tmp467309
-                                (let ((_%$e464428%_
-                                       (let ()
-                                         (##fast-call
-                                          gx#core-context-prelude__%
-                                          _%ctx464420%_))))
-                                  (if _%$e464428%_
-                                      (let ((_%pre464431%_ _%$e464428%_))
-                                        (cons _%pre464431%_
-                                              (##structure-ref
-                                               _%ctx464420%_
-                                               '8
-                                               gx#module-context::t
-                                               '#f)))
-                                      (##structure-ref
-                                       _%ctx464420%_
-                                       '8
-                                       gx#module-context::t
-                                       '#f)))))
-                           (declare (not safe))
-                           (_%find-deps464426%_ __tmp467309 '())))))))
-  (define gxc#find-static-module-file
-    (lambda (_%ctx464350%_)
-      (let* ((_%context-id464352%_
-              (if (##structure-instance-of?
-                   _%ctx464350%_
-                   'gx#module-context::t)
-                  (##unchecked-structure-ref _%ctx464350%_ '1 '#f '#f)
-                  (string->symbol _%ctx464350%_)))
-             (_%scm464354%_
-              (##string-append
-               (gxc#static-module-name _%context-id464352%_)
-               '".scm"))
-             (_%dirs464356%_ (let () (##fast-call load-path)))
-             (_%dirs464362%_
-              (let ((_%user-libpath464358%_ (##getenv '"GERBIL_PATH" '#f)))
-                (if _%user-libpath464358%_
-                    (let ((_%user-libpath464360%_
-                           (path-expand '"lib" _%user-libpath464358%_)))
-                      (if (member _%user-libpath464360%_ _%dirs464356%_)
-                          _%dirs464356%_
-                          (cons _%user-libpath464360%_ _%dirs464356%_)))
-                    _%dirs464356%_)))
-             (_%dirs464372%_
-              (let ((_%$e464364%_
+               __tmp479419
+               _%id476601%_))))))
+  (define gxc#static-module-search-path
+    (lambda (_%staticdir476573%_)
+      (let* ((_%dirs476575%_ (let () (##fast-call load-path)))
+             (_%dirs476581%_
+              (let ((_%user-libpath476577%_ (##getenv '"GERBIL_PATH" '#f)))
+                (if _%user-libpath476577%_
+                    (let ((_%user-libpath476579%_
+                           (path-expand '"lib" _%user-libpath476577%_)))
+                      (if (member _%user-libpath476579%_ _%dirs476575%_)
+                          _%dirs476575%_
+                          (cons _%user-libpath476579%_ _%dirs476575%_)))
+                    _%dirs476575%_)))
+             (_%dirs476591%_
+              (let ((_%$e476583%_
                      (let ()
                        (declare (not safe))
                        (gxc#current-compile-output-dir))))
-                (if _%$e464364%_
-                    (cons _%$e464364%_ _%dirs464362%_)
-                    _%dirs464362%_)))
-             (_%dirs464378%_
-              (map (lambda (_%$%g464373464375%_)
-                     (path-expand '"static" _%$%g464373464375%_))
-                   _%dirs464372%_)))
-        (let _%lp464381%_ ((_%rest464383%_ _%dirs464378%_))
-          (let* ((_%$%rest464384464392%_ _%rest464383%_)
-                 (_%$%else464386464400%_
-                  (lambda ()
-                    (let ((__tmp467310
-                           (##structure-ref
-                            _%ctx464350%_
-                            '1
-                            gx#expander-context::t
-                            '#f)))
-                      (declare (not safe))
-                      (gxc#raise-compile-error
-                       '"cannot find static module"
-                       __tmp467310
-                       _%scm464354%_))))
-                 (_%$%K464388464408%_
-                  (lambda (_%rest464403%_ _%dir464404%_)
-                    (let ((_%path464406%_
-                           (path-expand _%scm464354%_ _%dir464404%_)))
-                      (if (##file-exists? _%path464406%_)
-                          _%path464406%_
-                          (let ()
-                            (declare (not safe))
-                            (_%lp464381%_ _%rest464403%_)))))))
-            (if (pair? _%$%rest464384464392%_)
-                (let ((_%$%hd464389464411%_ (##car _%$%rest464384464392%_))
-                      (_%$%tl464390464413%_ (##cdr _%$%rest464384464392%_)))
-                  (let* ((_%dir464416%_ _%$%hd464389464411%_)
-                         (_%rest464418%_ _%$%tl464390464413%_))
-                    (declare (not safe))
-                    (_%$%K464388464408%_ _%rest464418%_ _%dir464416%_)))
-                (let () (declare (not safe)) (_%$%else464386464400%_))))))))
-  (define gxc#file-empty?
-    (lambda (_%path464348%_)
-      (zero? (##file-info-size (file-info _%path464348%_ '#t)))))
-  (define gxc#compile-top-module
-    (lambda (_%ctx464275%_ _%opts464276%_)
-      (let ((__tmp467311
-             (lambda ()
-               (let ((__tmp467312
-                      (lambda ()
-                        (let ((__tmp467314
+                (if _%$e476583%_
+                    (cons _%$e476583%_ _%dirs476581%_)
+                    _%dirs476581%_)))
+             (_%dirs476597%_
+              (map (lambda (_%$%g476592476594%_)
+                     (path-expand '"static" _%$%g476592476594%_))
+                   _%dirs476591%_)))
+        (if (member _%staticdir476573%_ _%dirs476597%_)
+            _%dirs476597%_
+            (append _%dirs476597%_ (cons _%staticdir476573%_ '()))))))
+  (define gxc#resolve-link-modules
+    (lambda (_%ctx476375%_ _%libdir476376%_ _%separate?476377%_)
+      (letrec* ((_%staticdir476379%_ (path-expand '"static" _%libdir476376%_))
+                (_%dirs476382%_
+                 (gxc#static-module-search-path _%staticdir476379%_))
+                (_%seen476383%_
+                 (let ()
+                   (##fast-call
+                    make-hash-table__%
+                    '#f
+                    absent-value
+                    absent-value
+                    absent-value
+                    absent-value
+                    absent-value
+                    absent-value
+                    absent-value)))
+                (_%result476384%_ '())
+                (_%check-origin476385%_
+                 (lambda (_%id476558%_ _%selected476559%_ _%installed476560%_)
+                   (letrec ((_%same-file?476562%_
+                             (lambda ()
+                               (if (file-exists? _%installed476560%_)
+                                   (equal? (path-normalize _%selected476559%_)
+                                           (path-normalize
+                                            _%installed476560%_))
+                                   '#f))))
+                     (if (equal? _%selected476559%_ _%installed476560%_)
+                         '#!void
+                         (if (or (equal? _%id476558%_ '"gerbil")
+                                 (string-prefix? '"gerbil/" _%id476558%_))
+                             (if (let ()
+                                   (declare (not safe))
+                                   (_%same-file?476562%_))
+                                 '#!void
+                                 (let ()
+                                   (declare (not safe))
+                                   (gxc#raise-compile-error
+                                    '"the :gerbil namespace is reserved"
+                                    _%id476558%_
+                                    _%selected476559%_
+                                    _%installed476560%_)))
+                             (if (or (equal? _%id476558%_ '"std")
+                                     (string-prefix? '"std/" _%id476558%_))
+                                 (if (and (file-exists? _%installed476560%_)
+                                          (not (let ()
+                                                 (declare (not safe))
+                                                 (_%same-file?476562%_))))
+                                     (let ()
+                                       (declare (not safe))
+                                       (gxc#raise-compile-error
+                                        '"cannot replace an installed :std module"
+                                        _%id476558%_
+                                        _%selected476559%_
+                                        _%installed476560%_))
+                                     '#!void)
+                                 '#!void))))))
+                (_%resolve476386%_
+                 (lambda (_%id476515%_)
+                   (let ((_%file476517%_
+                          (##string-append
+                           (gxc#static-module-name _%id476515%_)
+                           '".scm")))
+                     (let _%lp476519%_ ((_%rest476521%_ _%dirs476382%_))
+                       (let* ((_%$%rest476522476530%_ _%rest476521%_)
+                              (_%$%else476524476538%_
                                (lambda ()
-                                 (let ((__tmp467315
+                                 (let ()
+                                   (declare (not safe))
+                                   (gxc#raise-compile-error
+                                    '"cannot find static module"
+                                    _%id476515%_
+                                    _%file476517%_))))
+                              (_%$%K476526476546%_
+                               (lambda (_%rest476541%_ _%dir476542%_)
+                                 (let ((_%path476544%_
+                                        (path-expand
+                                         _%file476517%_
+                                         _%dir476542%_)))
+                                   (if (##file-exists? _%path476544%_)
+                                       (begin
+                                         (let ((__tmp479420
+                                                (path-expand
+                                                 _%file476517%_
+                                                 _%staticdir476379%_)))
+                                           (declare (not safe))
+                                           (_%check-origin476385%_
+                                            _%id476515%_
+                                            _%path476544%_
+                                            __tmp479420))
+                                         _%path476544%_)
+                                       (let ()
+                                         (declare (not safe))
+                                         (_%lp476519%_ _%rest476541%_)))))))
+                         (if (pair? _%$%rest476522476530%_)
+                             (let ((_%$%hd476527476549%_
+                                    (##car _%$%rest476522476530%_))
+                                   (_%$%tl476528476551%_
+                                    (##cdr _%$%rest476522476530%_)))
+                               (let* ((_%dir476554%_ _%$%hd476527476549%_)
+                                      (_%rest476556%_ _%$%tl476528476551%_))
+                                 (declare (not safe))
+                                 (_%$%K476526476546%_
+                                  _%rest476556%_
+                                  _%dir476554%_)))
+                             (let ()
+                               (declare (not safe))
+                               (_%$%else476524476538%_))))))))
+                (_%add!476387%_
+                 (lambda (_%mod476389%_)
+                   (let* ((_%runtime?476391%_ (string? _%mod476389%_))
+                          (_%id476393%_
+                           (if _%runtime?476391%_
+                               _%mod476389%_
+                               (symbol->string
+                                (##structure-ref
+                                 _%mod476389%_
+                                 '1
+                                 gx#expander-context::t
+                                 '#f)))))
+                     (if (##structure-instance-of?
+                          _%mod476389%_
+                          'gx#module-context::t)
+                         (let ((_%$%path476395476397%_
+                                (let ()
+                                  (##fast-call
+                                   gx#module-source-path
+                                   _%mod476389%_))))
+                           (if _%$%path476395476397%_
+                               (let ((_%path476399%_ _%$%path476395476397%_))
+                                 (if (equal? (path-extension _%path476399%_)
+                                             '".ssi")
+                                     (let* ((_%owner476420%_
+                                             (let* ((_%id476401%_
+                                                     (##unchecked-structure-ref
+                                                      _%mod476389%_
+                                                      '1
+                                                      '#f
+                                                      '#f))
+                                                    (_%id476408%_
+                                                     (let ((_%val476405%_
+                                                            _%id476401%_))
+                                                       (if (symbol? _%val476405%_)
+                                                           _%val476405%_
+                                                           (begin
+                                                             (let ()
+                                                               (declare
+;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                         (not safe))
+                       (raise-contract-violation-error
+                        '"contract violation"
+                        'context:
+                        'gerbil/compiler/driver
+                        'contract:
+                        '(symbol? val)
+                        'value:
+                        _%val476405%_))
+                     '#!void)))))
+;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+                                               (gxc#__module-file-id
+                                                _%id476408%_)))
+                                            (_%ssi476423%_
+                                             (##string-append
+                                              (let ()
+                                                (##fast-call
+                                                 gxc#module-id->path-string
+                                                 _%owner476420%_))
+                                              '".ssi"))
+                                            (__tmp479421
+                                             (path-expand
+                                              _%ssi476423%_
+                                              _%libdir476376%_)))
+                                       (declare (not safe))
+                                       (_%check-origin476385%_
+                                        _%id476393%_
+                                        _%path476399%_
+                                        __tmp479421))
+                                     '#!void))
+                               '#f))
+                         '#!void)
+                     (if (let* ((_%h476431%_ _%seen476383%_)
+                                (_%key476434%_ _%id476393%_)
+                                (_%key476455%_
+                                 (let ((_%owner476447%_ _%h476431%_)
+                                       (_%candidate476449%_ _%key476434%_))
+                                   _%candidate476449%_)))
+                           (##fast-call __hash-get _%h476431%_ _%key476455%_))
+                         '#!void
+                         (begin
+                           (let* ((_%h476462%_ _%seen476383%_)
+                                  (_%key476465%_ _%id476393%_)
+                                  (_%value476468%_ '#t)
+                                  (_%key476490%_
+                                   (let ((_%owner476482%_ _%h476462%_)
+                                         (_%candidate476484%_ _%key476465%_))
+                                     _%candidate476484%_))
+                                  (_%value476500%_
+                                   (let ((_%owner476492%_ _%h476462%_)
+                                         (_%candidate476494%_ _%value476468%_))
+                                     _%candidate476494%_)))
+                             (##fast-call
+                              __hash-put!
+                              _%h476462%_
+                              _%key476490%_
+                              _%value476500%_))
+                           (let* ((_%scm476502%_
+                                   (let ()
+                                     (declare (not safe))
+                                     (_%resolve476386%_ _%id476393%_)))
+                                  (_%core?476504%_
+                                   (if _%separate?476377%_
+                                       (string-prefix?
+                                        '"gerbil/core"
+                                        _%id476393%_)
+                                       '#f))
+                                  (_%source476512%_
+                                   (if _%core?476504%_
+                                       '#f
+                                       (if (or _%runtime?476391%_
+                                               (eq? _%ctx476375%_
+                                                    _%mod476389%_)
+                                               (not (gxc#file-empty?
+                                                     _%scm476502%_)))
+                                           _%scm476502%_
+                                           '#f))))
+                             (set! _%result476384%_
+                                   (cons (cons _%id476393%_ _%source476512%_)
+                                         _%result476384%_)))))))))
+        (for-each _%add!476387%_ gxc#gerbil-runtime-modules)
+        (for-each
+         _%add!476387%_
+         (let () (##fast-call gx#core-runtime-module-deps _%ctx476375%_)))
+        (let () (declare (not safe)) (_%add!476387%_ _%ctx476375%_))
+        (reverse! _%result476384%_))))
+  (define gxc#file-empty?
+    (lambda (_%path476373%_)
+      (zero? (##file-info-size (file-info _%path476373%_ '#t)))))
+  (define gxc#compile-top-module
+    (lambda (_%ctx476300%_ _%opts476301%_)
+      (let ((__tmp479422
+             (lambda ()
+               (let ((__tmp479423
+                      (lambda ()
+                        (let ((__tmp479425
+                               (lambda ()
+                                 (let ((__tmp479426
                                         (lambda ()
-                                          (let ((__tmp467317
+                                          (let ((__tmp479428
                                                  (lambda ()
-                                                   (let ((__tmp467319
+                                                   (let ((__tmp479430
                                                           (lambda ()
-                                                            (let ((__tmp467321
+                                                            (let ((__tmp479432
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                            (lambda ()
-                             (let ((__tmp467323
+                             (let ((__tmp479434
                                     (lambda ()
-                                      (letrec* ((_%method-modules464286%_
+                                      (letrec* ((_%method-modules476311%_
                                                  (if (eq? (let ()
                                                             (declare
                                                               (not safe))
@@ -3509,7 +3608,7 @@
                                                                (##fast-call
                                                                 pgetq__0
                                                                 'portable:
-                                                                _%opts464276%_))
+                                                                _%opts476301%_))
                                                              '#f
                                                              (let ()
                                                                (declare
@@ -3519,80 +3618,80 @@
                  '#f)
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                      '#f))
-                                                (_%source-records464297%_
+                                                (_%source-records476322%_
                                                  (begin
-                                                   (let ((__tmp467324
+                                                   (let ((__tmp479435
                                                           (##structure-ref
-                                                           _%ctx464275%_
+                                                           _%ctx476300%_
                                                            '1
                                                            gx#expander-context::t
                                                            '#f)))
                                                      (declare (not safe))
                                                      (gxc#verbose
                                                       '"compile "
-                                                      __tmp467324))
-                                                   (let ((__tmp467325
+                                                      __tmp479435))
+                                                   (let ((__tmp479436
                                                           (lambda ()
-                                                            (let ((__tmp467326
+                                                            (let ((__tmp479437
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                            (let ()
                              (declare (not safe))
                              (gxc#current-compile-optimize))))
                       (##fast-call
                        gxc#optimize!__%
-                       _%ctx464275%_
-                       __tmp467326
-                       _%method-modules464286%_)))))
+                       _%ctx476300%_
+                       __tmp479437
+                       _%method-modules476311%_)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                      (##fast-call
                                                       with-lock
                                                       gxc#+driver-mutex+
-                                                      __tmp467325)))))
-                                        (gxc#collect-bindings _%ctx464275%_)
+                                                      __tmp479436)))))
+                                        (gxc#collect-bindings _%ctx476300%_)
                                         (gxc#compile-runtime-code
-                                         _%ctx464275%_
-                                         _%method-modules464286%_)
-                                        (let ((_%path464299%_
+                                         _%ctx476300%_
+                                         _%method-modules476311%_)
+                                        (let ((_%path476324%_
                                                (gxc#compile-output-file
-                                                _%ctx464275%_
+                                                _%ctx476300%_
                                                 '#f
                                                 '".ssxi")))
-                                          (let* ((_%h464307%_
+                                          (let* ((_%h476332%_
                                                   gxc#compiled-ssxi-sources)
-                                                 (_%key464310%_
-                                                  (path-expand _%path464299%_))
-                                                 (_%key464331%_
-                                                  (let ((_%owner464323%_
-                                                         _%h464307%_)
-                                                        (_%candidate464325%_
-                                                         _%key464310%_))
-                                                    _%candidate464325%_)))
+                                                 (_%key476335%_
+                                                  (path-expand _%path476324%_))
+                                                 (_%key476356%_
+                                                  (let ((_%owner476348%_
+                                                         _%h476332%_)
+                                                        (_%candidate476350%_
+                                                         _%key476335%_))
+                                                    _%candidate476350%_)))
                                             (##fast-call
                                              __hash-remove!
-                                             _%h464307%_
-                                             _%key464331%_))
-                                          (if (##file-exists? _%path464299%_)
-                                              (##delete-file _%path464299%_)
+                                             _%h476332%_
+                                             _%key476356%_))
+                                          (if (##file-exists? _%path476324%_)
+                                              (##delete-file _%path476324%_)
                                               '#!void))
-                                        (gxc#compile-meta-code _%ctx464275%_)
-                                        (let* ((_%ctx464333%_ _%ctx464275%_)
-                                               (_%records464336%_
+                                        (gxc#compile-meta-code _%ctx476300%_)
+                                        (let* ((_%ctx476358%_ _%ctx476300%_)
+                                               (_%records476361%_
                                                 (cons 'begin
-                                                      (cons (let ((__tmp467327
+                                                      (cons (let ((__tmp479438
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                            (##structure-ref
-                            _%ctx464275%_
+                            _%ctx476300%_
                             '11
                             gx#module-context::t
                             '#f)))
-                      (##fast-call gxc#apply-generate-ssxi __tmp467327))
-                    _%source-records464297%_)))
+                      (##fast-call gxc#apply-generate-ssxi __tmp479438))
+                    _%source-records476322%_)))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-                                               (_%ctx464340%_ _%ctx464333%_))
+                                               (_%ctx476365%_ _%ctx476358%_))
                                           (gxc#__compile-ssxi-code
-                                           _%ctx464340%_
-                                           _%records464336%_)))))
-                                   (__tmp467322
+                                           _%ctx476365%_
+                                           _%records476361%_)))))
+                                   (__tmp479433
                                     (let ()
                                       (##fast-call
                                        make-hash-table__%
@@ -3606,10 +3705,10 @@
                                        absent-value))))
                                (##fast-call
                                 call-with-parameters__1
-                                __tmp467323
+                                __tmp479434
                                 gxc#current-compile-runtime-names
-                                __tmp467322))))
-                          (__tmp467320
+                                __tmp479433))))
+                          (__tmp479431
                            (if (eq? (let ()
                                       (declare (not safe))
                                       (gx#current-compilation-target))
@@ -3620,19 +3719,19 @@
                                '#f)))
                       (##fast-call
                        call-with-parameters__1
-                       __tmp467321
+                       __tmp479432
                        gxc#current-compile-keyword-entries
-                       __tmp467320))))
-                 (__tmp467318
+                       __tmp479431))))
+                 (__tmp479429
                   (let () (declare (not safe)) (make-hash-table-eq))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                      (##fast-call
                                                       call-with-parameters__1
-                                                      __tmp467319
+                                                      __tmp479430
                                                       gxc#current-compile-runtime-sections
-                                                      __tmp467318))))
-                                                (__tmp467316
-                                                 (let ((__obj467176
+                                                      __tmp479429))))
+                                                (__tmp479427
+                                                 (let ((__obj479293
                                                         (##structure
                                                          gxc#symbol-table::t
                                                          '#f
@@ -3642,26 +3741,26 @@
                                                    (let ()
                                                      (##fast-call
                                                       gxc#symbol-table:::init!
-                                                      __obj467176))
-                                                   __obj467176)))
+                                                      __obj479293))
+                                                   __obj479293)))
                                             (##fast-call
                                              call-with-parameters__1
-                                             __tmp467317
+                                             __tmp479428
                                              gxc#current-compile-symbol-table
-                                             __tmp467316)))))
+                                             __tmp479427)))))
                                    (##fast-call
                                     call-with-parameters__1
-                                    __tmp467315
+                                    __tmp479426
                                     gx#current-expander-marks
                                     '()))))
-                              (__tmp467313
+                              (__tmp479424
                                (if (let ()
                                      (declare (not safe))
                                      (gxc#current-compile-optimize))
                                    (let ()
                                      (declare (not safe))
                                      (gxc#current-compile-optimizer-info))
-                                   (let ((__obj467177
+                                   (let ((__obj479294
                                           (##structure
                                            gxc#optimizer-info::t
                                            '#f
@@ -3680,186 +3779,186 @@
                                      (let ()
                                        (##fast-call
                                         gxc#optimizer-info:::init!
-                                        __obj467177))
-                                     __obj467177))))
+                                        __obj479294))
+                                     __obj479294))))
                           (##fast-call
                            call-with-parameters__1
-                           __tmp467314
+                           __tmp479425
                            gxc#current-compile-optimizer-info
-                           __tmp467313)))))
+                           __tmp479424)))))
                  (##fast-call
                   call-with-parameters__1
-                  __tmp467312
+                  __tmp479423
                   gx#current-expander-phi
                   '0)))))
         (##fast-call
          call-with-parameters__1
-         __tmp467311
+         __tmp479422
          gx#current-expander-context
-         _%ctx464275%_))))
+         _%ctx476300%_))))
   (define gxc#collect-bindings
-    (lambda (_%ctx464273%_)
-      (let ((__tmp467328
-             (##structure-ref _%ctx464273%_ '11 gx#module-context::t '#f)))
-        (##fast-call gxc#apply-collect-bindings __tmp467328))))
+    (lambda (_%ctx476298%_)
+      (let ((__tmp479439
+             (##structure-ref _%ctx476298%_ '11 gx#module-context::t '#f)))
+        (##fast-call gxc#apply-collect-bindings __tmp479439))))
   (define gxc#hybrid-hosts?
-    (not (let ((__tmp467331
-                (lambda (_%arg464265%_)
-                  (let ((_%$e464267%_
-                         (equal? _%arg464265%_ '"--disable-single-host")))
-                    (if _%$e464267%_
-                        _%$e464267%_
-                        (let ((_%$e464270%_
-                               (equal? _%arg464265%_ '"--enable-single-host")))
-                          (if _%$e464270%_
-                              _%$e464270%_
+    (not (let ((__tmp479442
+                (lambda (_%arg476290%_)
+                  (let ((_%$e476292%_
+                         (equal? _%arg476290%_ '"--disable-single-host")))
+                    (if _%$e476292%_
+                        _%$e476292%_
+                        (let ((_%$e476295%_
+                               (equal? _%arg476290%_ '"--enable-single-host")))
+                          (if _%$e476295%_
+                              _%$e476295%_
                               (##string-prefix?
                                '"--enable-single-host="
-                               _%arg464265%_)))))))
-               (__tmp467329
-                (let ((__tmp467330 (configure-command-string)))
-                  (##fast-call __string-split __tmp467330 '#\'))))
-           (##fast-call find __tmp467331 __tmp467329))))
+                               _%arg476290%_)))))))
+               (__tmp479440
+                (let ((__tmp479441 (configure-command-string)))
+                  (##fast-call __string-split __tmp479441 '#\'))))
+           (##fast-call find __tmp479442 __tmp479440))))
   (define gxc#single-entry-module?
-    (lambda (_%ctx464217%_)
-      (let _%lp464219%_ ((_%rest464221%_
+    (lambda (_%ctx476242%_)
+      (let _%lp476244%_ ((_%rest476246%_
                           (##structure-ref
-                           _%ctx464217%_
+                           _%ctx476242%_
                            '9
                            gx#module-context::t
                            '#f))
-                         (_%entry464222%_ '#f))
-        (let* ((_%$%rest464223464231%_ _%rest464221%_)
-               (_%$%else464225464239%_ (lambda () '#t))
-               (_%$%K464227464253%_
-                (lambda (_%rest464242%_ _%out464243%_)
-                  (let ((_%bind464245%_
+                         (_%entry476247%_ '#f))
+        (let* ((_%$%rest476248476256%_ _%rest476246%_)
+               (_%$%else476250476264%_ (lambda () '#t))
+               (_%$%K476252476278%_
+                (lambda (_%rest476267%_ _%out476268%_)
+                  (let ((_%bind476270%_
                          (if (fxzero? (##direct-structure-ref
-                                       _%out464243%_
+                                       _%out476268%_
                                        '3
                                        gx#module-export::t
                                        '#f))
                              (let ()
                                (##fast-call
                                 gx#core-resolve-module-export
-                                _%out464243%_))
+                                _%out476268%_))
                              '#f)))
                     (if (and (##structure-instance-of?
-                              _%bind464245%_
+                              _%bind476270%_
                               'gx#module-binding::t)
-                             (eq? _%ctx464217%_
+                             (eq? _%ctx476242%_
                                   (##unchecked-structure-ref
-                                   _%bind464245%_
+                                   _%bind476270%_
                                    '8
                                    '#f
                                    '#f)))
-                        (if (or (not _%entry464222%_)
-                                (eq? _%entry464222%_ _%bind464245%_))
+                        (if (or (not _%entry476247%_)
+                                (eq? _%entry476247%_ _%bind476270%_))
                             (let ()
                               (declare (not safe))
-                              (_%lp464219%_ _%rest464242%_ _%bind464245%_))
+                              (_%lp476244%_ _%rest476267%_ _%bind476270%_))
                             '#f)
                         (let ()
                           (declare (not safe))
-                          (_%lp464219%_ _%rest464242%_ _%entry464222%_)))))))
-          (if (pair? _%$%rest464223464231%_)
-              (let ((_%$%hd464228464256%_ (##car _%$%rest464223464231%_))
-                    (_%$%tl464229464258%_ (##cdr _%$%rest464223464231%_)))
-                (let* ((_%out464261%_ _%$%hd464228464256%_)
-                       (_%rest464263%_ _%$%tl464229464258%_))
+                          (_%lp476244%_ _%rest476267%_ _%entry476247%_)))))))
+          (if (pair? _%$%rest476248476256%_)
+              (let ((_%$%hd476253476281%_ (##car _%$%rest476248476256%_))
+                    (_%$%tl476254476283%_ (##cdr _%$%rest476248476256%_)))
+                (let* ((_%out476286%_ _%$%hd476253476281%_)
+                       (_%rest476288%_ _%$%tl476254476283%_))
                   (declare (not safe))
-                  (_%$%K464227464253%_ _%rest464263%_ _%out464261%_)))
-              (let () (declare (not safe)) (_%$%else464225464239%_)))))))
+                  (_%$%K476252476278%_ _%rest476288%_ _%out476286%_)))
+              (let () (declare (not safe)) (_%$%else476250476264%_)))))))
   (define gxc#compile-runtime-code
-    (lambda (_%ctx464071%_ _%method-modules464072%_)
-      (letrec ((_%compile1464074%_
-                (lambda (_%ctx464156%_)
-                  (let* ((_%code464158%_
+    (lambda (_%ctx476096%_ _%method-modules476097%_)
+      (letrec ((_%compile1476099%_
+                (lambda (_%ctx476181%_)
+                  (let* ((_%code476183%_
                           (##structure-ref
-                           _%ctx464156%_
+                           _%ctx476181%_
                            '11
                            gx#module-context::t
                            '#f))
-                         (_%rtm464162%_
-                          (let ((_%idstr464160%_
-                                 (let ((__tmp467332
+                         (_%rtm476187%_
+                          (let ((_%idstr476185%_
+                                 (let ((__tmp479443
                                         (##structure-ref
-                                         _%ctx464156%_
+                                         _%ctx476181%_
                                          '1
                                          gx#expander-context::t
                                          '#f)))
                                    (##fast-call
                                     gxc#module-id->path-string
-                                    __tmp467332))))
-                            (##string-append _%idstr464160%_ '"~0")))
-                         (_%rtc?464164%_
+                                    __tmp479443))))
+                            (##string-append _%idstr476185%_ '"~0")))
+                         (_%rtc?476189%_
                           (let ()
                             (##fast-call
                              gxc#apply-find-runtime-code
-                             _%code464158%_))))
-                    (if _%rtc?464164%_
-                        (let* ((_%h464177%_
+                             _%code476183%_))))
+                    (if _%rtc?476189%_
+                        (let* ((_%h476202%_
                                 (let ()
                                   (declare (not safe))
                                   (gxc#current-compile-runtime-sections)))
-                               (_%key464180%_ _%ctx464156%_)
-                               (_%value464183%_ _%rtm464162%_))
+                               (_%key476205%_ _%ctx476181%_)
+                               (_%value476208%_ _%rtm476187%_))
                           (if (##structure-instance-of?
-                               _%h464177%_
+                               _%h476202%_
                                'Table::template::t)
-                              (let* ((_%key464205%_
-                                      (let ((_%owner464197%_ _%h464177%_)
-                                            (_%candidate464199%_
-                                             _%key464180%_))
-                                        ((let* ((_%obj464202%_ _%owner464197%_)
-                                                (__method467178
+                              (let* ((_%key476230%_
+                                      (let ((_%owner476222%_ _%h476202%_)
+                                            (_%candidate476224%_
+                                             _%key476205%_))
+                                        ((let* ((_%obj476227%_ _%owner476222%_)
+                                                (__method479295
                                                  (let ()
                                                    (##fast-call
                                                     method-ref
-                                                    _%obj464202%_
+                                                    _%obj476227%_
                                                     '|[:0:]#Table::check-argument-0|))))
-                                           (if __method467178
+                                           (if __method479295
                                                (let ()
                                                  (declare (not safe))
-                                                 (__method467178
-                                                  _%obj464202%_))
+                                                 (__method479295
+                                                  _%obj476227%_))
                                                (begin
                                                  (let ()
                                                    (declare (not safe))
                                                    (error '"Missing method"
-                                                          _%obj464202%_
+                                                          _%obj476227%_
                                                           '|[:0:]#Table::check-argument-0|))
                                                  '#!void)))
-                                         _%candidate464199%_)))
-                                     (_%value464215%_
-                                      (let ((_%owner464207%_ _%h464177%_)
-                                            (_%candidate464209%_
-                                             _%value464183%_))
-                                        ((let* ((_%obj464212%_ _%owner464207%_)
-                                                (__method467179
+                                         _%candidate476224%_)))
+                                     (_%value476240%_
+                                      (let ((_%owner476232%_ _%h476202%_)
+                                            (_%candidate476234%_
+                                             _%value476208%_))
+                                        ((let* ((_%obj476237%_ _%owner476232%_)
+                                                (__method479296
                                                  (let ()
                                                    (##fast-call
                                                     method-ref
-                                                    _%obj464212%_
+                                                    _%obj476237%_
                                                     '|[:0:]#Table::check-argument-1|))))
-                                           (if __method467179
+                                           (if __method479296
                                                (let ()
                                                  (declare (not safe))
-                                                 (__method467179
-                                                  _%obj464212%_))
+                                                 (__method479296
+                                                  _%obj476237%_))
                                                (begin
                                                  (let ()
                                                    (declare (not safe))
                                                    (error '"Missing method"
-                                                          _%obj464212%_
+                                                          _%obj476237%_
                                                           '|[:0:]#Table::check-argument-1|))
                                                  '#!void)))
-                                         _%candidate464209%_))))
+                                         _%candidate476234%_))))
                                 (##fast-call
                                  __hash-put!
-                                 _%h464177%_
-                                 _%key464205%_
-                                 _%value464215%_))
+                                 _%h476202%_
+                                 _%key476230%_
+                                 _%value476240%_))
                               (begin
                                 (let ()
                                   (declare (not safe))
@@ -3870,158 +3969,162 @@
                                    'contract:
                                    '(Table::template? h)
                                    'value:
-                                   _%h464177%_))
+                                   _%h476202%_))
                                 '#!void)))
                         '#!void)
-                    (let ((__tmp467333 (if _%rtc?464164%_ _%rtm464162%_ '#f)))
+                    (let ((__tmp479444 (if _%rtc?476189%_ _%rtm476187%_ '#f)))
                       (declare (not safe))
-                      (_%generate-runtime-code464075%_
-                       _%ctx464156%_
-                       _%code464158%_
-                       __tmp467333)))))
-               (_%generate-runtime-code464075%_
-                (lambda (_%ctx464082%_ _%code464083%_ _%rtm464084%_)
-                  (let* ((_%runtime-code?464086%_ (if _%rtm464084%_ '#t '#f))
-                         (_%lifts464088%_ (box '()))
-                         (_%runtime-code464095%_
-                          (if _%runtime-code?464086%_
-                              (let ((__tmp467334
+                      (_%generate-runtime-code476100%_
+                       _%ctx476181%_
+                       _%code476183%_
+                       __tmp479444)))))
+               (_%generate-runtime-code476100%_
+                (lambda (_%ctx476107%_ _%code476108%_ _%rtm476109%_)
+                  (let* ((_%runtime-code?476111%_ (if _%rtm476109%_ '#t '#f))
+                         (_%lifts476113%_ (box '()))
+                         (_%runtime-code476120%_
+                          (if _%runtime-code?476111%_
+                              (let ((__tmp479445
                                      (lambda ()
-                                       (let ((__tmp467335
+                                       (let ((__tmp479446
                                               (lambda ()
-                                                (let ((__tmp467336
+                                                (let ((__tmp479447
                                                        (lambda ()
-                                                         (let ((__tmp467338
+                                                         (let ((__tmp479449
                                                                 (lambda ()
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                          (let ((__tmp467340
+                          (let ((__tmp479451
                                  (lambda ()
                                    (let ()
                                      (##fast-call
                                       gxc#apply-generate-runtime
-                                      _%code464083%_))))
-                                (__tmp467339
+                                      _%code476108%_))))
+                                (__tmp479450
                                  (if (let ()
                                        (declare (not safe))
                                        (gxc#current-compile-optimize))
-                                     (if (eq? (let ()
+                                     (if (let ()
+                                           (declare (not safe))
+                                           (gxc#current-compile-fast-call))
+                                         (if (eq? (let ()
+                                                    (declare (not safe))
+                                                    (gx#current-compilation-target))
+                                                  'C)
+                                             (##structure-ref
+                                              (let ()
                                                 (declare (not safe))
-                                                (gx#current-compilation-target))
-                                              'C)
-                                         (##structure-ref
-                                          (let ()
-                                            (declare (not safe))
-                                            (gxc#current-compile-optimizer-info))
-                                          '8
-                                          gxc#optimizer-info::t
-                                          '#f)
+                                                (gxc#current-compile-optimizer-info))
+                                              '8
+                                              gxc#optimizer-info::t
+                                              '#f)
+                                             '#f)
                                          '#f)
                                      '#f)))
                             (##fast-call
                              call-with-parameters__1
-                             __tmp467340
+                             __tmp479451
                              gxc#current-compile-fixed-entries
-                             __tmp467339))))
-                       (__tmp467337
+                             __tmp479450))))
+                       (__tmp479448
                         (let () (declare (not safe)) (make-hash-table-eq))))
                    (##fast-call
                     call-with-parameters__1
-                    __tmp467338
+                    __tmp479449
                     gxc#current-compile-marks
-                    __tmp467337)))))
+                    __tmp479448)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                   (##fast-call
                                                    call-with-parameters__1
-                                                   __tmp467336
+                                                   __tmp479447
                                                    gxc#current-compile-lift
-                                                   _%lifts464088%_)))))
+                                                   _%lifts476113%_)))))
                                          (##fast-call
                                           call-with-parameters__1
-                                          __tmp467335
+                                          __tmp479446
                                           gx#current-expander-phi
                                           '0)))))
                                 (##fast-call
                                  call-with-parameters__1
-                                 __tmp467334
+                                 __tmp479445
                                  gx#current-expander-context
-                                 _%ctx464082%_))
+                                 _%ctx476107%_))
                               '#f))
-                         (_%runtime-code464097%_
-                          (if _%runtime-code?464086%_
-                              (if (null? (unbox _%lifts464088%_))
-                                  _%runtime-code464095%_
+                         (_%runtime-code476122%_
+                          (if _%runtime-code?476111%_
+                              (if (null? (unbox _%lifts476113%_))
+                                  _%runtime-code476120%_
                                   (cons 'begin
                                         (##append
-                                         (reverse (unbox _%lifts464088%_))
-                                         (cons _%runtime-code464095%_ '()))))
+                                         (reverse (unbox _%lifts476113%_))
+                                         (cons _%runtime-code476120%_ '()))))
                               '#f))
-                         (_%loader-code464100%_
-                          (let ((__tmp467341
+                         (_%loader-code476125%_
+                          (let ((__tmp479452
                                  (lambda ()
                                    (let ()
                                      (##fast-call
                                       gxc#apply-generate-loader
-                                      _%code464083%_)))))
+                                      _%code476108%_)))))
                             (##fast-call
                              call-with-parameters__1
-                             __tmp467341
+                             __tmp479452
                              gx#current-expander-context
-                             _%ctx464082%_)))
-                         (_%loader-code464102%_
+                             _%ctx476107%_)))
+                         (_%loader-code476127%_
                           (cons 'begin
-                                (cons _%loader-code464100%_
-                                      (cons (if _%runtime-code?464086%_
+                                (cons _%loader-code476125%_
+                                      (cons (if _%runtime-code?476111%_
                                                 (cons 'load-module
-                                                      (cons _%rtm464084%_ '()))
+                                                      (cons _%rtm476109%_ '()))
                                                 '(begin))
                                             '()))))
-                         (_%scm0464104%_
-                          (gxc#compile-output-file _%ctx464082%_ '0 '".scm"))
-                         (_%scmrt464106%_
-                          (gxc#compile-output-file _%ctx464082%_ '#f '".scm"))
-                         (_%scms464108%_
-                          (gxc#compile-static-output-file _%ctx464082%_)))
-                    (if _%runtime-code?464086%_
+                         (_%scm0476129%_
+                          (gxc#compile-output-file _%ctx476107%_ '0 '".scm"))
+                         (_%scmrt476131%_
+                          (gxc#compile-output-file _%ctx476107%_ '#f '".scm"))
+                         (_%scms476133%_
+                          (gxc#compile-static-output-file _%ctx476107%_)))
+                    (if _%runtime-code?476111%_
                         (gxc#compile-scm-file__0
-                         _%scm0464104%_
-                         (if (and _%method-modules464072%_
-                                  (if (let* ((_%h464129%_
-                                              _%method-modules464072%_)
-                                             (_%key464132%_ _%ctx464082%_))
+                         _%scm0476129%_
+                         (if (and _%method-modules476097%_
+                                  (if (let* ((_%h476154%_
+                                              _%method-modules476097%_)
+                                             (_%key476157%_ _%ctx476107%_))
                                         (if (##structure-instance-of?
-                                             _%h464129%_
+                                             _%h476154%_
                                              'Table::template::t)
-                                            (let ((_%key464153%_
-                                                   (let ((_%owner464145%_
-                                                          _%h464129%_)
-                                                         (_%candidate464147%_
-                                                          _%key464132%_))
-                                                     ((let* ((_%obj464150%_
-                                                              _%owner464145%_)
-                                                             (__method467180
+                                            (let ((_%key476178%_
+                                                   (let ((_%owner476170%_
+                                                          _%h476154%_)
+                                                         (_%candidate476172%_
+                                                          _%key476157%_))
+                                                     ((let* ((_%obj476175%_
+                                                              _%owner476170%_)
+                                                             (__method479297
                                                               (let ()
                                                                 (##fast-call
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                          method-ref
-                         _%obj464150%_
+                         _%obj476175%_
                          '|[:0:]#Table::check-argument-0|))))
-                (if __method467180
+                (if __method479297
                     (let ()
                       (declare (not safe))
-                      (__method467180 _%obj464150%_))
+                      (__method479297 _%obj476175%_))
                     (begin
                       (let ()
                         (declare (not safe))
                         (error '"Missing method"
-                               _%obj464150%_
+                               _%obj476175%_
                                '|[:0:]#Table::check-argument-0|))
                       '#!void)))
-              _%candidate464147%_))))
+              _%candidate476172%_))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                               (##fast-call
                                                __hash-get
-                                               _%h464129%_
-                                               _%key464153%_))
+                                               _%h476154%_
+                                               _%key476178%_))
                                             (begin
                                               (let ()
                                                 (declare (not safe))
@@ -4032,137 +4135,137 @@
                                                  'contract:
                                                  '(Table::template? h)
                                                  'value:
-                                                 _%h464129%_))
+                                                 _%h476154%_))
                                               '#!void)))
                                       '#f
                                       (gxc#single-entry-module?
-                                       _%ctx464082%_)))
+                                       _%ctx476107%_)))
                              (cons 'begin
                                    (cons '(##meta-info
                                            cc-options
                                            "-D___SINGLE_HOST -D___SINGLE_HOST_LIMIT=4096")
-                                         (cons _%runtime-code464097%_ '())))
-                             _%runtime-code464097%_))
+                                         (cons _%runtime-code476122%_ '())))
+                             _%runtime-code476122%_))
                         '#!void)
-                    (let ((__tmp467342
+                    (let ((__tmp479453
                            (lambda ()
                              (gxc#compile-scm-file__0
-                              _%scmrt464106%_
-                              _%loader-code464102%_))))
+                              _%scmrt476131%_
+                              _%loader-code476127%_))))
                       (##fast-call
                        call-with-parameters__1
-                       __tmp467342
+                       __tmp479453
                        gxc#current-compile-gsc-options
                        '#f))
-                    (if (##file-exists? _%scms464108%_)
-                        (##delete-file _%scms464108%_)
+                    (if (##file-exists? _%scms476133%_)
+                        (##delete-file _%scms476133%_)
                         '#!void)
-                    (if _%runtime-code?464086%_
-                        (##copy-file _%scm0464104%_ _%scms464108%_)
-                        (##call-with-output-file _%scms464108%_ void))
-                    (gxc#collect-compile-output! _%scms464108%_)))))
-        (let ((_%all-modules464077%_
-               (cons _%ctx464071%_ (gxc#lift-nested-modules _%ctx464071%_))))
+                    (if _%runtime-code?476111%_
+                        (##copy-file _%scm0476129%_ _%scms476133%_)
+                        (##call-with-output-file _%scms476133%_ void))
+                    (gxc#collect-compile-output! _%scms476133%_)))))
+        (let ((_%all-modules476102%_
+               (cons _%ctx476096%_ (gxc#lift-nested-modules _%ctx476096%_))))
           (for-each
-           (lambda (_%ctx464079%_)
-             (let ((__tmp467343
+           (lambda (_%ctx476104%_)
+             (let ((__tmp479454
                     (lambda ()
                       (let ()
                         (declare (not safe))
-                        (_%compile1464074%_ _%ctx464079%_)))))
+                        (_%compile1476099%_ _%ctx476104%_)))))
                (##fast-call
                 call-with-parameters__1
-                __tmp467343
+                __tmp479454
                 gxc#current-compile-decls
                 '())))
-           _%all-modules464077%_)))))
+           _%all-modules476102%_)))))
   (define gxc#compile-meta-code
-    (lambda (_%ctx463931%_)
-      (letrec ((_%compile-ssi463933%_
-                (lambda (_%code464000%_)
-                  (let* ((_%path464002%_
-                          (gxc#compile-output-file _%ctx463931%_ '#f '".ssi"))
-                         (_%prelude464014%_
-                          (let* ((_%super464004%_
+    (lambda (_%ctx475954%_)
+      (letrec ((_%compile-ssi475956%_
+                (lambda (_%code476025%_)
+                  (let* ((_%path476027%_
+                          (gxc#compile-output-file _%ctx475954%_ '#f '".ssi"))
+                         (_%prelude476039%_
+                          (let* ((_%super476029%_
                                   (##structure-ref
-                                   _%ctx463931%_
+                                   _%ctx475954%_
                                    '3
                                    gx#phi-context::t
                                    '#f))
-                                 (_%$e464006%_
+                                 (_%$e476031%_
                                   (##structure-ref
-                                   _%super464004%_
+                                   _%super476029%_
                                    '1
                                    gx#expander-context::t
                                    '#f)))
-                            (if _%$e464006%_
+                            (if _%$e476031%_
                                 (let ()
                                   (declare (not safe))
-                                  (make-symbol__1 '":" _%$e464006%_))
+                                  (make-symbol__1 '":" _%$e476031%_))
                                 ':<root>)))
-                         (_%ns464016%_
+                         (_%ns476041%_
                           (##structure-ref
-                           _%ctx463931%_
+                           _%ctx475954%_
                            '6
                            gx#module-context::t
                            '#f))
-                         (_%idstr464018%_
+                         (_%idstr476043%_
                           (symbol->string
                            (##structure-ref
-                            _%ctx463931%_
+                            _%ctx475954%_
                             '1
                             gx#expander-context::t
                             '#f)))
-                         (_%pkg464026%_
-                          (let ((_%$e464020%_
+                         (_%pkg476051%_
+                          (let ((_%$e476045%_
                                  (let ()
                                    (##fast-call
                                     string-rindex__0
-                                    _%idstr464018%_
+                                    _%idstr476043%_
                                     '#\/))))
-                            (if _%$e464020%_
-                                (let ((_%x464023%_ _%$e464020%_))
+                            (if _%$e476045%_
+                                (let ((_%x476048%_ _%$e476045%_))
                                   (##string->symbol
-                                   (substring _%idstr464018%_ '0 _%x464023%_)))
+                                   (substring _%idstr476043%_ '0 _%x476048%_)))
                                 '#f)))
-                         (_%rt464067%_
-                          (let* ((_%h464041%_
+                         (_%rt476092%_
+                          (let* ((_%h476066%_
                                   (let ()
                                     (declare (not safe))
                                     (gxc#current-compile-runtime-sections)))
-                                 (_%key464044%_ _%ctx463931%_))
+                                 (_%key476069%_ _%ctx475954%_))
                             (if (##structure-instance-of?
-                                 _%h464041%_
+                                 _%h476066%_
                                  'Table::template::t)
-                                (let ((_%key464065%_
-                                       (let ((_%owner464057%_ _%h464041%_)
-                                             (_%candidate464059%_
-                                              _%key464044%_))
-                                         ((let* ((_%obj464062%_
-                                                  _%owner464057%_)
-                                                 (__method467181
+                                (let ((_%key476090%_
+                                       (let ((_%owner476082%_ _%h476066%_)
+                                             (_%candidate476084%_
+                                              _%key476069%_))
+                                         ((let* ((_%obj476087%_
+                                                  _%owner476082%_)
+                                                 (__method479298
                                                   (let ()
                                                     (##fast-call
                                                      method-ref
-                                                     _%obj464062%_
+                                                     _%obj476087%_
                                                      '|[:0:]#Table::check-argument-0|))))
-                                            (if __method467181
+                                            (if __method479298
                                                 (let ()
                                                   (declare (not safe))
-                                                  (__method467181
-                                                   _%obj464062%_))
+                                                  (__method479298
+                                                   _%obj476087%_))
                                                 (begin
                                                   (let ()
                                                     (declare (not safe))
                                                     (error '"Missing method"
-                                                           _%obj464062%_
+                                                           _%obj476087%_
                                                            '|[:0:]#Table::check-argument-0|))
                                                   '#!void)))
-                                          _%candidate464059%_))))
+                                          _%candidate476084%_))))
                                   (##fast-call
                                    __hash-get
-                                   _%h464041%_
-                                   _%key464065%_))
+                                   _%h476066%_
+                                   _%key476090%_))
                                 (begin
                                   (let ()
                                     (declare (not safe))
@@ -4173,1226 +4276,1268 @@
                                      'contract:
                                      '(Table::template? h)
                                      'value:
-                                     _%h464041%_))
+                                     _%h476066%_))
                                   '#!void)))))
                     (let ()
                       (declare (not safe))
-                      (gxc#verbose '"compile " _%path464002%_))
+                      (gxc#verbose '"compile " _%path476027%_))
                     (gxc#with-output-to-scheme-file
-                     _%path464002%_
+                     _%path476027%_
                      (lambda ()
                        (let ()
                          (declare (not safe))
-                         (displayln '"prelude:" '" " _%prelude464014%_))
-                       (if _%pkg464026%_
+                         (displayln '"prelude:" '" " _%prelude476039%_))
+                       (if _%pkg476051%_
                            (let ()
                              (declare (not safe))
-                             (displayln '"package:" '" " _%pkg464026%_))
+                             (displayln '"package:" '" " _%pkg476051%_))
                            '#!void)
                        (let ()
                          (declare (not safe))
-                         (displayln '"namespace:" '" " _%ns464016%_))
+                         (displayln '"namespace:" '" " _%ns476041%_))
                        (newline)
-                       (pretty-print _%code464000%_)
-                       (if _%rt464067%_
+                       (pretty-print _%code476025%_)
+                       (if _%rt476092%_
                            (pretty-print
                             (cons '%#call
                                   (cons (cons '%#ref (cons 'load-module '()))
                                         (cons (cons '%#quote
-                                                    (cons _%rt464067%_ '()))
+                                                    (cons _%rt476092%_ '()))
                                               '()))))
                            '#!void))))))
-               (_%compile-phi463934%_
-                (lambda (_%part463939%_)
-                  (let* ((_%$%part463940463953%_ _%part463939%_)
-                         (_%$%E463942463957%_
+               (_%compile-phi475957%_
+                (lambda (_%part475962%_)
+                  (let* ((_%$%part475963475976%_ _%part475962%_)
+                         (_%$%E475965475980%_
                           (lambda ()
                             (let ()
                               (declare (not safe))
                               (error '"No clause matching"
-                                     _%$%part463940463953%_
+                                     _%$%part475963475976%_
                                      '([phi-ctx phi n code])))
                             '#!void))
-                         (_%$%K463943463969%_
-                          (lambda (_%code463960%_
-                                   _%n463961%_
-                                   _%phi463962%_
-                                   _%phi-ctx463963%_)
-                            (let ((_%code463967%_
-                                   (let ((__tmp467344
+                         (_%$%K475966475994%_
+                          (lambda (_%code475983%_
+                                   _%n475984%_
+                                   _%phi475985%_
+                                   _%phi-ctx475986%_)
+                            (let ((_%code475990%_
+                                   (let ((__tmp479455
                                           (lambda ()
-                                            (let ((__tmp467345
+                                            (let ((__tmp479456
                                                    (lambda ()
                                                      (let ()
                                                        (##fast-call
                                                         gxc#generate-runtime-phi
-                                                        _%code463960%_)))))
+                                                        _%code475983%_)))))
                                               (##fast-call
                                                call-with-parameters__1
-                                               __tmp467345
+                                               __tmp479456
                                                gx#current-expander-phi
-                                               _%phi463962%_)))))
+                                               _%phi475985%_)))))
                                      (##fast-call
                                       call-with-parameters__1
-                                      __tmp467344
+                                      __tmp479455
                                       gx#current-expander-context
-                                      _%phi-ctx463963%_))))
-                              (gxc#compile-scm-file__%
-                               (gxc#compile-output-file
-                                (if (string? _%n463961%_)
-                                    _%phi-ctx463963%_
-                                    _%ctx463931%_)
-                                _%n463961%_
-                                '".scm")
-                               _%code463967%_
-                               '#t)))))
-                    (if (pair? _%$%part463940463953%_)
-                        (let ((_%$%hd463944463972%_
-                               (##car _%$%part463940463953%_))
-                              (_%$%tl463945463974%_
-                               (##cdr _%$%part463940463953%_)))
-                          (let ((_%phi-ctx463977%_ _%$%hd463944463972%_))
-                            (if (pair? _%$%tl463945463974%_)
-                                (let ((_%$%hd463946463979%_
-                                       (##car _%$%tl463945463974%_))
-                                      (_%$%tl463947463981%_
-                                       (##cdr _%$%tl463945463974%_)))
-                                  (let ((_%phi463984%_ _%$%hd463946463979%_))
-                                    (if (pair? _%$%tl463947463981%_)
-                                        (let ((_%$%hd463948463986%_
-                                               (##car _%$%tl463947463981%_))
-                                              (_%$%tl463949463988%_
-                                               (##cdr _%$%tl463947463981%_)))
-                                          (let ((_%n463991%_
-                                                 _%$%hd463948463986%_))
-                                            (if (pair? _%$%tl463949463988%_)
-                                                (let ((_%$%hd463950463993%_
-                                                       (##car _%$%tl463949463988%_))
-                                                      (_%$%tl463951463995%_
-                                                       (##cdr _%$%tl463949463988%_)))
-                                                  (let ((_%code463998%_
-                                                         _%$%hd463950463993%_))
-                                                    (if (null? _%$%tl463951463995%_)
+                                      _%phi-ctx475986%_)))
+                                  (_%types?475991%_ (string? _%n475984%_)))
+                              (if _%types?475991%_
+                                  (let ((__tmp479458
+                                         (lambda ()
+                                           (gxc#compile-scm-file__%
+                                            (gxc#compile-output-file
+                                             _%phi-ctx475986%_
+                                             _%n475984%_
+                                             '".scm")
+                                            _%code475990%_
+                                            '#t
+                                            '#f)))
+                                        (__tmp479457
+                                         (cons '"-target"
+                                               (cons (symbol->string
+                                                      (let ()
+                                                        (declare (not safe))
+                                                        (gx#current-compilation-target)))
+                                                     '()))))
+                                    (##fast-call
+                                     call-with-parameters__1
+                                     __tmp479458
+                                     gxc#current-compile-gsc-options
+                                     __tmp479457))
+                                  (gxc#compile-scm-file__1
+                                   (gxc#compile-output-file
+                                    _%ctx475954%_
+                                    _%n475984%_
+                                    '".scm")
+                                   _%code475990%_
+                                   '#t))))))
+                    (if (pair? _%$%part475963475976%_)
+                        (let ((_%$%hd475967475997%_
+                               (##car _%$%part475963475976%_))
+                              (_%$%tl475968475999%_
+                               (##cdr _%$%part475963475976%_)))
+                          (let ((_%phi-ctx476002%_ _%$%hd475967475997%_))
+                            (if (pair? _%$%tl475968475999%_)
+                                (let ((_%$%hd475969476004%_
+                                       (##car _%$%tl475968475999%_))
+                                      (_%$%tl475970476006%_
+                                       (##cdr _%$%tl475968475999%_)))
+                                  (let ((_%phi476009%_ _%$%hd475969476004%_))
+                                    (if (pair? _%$%tl475970476006%_)
+                                        (let ((_%$%hd475971476011%_
+                                               (##car _%$%tl475970476006%_))
+                                              (_%$%tl475972476013%_
+                                               (##cdr _%$%tl475970476006%_)))
+                                          (let ((_%n476016%_
+                                                 _%$%hd475971476011%_))
+                                            (if (pair? _%$%tl475972476013%_)
+                                                (let ((_%$%hd475973476018%_
+                                                       (##car _%$%tl475972476013%_))
+                                                      (_%$%tl475974476020%_
+                                                       (##cdr _%$%tl475972476013%_)))
+                                                  (let ((_%code476023%_
+                                                         _%$%hd475973476018%_))
+                                                    (if (null? _%$%tl475974476020%_)
                                                         (let ()
                                                           (declare (not safe))
-                                                          (_%$%K463943463969%_
-                                                           _%code463998%_
-                                                           _%n463991%_
-                                                           _%phi463984%_
-                                                           _%phi-ctx463977%_))
+                                                          (_%$%K475966475994%_
+                                                           _%code476023%_
+                                                           _%n476016%_
+                                                           _%phi476009%_
+                                                           _%phi-ctx476002%_))
                                                         (let ()
                                                           (declare (not safe))
-                                                          (_%$%E463942463957%_)))))
+                                                          (_%$%E475965475980%_)))))
                                                 (let ()
                                                   (declare (not safe))
-                                                  (_%$%E463942463957%_)))))
+                                                  (_%$%E475965475980%_)))))
                                         (let ()
                                           (declare (not safe))
-                                          (_%$%E463942463957%_)))))
+                                          (_%$%E475965475980%_)))))
                                 (let ()
                                   (declare (not safe))
-                                  (_%$%E463942463957%_)))))
+                                  (_%$%E475965475980%_)))))
                         (let ()
                           (declare (not safe))
-                          (_%$%E463942463957%_)))))))
-        (let ((_g467346_ (gxc#generate-meta-code _%ctx463931%_)))
+                          (_%$%E475965475980%_)))))))
+        (let ((_g479459_ (gxc#generate-meta-code _%ctx475954%_)))
           (begin
             #!void
-            (let ((_%ssi-code463936%_ (##values-ref _g467346_ 0))
-                  (_%phi-code463937%_ (##values-ref _g467346_ 1)))
+            (let ((_%ssi-code475959%_ (##values-ref _g479459_ 0))
+                  (_%phi-code475960%_ (##values-ref _g479459_ 1)))
               (begin
                 (let ()
                   (declare (not safe))
-                  (_%compile-ssi463933%_ _%ssi-code463936%_))
-                (for-each _%compile-phi463934%_ _%phi-code463937%_))))))))
+                  (_%compile-ssi475956%_ _%ssi-code475959%_))
+                (for-each _%compile-phi475957%_ _%phi-code475960%_))))))))
   (define gxc#__compile-ssxi-code
-    (lambda (_%ctx463829%_ _%records463830%_)
-      (let* ((_%ctx463839%_ _%ctx463829%_)
-             (_%path463851%_
-              (gxc#compile-output-file _%ctx463839%_ '#f '".ssxi"))
-             (_%tmp463853%_
+    (lambda (_%ctx475852%_ _%records475853%_)
+      (let* ((_%ctx475862%_ _%ctx475852%_)
+             (_%path475874%_
+              (gxc#compile-output-file _%ctx475862%_ '#f '".ssxi"))
+             (_%tmp475876%_
               (##string-append
-               _%path463851%_
+               _%path475874%_
                '"."
                (number->string (##current-time-point)))))
-        (let () (declare (not safe)) (gxc#verbose '"compile " _%path463851%_))
-        (let ((__tmp467348
+        (let () (declare (not safe)) (gxc#verbose '"compile " _%path475874%_))
+        (let ((__tmp479461
                (lambda ()
                  (##call-with-output-file
-                  (cons 'path: (cons _%tmp463853%_ gxc#scheme-file-settings))
-                  (lambda (_%port463857%_)
-                    (let* ((_%id463867%_
+                  (cons 'path: (cons _%tmp475876%_ gxc#scheme-file-settings))
+                  (lambda (_%port475880%_)
+                    (let* ((_%id475890%_
                             (##unchecked-structure-ref
-                             _%ctx463839%_
+                             _%ctx475862%_
                              '1
                              '#f
                              '#f))
-                           (_%records463870%_ _%records463830%_)
-                           (_%port463873%_ _%port463857%_)
-                           (_%id463877%_ _%id463867%_))
+                           (_%records475893%_ _%records475853%_)
+                           (_%port475896%_ _%port475880%_)
+                           (_%id475900%_ _%id475890%_))
                       (##fast-call
                        gxc#__write-ssxi
-                       _%id463877%_
-                       _%records463870%_
-                       _%port463873%_))))
-                 (##rename-file _%tmp463853%_ _%path463851%_ '#t)
-                 (let* ((_%h463890%_ gxc#compiled-ssxi-sources)
-                        (_%key463893%_ (path-expand _%path463851%_))
-                        (_%value463896%_ _%ctx463839%_)
-                        (_%key463918%_
-                         (let ((_%owner463910%_ _%h463890%_)
-                               (_%candidate463912%_ _%key463893%_))
-                           _%candidate463912%_))
-                        (_%value463928%_
-                         (let ((_%owner463920%_ _%h463890%_)
-                               (_%candidate463922%_ _%value463896%_))
-                           _%candidate463922%_)))
+                       _%id475900%_
+                       _%records475893%_
+                       _%port475896%_))))
+                 (##rename-file _%tmp475876%_ _%path475874%_ '#t)
+                 (let* ((_%h475913%_ gxc#compiled-ssxi-sources)
+                        (_%key475916%_ (path-expand _%path475874%_))
+                        (_%value475919%_ _%ctx475862%_)
+                        (_%key475941%_
+                         (let ((_%owner475933%_ _%h475913%_)
+                               (_%candidate475935%_ _%key475916%_))
+                           _%candidate475935%_))
+                        (_%value475951%_
+                         (let ((_%owner475943%_ _%h475913%_)
+                               (_%candidate475945%_ _%value475919%_))
+                           _%candidate475945%_)))
                    (##fast-call
                     __hash-put!
-                    _%h463890%_
-                    _%key463918%_
-                    _%value463928%_))
-                 (gxc#collect-compile-output! _%path463851%_)))
-              (__tmp467347
+                    _%h475913%_
+                    _%key475941%_
+                    _%value475951%_))
+                 (gxc#collect-compile-output! _%path475874%_)))
+              (__tmp479460
                (lambda ()
-                 (if (##file-exists? _%tmp463853%_)
-                     (##delete-file _%tmp463853%_)
+                 (if (##file-exists? _%tmp475876%_)
+                     (##delete-file _%tmp475876%_)
                      '#!void))))
-          (##fast-call with-unwind-protect __tmp467348 __tmp467347)))))
+          (##fast-call with-unwind-protect __tmp479461 __tmp479460)))))
   (define gxc#compile-ssxi-code
-    (lambda (_%ctx463807%_ _%records463808%_)
-      (let ((_%ctx463817%_ _%ctx463807%_))
-        (gxc#__compile-ssxi-code _%ctx463817%_ _%records463808%_))))
+    (lambda (_%ctx475830%_ _%records475831%_)
+      (let ((_%ctx475840%_ _%ctx475830%_))
+        (gxc#__compile-ssxi-code _%ctx475840%_ _%records475831%_))))
   (define gxc#generate-meta-code
-    (lambda (_%ctx463774%_)
-      (let* ((_%state463776%_
-              (let ((__obj467182
+    (lambda (_%ctx475797%_)
+      (let* ((_%state475799%_
+              (let ((__obj479299
                      (##structure gxc#meta-state::t '#f '#f '#f '#f)))
                 (let ()
                   (##fast-call
                    gxc#meta-state:::init!
-                   __obj467182
-                   _%ctx463774%_))
-                __obj467182))
-             (_%ssi-code463804%_
-              (let* ((_%state463780%_ _%state463776%_)
-                     (_%generate463784%_
+                   __obj479299
+                   _%ctx475797%_))
+                __obj479299))
+             (_%ssi-code475827%_
+              (let* ((_%state475803%_ _%state475799%_)
+                     (_%generate475807%_
                       (lambda ()
-                        (let ((__tmp467349
+                        (let ((__tmp479462
                                (##structure-ref
-                                _%ctx463774%_
+                                _%ctx475797%_
                                 '11
                                 gx#module-context::t
                                 '#f)))
                           (##fast-call
                            gxc#apply-generate-meta__%
                            '#f
-                           _%state463776%_
-                           __tmp467349))))
-                     (_%state463791%_
-                      (let ((_%val463788%_ _%state463780%_)) _%val463788%_))
-                     (_%generate463800%_
-                      (let ((_%val463797%_ _%generate463784%_))
-                        _%val463797%_)))
+                           _%state475799%_
+                           __tmp479462))))
+                     (_%state475814%_
+                      (let ((_%val475811%_ _%state475803%_)) _%val475811%_))
+                     (_%generate475823%_
+                      (let ((_%val475820%_ _%generate475807%_))
+                        _%val475820%_)))
                 (##fast-call
                  gxc#__generate-meta-type-section
-                 _%state463791%_
-                 _%generate463800%_))))
-        (values _%ssi-code463804%_
-                (let () (##fast-call gxc#meta-state-end! _%state463776%_))))))
+                 _%state475814%_
+                 _%generate475823%_))))
+        (values _%ssi-code475827%_
+                (let () (##fast-call gxc#meta-state-end! _%state475799%_))))))
   (define gxc#lift-nested-modules
-    (lambda (_%ctx463770%_)
-      (let ((_%modules463772%_ (box '())))
-        (let ((__tmp467350
-               (##structure-ref _%ctx463770%_ '11 gx#module-context::t '#f)))
+    (lambda (_%ctx475793%_)
+      (let ((_%modules475795%_ (box '())))
+        (let ((__tmp479463
+               (##structure-ref _%ctx475793%_ '11 gx#module-context::t '#f)))
           (##fast-call
            gxc#apply-lift-modules__%
            '#f
-           _%modules463772%_
-           __tmp467350))
-        (reverse (unbox _%modules463772%_)))))
+           _%modules475795%_
+           __tmp479463))
+        (reverse (unbox _%modules475795%_)))))
   (define gxc#compile-scm-file__%
-    (lambda (_%path463739%_ _%code463740%_ _%phi?463741%_)
-      (let () (declare (not safe)) (gxc#verbose '"compile " _%path463739%_))
+    (lambda (_%path475752%_ _%code475753%_ _%phi?475754%_ _%inline?475755%_)
+      (let () (declare (not safe)) (gxc#verbose '"compile " _%path475752%_))
       (gxc#with-output-to-scheme-file
-       _%path463739%_
+       _%path475752%_
        (lambda ()
          (pretty-print
           (cons 'declare
                 (cons '(block)
                       (cons '(standard-bindings)
                             (cons '(extended-bindings)
-                                  (if _%phi?463741%_
+                                  (if _%inline?475755%_
                                       '((inlining-limit 200))
                                       '()))))))
-         (pretty-print _%code463740%_)))
+         (pretty-print _%code475753%_)))
       (if (or (let ()
                 (declare (not safe))
                 (gxc#current-compile-native-job-collector))
               (let () (declare (not safe)) (gxc#current-compile-invoke-gsc)))
-          (let* ((_%job463747%_
-                  (gxc#make-native-compile-job _%path463739%_ _%phi?463741%_))
-                 (_%$e463749%_
+          (let* ((_%job475761%_
+                  (gxc#make-native-compile-job _%path475752%_ _%phi?475754%_))
+                 (_%$e475763%_
                   (let ()
                     (declare (not safe))
                     (gxc#current-compile-native-job-collector))))
-            (if _%$e463749%_
-                (_%$e463749%_ _%job463747%_)
+            (if _%$e475763%_
+                (_%$e475763%_ _%job475761%_)
                 (if (let ()
                       (declare (not safe))
                       (gxc#current-compile-parallel))
-                    (gxc#queue-native-compile-job! _%job463747%_)
-                    (gxc#execute-native-compile-job!__0 _%job463747%_))))
+                    (gxc#queue-native-compile-job! _%job475761%_)
+                    (gxc#execute-native-compile-job!__0 _%job475761%_))))
           '#!void)))
   (define gxc#compile-scm-file__0
-    (lambda (_%path463761%_ _%code463762%_)
-      (let ((_%phi?463764%_ '#f))
+    (lambda (_%path475775%_ _%code475776%_)
+      (let* ((_%phi?475778%_ '#f) (_%inline?475780%_ _%phi?475778%_))
         (gxc#compile-scm-file__%
-         _%path463761%_
-         _%code463762%_
-         _%phi?463764%_))))
+         _%path475775%_
+         _%code475776%_
+         _%phi?475778%_
+         _%inline?475780%_))))
+  (define gxc#compile-scm-file__1
+    (lambda (_%path475782%_ _%code475783%_ _%phi?475784%_)
+      (let ((_%inline?475786%_ _%phi?475784%_))
+        (gxc#compile-scm-file__%
+         _%path475782%_
+         _%code475783%_
+         _%phi?475784%_
+         _%inline?475786%_))))
   (define gxc#compile-scm-file
-    (lambda (_g467351_ _g467352_ #!optional (_g467353_ '#!missing-argument))
-      (cond ((##eq? _g467353_ '#!missing-argument)
-             (gxc#compile-scm-file__0 _g467351_ _g467352_))
-            (else (gxc#compile-scm-file__% _g467351_ _g467352_ _g467353_)))))
+    (lambda (_g479464_
+             _g479465_
+             #!optional
+             (_g479466_ '#!missing-argument)
+             (_g479467_ '#!missing-argument))
+      (cond ((##eq? _g479466_ '#!missing-argument)
+             (gxc#compile-scm-file__0 _g479464_ _g479465_))
+            ((##eq? _g479467_ '#!missing-argument)
+             (gxc#compile-scm-file__1 _g479464_ _g479465_ _g479466_))
+            (else
+             (gxc#compile-scm-file__%
+              _g479464_
+              _g479465_
+              _g479466_
+              _g479467_)))))
   (define gxc#gsc-link-options__%
-    (lambda (_%phi?463640%_)
-      (let _%lp463642%_ ((_%rest463644%_
+    (lambda (_%phi?475653%_)
+      (let _%lp475655%_ ((_%rest475657%_
                           (let ()
                             (declare (not safe))
                             (gxc#current-compile-gsc-options)))
-                         (_%opts463645%_ '()))
-        (let* ((_%$%rest463646463666%_ _%rest463644%_)
-               (_%$%else463650463674%_
+                         (_%opts475658%_ '()))
+        (let* ((_%$%rest475659475679%_ _%rest475657%_)
+               (_%$%else475663475687%_
                 (lambda ()
                   (if (let () (declare (not safe)) (gxc#current-compile-debug))
                       (cons '"-debug-source"
-                            (cons '"-track-scheme" (reverse _%opts463645%_)))
-                      (reverse _%opts463645%_)))))
-          (let ((_%$%K463660463717%_
-                 (lambda (_%rest463715%_)
+                            (cons '"-track-scheme" (reverse _%opts475658%_)))
+                      (reverse _%opts475658%_)))))
+          (let ((_%$%K475673475730%_
+                 (lambda (_%rest475728%_)
                    (let ()
                      (declare (not safe))
-                     (_%lp463642%_ _%rest463715%_ _%opts463645%_))))
-                (_%$%K463655463699%_
-                 (lambda (_%rest463697%_)
+                     (_%lp475655%_ _%rest475728%_ _%opts475658%_))))
+                (_%$%K475668475712%_
+                 (lambda (_%rest475710%_)
                    (let ()
                      (declare (not safe))
-                     (_%lp463642%_ _%rest463697%_ _%opts463645%_))))
-                (_%$%K463652463681%_
-                 (lambda (_%rest463678%_ _%opt463679%_)
-                   (let ((__tmp467354 (cons _%opt463679%_ _%opts463645%_)))
+                     (_%lp475655%_ _%rest475710%_ _%opts475658%_))))
+                (_%$%K475665475694%_
+                 (lambda (_%rest475691%_ _%opt475692%_)
+                   (let ((__tmp479468 (cons _%opt475692%_ _%opts475658%_)))
                      (declare (not safe))
-                     (_%lp463642%_ _%rest463678%_ __tmp467354)))))
-            (if (pair? _%$%rest463646463666%_)
-                (let ((_%$%tl463662463722%_ (##cdr _%$%rest463646463666%_))
-                      (_%$%hd463661463720%_ (##car _%$%rest463646463666%_)))
-                  (if (equal? _%$%hd463661463720%_ '"-cc-options")
-                      (if (pair? _%$%tl463662463722%_)
-                          (let* ((_%$%tl463664463725%_
-                                  (##cdr _%$%tl463662463722%_))
-                                 (_%rest463728%_ _%$%tl463664463725%_))
+                     (_%lp475655%_ _%rest475691%_ __tmp479468)))))
+            (if (pair? _%$%rest475659475679%_)
+                (let ((_%$%tl475675475735%_ (##cdr _%$%rest475659475679%_))
+                      (_%$%hd475674475733%_ (##car _%$%rest475659475679%_)))
+                  (if (equal? _%$%hd475674475733%_ '"-cc-options")
+                      (if (pair? _%$%tl475675475735%_)
+                          (let* ((_%$%tl475677475738%_
+                                  (##cdr _%$%tl475675475735%_))
+                                 (_%rest475741%_ _%$%tl475677475738%_))
                             (declare (not safe))
-                            (_%$%K463660463717%_ _%rest463728%_))
-                          (let ((_%opt463689%_ _%$%hd463661463720%_)
-                                (_%rest463691%_ _%$%tl463662463722%_))
+                            (_%$%K475673475730%_ _%rest475741%_))
+                          (let ((_%opt475702%_ _%$%hd475674475733%_)
+                                (_%rest475704%_ _%$%tl475675475735%_))
                             (let ()
                               (declare (not safe))
-                              (_%$%K463652463681%_
-                               _%rest463691%_
-                               _%opt463689%_))))
-                      (if (equal? _%$%hd463661463720%_ '"-ld-options")
-                          (if (pair? _%$%tl463662463722%_)
-                              (let* ((_%$%tl463659463707%_
-                                      (##cdr _%$%tl463662463722%_))
-                                     (_%rest463710%_ _%$%tl463659463707%_))
+                              (_%$%K475665475694%_
+                               _%rest475704%_
+                               _%opt475702%_))))
+                      (if (equal? _%$%hd475674475733%_ '"-ld-options")
+                          (if (pair? _%$%tl475675475735%_)
+                              (let* ((_%$%tl475672475720%_
+                                      (##cdr _%$%tl475675475735%_))
+                                     (_%rest475723%_ _%$%tl475672475720%_))
                                 (declare (not safe))
-                                (_%$%K463655463699%_ _%rest463710%_))
-                              (let ((_%opt463689%_ _%$%hd463661463720%_)
-                                    (_%rest463691%_ _%$%tl463662463722%_))
+                                (_%$%K475668475712%_ _%rest475723%_))
+                              (let ((_%opt475702%_ _%$%hd475674475733%_)
+                                    (_%rest475704%_ _%$%tl475675475735%_))
                                 (let ()
                                   (declare (not safe))
-                                  (_%$%K463652463681%_
-                                   _%rest463691%_
-                                   _%opt463689%_))))
-                          (let ((_%opt463689%_ _%$%hd463661463720%_)
-                                (_%rest463691%_ _%$%tl463662463722%_))
+                                  (_%$%K475665475694%_
+                                   _%rest475704%_
+                                   _%opt475702%_))))
+                          (let ((_%opt475702%_ _%$%hd475674475733%_)
+                                (_%rest475704%_ _%$%tl475675475735%_))
                             (let ()
                               (declare (not safe))
-                              (_%$%K463652463681%_
-                               _%rest463691%_
-                               _%opt463689%_))))))
-                (let () (declare (not safe)) (_%$%else463650463674%_))))))))
+                              (_%$%K475665475694%_
+                               _%rest475704%_
+                               _%opt475702%_))))))
+                (let () (declare (not safe)) (_%$%else475663475687%_))))))))
   (define gxc#gsc-link-options__0
     (lambda ()
-      (let ((_%phi?463734%_ '#f)) (gxc#gsc-link-options__% _%phi?463734%_))))
+      (let ((_%phi?475747%_ '#f)) (gxc#gsc-link-options__% _%phi?475747%_))))
   (define gxc#gsc-link-options
-    (lambda (#!optional (_g467355_ '#!missing-argument))
-      (cond ((##eq? _g467355_ '#!missing-argument) (gxc#gsc-link-options__0))
-            (else (gxc#gsc-link-options__% _g467355_)))))
+    (lambda (#!optional (_g479469_ '#!missing-argument))
+      (cond ((##eq? _g479469_ '#!missing-argument) (gxc#gsc-link-options__0))
+            (else (gxc#gsc-link-options__% _g479469_)))))
   (define gxc#gsc-cc-options__%__%
-    (lambda (_%@@keywords463490%_ _%$%static?463486463491%_ _%phi?463492%_)
-      (let ((_%static?463494%_
-             (if (eq? _%$%static?463486463491%_ absent-value)
+    (lambda (_%@@keywords475503%_ _%$%static?475499475504%_ _%phi?475505%_)
+      (let ((_%static?475507%_
+             (if (eq? _%$%static?475499475504%_ absent-value)
                  '#f
-                 _%$%static?463486463491%_)))
-        (if _%phi?463492%_
+                 _%$%static?475499475504%_)))
+        (if _%phi?475505%_
             (if (let () (declare (not safe)) (gxc#current-compile-debug))
                 (cons '"-cc-options" (cons '"-g" '()))
                 '())
-            (let _%lp463496%_ ((_%rest463498%_
+            (let _%lp475509%_ ((_%rest475511%_
                                 (let ()
                                   (declare (not safe))
                                   (gxc#current-compile-gsc-options)))
-                               (_%opts463499%_ '()))
-              (let* ((_%$%rest463500463526%_ _%rest463498%_)
-                     (_%$%else463505463534%_
+                               (_%opts475512%_ '()))
+              (let* ((_%$%rest475513475539%_ _%rest475511%_)
+                     (_%$%else475518475547%_
                       (lambda ()
                         (if (let ()
                               (declare (not safe))
                               (gxc#current-compile-debug))
                             (cons '"-cc-options"
-                                  (cons '"-g" (reverse! _%opts463499%_)))
-                            (reverse! _%opts463499%_)))))
-                (let ((_%$%K463520463597%_
-                       (lambda (_%rest463594%_ _%opt463595%_)
-                         (if _%static?463494%_
-                             (let ((__tmp467356
-                                    (cons _%opt463595%_
+                                  (cons '"-g" (reverse! _%opts475512%_)))
+                            (reverse! _%opts475512%_)))))
+                (let ((_%$%K475533475610%_
+                       (lambda (_%rest475607%_ _%opt475608%_)
+                         (if _%static?475507%_
+                             (let ((__tmp479470
+                                    (cons _%opt475608%_
                                           (cons '"-cc-options"
-                                                _%opts463499%_))))
+                                                _%opts475512%_))))
                                (declare (not safe))
-                               (_%lp463496%_ _%rest463594%_ __tmp467356))
+                               (_%lp475509%_ _%rest475607%_ __tmp479470))
                              (let ()
                                (declare (not safe))
-                               (_%lp463496%_ _%rest463594%_ _%opts463499%_)))))
-                      (_%$%K463515463574%_
-                       (lambda (_%rest463571%_ _%opt463572%_)
-                         (let ((__tmp467357
-                                (cons _%opt463572%_
-                                      (cons '"-cc-options" _%opts463499%_))))
+                               (_%lp475509%_ _%rest475607%_ _%opts475512%_)))))
+                      (_%$%K475528475587%_
+                       (lambda (_%rest475584%_ _%opt475585%_)
+                         (let ((__tmp479471
+                                (cons _%opt475585%_
+                                      (cons '"-cc-options" _%opts475512%_))))
                            (declare (not safe))
-                           (_%lp463496%_ _%rest463571%_ __tmp467357))))
-                      (_%$%K463510463554%_
-                       (lambda (_%rest463552%_)
+                           (_%lp475509%_ _%rest475584%_ __tmp479471))))
+                      (_%$%K475523475567%_
+                       (lambda (_%rest475565%_)
                          (let ()
                            (declare (not safe))
-                           (_%lp463496%_ _%rest463552%_ _%opts463499%_))))
-                      (_%$%K463507463540%_
-                       (lambda (_%rest463538%_)
+                           (_%lp475509%_ _%rest475565%_ _%opts475512%_))))
+                      (_%$%K475520475553%_
+                       (lambda (_%rest475551%_)
                          (let ()
                            (declare (not safe))
-                           (_%lp463496%_ _%rest463538%_ _%opts463499%_)))))
-                  (if (pair? _%$%rest463500463526%_)
-                      (let ((_%$%tl463522463602%_
-                             (##cdr _%$%rest463500463526%_))
-                            (_%$%hd463521463600%_
-                             (##car _%$%rest463500463526%_)))
-                        (if (equal? _%$%hd463521463600%_ '"-cc-options")
-                            (if (pair? _%$%tl463522463602%_)
-                                (let ((_%$%tl463524463607%_
-                                       (##cdr _%$%tl463522463602%_))
-                                      (_%$%hd463523463605%_
-                                       (##car _%$%tl463522463602%_)))
-                                  (if (equal? _%$%hd463523463605%_ '"-Bstatic")
-                                      (let ((_%opt463610%_
-                                             _%$%hd463523463605%_)
-                                            (_%rest463612%_
-                                             _%$%tl463524463607%_))
+                           (_%lp475509%_ _%rest475551%_ _%opts475512%_)))))
+                  (if (pair? _%$%rest475513475539%_)
+                      (let ((_%$%tl475535475615%_
+                             (##cdr _%$%rest475513475539%_))
+                            (_%$%hd475534475613%_
+                             (##car _%$%rest475513475539%_)))
+                        (if (equal? _%$%hd475534475613%_ '"-cc-options")
+                            (if (pair? _%$%tl475535475615%_)
+                                (let ((_%$%tl475537475620%_
+                                       (##cdr _%$%tl475535475615%_))
+                                      (_%$%hd475536475618%_
+                                       (##car _%$%tl475535475615%_)))
+                                  (if (equal? _%$%hd475536475618%_ '"-Bstatic")
+                                      (let ((_%opt475623%_
+                                             _%$%hd475536475618%_)
+                                            (_%rest475625%_
+                                             _%$%tl475537475620%_))
                                         (let ()
                                           (declare (not safe))
-                                          (_%$%K463520463597%_
-                                           _%rest463612%_
-                                           _%opt463610%_)))
-                                      (let ((_%opt463587%_
-                                             _%$%hd463523463605%_)
-                                            (_%rest463589%_
-                                             _%$%tl463524463607%_))
+                                          (_%$%K475533475610%_
+                                           _%rest475625%_
+                                           _%opt475623%_)))
+                                      (let ((_%opt475600%_
+                                             _%$%hd475536475618%_)
+                                            (_%rest475602%_
+                                             _%$%tl475537475620%_))
                                         (let ()
                                           (declare (not safe))
-                                          (_%$%K463515463574%_
-                                           _%rest463589%_
-                                           _%opt463587%_)))))
-                                (let ((_%rest463546%_ _%$%tl463522463602%_))
+                                          (_%$%K475528475587%_
+                                           _%rest475602%_
+                                           _%opt475600%_)))))
+                                (let ((_%rest475559%_ _%$%tl475535475615%_))
                                   (declare (not safe))
-                                  (_%$%K463507463540%_ _%rest463546%_)))
-                            (if (equal? _%$%hd463521463600%_ '"-ld-options")
-                                (if (pair? _%$%tl463522463602%_)
-                                    (let* ((_%$%tl463514463562%_
-                                            (##cdr _%$%tl463522463602%_))
-                                           (_%rest463565%_
-                                            _%$%tl463514463562%_))
+                                  (_%$%K475520475553%_ _%rest475559%_)))
+                            (if (equal? _%$%hd475534475613%_ '"-ld-options")
+                                (if (pair? _%$%tl475535475615%_)
+                                    (let* ((_%$%tl475527475575%_
+                                            (##cdr _%$%tl475535475615%_))
+                                           (_%rest475578%_
+                                            _%$%tl475527475575%_))
                                       (declare (not safe))
-                                      (_%$%K463510463554%_ _%rest463565%_))
-                                    (let ((_%rest463546%_
-                                           _%$%tl463522463602%_))
+                                      (_%$%K475523475567%_ _%rest475578%_))
+                                    (let ((_%rest475559%_
+                                           _%$%tl475535475615%_))
                                       (declare (not safe))
-                                      (_%$%K463507463540%_ _%rest463546%_)))
-                                (let ((_%rest463546%_ _%$%tl463522463602%_))
+                                      (_%$%K475520475553%_ _%rest475559%_)))
+                                (let ((_%rest475559%_ _%$%tl475535475615%_))
                                   (declare (not safe))
-                                  (_%$%K463507463540%_ _%rest463546%_)))))
+                                  (_%$%K475520475553%_ _%rest475559%_)))))
                       (let ()
                         (declare (not safe))
-                        (_%$%else463505463534%_))))))))))
+                        (_%$%else475518475547%_))))))))))
   (define gxc#gsc-cc-options__%__0
-    (lambda (_%@@keywords463617%_ _%$%static?463486463618%_)
-      (let ((_%phi?463620%_ '#f))
+    (lambda (_%@@keywords475630%_ _%$%static?475499475631%_)
+      (let ((_%phi?475633%_ '#f))
         (gxc#gsc-cc-options__%__%
-         _%@@keywords463617%_
-         _%$%static?463486463618%_
-         _%phi?463620%_))))
+         _%@@keywords475630%_
+         _%$%static?475499475631%_
+         _%phi?475633%_))))
   (define gxc#gsc-cc-options__%
-    (lambda (_g467358_ _g467359_ #!optional (_g467360_ '#!missing-argument))
-      (cond ((##eq? _g467360_ '#!missing-argument)
-             (gxc#gsc-cc-options__%__0 _g467358_ _g467359_))
-            (else (gxc#gsc-cc-options__%__% _g467358_ _g467359_ _g467360_)))))
+    (lambda (_g479472_ _g479473_ #!optional (_g479474_ '#!missing-argument))
+      (cond ((##eq? _g479474_ '#!missing-argument)
+             (gxc#gsc-cc-options__%__0 _g479472_ _g479473_))
+            (else (gxc#gsc-cc-options__%__% _g479472_ _g479473_ _g479474_)))))
   (define gxc#gsc-cc-options__@
-    (letrec ((_g467362_
-              (lambda (_g467363_
+    (letrec ((_g479476_
+              (lambda (_g479477_
                        #!optional
-                       (_g467365_ '#!missing-argument)
+                       (_g479479_ '#!missing-argument)
                        #!rest
-                       _g467364_)
-                (if (##vector? _g467363_)
-                    (let _g467366_ ((_g467368_ _g467365_) (_g467369_ #f))
-                      (cond ((##not (##pair? _g467368_))
+                       _g479478_)
+                (if (##vector? _g479477_)
+                    (let _g479480_ ((_g479482_ _g479479_) (_g479483_ #f))
+                      (cond ((##not (##pair? _g479482_))
                              (##apply gxc#gsc-cc-options__%
                                       #f
                                       absent-value
-                                      _g467365_))
-                            ((##keyword? (##car _g467368_))
-                             (let _g467367_ ((_g467368_ _g467368_)
-                                             (_g467361_ absent-value))
-                               (if (##pair? _g467368_)
-                                   (let ((_g467370_ (##car _g467368_))
-                                         (_g467371_ (##cdr _g467368_)))
-                                     (cond ((##not (##pair? _g467371_))
+                                      _g479479_))
+                            ((##keyword? (##car _g479482_))
+                             (let _g479481_ ((_g479482_ _g479482_)
+                                             (_g479475_ absent-value))
+                               (if (##pair? _g479482_)
+                                   (let ((_g479484_ (##car _g479482_))
+                                         (_g479485_ (##cdr _g479482_)))
+                                     (cond ((##not (##pair? _g479485_))
                                             (##apply keyword-dispatch
-                                                     _g467363_
-                                                     _g467362_
-                                                     _g467365_))
-                                           ((and (##eq? _g467370_ 'static:)
-                                                 (##eq? _g467361_
+                                                     _g479477_
+                                                     _g479476_
+                                                     _g479479_))
+                                           ((and (##eq? _g479484_ 'static:)
+                                                 (##eq? _g479475_
                                                         absent-value))
-                                            (_g467367_
-                                             (##cdr _g467371_)
-                                             (##car _g467371_)))
+                                            (_g479481_
+                                             (##cdr _g479485_)
+                                             (##car _g479485_)))
                                            (else
                                             (##apply keyword-dispatch
-                                                     _g467363_
-                                                     _g467362_
-                                                     _g467365_))))
-                                   (if _g467369_
+                                                     _g479477_
+                                                     _g479476_
+                                                     _g479479_))))
+                                   (if _g479483_
                                        (begin
-                                         (##set-cdr! _g467369_ '())
+                                         (##set-cdr! _g479483_ '())
                                          (##apply gxc#gsc-cc-options__%
                                                   #f
-                                                  _g467361_
-                                                  _g467365_))
-                                       (gxc#gsc-cc-options__% #f _g467361_)))))
-                            ((or (##eq? (##car _g467368_) '#!key)
-                                 (##eq? (##car _g467368_) '#!rest))
+                                                  _g479475_
+                                                  _g479479_))
+                                       (gxc#gsc-cc-options__% #f _g479475_)))))
+                            ((or (##eq? (##car _g479482_) '#!key)
+                                 (##eq? (##car _g479482_) '#!rest))
                              (##apply keyword-dispatch
-                                      _g467363_
-                                      _g467362_
-                                      _g467365_))
-                            (else (_g467366_ (##cdr _g467368_) _g467368_))))
+                                      _g479477_
+                                      _g479476_
+                                      _g479479_))
+                            (else (_g479480_ (##cdr _g479482_) _g479482_))))
                     (##apply gxc#gsc-cc-options__%
-                             _g467363_
+                             _g479477_
                              (symbolic-table-ref
-                              _g467363_
+                              _g479477_
                               'static:
                               absent-value)
-                             (if (##eq? _g467365_ '#!missing-argument)
-                                 _g467364_
-                                 (##cons _g467365_ _g467364_)))))))
-      _g467362_))
+                             (if (##eq? _g479479_ '#!missing-argument)
+                                 _g479478_
+                                 (##cons _g479479_ _g479478_)))))))
+      _g479476_))
   (define gxc#gsc-cc-options
-    (lambda _%$%args463487463636%_
-      (gxc#gsc-cc-options__@ '#(static:) _%$%args463487463636%_)))
+    (lambda _%$%args475500475649%_
+      (gxc#gsc-cc-options__@ '#(static:) _%$%args475500475649%_)))
   (define gxc#gsc-ld-options__%__%
-    (lambda (_%@@keywords463336%_ _%$%static?463332463337%_ _%phi?463338%_)
-      (let ((_%static?463340%_
-             (if (eq? _%$%static?463332463337%_ absent-value)
+    (lambda (_%@@keywords475349%_ _%$%static?475345475350%_ _%phi?475351%_)
+      (let ((_%static?475353%_
+             (if (eq? _%$%static?475345475350%_ absent-value)
                  '#f
-                 _%$%static?463332463337%_)))
-        (if _%phi?463338%_
+                 _%$%static?475345475350%_)))
+        (if _%phi?475351%_
             '()
-            (let _%lp463342%_ ((_%rest463344%_
+            (let _%lp475355%_ ((_%rest475357%_
                                 (let ()
                                   (declare (not safe))
                                   (gxc#current-compile-gsc-options)))
-                               (_%opts463345%_ '()))
-              (let* ((_%$%rest463346463372%_ _%rest463344%_)
-                     (_%$%else463351463380%_
-                      (lambda () (reverse! _%opts463345%_))))
-                (let ((_%$%K463366463443%_
-                       (lambda (_%rest463440%_ _%opt463441%_)
-                         (if _%static?463340%_
-                             (let ((__tmp467372
-                                    (cons _%opt463441%_
+                               (_%opts475358%_ '()))
+              (let* ((_%$%rest475359475385%_ _%rest475357%_)
+                     (_%$%else475364475393%_
+                      (lambda () (reverse! _%opts475358%_))))
+                (let ((_%$%K475379475456%_
+                       (lambda (_%rest475453%_ _%opt475454%_)
+                         (if _%static?475353%_
+                             (let ((__tmp479486
+                                    (cons _%opt475454%_
                                           (cons '"-ld-options"
-                                                _%opts463345%_))))
+                                                _%opts475358%_))))
                                (declare (not safe))
-                               (_%lp463342%_ _%rest463440%_ __tmp467372))
+                               (_%lp475355%_ _%rest475453%_ __tmp479486))
                              (let ()
                                (declare (not safe))
-                               (_%lp463342%_ _%rest463440%_ _%opts463345%_)))))
-                      (_%$%K463361463420%_
-                       (lambda (_%rest463417%_ _%opt463418%_)
-                         (let ((__tmp467373
-                                (cons _%opt463418%_
-                                      (cons '"-ld-options" _%opts463345%_))))
+                               (_%lp475355%_ _%rest475453%_ _%opts475358%_)))))
+                      (_%$%K475374475433%_
+                       (lambda (_%rest475430%_ _%opt475431%_)
+                         (let ((__tmp479487
+                                (cons _%opt475431%_
+                                      (cons '"-ld-options" _%opts475358%_))))
                            (declare (not safe))
-                           (_%lp463342%_ _%rest463417%_ __tmp467373))))
-                      (_%$%K463356463400%_
-                       (lambda (_%rest463398%_)
+                           (_%lp475355%_ _%rest475430%_ __tmp479487))))
+                      (_%$%K475369475413%_
+                       (lambda (_%rest475411%_)
                          (let ()
                            (declare (not safe))
-                           (_%lp463342%_ _%rest463398%_ _%opts463345%_))))
-                      (_%$%K463353463386%_
-                       (lambda (_%rest463384%_)
+                           (_%lp475355%_ _%rest475411%_ _%opts475358%_))))
+                      (_%$%K475366475399%_
+                       (lambda (_%rest475397%_)
                          (let ()
                            (declare (not safe))
-                           (_%lp463342%_ _%rest463384%_ _%opts463345%_)))))
-                  (if (pair? _%$%rest463346463372%_)
-                      (let ((_%$%tl463368463448%_
-                             (##cdr _%$%rest463346463372%_))
-                            (_%$%hd463367463446%_
-                             (##car _%$%rest463346463372%_)))
-                        (if (equal? _%$%hd463367463446%_ '"-ld-options")
-                            (if (pair? _%$%tl463368463448%_)
-                                (let ((_%$%tl463370463453%_
-                                       (##cdr _%$%tl463368463448%_))
-                                      (_%$%hd463369463451%_
-                                       (##car _%$%tl463368463448%_)))
-                                  (if (equal? _%$%hd463369463451%_ '"-static")
-                                      (let ((_%opt463456%_
-                                             _%$%hd463369463451%_)
-                                            (_%rest463458%_
-                                             _%$%tl463370463453%_))
+                           (_%lp475355%_ _%rest475397%_ _%opts475358%_)))))
+                  (if (pair? _%$%rest475359475385%_)
+                      (let ((_%$%tl475381475461%_
+                             (##cdr _%$%rest475359475385%_))
+                            (_%$%hd475380475459%_
+                             (##car _%$%rest475359475385%_)))
+                        (if (equal? _%$%hd475380475459%_ '"-ld-options")
+                            (if (pair? _%$%tl475381475461%_)
+                                (let ((_%$%tl475383475466%_
+                                       (##cdr _%$%tl475381475461%_))
+                                      (_%$%hd475382475464%_
+                                       (##car _%$%tl475381475461%_)))
+                                  (if (equal? _%$%hd475382475464%_ '"-static")
+                                      (let ((_%opt475469%_
+                                             _%$%hd475382475464%_)
+                                            (_%rest475471%_
+                                             _%$%tl475383475466%_))
                                         (let ()
                                           (declare (not safe))
-                                          (_%$%K463366463443%_
-                                           _%rest463458%_
-                                           _%opt463456%_)))
-                                      (let ((_%opt463433%_
-                                             _%$%hd463369463451%_)
-                                            (_%rest463435%_
-                                             _%$%tl463370463453%_))
+                                          (_%$%K475379475456%_
+                                           _%rest475471%_
+                                           _%opt475469%_)))
+                                      (let ((_%opt475446%_
+                                             _%$%hd475382475464%_)
+                                            (_%rest475448%_
+                                             _%$%tl475383475466%_))
                                         (let ()
                                           (declare (not safe))
-                                          (_%$%K463361463420%_
-                                           _%rest463435%_
-                                           _%opt463433%_)))))
-                                (let ((_%rest463392%_ _%$%tl463368463448%_))
+                                          (_%$%K475374475433%_
+                                           _%rest475448%_
+                                           _%opt475446%_)))))
+                                (let ((_%rest475405%_ _%$%tl475381475461%_))
                                   (declare (not safe))
-                                  (_%$%K463353463386%_ _%rest463392%_)))
-                            (if (equal? _%$%hd463367463446%_ '"-cc-options")
-                                (if (pair? _%$%tl463368463448%_)
-                                    (let* ((_%$%tl463360463408%_
-                                            (##cdr _%$%tl463368463448%_))
-                                           (_%rest463411%_
-                                            _%$%tl463360463408%_))
+                                  (_%$%K475366475399%_ _%rest475405%_)))
+                            (if (equal? _%$%hd475380475459%_ '"-cc-options")
+                                (if (pair? _%$%tl475381475461%_)
+                                    (let* ((_%$%tl475373475421%_
+                                            (##cdr _%$%tl475381475461%_))
+                                           (_%rest475424%_
+                                            _%$%tl475373475421%_))
                                       (declare (not safe))
-                                      (_%$%K463356463400%_ _%rest463411%_))
-                                    (let ((_%rest463392%_
-                                           _%$%tl463368463448%_))
+                                      (_%$%K475369475413%_ _%rest475424%_))
+                                    (let ((_%rest475405%_
+                                           _%$%tl475381475461%_))
                                       (declare (not safe))
-                                      (_%$%K463353463386%_ _%rest463392%_)))
-                                (let ((_%rest463392%_ _%$%tl463368463448%_))
+                                      (_%$%K475366475399%_ _%rest475405%_)))
+                                (let ((_%rest475405%_ _%$%tl475381475461%_))
                                   (declare (not safe))
-                                  (_%$%K463353463386%_ _%rest463392%_)))))
+                                  (_%$%K475366475399%_ _%rest475405%_)))))
                       (let ()
                         (declare (not safe))
-                        (_%$%else463351463380%_))))))))))
+                        (_%$%else475364475393%_))))))))))
   (define gxc#gsc-ld-options__%__0
-    (lambda (_%@@keywords463463%_ _%$%static?463332463464%_)
-      (let ((_%phi?463466%_ '#f))
+    (lambda (_%@@keywords475476%_ _%$%static?475345475477%_)
+      (let ((_%phi?475479%_ '#f))
         (gxc#gsc-ld-options__%__%
-         _%@@keywords463463%_
-         _%$%static?463332463464%_
-         _%phi?463466%_))))
+         _%@@keywords475476%_
+         _%$%static?475345475477%_
+         _%phi?475479%_))))
   (define gxc#gsc-ld-options__%
-    (lambda (_g467374_ _g467375_ #!optional (_g467376_ '#!missing-argument))
-      (cond ((##eq? _g467376_ '#!missing-argument)
-             (gxc#gsc-ld-options__%__0 _g467374_ _g467375_))
-            (else (gxc#gsc-ld-options__%__% _g467374_ _g467375_ _g467376_)))))
+    (lambda (_g479488_ _g479489_ #!optional (_g479490_ '#!missing-argument))
+      (cond ((##eq? _g479490_ '#!missing-argument)
+             (gxc#gsc-ld-options__%__0 _g479488_ _g479489_))
+            (else (gxc#gsc-ld-options__%__% _g479488_ _g479489_ _g479490_)))))
   (define gxc#gsc-ld-options__@
-    (letrec ((_g467378_
-              (lambda (_g467379_
+    (letrec ((_g479492_
+              (lambda (_g479493_
                        #!optional
-                       (_g467381_ '#!missing-argument)
+                       (_g479495_ '#!missing-argument)
                        #!rest
-                       _g467380_)
-                (if (##vector? _g467379_)
-                    (let _g467382_ ((_g467384_ _g467381_) (_g467385_ #f))
-                      (cond ((##not (##pair? _g467384_))
+                       _g479494_)
+                (if (##vector? _g479493_)
+                    (let _g479496_ ((_g479498_ _g479495_) (_g479499_ #f))
+                      (cond ((##not (##pair? _g479498_))
                              (##apply gxc#gsc-ld-options__%
                                       #f
                                       absent-value
-                                      _g467381_))
-                            ((##keyword? (##car _g467384_))
-                             (let _g467383_ ((_g467384_ _g467384_)
-                                             (_g467377_ absent-value))
-                               (if (##pair? _g467384_)
-                                   (let ((_g467386_ (##car _g467384_))
-                                         (_g467387_ (##cdr _g467384_)))
-                                     (cond ((##not (##pair? _g467387_))
+                                      _g479495_))
+                            ((##keyword? (##car _g479498_))
+                             (let _g479497_ ((_g479498_ _g479498_)
+                                             (_g479491_ absent-value))
+                               (if (##pair? _g479498_)
+                                   (let ((_g479500_ (##car _g479498_))
+                                         (_g479501_ (##cdr _g479498_)))
+                                     (cond ((##not (##pair? _g479501_))
                                             (##apply keyword-dispatch
-                                                     _g467379_
-                                                     _g467378_
-                                                     _g467381_))
-                                           ((and (##eq? _g467386_ 'static:)
-                                                 (##eq? _g467377_
+                                                     _g479493_
+                                                     _g479492_
+                                                     _g479495_))
+                                           ((and (##eq? _g479500_ 'static:)
+                                                 (##eq? _g479491_
                                                         absent-value))
-                                            (_g467383_
-                                             (##cdr _g467387_)
-                                             (##car _g467387_)))
+                                            (_g479497_
+                                             (##cdr _g479501_)
+                                             (##car _g479501_)))
                                            (else
                                             (##apply keyword-dispatch
-                                                     _g467379_
-                                                     _g467378_
-                                                     _g467381_))))
-                                   (if _g467385_
+                                                     _g479493_
+                                                     _g479492_
+                                                     _g479495_))))
+                                   (if _g479499_
                                        (begin
-                                         (##set-cdr! _g467385_ '())
+                                         (##set-cdr! _g479499_ '())
                                          (##apply gxc#gsc-ld-options__%
                                                   #f
-                                                  _g467377_
-                                                  _g467381_))
-                                       (gxc#gsc-ld-options__% #f _g467377_)))))
-                            ((or (##eq? (##car _g467384_) '#!key)
-                                 (##eq? (##car _g467384_) '#!rest))
+                                                  _g479491_
+                                                  _g479495_))
+                                       (gxc#gsc-ld-options__% #f _g479491_)))))
+                            ((or (##eq? (##car _g479498_) '#!key)
+                                 (##eq? (##car _g479498_) '#!rest))
                              (##apply keyword-dispatch
-                                      _g467379_
-                                      _g467378_
-                                      _g467381_))
-                            (else (_g467382_ (##cdr _g467384_) _g467384_))))
+                                      _g479493_
+                                      _g479492_
+                                      _g479495_))
+                            (else (_g479496_ (##cdr _g479498_) _g479498_))))
                     (##apply gxc#gsc-ld-options__%
-                             _g467379_
+                             _g479493_
                              (symbolic-table-ref
-                              _g467379_
+                              _g479493_
                               'static:
                               absent-value)
-                             (if (##eq? _g467381_ '#!missing-argument)
-                                 _g467380_
-                                 (##cons _g467381_ _g467380_)))))))
-      _g467378_))
+                             (if (##eq? _g479495_ '#!missing-argument)
+                                 _g479494_
+                                 (##cons _g479495_ _g479494_)))))))
+      _g479492_))
   (define gxc#gsc-ld-options
-    (lambda _%$%args463333463482%_
-      (gxc#gsc-ld-options__@ '#(static:) _%$%args463333463482%_)))
+    (lambda _%$%args475346475495%_
+      (gxc#gsc-ld-options__@ '#(static:) _%$%args475346475495%_)))
   (define gxc#gsc-static-include-options
-    (lambda (_%staticdir463327%_)
-      (let ((_%user-staticdir463329%_
+    (lambda (_%staticdir475340%_)
+      (let ((_%user-staticdir475342%_
              (path-expand
               (path-expand '"lib/static" (let () (##fast-call gerbil-path))))))
         (cons '"-cc-options"
               (cons (string-append
                      '"-I "
-                     _%staticdir463327%_
+                     _%staticdir475340%_
                      '" -I "
-                     _%user-staticdir463329%_)
+                     _%user-staticdir475342%_)
                     '())))))
   (define gxc#gcc-ld-options
     (lambda ()
-      (let _%lp463239%_ ((_%rest463241%_
+      (let _%lp475252%_ ((_%rest475254%_
                           (let ()
                             (declare (not safe))
                             (gxc#current-compile-gsc-options)))
-                         (_%opts463242%_ '()))
-        (let* ((_%$%rest463243463263%_ _%rest463241%_)
-               (_%$%else463247463271%_ (lambda () _%opts463242%_)))
-          (let ((_%$%K463257463314%_
-                 (lambda (_%rest463312%_)
+                         (_%opts475255%_ '()))
+        (let* ((_%$%rest475256475276%_ _%rest475254%_)
+               (_%$%else475260475284%_ (lambda () _%opts475255%_)))
+          (let ((_%$%K475270475327%_
+                 (lambda (_%rest475325%_)
                    (let ()
                      (declare (not safe))
-                     (_%lp463239%_ _%rest463312%_ _%opts463242%_))))
-                (_%$%K463252463292%_
-                 (lambda (_%rest463289%_ _%opt463290%_)
-                   (let ((__tmp467388
-                          (append _%opts463242%_
+                     (_%lp475252%_ _%rest475325%_ _%opts475255%_))))
+                (_%$%K475265475305%_
+                 (lambda (_%rest475302%_ _%opt475303%_)
+                   (let ((__tmp479502
+                          (append _%opts475255%_
                                   (filter gxc#not-string-empty?
                                           (let ()
                                             (##fast-call
                                              string-split
-                                             _%opt463290%_
+                                             _%opt475303%_
                                              '#\space))))))
                      (declare (not safe))
-                     (_%lp463239%_ _%rest463289%_ __tmp467388))))
-                (_%$%K463249463277%_
-                 (lambda (_%rest463275%_)
+                     (_%lp475252%_ _%rest475302%_ __tmp479502))))
+                (_%$%K475262475290%_
+                 (lambda (_%rest475288%_)
                    (let ()
                      (declare (not safe))
-                     (_%lp463239%_ _%rest463275%_ _%opts463242%_)))))
-            (if (pair? _%$%rest463243463263%_)
-                (let ((_%$%tl463259463319%_ (##cdr _%$%rest463243463263%_))
-                      (_%$%hd463258463317%_ (##car _%$%rest463243463263%_)))
-                  (if (equal? _%$%hd463258463317%_ '"-cc-options")
-                      (if (pair? _%$%tl463259463319%_)
-                          (let* ((_%$%tl463261463322%_
-                                  (##cdr _%$%tl463259463319%_))
-                                 (_%rest463325%_ _%$%tl463261463322%_))
+                     (_%lp475252%_ _%rest475288%_ _%opts475255%_)))))
+            (if (pair? _%$%rest475256475276%_)
+                (let ((_%$%tl475272475332%_ (##cdr _%$%rest475256475276%_))
+                      (_%$%hd475271475330%_ (##car _%$%rest475256475276%_)))
+                  (if (equal? _%$%hd475271475330%_ '"-cc-options")
+                      (if (pair? _%$%tl475272475332%_)
+                          (let* ((_%$%tl475274475335%_
+                                  (##cdr _%$%tl475272475332%_))
+                                 (_%rest475338%_ _%$%tl475274475335%_))
                             (declare (not safe))
-                            (_%$%K463257463314%_ _%rest463325%_))
-                          (let ((_%rest463283%_ _%$%tl463259463319%_))
+                            (_%$%K475270475327%_ _%rest475338%_))
+                          (let ((_%rest475296%_ _%$%tl475272475332%_))
                             (declare (not safe))
-                            (_%$%K463249463277%_ _%rest463283%_)))
-                      (if (equal? _%$%hd463258463317%_ '"-ld-options")
-                          (if (pair? _%$%tl463259463319%_)
-                              (let ((_%$%tl463256463302%_
-                                     (##cdr _%$%tl463259463319%_))
-                                    (_%$%hd463255463300%_
-                                     (##car _%$%tl463259463319%_)))
-                                (let ((_%opt463305%_ _%$%hd463255463300%_)
-                                      (_%rest463307%_ _%$%tl463256463302%_))
+                            (_%$%K475262475290%_ _%rest475296%_)))
+                      (if (equal? _%$%hd475271475330%_ '"-ld-options")
+                          (if (pair? _%$%tl475272475332%_)
+                              (let ((_%$%tl475269475315%_
+                                     (##cdr _%$%tl475272475332%_))
+                                    (_%$%hd475268475313%_
+                                     (##car _%$%tl475272475332%_)))
+                                (let ((_%opt475318%_ _%$%hd475268475313%_)
+                                      (_%rest475320%_ _%$%tl475269475315%_))
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%K463252463292%_
-                                     _%rest463307%_
-                                     _%opt463305%_))))
-                              (let ((_%rest463283%_ _%$%tl463259463319%_))
+                                    (_%$%K475265475305%_
+                                     _%rest475320%_
+                                     _%opt475318%_))))
+                              (let ((_%rest475296%_ _%$%tl475272475332%_))
                                 (declare (not safe))
-                                (_%$%K463249463277%_ _%rest463283%_)))
-                          (let ((_%rest463283%_ _%$%tl463259463319%_))
+                                (_%$%K475262475290%_ _%rest475296%_)))
+                          (let ((_%rest475296%_ _%$%tl475272475332%_))
                             (declare (not safe))
-                            (_%$%K463249463277%_ _%rest463283%_)))))
-                (let () (declare (not safe)) (_%$%else463247463271%_))))))))
+                            (_%$%K475262475290%_ _%rest475296%_)))))
+                (let () (declare (not safe)) (_%$%else475260475284%_))))))))
   (define gxc#not-string-empty?
-    (lambda (_%str463236%_)
-      (not (let () (##fast-call string-empty? _%str463236%_)))))
+    (lambda (_%str475249%_)
+      (not (let () (##fast-call string-empty? _%str475249%_)))))
   (define gxc#make-native-compile-job
-    (lambda (_%path463229%_ _%phi?463230%_)
-      (let ((_%gsc-link-opts463232%_ (gxc#gsc-link-options__% _%phi?463230%_))
-            (_%gsc-cc-opts463233%_
-             (gxc#gsc-cc-options__%__% '#f absent-value _%phi?463230%_))
-            (_%gsc-ld-opts463234%_
-             (gxc#gsc-ld-options__%__% '#f absent-value _%phi?463230%_)))
+    (lambda (_%path475242%_ _%phi?475243%_)
+      (let ((_%gsc-link-opts475245%_ (gxc#gsc-link-options__% _%phi?475243%_))
+            (_%gsc-cc-opts475246%_
+             (gxc#gsc-cc-options__%__% '#f absent-value _%phi?475243%_))
+            (_%gsc-ld-opts475247%_
+             (gxc#gsc-ld-options__%__% '#f absent-value _%phi?475243%_)))
         (cons 'gsc
               (cons '1
-                    (cons _%path463229%_
+                    (cons _%path475242%_
                           (cons (current-directory)
                                 (cons (gxc#gerbil-gsc)
-                                      (cons (append _%gsc-cc-opts463233%_
-                                                    (append _%gsc-ld-opts463234%_
-                                                            _%gsc-link-opts463232%_))
+                                      (cons (append _%gsc-cc-opts475246%_
+                                                    (append _%gsc-ld-opts475247%_
+                                                            _%gsc-link-opts475245%_))
                                             '())))))))))
   (define gxc#execute-native-compile-job!__%
-    (lambda (_%job463140%_ _%run463141%_)
+    (lambda (_%job475153%_ _%run475154%_)
       (let ()
-        (let* ((_%$%job463143463161%_ _%job463140%_)
-               (_%$%else463145463169%_
+        (let* ((_%$%job475156475174%_ _%job475153%_)
+               (_%$%else475158475182%_
                 (lambda ()
                   (let ()
                     (declare (not safe))
-                    (error '"invalid native compile job" _%job463140%_))))
-               (_%$%K463147463178%_
-                (lambda (_%options463172%_
-                         _%program463173%_
-                         _%directory463174%_
-                         _%path463175%_)
-                  (let ((__tmp467389
+                    (error '"invalid native compile job" _%job475153%_))))
+               (_%$%K475160475191%_
+                (lambda (_%options475185%_
+                         _%program475186%_
+                         _%directory475187%_
+                         _%path475188%_)
+                  (let ((__tmp479503
                          (lambda ()
-                           (_%run463141%_
-                            _%program463173%_
-                            (append _%options463172%_
-                                    (cons _%path463175%_ '()))))))
+                           (_%run475154%_
+                            _%program475186%_
+                            (append _%options475185%_
+                                    (cons _%path475188%_ '()))))))
                     (##fast-call
                      call-with-parameters__1
-                     __tmp467389
+                     __tmp479503
                      current-directory
-                     _%directory463174%_)))))
-          (if (pair? _%$%job463143463161%_)
-              (let ((_%$%hd463148463181%_ (##car _%$%job463143463161%_))
-                    (_%$%tl463149463183%_ (##cdr _%$%job463143463161%_)))
-                (if (##eq? _%$%hd463148463181%_ 'gsc)
-                    (if (pair? _%$%tl463149463183%_)
-                        (let ((_%$%hd463150463186%_
-                               (##car _%$%tl463149463183%_))
-                              (_%$%tl463151463188%_
-                               (##cdr _%$%tl463149463183%_)))
-                          (if (##eq? _%$%hd463150463186%_ '1)
-                              (if (pair? _%$%tl463151463188%_)
-                                  (let ((_%$%hd463152463191%_
-                                         (##car _%$%tl463151463188%_))
-                                        (_%$%tl463153463193%_
-                                         (##cdr _%$%tl463151463188%_)))
-                                    (let ((_%path463196%_
-                                           _%$%hd463152463191%_))
-                                      (if (pair? _%$%tl463153463193%_)
-                                          (let ((_%$%hd463154463198%_
-                                                 (##car _%$%tl463153463193%_))
-                                                (_%$%tl463155463200%_
-                                                 (##cdr _%$%tl463153463193%_)))
-                                            (let ((_%directory463203%_
-                                                   _%$%hd463154463198%_))
-                                              (if (pair? _%$%tl463155463200%_)
-                                                  (let ((_%$%hd463156463205%_
-                                                         (##car _%$%tl463155463200%_))
-                                                        (_%$%tl463157463207%_
-                                                         (##cdr _%$%tl463155463200%_)))
-                                                    (let ((_%program463210%_
-                                                           _%$%hd463156463205%_))
-                                                      (if (pair? _%$%tl463157463207%_)
-                                                          (let ((_%$%hd463158463212%_
+                     _%directory475187%_)))))
+          (if (pair? _%$%job475156475174%_)
+              (let ((_%$%hd475161475194%_ (##car _%$%job475156475174%_))
+                    (_%$%tl475162475196%_ (##cdr _%$%job475156475174%_)))
+                (if (##eq? _%$%hd475161475194%_ 'gsc)
+                    (if (pair? _%$%tl475162475196%_)
+                        (let ((_%$%hd475163475199%_
+                               (##car _%$%tl475162475196%_))
+                              (_%$%tl475164475201%_
+                               (##cdr _%$%tl475162475196%_)))
+                          (if (##eq? _%$%hd475163475199%_ '1)
+                              (if (pair? _%$%tl475164475201%_)
+                                  (let ((_%$%hd475165475204%_
+                                         (##car _%$%tl475164475201%_))
+                                        (_%$%tl475166475206%_
+                                         (##cdr _%$%tl475164475201%_)))
+                                    (let ((_%path475209%_
+                                           _%$%hd475165475204%_))
+                                      (if (pair? _%$%tl475166475206%_)
+                                          (let ((_%$%hd475167475211%_
+                                                 (##car _%$%tl475166475206%_))
+                                                (_%$%tl475168475213%_
+                                                 (##cdr _%$%tl475166475206%_)))
+                                            (let ((_%directory475216%_
+                                                   _%$%hd475167475211%_))
+                                              (if (pair? _%$%tl475168475213%_)
+                                                  (let ((_%$%hd475169475218%_
+                                                         (##car _%$%tl475168475213%_))
+                                                        (_%$%tl475170475220%_
+                                                         (##cdr _%$%tl475168475213%_)))
+                                                    (let ((_%program475223%_
+                                                           _%$%hd475169475218%_))
+                                                      (if (pair? _%$%tl475170475220%_)
+                                                          (let ((_%$%hd475171475225%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                         (##car _%$%tl463157463207%_))
-                        (_%$%tl463159463214%_ (##cdr _%$%tl463157463207%_)))
-                    (let ((_%options463217%_ _%$%hd463158463212%_))
-                      (if (null? _%$%tl463159463214%_)
+                         (##car _%$%tl475170475220%_))
+                        (_%$%tl475172475227%_ (##cdr _%$%tl475170475220%_)))
+                    (let ((_%options475230%_ _%$%hd475171475225%_))
+                      (if (null? _%$%tl475172475227%_)
                           (let ()
                             (declare (not safe))
-                            (_%$%K463147463178%_
-                             _%options463217%_
-                             _%program463210%_
-                             _%directory463203%_
-                             _%path463196%_))
+                            (_%$%K475160475191%_
+                             _%options475230%_
+                             _%program475223%_
+                             _%directory475216%_
+                             _%path475209%_))
                           (let ()
                             (declare (not safe))
-                            (_%$%else463145463169%_)))))
-                  (let () (declare (not safe)) (_%$%else463145463169%_)))))
+                            (_%$%else475158475182%_)))))
+                  (let () (declare (not safe)) (_%$%else475158475182%_)))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                   (let ()
                                                     (declare (not safe))
-                                                    (_%$%else463145463169%_)))))
+                                                    (_%$%else475158475182%_)))))
                                           (let ()
                                             (declare (not safe))
-                                            (_%$%else463145463169%_)))))
+                                            (_%$%else475158475182%_)))))
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%else463145463169%_)))
+                                    (_%$%else475158475182%_)))
                               (let ()
                                 (declare (not safe))
-                                (_%$%else463145463169%_))))
-                        (let () (declare (not safe)) (_%$%else463145463169%_)))
-                    (let () (declare (not safe)) (_%$%else463145463169%_))))
-              (let () (declare (not safe)) (_%$%else463145463169%_))))
+                                (_%$%else475158475182%_))))
+                        (let () (declare (not safe)) (_%$%else475158475182%_)))
+                    (let () (declare (not safe)) (_%$%else475158475182%_))))
+              (let () (declare (not safe)) (_%$%else475158475182%_))))
         '#!void)))
   (define gxc#execute-native-compile-job!__0
-    (lambda (_%job463222%_)
-      (let ((_%run463224%_ gxc#invoke))
-        (gxc#execute-native-compile-job!__% _%job463222%_ _%run463224%_))))
+    (lambda (_%job475235%_)
+      (let ((_%run475237%_ gxc#invoke))
+        (gxc#execute-native-compile-job!__% _%job475235%_ _%run475237%_))))
   (define gxc#execute-native-compile-job!
-    (lambda (_g467390_ #!optional (_g467391_ '#!missing-argument))
-      (cond ((##eq? _g467391_ '#!missing-argument)
-             (gxc#execute-native-compile-job!__0 _g467390_))
-            (else (gxc#execute-native-compile-job!__% _g467390_ _g467391_)))))
+    (lambda (_g479504_ #!optional (_g479505_ '#!missing-argument))
+      (cond ((##eq? _g479505_ '#!missing-argument)
+             (gxc#execute-native-compile-job!__0 _g479504_))
+            (else (gxc#execute-native-compile-job!__% _g479504_ _g479505_)))))
   (define gxc#queue-native-compile-job!
-    (lambda (_%job463071%_)
+    (lambda (_%job475084%_)
       (let ()
-        (let* ((_%$%job463073463091%_ _%job463071%_)
-               (_%$%else463075463099%_
+        (let* ((_%$%job475086475104%_ _%job475084%_)
+               (_%$%else475088475112%_
                 (lambda ()
                   (let ()
                     (declare (not safe))
-                    (error '"invalid native compile job" _%job463071%_))))
-               (_%$%K463077463106%_
-                (lambda (_%directory463102%_ _%path463103%_)
-                  (let ((__tmp467393
+                    (error '"invalid native compile job" _%job475084%_))))
+               (_%$%K475090475119%_
+                (lambda (_%directory475115%_ _%path475116%_)
+                  (let ((__tmp479507
                          (lambda ()
-                           (gxc#execute-native-compile-job!__0 _%job463071%_)))
-                        (__tmp467392
+                           (gxc#execute-native-compile-job!__0 _%job475084%_)))
+                        (__tmp479506
                          (file-size
-                          (path-expand _%path463103%_ _%directory463102%_))))
+                          (path-expand _%path475116%_ _%directory475115%_))))
                     (##fast-call
                      gxc#queue-compile-job!
-                     __tmp467393
-                     _%job463071%_
-                     __tmp467392)))))
-          (if (pair? _%$%job463073463091%_)
-              (let ((_%$%hd463078463109%_ (##car _%$%job463073463091%_))
-                    (_%$%tl463079463111%_ (##cdr _%$%job463073463091%_)))
-                (if (##eq? _%$%hd463078463109%_ 'gsc)
-                    (if (pair? _%$%tl463079463111%_)
-                        (let ((_%$%hd463080463114%_
-                               (##car _%$%tl463079463111%_))
-                              (_%$%tl463081463116%_
-                               (##cdr _%$%tl463079463111%_)))
-                          (if (##eq? _%$%hd463080463114%_ '1)
-                              (if (pair? _%$%tl463081463116%_)
-                                  (let ((_%$%hd463082463119%_
-                                         (##car _%$%tl463081463116%_))
-                                        (_%$%tl463083463121%_
-                                         (##cdr _%$%tl463081463116%_)))
-                                    (let ((_%path463124%_
-                                           _%$%hd463082463119%_))
-                                      (if (pair? _%$%tl463083463121%_)
-                                          (let ((_%$%hd463084463126%_
-                                                 (##car _%$%tl463083463121%_))
-                                                (_%$%tl463085463128%_
-                                                 (##cdr _%$%tl463083463121%_)))
-                                            (let ((_%directory463131%_
-                                                   _%$%hd463084463126%_))
-                                              (if (pair? _%$%tl463085463128%_)
-                                                  (let ((_%$%tl463087463133%_
-                                                         (##cdr _%$%tl463085463128%_)))
-                                                    (if (pair? _%$%tl463087463133%_)
-                                                        (let ((_%$%tl463089463136%_
-                                                               (##cdr _%$%tl463087463133%_)))
-                                                          (if (null? _%$%tl463089463136%_)
+                     __tmp479507
+                     _%job475084%_
+                     __tmp479506)))))
+          (if (pair? _%$%job475086475104%_)
+              (let ((_%$%hd475091475122%_ (##car _%$%job475086475104%_))
+                    (_%$%tl475092475124%_ (##cdr _%$%job475086475104%_)))
+                (if (##eq? _%$%hd475091475122%_ 'gsc)
+                    (if (pair? _%$%tl475092475124%_)
+                        (let ((_%$%hd475093475127%_
+                               (##car _%$%tl475092475124%_))
+                              (_%$%tl475094475129%_
+                               (##cdr _%$%tl475092475124%_)))
+                          (if (##eq? _%$%hd475093475127%_ '1)
+                              (if (pair? _%$%tl475094475129%_)
+                                  (let ((_%$%hd475095475132%_
+                                         (##car _%$%tl475094475129%_))
+                                        (_%$%tl475096475134%_
+                                         (##cdr _%$%tl475094475129%_)))
+                                    (let ((_%path475137%_
+                                           _%$%hd475095475132%_))
+                                      (if (pair? _%$%tl475096475134%_)
+                                          (let ((_%$%hd475097475139%_
+                                                 (##car _%$%tl475096475134%_))
+                                                (_%$%tl475098475141%_
+                                                 (##cdr _%$%tl475096475134%_)))
+                                            (let ((_%directory475144%_
+                                                   _%$%hd475097475139%_))
+                                              (if (pair? _%$%tl475098475141%_)
+                                                  (let ((_%$%tl475100475146%_
+                                                         (##cdr _%$%tl475098475141%_)))
+                                                    (if (pair? _%$%tl475100475146%_)
+                                                        (let ((_%$%tl475102475149%_
+                                                               (##cdr _%$%tl475100475146%_)))
+                                                          (if (null? _%$%tl475102475149%_)
                                                               (let ()
                                                                 (declare
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                           (not safe))
-                        (_%$%K463077463106%_
-                         _%directory463131%_
-                         _%path463124%_))
-                      (let () (declare (not safe)) (_%$%else463075463099%_))))
-                (let () (declare (not safe)) (_%$%else463075463099%_))))
+                        (_%$%K475090475119%_
+                         _%directory475144%_
+                         _%path475137%_))
+                      (let () (declare (not safe)) (_%$%else475088475112%_))))
+                (let () (declare (not safe)) (_%$%else475088475112%_))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
                                                   (let ()
                                                     (declare (not safe))
-                                                    (_%$%else463075463099%_)))))
+                                                    (_%$%else475088475112%_)))))
                                           (let ()
                                             (declare (not safe))
-                                            (_%$%else463075463099%_)))))
+                                            (_%$%else475088475112%_)))))
                                   (let ()
                                     (declare (not safe))
-                                    (_%$%else463075463099%_)))
+                                    (_%$%else475088475112%_)))
                               (let ()
                                 (declare (not safe))
-                                (_%$%else463075463099%_))))
-                        (let () (declare (not safe)) (_%$%else463075463099%_)))
-                    (let () (declare (not safe)) (_%$%else463075463099%_))))
-              (let () (declare (not safe)) (_%$%else463075463099%_))))
+                                (_%$%else475088475112%_))))
+                        (let () (declare (not safe)) (_%$%else475088475112%_)))
+                    (let () (declare (not safe)) (_%$%else475088475112%_))))
+              (let () (declare (not safe)) (_%$%else475088475112%_))))
         '#!void)))
   (define gxc#gsc-compile-file
-    (lambda (_%path463068%_ _%phi?463069%_)
+    (lambda (_%path475081%_ _%phi?475082%_)
       (gxc#execute-native-compile-job!__0
-       (gxc#make-native-compile-job _%path463068%_ _%phi?463069%_))))
+       (gxc#make-native-compile-job _%path475081%_ _%phi?475082%_))))
   (define gxc#compile-output-file
-    (lambda (_%ctx463050%_ _%n463051%_ _%ext463052%_)
-      (letrec ((_%section-string463054%_
-                (lambda (_%n463062%_)
-                  (if (number? _%n463062%_)
-                      (##number->string _%n463062%_)
-                      (if (symbol? _%n463062%_)
-                          (##symbol->string _%n463062%_)
-                          (if (string? _%n463062%_)
-                              _%n463062%_
+    (lambda (_%ctx475063%_ _%n475064%_ _%ext475065%_)
+      (letrec ((_%section-string475067%_
+                (lambda (_%n475075%_)
+                  (if (number? _%n475075%_)
+                      (##number->string _%n475075%_)
+                      (if (symbol? _%n475075%_)
+                          (##symbol->string _%n475075%_)
+                          (if (string? _%n475075%_)
+                              _%n475075%_
                               (let ()
                                 (declare (not safe))
                                 (gxc#raise-compile-error
                                  '"Unexpected section"
-                                 _%n463062%_))))))))
-        (let* ((_%base463056%_
+                                 _%n475075%_))))))))
+        (let* ((_%base475069%_
                 (let ()
-                  (##fast-call gxc#compile-module-output-base _%ctx463050%_)))
-               (_%path463058%_
-                (if _%n463051%_
+                  (##fast-call gxc#compile-module-output-base _%ctx475063%_)))
+               (_%path475071%_
+                (if _%n475064%_
                     (string-append
-                     _%base463056%_
+                     _%base475069%_
                      '"~"
                      (let ()
                        (declare (not safe))
-                       (_%section-string463054%_ _%n463051%_))
-                     _%ext463052%_)
-                    (string-append _%base463056%_ _%ext463052%_))))
-          (let ((__tmp467394
+                       (_%section-string475067%_ _%n475064%_))
+                     _%ext475065%_)
+                    (string-append _%base475069%_ _%ext475065%_))))
+          (let ((__tmp479508
                  (lambda ()
-                   (let ((__tmp467395 (path-directory _%path463058%_)))
-                     (##fast-call create-directory*__0 __tmp467395)))))
-            (##fast-call with-lock gxc#+driver-mutex+ __tmp467394))
-          _%path463058%_))))
+                   (let ((__tmp479509 (path-directory _%path475071%_)))
+                     (##fast-call create-directory*__0 __tmp479509)))))
+            (##fast-call with-lock gxc#+driver-mutex+ __tmp479508))
+          _%path475071%_))))
   (define gxc#compile-static-output-file
-    (lambda (_%ctx463031%_)
-      (letrec ((_%file-name463033%_
-                (lambda (_%id463048%_)
+    (lambda (_%ctx475044%_)
+      (letrec ((_%file-name475046%_
+                (lambda (_%id475061%_)
                   (##string-append
-                   (gxc#static-module-name _%id463048%_)
+                   (gxc#static-module-name _%id475061%_)
                    '".scm")))
-               (_%file-path463034%_
+               (_%file-path475047%_
                 (lambda ()
-                  (let* ((_%file463040%_
-                          (let ((__tmp467396
+                  (let* ((_%file475053%_
+                          (let ((__tmp479510
                                  (##structure-ref
-                                  _%ctx463031%_
+                                  _%ctx475044%_
                                   '1
                                   gx#expander-context::t
                                   '#f)))
                             (declare (not safe))
-                            (_%file-name463033%_ __tmp467396)))
-                         (_%$e463042%_
+                            (_%file-name475046%_ __tmp479510)))
+                         (_%$e475055%_
                           (let ()
                             (declare (not safe))
                             (gxc#current-compile-output-dir))))
-                    (if _%$e463042%_
-                        (let ((_%outdir463045%_ _%$e463042%_))
+                    (if _%$e475055%_
+                        (let ((_%outdir475058%_ _%$e475055%_))
                           (path-expand
-                           _%file463040%_
-                           (path-expand '"static" _%outdir463045%_)))
-                        (path-expand _%file463040%_ '"static"))))))
-        (let ((_%path463036%_
-               (let () (declare (not safe)) (_%file-path463034%_))))
-          (let ((__tmp467397
+                           _%file475053%_
+                           (path-expand '"static" _%outdir475058%_)))
+                        (path-expand _%file475053%_ '"static"))))))
+        (let ((_%path475049%_
+               (let () (declare (not safe)) (_%file-path475047%_))))
+          (let ((__tmp479511
                  (lambda ()
-                   (let ((__tmp467398 (path-directory _%path463036%_)))
-                     (##fast-call create-directory*__0 __tmp467398)))))
-            (##fast-call with-lock gxc#+driver-mutex+ __tmp467397))
-          _%path463036%_))))
+                   (let ((__tmp479512 (path-directory _%path475049%_)))
+                     (##fast-call create-directory*__0 __tmp479512)))))
+            (##fast-call with-lock gxc#+driver-mutex+ __tmp479511))
+          _%path475049%_))))
   (define gxc#compile-exe-output-file
-    (lambda (_%ctx463024%_ _%opts463025%_)
-      (let ((_%$e463027%_
-             (let () (##fast-call pgetq__0 'output-file: _%opts463025%_))))
-        (if _%$e463027%_
-            _%$e463027%_
+    (lambda (_%ctx475037%_ _%opts475038%_)
+      (let ((_%$e475040%_
+             (let () (##fast-call pgetq__0 'output-file: _%opts475038%_))))
+        (if _%$e475040%_
+            _%$e475040%_
             (path-strip-directory
              (symbol->string
               (##structure-ref
-               _%ctx463024%_
+               _%ctx475037%_
                '1
                gx#expander-context::t
                '#f)))))))
   (define gxc#static-module-name
-    (lambda (_%idstr463014%_)
-      (if (string? _%idstr463014%_)
-          (let* ((_%str463017%_
+    (lambda (_%idstr475027%_)
+      (if (string? _%idstr475027%_)
+          (let* ((_%str475030%_
                   (let ()
-                    (##fast-call gxc#module-id->path-string _%idstr463014%_)))
-                 (_%strs463019%_
-                  (let () (##fast-call __string-split _%str463017%_ '#\/))))
-            (##fast-call __string-join _%strs463019%_ '"__"))
-          (if (symbol? _%idstr463014%_)
-              (gxc#static-module-name (##symbol->string _%idstr463014%_))
+                    (##fast-call gxc#module-id->path-string _%idstr475027%_)))
+                 (_%strs475032%_
+                  (let () (##fast-call __string-split _%str475030%_ '#\/))))
+            (##fast-call __string-join _%strs475032%_ '"__"))
+          (if (symbol? _%idstr475027%_)
+              (gxc#static-module-name (##symbol->string _%idstr475027%_))
               (let ()
                 (declare (not safe))
-                (error '"Bad module id" _%idstr463014%_))))))
+                (error '"Bad module id" _%idstr475027%_))))))
   (define gxc#gerbil-enable-shared?
     (lambda ()
       (member '"--enable-shared"
-              (let ((__tmp467399 (configure-command-string)))
-                (##fast-call __string-split __tmp467399 '#\')))))
+              (let ((__tmp479513 (configure-command-string)))
+                (##fast-call __string-split __tmp479513 '#\')))))
   (define gxc#invoke__%
-    (lambda (_%@@keywords462980%_
-             _%$%stdout-redirection462976462981%_
-             _%$%stderr-redirection462977462982%_
-             _%program462983%_
-             _%args462984%_)
-      (let* ((_%stdout-redirection462986%_
-              (if (eq? _%$%stdout-redirection462976462981%_ absent-value)
+    (lambda (_%@@keywords474993%_
+             _%$%stdout-redirection474989474994%_
+             _%$%stderr-redirection474990474995%_
+             _%program474996%_
+             _%args474997%_)
+      (let* ((_%stdout-redirection474999%_
+              (if (eq? _%$%stdout-redirection474989474994%_ absent-value)
                   '#f
-                  _%$%stdout-redirection462976462981%_))
-             (_%stderr-redirection462988%_
-              (if (eq? _%$%stderr-redirection462977462982%_ absent-value)
+                  _%$%stdout-redirection474989474994%_))
+             (_%stderr-redirection475001%_
+              (if (eq? _%$%stderr-redirection474990474995%_ absent-value)
                   '#f
-                  _%$%stderr-redirection462977462982%_)))
-        (let ((__tmp467400 (cons _%program462983%_ _%args462984%_)))
+                  _%$%stderr-redirection474990474995%_)))
+        (let ((__tmp479514 (cons _%program474996%_ _%args474997%_)))
           (declare (not safe))
-          (gxc#verbose '"invoke " __tmp467400))
-        (let* ((_%proc462990%_
+          (gxc#verbose '"invoke " __tmp479514))
+        (let* ((_%proc475003%_
                 (open-process
                  (cons 'path:
-                       (cons _%program462983%_
+                       (cons _%program474996%_
                              (cons 'arguments:
-                                   (cons _%args462984%_
+                                   (cons _%args474997%_
                                          (cons 'stdout-redirection:
-                                               (cons _%stdout-redirection462986%_
+                                               (cons _%stdout-redirection474999%_
                                                      (cons 'stderr-redirection:
-                                                           (cons _%stderr-redirection462988%_
+                                                           (cons _%stderr-redirection475001%_
 ;;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                          '()))))))))))
 ;;>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-               (_%output462995%_
-                (if (or _%stdout-redirection462986%_
-                        _%stderr-redirection462988%_)
-                    (read-line _%proc462990%_ '#f)
+               (_%output475008%_
+                (if (or _%stdout-redirection474999%_
+                        _%stderr-redirection475001%_)
+                    (read-line _%proc475003%_ '#f)
                     '#f))
-               (_%status462998%_ (process-status _%proc462990%_)))
-          (##close-port _%proc462990%_)
-          (if (zero? _%status462998%_)
+               (_%status475011%_ (process-status _%proc475003%_)))
+          (##close-port _%proc475003%_)
+          (if (##fxzero? _%status475011%_)
               '#!void
               (begin
-                (display _%output462995%_)
-                (let ((__tmp467401 (cons _%program462983%_ _%args462984%_)))
+                (display _%output475008%_)
+                (let ((__tmp479515 (cons _%program474996%_ _%args474997%_)))
                   (declare (not safe))
                   (gxc#raise-compile-error
                    '"Compilation error; process exit with nonzero status"
-                   __tmp467401
-                   _%status462998%_))))))))
+                   __tmp479515
+                   _%status475011%_))))))))
   (define gxc#invoke__@
-    (letrec ((_g467404_
-              (lambda (_g467405_
+    (letrec ((_g479518_
+              (lambda (_g479519_
                        #!optional
-                       (_g467407_ '#!missing-argument)
+                       (_g479521_ '#!missing-argument)
                        #!rest
-                       _g467406_)
-                (if (##vector? _g467405_)
-                    (let _g467408_ ((_g467410_ _g467407_) (_g467411_ #f))
-                      (cond ((##not (##pair? _g467410_))
+                       _g479520_)
+                (if (##vector? _g479519_)
+                    (let _g479522_ ((_g479524_ _g479521_) (_g479525_ #f))
+                      (cond ((##not (##pair? _g479524_))
                              (##apply gxc#invoke__%
                                       #f
                                       absent-value
                                       absent-value
-                                      _g467407_))
-                            ((##keyword? (##car _g467410_))
-                             (let _g467409_ ((_g467410_ _g467410_)
-                                             (_g467402_ absent-value)
-                                             (_g467403_ absent-value))
-                               (if (##pair? _g467410_)
-                                   (let ((_g467412_ (##car _g467410_))
-                                         (_g467413_ (##cdr _g467410_)))
-                                     (cond ((##not (##pair? _g467413_))
+                                      _g479521_))
+                            ((##keyword? (##car _g479524_))
+                             (let _g479523_ ((_g479524_ _g479524_)
+                                             (_g479516_ absent-value)
+                                             (_g479517_ absent-value))
+                               (if (##pair? _g479524_)
+                                   (let ((_g479526_ (##car _g479524_))
+                                         (_g479527_ (##cdr _g479524_)))
+                                     (cond ((##not (##pair? _g479527_))
                                             (##apply keyword-dispatch
-                                                     _g467405_
-                                                     _g467404_
-                                                     _g467407_))
-                                           ((and (##eq? _g467412_
+                                                     _g479519_
+                                                     _g479518_
+                                                     _g479521_))
+                                           ((and (##eq? _g479526_
                                                         'stdout-redirection:)
-                                                 (##eq? _g467402_
+                                                 (##eq? _g479516_
                                                         absent-value))
-                                            (_g467409_
-                                             (##cdr _g467413_)
-                                             (##car _g467413_)
-                                             _g467403_))
-                                           ((and (##eq? _g467412_
+                                            (_g479523_
+                                             (##cdr _g479527_)
+                                             (##car _g479527_)
+                                             _g479517_))
+                                           ((and (##eq? _g479526_
                                                         'stderr-redirection:)
-                                                 (##eq? _g467403_
+                                                 (##eq? _g479517_
                                                         absent-value))
-                                            (_g467409_
-                                             (##cdr _g467413_)
-                                             _g467402_
-                                             (##car _g467413_)))
+                                            (_g479523_
+                                             (##cdr _g479527_)
+                                             _g479516_
+                                             (##car _g479527_)))
                                            (else
                                             (##apply keyword-dispatch
-                                                     _g467405_
-                                                     _g467404_
-                                                     _g467407_))))
-                                   (if _g467411_
+                                                     _g479519_
+                                                     _g479518_
+                                                     _g479521_))))
+                                   (if _g479525_
                                        (begin
-                                         (##set-cdr! _g467411_ '())
+                                         (##set-cdr! _g479525_ '())
                                          (##apply gxc#invoke__%
                                                   #f
-                                                  _g467402_
-                                                  _g467403_
-                                                  _g467407_))
+                                                  _g479516_
+                                                  _g479517_
+                                                  _g479521_))
                                        (gxc#invoke__%
                                         #f
-                                        _g467402_
-                                        _g467403_)))))
-                            ((or (##eq? (##car _g467410_) '#!key)
-                                 (##eq? (##car _g467410_) '#!rest))
+                                        _g479516_
+                                        _g479517_)))))
+                            ((or (##eq? (##car _g479524_) '#!key)
+                                 (##eq? (##car _g479524_) '#!rest))
                              (##apply keyword-dispatch
-                                      _g467405_
-                                      _g467404_
-                                      _g467407_))
-                            (else (_g467408_ (##cdr _g467410_) _g467410_))))
+                                      _g479519_
+                                      _g479518_
+                                      _g479521_))
+                            (else (_g479522_ (##cdr _g479524_) _g479524_))))
                     (##apply gxc#invoke__%
-                             _g467405_
+                             _g479519_
                              (symbolic-table-ref
-                              _g467405_
+                              _g479519_
                               'stdout-redirection:
                               absent-value)
                              (symbolic-table-ref
-                              _g467405_
+                              _g479519_
                               'stderr-redirection:
                               absent-value)
-                             (if (##eq? _g467407_ '#!missing-argument)
-                                 _g467406_
-                                 (##cons _g467407_ _g467406_)))))))
-      _g467404_))
+                             (if (##eq? _g479521_ '#!missing-argument)
+                                 _g479520_
+                                 (##cons _g479521_ _g479520_)))))))
+      _g479518_))
   (define gxc#invoke
-    (lambda _%$%args462978463010%_
+    (lambda _%$%args474991475023%_
       (gxc#invoke__@
        '#(stderr-redirection: stdout-redirection:)
-       _%$%args462978463010%_))))
+       _%$%args474991475023%_))))

@@ -544,9 +544,9 @@ are undefined identifiers, for example:
 and `six.!`.
 
 Here is an example showing some of the predefined syntax and
-semantics of SIX:
+semantics of SIX. In Gerbil, the reader reads SIX, but the `six.` forms don't have the meaning that Gambit gives them, so these examples raise an error at the prompt of `gxi`. In Gerbil, SIX is JavaScript: see [JavaScript interoperation](../std/js.md).
 
-```scheme
+```scheme nocheck
 > (list (+ 1 2) \3+4 (+ 5 6))
 (3 7 11)
 > \[ 1+2, \(+ 3 4), 5+6 ]

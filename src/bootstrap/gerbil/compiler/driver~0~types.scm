@@ -1,6 +1,6 @@
-(declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
+(declare (block) (standard-bindings) (extended-bindings))
 (begin
-  (define |gxc[1]#_g467414_|
+  (define |gxc[1]#_g479528_|
     (##structure
      gx#syntax-quote::t
      'ModuleDependencies
@@ -12,63 +12,63 @@
     (define gerbil/compiler/driver~0~types#ModuleDependencies?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g467414_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g479528_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/driver~0~types#ModuleDependencies-id
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g467414_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g479528_|)
        'id
        '#t
        '#f))
     (define gerbil/compiler/driver~0~types#ModuleDependencies-imports
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g467414_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g479528_|)
        'imports
        '#t
        '#f))
     (define gerbil/compiler/driver~0~types#ModuleDependencies-id-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g467414_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g479528_|)
        'id
        '#t
        '#f))
     (define gerbil/compiler/driver~0~types#ModuleDependencies-imports-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g467414_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g479528_|)
        'imports
        '#t
        '#f))
     (define gerbil/compiler/driver~0~types#&ModuleDependencies-id
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g467414_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g479528_|)
        'id
        '#f
        '#f))
     (define gerbil/compiler/driver~0~types#&ModuleDependencies-imports
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g467414_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g479528_|)
        'imports
        '#f
        '#f))
     (define gerbil/compiler/driver~0~types#&ModuleDependencies-id-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g467414_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g479528_|)
        'id
        '#f
        '#f))
     (define gerbil/compiler/driver~0~types#&ModuleDependencies-imports-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g467414_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g479528_|)
        'imports
        '#f
        '#f))
@@ -117,6 +117,16 @@
        '((((srcpath required #f (: :string)) (opts optional #f ())) List))
        '#t
        'lambda))
+    (define gerbil/compiler/driver~0~types#gambit-c-compiler
+      (gerbil/core/contract~TypeInfo#restore-signature
+       '((((gsc optional #f ())) #f))
+       '#t
+       'lambda))
+    (define gerbil/compiler/driver~0~types#gerbil-configured-ld-options
+      (gerbil/core/contract~TypeInfo#restore-signature
+       '((((command optional #f ())) #f))
+       '#t
+       'lambda))
     (define gerbil/compiler/driver~0~types#compile-module
       (gerbil/core/contract~TypeInfo#restore-signature
        '((((srcpath required #f ()) (opts optional #f ())) #f))
@@ -127,9 +137,22 @@
        '((((srcpath required #f ()) (opts optional #f ())) #f))
        '#t
        'lambda))
-    (define gerbil/compiler/driver~0~types#module-link-options
+    (define gerbil/compiler/driver~0~types#module-build-options
       (gerbil/core/contract~TypeInfo#restore-signature
        '((((modules required #f (: List))) #f))
+       '#t
+       'lambda))
+    (define gerbil/compiler/driver~0~types#order-link-options
+      (gerbil/core/contract~TypeInfo#restore-signature
+       '((((options required #f (: List))) #f))
+       '#t
+       'lambda))
+    (define gerbil/compiler/driver~0~types#delete-exe-stub-files
+      (gerbil/core/contract~TypeInfo#restore-signature
+       '((((output-scm required #f (: :string))
+           (keep-scm? required #f ())
+           (files required #f (: List)))
+          #f))
        '#t
        'lambda))
     (define gerbil/compiler/driver~0~types#compile-ssxi-code
@@ -139,7 +162,10 @@
        'lambda))
     (define gerbil/compiler/driver~0~types#compile-scm-file
       (gerbil/core/contract~TypeInfo#restore-signature
-       '((((path required #f ()) (code required #f ()) (phi? optional #f ()))
+       '((((path required #f ())
+           (code required #f ())
+           (phi? optional #f ())
+           (inline? optional #f ()))
           #f))
        '#t
        'lambda))

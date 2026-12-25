@@ -20,6 +20,7 @@ addressees.
 
 | Module | Re-exported bindings |
 | --- | --- |
+| [`:std/net/smtp/auth`](auth.md) | [`smtp-authenticate`](auth.md#smtp-authenticate) |
 | [`:std/net/smtp/connection`](connection.md) | [`smtp-connect`](connection.md#smtp-connect), [`smtp-connection`](connection.md#smtp-connection) |
 | [`:std/net/smtp/data`](data.md) | [`end-data`](data.md#end-data), [`smtp-data-writer`](data.md#smtp-data-writer), [`write-data`](data.md#write-data) |
 | [`:std/net/smtp/headers`](headers.md) | [`headers->alist`](headers.md#headers-alist), [`send-headers`](headers.md#send-headers) |

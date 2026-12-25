@@ -20,6 +20,12 @@
 (defscanner :thread (self ctx path)
   (scan-object! (thread-name self) ctx path))
 
+;; Gambit's own record types (exceptions, mutexes, condition variables)
+;; have only t as an ancestor; scan their printable slots, if any.
+(defscanner :t (self ctx path)
+  (when (##structure? self)
+    (scan-object-slots (class-of self) self ctx path)))
+
 (def (scan-object-slots klass obj
                         (ctx  :  ScanContext)
                         (path :^ List))

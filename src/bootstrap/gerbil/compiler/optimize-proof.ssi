@@ -1211,6 +1211,7 @@ namespace: gxc
           (%#ref gerbil/compiler/optimize-proof~0~types#before-opaque-operation)
           macro:
           @before-opaque-operation)
+         (%#define-runtime guard-checks-predicate? gxc#guard-checks-predicate?)
          (%#define-syntax
           @transfer-proof-branch%
           |gxc[:0:]#@transfer-proof-branch%|)

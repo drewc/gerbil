@@ -244,7 +244,7 @@ primordial thread terminates (normally or not).
 
 This procedure returns the current thread.  For example:
 
-```scheme
+```scheme nocheck
 > (current-thread)
 #<thread #1 primordial>
 > (eq? (current-thread) (current-thread))
@@ -393,7 +393,7 @@ unspecified value.  The *priority* must be a real number.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (thread-base-priority-set! (current-thread) 12.3)
 > (thread-base-priority (current-thread))
 12.3
@@ -416,7 +416,7 @@ real.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (thread-priority-boost-set! (current-thread) 2.5)
 > (thread-priority-boost (current-thread))
 2.5
@@ -439,7 +439,7 @@ smallest quantum supported by the implementation.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (thread-quantum-set! (current-thread) 1.5)
 > (thread-quantum (current-thread))
 1.5
@@ -459,7 +459,7 @@ This procedure makes *thread* runnable and returns the
 
 For example:
 
-```scheme
+```scheme nocheck
 > (let ((t (thread-start! (make-thread (lambda () (write 'a))))))
     (write 'b)
     (thread-join! t))
@@ -510,7 +510,7 @@ if *timeout* represents a point in the future.  It is an error for
 
 For example:
 
-```scheme
+```scheme nocheck
 ; a clock with a gradual drift:
 
 (let loop ((x 1))

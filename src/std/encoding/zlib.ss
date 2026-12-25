@@ -16,12 +16,16 @@
         open-deflate-gz-writer
         compress
         compress-gz
-        uncompress)
+        uncompress
+        crc32)
 (import :std/error
         :std/interface
-        :std/io
+        :std/io/interface/base
+        :std/io/interface/bio
+        :std/io/bio/api
         :std/io/bio/cache
-        :std/io/bio/buffer)
+        :std/io/bio/buffer
+        :std/io/util)
 (cond-expand
   (,(compilation-target? C)
    (import :std/ffi))
@@ -90,15 +94,19 @@
 (def (open-deflate-writer (writer      : Writer)
                           (buffer-size : :fixnum := default-buffer-size)
                           gzip:        (gzip?       : :boolean := #f)
+                          raw:         (raw?        : :boolean := #f)
                           compression: (compression : :fixnum := Z_DEFAULT_COMPRESSION)
                           flush:       (flush?      : :boolean := #f))
   => Writer
   (when (fx< buffer-size 0)
     (raise-bad-argument open-deflate-writer "nonnegative buffer size" buffer-size))
+  (when (and gzip? raw?)
+    (raise-bad-argument open-deflate-writer "gzip: or raw:, not both" gzip? raw?))
   (let (zstream (check-pointer open-deflate-writer (make_z_stream)))
-    (if gzip?
-      (with-zlib-error (deflateInit_gz zstream compression) Z_OK)
-      (with-zlib-error (deflateInit zstream compression) Z_OK))
+    (cond
+     (gzip? (with-zlib-error (deflateInit_gz zstream compression) Z_OK))
+     (raw? (with-zlib-error (deflateInit_raw zstream compression) Z_OK))
+     (else (with-zlib-error (deflateInit zstream compression) Z_OK)))
     (with-catch
      (lambda (e)
        (deflateEnd zstream)
@@ -120,12 +128,15 @@
 
 (def (open-inflate-reader (reader : Reader)
                           (buffer-size : :fixnum := default-buffer-size)
-                          strict: (strict? : :boolean := #f))
+                          strict: (strict? : :boolean := #f)
+                          raw:    (raw?    : :boolean := #f))
   => Reader
   (when (fx< buffer-size 0)
     (raise-bad-argument open-inflate-reader "nonnegative buffer size" buffer-size))
   (let (zstream (check-pointer open-inflate-reader (make_z_stream)))
-    (with-zlib-error (inflateInit zstream) Z_OK)
+    (if raw?
+      (with-zlib-error (inflateInit_raw zstream) Z_OK)
+      (with-zlib-error (inflateInit zstream) Z_OK))
     (with-catch
      (lambda (e)
        (inflateEnd zstream)
@@ -136,11 +147,13 @@
 
 (def (compress (data : :u8vector)
                gzip:        (gzip? : :boolean := #f)
+               raw:         (raw?  : :boolean := #f)
                compression: (compression : :fixnum := Z_DEFAULT_COMPRESSION))
   => :u8vector
   (let (output-buffer (open-buffered-writer #f (u8vector-length data)))
     (using (writer (open-deflate-writer output-buffer
                                         gzip: gzip?
+                                        raw: raw?
                                         compression: compression)
                    : Writer)
       (writer.write data)
@@ -155,10 +168,11 @@
   => :u8vector
   (compress data gzip: #t compression: compression))
 
-(def (uncompress (data : :u8vector))
+(def (uncompress (data : :u8vector)
+                  raw: (raw? : :boolean := #f))
   => :u8vector
   (let (input-buffer (open-buffered-reader data))
-    (using (reader (open-inflate-reader input-buffer) : Reader)
+    (using (reader (open-inflate-reader input-buffer raw: raw?) : Reader)
       (let (result (with-catch
                    (lambda (e)
                      (ignore-errors (reader.close))
@@ -166,6 +180,19 @@
                    (lambda () (read-all-from-reader reader))))
         (reader.close)
         result))))
+
+;; CRC-32 as in gzip and zip; pass the last result as crc to continue it.
+(def (crc32 data (crc 0) (start 0) (end #f))
+  (let* ((bytes (if (string? data) (string->bytes data) data))
+         (end (or end (and (u8vector? bytes) (u8vector-length bytes)))))
+    (unless (u8vector? bytes)
+      (raise-bad-argument crc32 "u8vector or string" data))
+    (unless (and (exact-integer? crc) (<= 0 crc #xffffffff))
+      (raise-bad-argument crc32 "CRC-32 between 0 and #xffffffff" crc))
+    (unless (and (fixnum? start) (fixnum? end)
+                 (fx<= 0 start) (fx<= start end) (fx<= end (u8vector-length bytes)))
+      (raise-bad-argument crc32 "range in the data" start end))
+    (__crc32 crc bytes start end)))
 
 (defsyntax-case do-close ()
   ((_ self fini ...)
@@ -443,6 +470,8 @@ END-C
 
 (def-C-lambda inflateInit (z_stream*) int
   "___return (inflateInit2 (___arg1, MAX_WBITS + 32));")
+(def-C-lambda inflateInit_raw (z_stream*) int
+  "___return (inflateInit2 (___arg1, -MAX_WBITS));")
 (def-C-lambda inflate (z_stream* scheme-object int int scheme-object int int int) int
   "ffi_zlib_inflate")
 (def-C-lambda inflateEnd (z_stream*) int)
@@ -450,8 +479,12 @@ END-C
   "deflateInit")
 (def-C-lambda deflateInit_gz (z_stream* int) int
   "___return (deflateInit2 (___arg1, ___arg2, Z_DEFLATED, MAX_WBITS + 16, MAX_MEM_LEVEL, Z_DEFAULT_STRATEGY ));")
+(def-C-lambda deflateInit_raw (z_stream* int) int
+  "___return (deflateInit2 (___arg1, ___arg2, Z_DEFLATED, -MAX_WBITS, 8, Z_DEFAULT_STRATEGY));")
 (def-C-lambda deflate (z_stream* scheme-object int int scheme-object int int int) int
   "ffi_zlib_deflate")
+(def-C-lambda __crc32 (unsigned-int32 scheme-object int int) unsigned-int32
+  "___return (crc32 (___arg1, U8_DATA (___arg2) + ___arg3, ___arg4 - ___arg3));")
 (def-C-lambda deflateEnd (z_stream*) int
   "deflateEnd")
 (def-C-lambda deflateBound (z_stream* unsigned-long) unsigned-long
@@ -489,7 +522,10 @@ END-C
 
    (def (inflateInit zs)
      (##inline-host-expression
-      "@host2scm@(@foreign2host@(@1@).inflateInit(@foreign2host@(@2@)))" zlib zs))
+      "@host2scm@(@foreign2host@(@1@).inflateInit(@foreign2host@(@2@), false))" zlib zs))
+   (def (inflateInit_raw zs)
+     (##inline-host-expression
+      "@host2scm@(@foreign2host@(@1@).inflateInit(@foreign2host@(@2@), true))" zlib zs))
    (def (inflate zs out out-start out-count in start count flush)
      (##inline-host-expression
       "@host2scm@(@foreign2host@(@1@).inflate(@foreign2host@(@2@), @3@.@elems@, @scm2host@(@4@), @scm2host@(@5@), @6@.@elems@, @scm2host@(@7@), @scm2host@(@8@)))"
@@ -497,12 +533,24 @@ END-C
    (def (inflateEnd zs) Z_OK)
    (def (deflateInit zs level)
      (##inline-host-expression
-      "@host2scm@(@foreign2host@(@1@).deflateInit(@foreign2host@(@2@), @scm2host@(@3@), false))"
+      "@host2scm@(@foreign2host@(@1@).deflateInit(@foreign2host@(@2@), @scm2host@(@3@), 'zlib'))"
       zlib zs level))
    (def (deflateInit_gz zs level)
      (##inline-host-expression
-      "@host2scm@(@foreign2host@(@1@).deflateInit(@foreign2host@(@2@), @scm2host@(@3@), true))"
+      "@host2scm@(@foreign2host@(@1@).deflateInit(@foreign2host@(@2@), @scm2host@(@3@), 'gzip'))"
       zlib zs level))
+   (def (deflateInit_raw zs level)
+     (##inline-host-expression
+      "@host2scm@(@foreign2host@(@1@).deflateInit(@foreign2host@(@2@), @scm2host@(@3@), 'raw'))"
+      zlib zs level))
+   ;; The host's CRC is a signed 32-bit number.
+   (def (__crc32 crc bytes start end)
+     (let (result
+           (##inline-host-expression
+            "@host2scm@(@foreign2host@(@1@).crc32(@scm2host@(@2@), @3@.@elems@, @scm2host@(@4@), @scm2host@(@5@)))"
+            zlib (if (>= crc #x80000000) (- crc #x100000000) crc) bytes start end))
+       (let (result (exact result))
+         (if (< result 0) (+ result #x100000000) result))))
    (def (deflate zs out out-start out-count in start count flush)
      (##inline-host-expression
       "@host2scm@(@foreign2host@(@1@).deflate(@foreign2host@(@2@), @3@.@elems@, @scm2host@(@4@), @scm2host@(@5@), @6@.@elems@, @scm2host@(@7@), @scm2host@(@8@), @scm2host@(@9@)))"

@@ -37,13 +37,38 @@ export async function createGerbil({ library, ...options } = {}) {
   const checked = Boolean(RTS.trimmed?.checked);
   let rest;                             // a promise, once it is loading
   const NAME = /"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|`([^`\\$]*)`|\.([A-Za-z_$][\w$]*)|[^\s()[\]{}"'`;,.]+/g;
+  // With { trim: { modules: true } }, the modules of :std in the bundle are trimmed too, and
+  // RTS.trimmed.modules lists what they left out, in std-rest.js. That loads with the rest of
+  // the runtime. A trimmed module gives its variables to RTS.trimmed.module when it runs, for
+  // its rest, which runs then or once std-rest.js is there. Scheme names a procedure without
+  // its namespace, so these names count without it too.
+  const modulesCut = RTS.trimmed?.modules && new Set(RTS.trimmed.modules);
+  const shortCut = modulesCut && new Set([...modulesCut].map((name) => name.slice(name.lastIndexOf('#') + 1)));
+  const isCut = (name) => cut.has(name) || Boolean(modulesCut?.has(name) || shortCut?.has(name));
   const namesCut = (text) => {
-    for (const m of text.matchAll(NAME)) if (cut.has(m[1] ?? m[2] ?? m[3] ?? m[4] ?? m[0])) return true;
+    for (const m of text.matchAll(NAME)) if (isCut(m[1] ?? m[2] ?? m[3] ?? m[4] ?? m[0])) return true;
     return false;
   };
-  const loadRest = () => rest ??= import('./gerbil-rest.js')
-    .then(({ default: define }) => define(RTS.trimmed.scope()))
-    .catch((exn) => { rest = undefined; throw exn; });
+  let restOf;                           // path -> the rest of a module, once std-rest.js is loaded
+  const ran = new Map();                // path -> the variables of a module that ran before that
+  if (modulesCut) {
+    RTS.trimmed.module = (path, scope) => {
+      if (restOf) restOf[path](scope());
+      else ran.set(path, scope);
+    };
+  }
+  let runtimeRest;                      // a promise: gerbil-rest.js is defined only once
+  const loadRest = () => rest ??= (async () => {
+    await (runtimeRest ??= import('./gerbil-rest.js')
+      .then(({ default: define }) => define(RTS.trimmed.scope()))
+      .catch((exn) => { runtimeRest = undefined; throw exn; }));
+    if (modulesCut && !restOf) {
+      const { default: rests } = await import('./std-rest.js');
+      restOf = rests();
+      for (const [path, scope] of ran) restOf[path](scope());
+      ran.clear();
+    }
+  })().catch((exn) => { rest = undefined; throw exn; });
   // before code runs: the source of compiled modules, or Scheme for eval
   const prepare = async (...texts) => {
     if (cut && !rest && texts.some(namesCut)) await loadRest();

@@ -115,6 +115,20 @@ search that code again. Code that makes a name at run time, as `(eval (string->s
 can still miss one; it is unbound then. For the ECM's bundle the runtime is 4.4 MB instead of
 7.1 MB, minified. Trimming needs `@swc/core`.
 
+The modules of `:std` in the bundle can be trimmed the same way:
+
+```js
+export default { plugins: [gerbil({ trim: { modules: true } })] };
+```
+
+A module then keeps its initialization, which also binds its methods and classes, and the
+procedures that the bundle or other kept code names; the rest of it goes to `std-rest.js`,
+which loads with `gerbil-rest.js`. Before `eval` or a module from `library` runs, the runtime
+looks for the names left out there also without their namespace, as `scan-xml-document` for
+`std/text/markup/xml/scanner#scan-xml-document`, since Scheme code names them so. For a page
+that writes a workbook with `:std/encoding/xlsx`, its modules of `:std` are 6.3 MB instead of
+9.1 MB, minified (0.82 MB instead of 1.29 MB with gzip).
+
 Without a bundler, `trim.mjs` does it for given code, and `trim-check.mjs` checks it:
 
 ```sh

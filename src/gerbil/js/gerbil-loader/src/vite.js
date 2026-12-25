@@ -8,12 +8,20 @@ import { compile } from './compile.js';
 // gerbil-scheme/trim). Which that is, is only known when all the modules are there: gerbil.js
 // and gerbil-rest.js load as stubs, and renderChunk puts the trimmed code in their place,
 // before the bundler minifies the chunks and names them by their hash.
+// With { trim: { modules: true } }, the same for the modules of :std in the build: each
+// function of a module loads as a stub, and so does std-rest.js, which gets what was left out.
 const RUNTIME = 'gerbil-loader: the trimmed gerbil.js';
 const REST = 'gerbil-loader: the trimmed gerbil-rest.js';
-const stub = (mark) => `export default function () { return ${JSON.stringify(mark)}; }\n`;
+const STD_REST = 'gerbil-loader: the trimmed std-rest.js';
+const MODULE = 'gerbil-loader: the trimmed module ';
+const stubFunction = (mark) => `function () { return ${JSON.stringify(mark)}; }`;
+const stub = (mark) => `export default ${stubFunction(mark)}\n`;
 // a stub as the bundler writes it, not minified: function name() { return "mark"; }
 const stubIn = (mark) => new RegExp(
   String.raw`function(\s+[\w$]+)?\s*\(\s*\)\s*\{\s*return\s+${JSON.stringify(mark)};?\s*\}`, 'g');
+// the stub of a module's function, by its path
+const MODULE_STUB = new RegExp(
+  String.raw`function(?:\s+[\w$]+)?\s*\(\s*\)\s*\{\s*return\s+"${MODULE}([^"\\]*)";?\s*\}`, 'g');
 
 const realpath = (file) => { try { return fs.realpathSync(file); } catch { return file; } };
 
@@ -24,35 +32,70 @@ function afterFunction(code, what) {
   return code.slice(m[0].length).replace(/;?\s*$/, '');
 }
 
+// by its file: the trim of the gerbil-scheme that the build has, even from a bundled config
+const trimTools = (dist) => import(pathToFileURL(path.join(dist, 'trim.js')).href);
+
 // all the code of the build, without the stubs: what will run on the runtime
-async function trimFor(context, dist) {
-  // by its file: the trim of the gerbil-scheme that the build has, even from a bundled config
-  const { trimRuntime, missingNames } = await import(pathToFileURL(path.join(dist, 'trim.js')).href);
+// functions: those of the modules of :std, by path, when they are trimmed too
+async function trimFor(context, dist, functions) {
+  const { trimRuntime, trimModules, missingNames } = await trimTools(dist);
   const files = [];
-  for (const id of context.getModuleIds()) {
+  const ids = new Set(context.getModuleIds());
+  for (const id of ids) {
     const text = context.getModuleInfo(id)?.code;
-    if (text && !text.includes(RUNTIME) && !text.includes(REST)) files.push([id, text]);
+    if (text && ![RUNTIME, REST, STD_REST].some((mark) => text.includes(mark))) files.push([id, text]);
   }
+  // the modules first, as the runtime needs only what they keep: what they left out loads
+  // with what the runtime left out
+  const modules = functions && trimModules([...functions.values()].filter(({ id }) => ids.has(id)),
+                                           files.map(([, text]) => text));
+  if (modules) files.push(...modules.code);
   const source = fs.readFileSync(path.join(dist, 'trim/gerbil.js'), 'utf8');
   const { code, rest, removed } = await trimRuntime(source, files.map(([, text]) => text),
-                                                    { checked: true });
-  const { missing } = missingNames(new Set(removed), files);
-  if (missing.size) {
+                                                    { checked: true, modules: modules?.removed });
+  const missing = [...missingNames(new Set(removed), files).missing,
+                   ...(modules ? missingNames(new Set(modules.removed), files).missing : [])];
+  if (missing.length) {
     throw new Error(`gerbil-loader: trim left out what the code names: ${
-      [...missing].slice(0, 10).map(([name, { files: where }]) =>
+      missing.slice(0, 10).map(([name, { files: where }]) =>
         `${name} (${[...where][0]})`).join(', ')}`);
   }
-  return { [RUNTIME]: afterFunction(code, 'gerbil.js'), [REST]: afterFunction(rest, 'gerbil-rest.js') };
+  return {
+    [RUNTIME]: afterFunction(code, 'gerbil.js'), [REST]: afterFunction(rest, 'gerbil-rest.js'),
+    [STD_REST]: `(){return${modules?.rest ?? '{}'}}`, modules: modules?.code
+  };
+}
+
+// a module of :std (id, file) with each function as a stub, which keeps it in functions;
+// null: as it is
+async function stubModules(id, file, dist, functions) {
+  const source = fs.readFileSync(file, 'utf8');
+  const found = (await trimTools(dist)).moduleFunctions(source);
+  if (!found?.length) return null;
+  let code = source;
+  for (const { path: name, start, end, outer } of found.toReversed()) {
+    const other = functions.get(name)?.id;
+    if (other !== undefined && other !== id) {
+      throw new Error(`gerbil-loader: trim: the module ${name} is in ${other} and ${id}`);
+    }
+    functions.set(name, { id, path: name, text: source.slice(start, end), outer });
+    code = code.slice(0, start) + stubFunction(MODULE + name) + code.slice(end);
+  }
+  return code;
 }
 
 /**
- * @param {{trim?: boolean}} [options] trim: in a build, leave out of gerbil.js what the
- *   bundle's code can't call (it goes to gerbil-rest.js, loaded only if something asks for it)
+ * @param {{trim?: boolean | {modules?: boolean}}} [options] trim: in a build, leave out of
+ *   gerbil.js what the bundle's code can't call (it goes to gerbil-rest.js, loaded only if
+ *   something asks for it); { modules: true }: also out of the modules of :std (to std-rest.js)
  */
 export default function gerbil({ trim = false } = {}) {
   let building = true;                  // rollup builds; vite says which
   let dist;                             // gerbil-scheme's, when trimming
   let trimmed;                          // a promise, once per build
+  // those of the modules of :std, by path; kept from build to build, as a bundler that
+  // watches may not load an unchanged module again
+  const functions = trim?.modules ? new Map() : undefined;
   let replaced = 0;
   return {
     name: 'gerbil-loader',
@@ -75,6 +118,12 @@ export default function gerbil({ trim = false } = {}) {
         const file = realpath(id.split('?')[0]);
         if (file === path.join(dist, 'gerbil.js')) return stub(RUNTIME);
         if (file === path.join(dist, 'gerbil-rest.js')) return stub(REST);
+        if (!functions) return null;
+        if (file === path.join(dist, 'std-rest.js')) return stub(STD_REST);
+        // the code of a module, not its macros (std.mjs)
+        const std = path.join(dist, 'std') + path.sep;
+        if (file.startsWith(std) && file.endsWith('.js') && !file.endsWith('.macros.js') &&
+            file !== path.join(std, 'index.js')) return stubModules(id, file, dist, functions);
         return null;
       }
     },
@@ -86,11 +135,11 @@ export default function gerbil({ trim = false } = {}) {
       return { code, map: { mappings: '' } };
     },
     async renderChunk(code) {
-      if (!dist || !(code.includes(RUNTIME) || code.includes(REST))) return null;
-      trimmed ??= trimFor(this, dist);
+      if (!dist || ![RUNTIME, REST, STD_REST, MODULE].some((mark) => code.includes(mark))) return null;
+      trimmed ??= trimFor(this, dist, functions);
       const texts = await trimmed;
       let result = code;
-      for (const mark of [RUNTIME, REST]) {
+      for (const mark of [RUNTIME, REST, STD_REST]) {
         if (!result.includes(mark)) continue;
         let count = 0;
         result = result.replace(stubIn(mark), (_, name = '') => { count++; return `function${name}${texts[mark]}`; });
@@ -98,6 +147,13 @@ export default function gerbil({ trim = false } = {}) {
           throw new Error(`gerbil-loader: the stub for ${mark.slice('gerbil-loader: the trimmed '.length)} is not as expected`);
         }
         replaced++;
+      }
+      if (result.includes(MODULE)) {
+        result = result.replace(MODULE_STUB, (_, id) => {
+          if (!texts.modules?.has(id)) throw new Error(`gerbil-loader: trim: no code for the module ${id}`);
+          return `(${texts.modules.get(id)})`;
+        });
+        if (result.includes(MODULE)) throw new Error('gerbil-loader: the stub of a module is not as expected');
       }
       return { code: result, map: null };
     },

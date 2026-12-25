@@ -62,6 +62,15 @@ Don't reopen these without asking.
   `RTS.trimmed.checked`, so `runtime.js` doesn't search bundled code again (that cost
   ~0.1 s a page in the ECM); what `library` fetches, and `eval`, it still searches. ECM,
   23 Dec 2026: 7.05 → 4.42 MB minified (rest 2.33 MB); a first visit 0.16–0.18 s sooner.
+- Trimmed modules of `:std` (opt in, `gerbil({ trim: { modules: true } })`): the files of
+  `dist/std` are minified, so `trimModules` in `trim.js` works on swc's AST, where
+  `let { _m: X, ... } = RTS.names` says which renamed variable is which. The plugin loads each
+  module function as a stub and keeps its code; `renderChunk` puts in the trimmed function, and
+  `std-rest.js` gets the rest of each, a function of the module's variables. A trimmed module
+  calls `RTS.trimmed.module(path, scope)` at its end; `runtime.js` runs its rest then, or when
+  `std-rest.js` loads, which it does right after `gerbil-rest.js`. The runtime is trimmed for
+  what the modules keep. `std.mjs` puts the code for macros, `<id>~1`, into `<id>.js` too, as
+  its pattern never matches a phase; that is 3.6 of the 9.1 MB of :std in an xlsx page.
 - **Memory.** Limit builds and tests, for instance with
   `podman run --memory=8g --memory-swap=16g` and `GERBIL_BUILD_CORES=1`. A stdlib build with 10
   cores used 13.8 GB. `/tmp` can be a tmpfs, so output there uses memory too.

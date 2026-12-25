@@ -170,10 +170,10 @@ await test('vite, another file', null, () => plugin().transform.call(context, ''
 const { rolldown } = await import('rolldown');
 write('trim/main.mjs', `import { fib, makeAdder } from '../basic.ss';
 console.log(JSON.stringify([await fib(10), await (await makeAdder(2))(3)]));`);
-const bundle = async (options) => {
-  const build = await rolldown({ input: path.join(tmp, 'trim/main.mjs'), plugins: [plugin(options)],
+const bundle = async (options, input = 'main', name = `${input}-${options.trim}`) => {
+  const build = await rolldown({ input: path.join(tmp, `trim/${input}.mjs`), plugins: [plugin(options)],
                                  logLevel: 'silent' });
-  const dir = path.join(tmp, `trim/out-${options.trim}`);
+  const dir = path.join(tmp, `trim/out-${name}`);
   const { output } = await build.write({ dir, format: 'es', minify: true });
   return { dir, output };
 };
@@ -194,6 +194,65 @@ await test('trim, not in a dev server', null, async () => {
   p.configResolved({ command: 'serve' });
   await p.buildStart();
   return p.load.handler(fileURLToPath(import.meta.resolve('gerbil-scheme/runtime')).replace(/runtime\.js$/, 'gerbil.js'));
+});
+
+// trim: { modules: true }: the modules of :std too. What they leave out loads with the rest of
+// the runtime, here for eval.
+write('trim/std.ss', `(import :std/string/misc)
+(export shout)
+(def (shout s) (string-append (string-trim-prefix "x" s) "!"))`);
+write('trim/std.mjs', `import { shout } from './std.ss';
+import { gerbil } from 'gerbil-scheme/shared';
+const results = [await shout('xab')];
+// a name made at run time, which the build can't see
+if (process.argv[2] === 'eval') results.push(await gerbil.eval(\`(std/string/misc#string-trim-\${process.argv[3]} "c" "abc")\`));
+console.log(JSON.stringify(results));`);
+const run = async (dir, ...args) =>
+  (await promisify(execFile)(process.execPath, [path.join(dir, 'std.js'), ...args])).stdout.trim();
+const stdTrimmed = await bundle({ trim: true }, 'std');
+const stdModules = await bundle({ trim: { modules: true } }, 'std', 'std-modules');
+const code = ({ output }) => output.reduce((size, c) => size + (c.code?.length ?? 0), 0);
+const std = ({ output }) => output.find((c) => c.fileName === 'std.js').code;
+await test('trim modules, the bundle is smaller', true, () =>
+  std(stdModules).length < std(stdTrimmed).length - 1e5);
+await test('trim modules, all of it is still there', true, () =>
+  code(stdModules) > code(stdTrimmed) - 1e5);
+await test('trim modules, what was left out', [true, true], () => [
+  stdModules.output.some((c) => /^std-rest-.*\.js$/.test(c.fileName) && c.code.includes('string-trim-suffix')),
+  std(stdModules).includes('std/string/misc#string-trim-suffix')]);
+await test('trim modules, it runs, also what was left out', '["ab!","ab"]', () => run(stdModules.dir, 'eval', 'suffix'));
+await test('trim modules, it runs without what was left out', ['["ab!"]', true], async () => {
+  const dir = `${stdModules.dir}-alone`;
+  fs.cpSync(stdModules.dir, dir, { recursive: true });
+  for (const file of fs.readdirSync(dir)) if (/-rest-/.test(file)) fs.rmSync(path.join(dir, file));
+  return [await run(dir), await run(dir, 'eval', 'suffix').then(() => false, () => true)];
+});
+await test('trim modules, not in a dev server', null, async () => {
+  const p = plugin({ trim: { modules: true } });
+  p.configResolved({ command: 'serve' });
+  await p.buildStart();
+  return p.load.handler(fileURLToPath(import.meta.resolve('gerbil-scheme/std/string/misc')));
+});
+
+// trimModules by itself: a module as std.mjs writes it, minified
+const { trimModules } = await import('gerbil-scheme/trim');
+const sample = `R=>{var a,b,c,d,e,f;R.scope=_=>eval(_);let{_i:I,_m:M,_j:J,_g:G,_module_register:X}=R.names;
+a=I("m#used");b=I("m#unused");
+M(c=()=>G["m#helper"](),-1,a,!1,!0);J(d=()=>c(),-1);
+M(e=()=>d(),-1,b,!1,!0);
+M(f=()=>0,-1,I("m#helper"),!1,!0);
+X([[I("m")],[],null,1,c,!1])}`;
+await test('trimModules, by label and by name', [['m#used', 'm#helper'], ['m#unused']], () => {
+  const { kept, removed } = trimModules([{ path: 'm', text: sample }], []);
+  return [kept, removed];
+});
+await test('trimModules, a rest that assigns a variable of the module keeps it', [], () =>
+  trimModules([{ path: 'm', text: sample.replace('e=()=>d()', 'e=()=>(f=1,d())') }], [])
+    .removed.filter((name) => name === 'm#unused'));
+await test('trimModules, the rest of a module', true, () => {
+  const { code, rest } = trimModules([{ path: 'm', text: sample }], []);
+  return !code.get('m').includes('m#unused') && /^\{\n"m":\(\{[\w,]*\}\)=>\{/.test(rest) &&
+    rest.includes('m#unused') && code.get('m').includes('R.trimmed.module("m"');
 });
 
 console.log(failures ? `${failures} FAILED` : 'all ok');

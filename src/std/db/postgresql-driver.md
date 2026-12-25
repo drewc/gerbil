@@ -166,7 +166,7 @@ Test whether the value identifies a query that can be continued or reset.
                               (passwd : :string)
                               (db     : :string)
                               ssl:   (ssl?   :~ (one-of #t #f maybe) := #f)
-                              ssl-context: (ssl-context :~ (? (not SSL_CTX?)) := #f)
+                              ssl-context: (ssl-context :~ (? (or not SSL_CTX?)) := #f)
                               timeout: (timeo  : IOTimeout := default-connect-timeout))
   => LocalActor)
 ```

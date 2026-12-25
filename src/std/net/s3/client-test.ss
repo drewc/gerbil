@@ -6,6 +6,7 @@
         :std/encoding/hex
         :std/error
         :std/io
+        :std/io/tempfile
         :std/log
         :std/net/address
         :std/net/http/server
@@ -56,6 +57,25 @@
 
 (def (last-request)
   (do-with-lock fixture-mutex (car observed)))
+
+;; Run thunk with the AWS variables replaced by settings, an alist of names
+;; and values; a #f value unsets the variable. Restore them afterwards.
+(def aws-variables
+  '("AWS_ACCESS_KEY_ID" "AWS_SECRET_ACCESS_KEY" "AWS_SECRET_KEY" "AWS_REGION"
+    "AWS_DEFAULT_REGION" "AWS_PROFILE" "AWS_SHARED_CREDENTIALS_FILE" "AWS_CONFIG_FILE"))
+
+(def (with-aws-environment settings thunk)
+  (def saved (map (lambda (name) (cons name (getenv name #f))) aws-variables))
+  (def (apply-settings! settings)
+    (for-each (lambda (setting)
+                (if (cdr setting)
+                  (setenv (car setting) (cdr setting))
+                  (setenv (car setting))))
+              settings))
+  (apply-settings! (map (lambda (name) (cons name (cond ((assoc name settings) => cdr) (else #f))))
+                        aws-variables))
+  (try (thunk)
+       (finally (apply-settings! saved))))
 
 ;; Route and mutate state under the mutex, but never hold it during network I/O.
 ;; Stored objects are pairs of bytes and content type; observations are vectors
@@ -321,12 +341,70 @@
              => #t))
 
     (test-case "credentials are required"
-      (check-exception
-       (s3-client access-key: #f secret-key: "test-secret-key")
-       s3-client-error?)
-      (check-exception
-       (s3-client access-key: "test-access-key" secret-key: #f)
-       s3-client-error?))
+      (with-aws-environment [["AWS_SHARED_CREDENTIALS_FILE" . "/nonexistent/credentials"]]
+        (lambda ()
+          (check-exception
+           (s3-client access-key: #f secret-key: "test-secret-key")
+           s3-client-error?)
+          (check-exception
+           (s3-client access-key: "test-access-key" secret-key: #f)
+           s3-client-error?))))
+
+    (test-case "credentials and region from the AWS shared files and the environment"
+      (call-with-temporary-directory "aws"
+        (lambda (dir)
+          (def credentials (path-expand "credentials" dir))
+          (def config (path-expand "config" dir))
+          (def (credential-scope client)
+            (using (client client : S3Client)
+              (client.list-buckets))
+            (let (authorization (header-value (vector-ref (last-request) 2) "Authorization"))
+              (cond
+               ((rx-search (compile-rx "Credential=([^/]+)/[0-9]{8}/([^/]+)/") authorization)
+                => cdr)
+               (else authorization))))
+          (def (client . args)
+            (apply s3-client endpoint: server-endpoint path-style: #t args))
+          (call-with-output-file credentials
+            (lambda (port)
+              (display "# shared credentials\n[default]\naws_access_key_id = default-key\naws_secret_access_key = default-secret\n\n[work]\n  aws_access_key_id=work-key \naws_secret_access_key = work-secret\n" port)))
+          (call-with-output-file config
+            (lambda (port)
+              (display "[default]\nregion = eu-west-1\n; work profile\n[profile work]\nregion = ca-central-1\n" port)))
+          (def files [["AWS_SHARED_CREDENTIALS_FILE" . credentials]
+                      ["AWS_CONFIG_FILE" . config]])
+          (with-aws-environment files
+            (lambda ()
+              (check (credential-scope (client)) => ["default-key" "eu-west-1"])
+              (check (credential-scope (client profile: "work")) => ["work-key" "ca-central-1"])
+              (check (credential-scope (client access-key: "own-key" secret-key: "own-secret"
+                                               region: "us-west-2"))
+                     => ["own-key" "us-west-2"])))
+          (with-aws-environment [["AWS_PROFILE" . "work"] files ...]
+            (lambda ()
+              (check (credential-scope (client)) => ["work-key" "ca-central-1"])))
+          (with-aws-environment [["AWS_ACCESS_KEY_ID" . "env-key"]
+                                 ["AWS_SECRET_ACCESS_KEY" . "env-secret"]
+                                 ["AWS_REGION" . "ap-south-1"]
+                                 files ...]
+            (lambda ()
+              (check (credential-scope (client)) => ["env-key" "ap-south-1"])
+              (check-exception (client access-key: "own-key") s3-client-error?)
+              (check-exception (client secret-key: "own-secret") s3-client-error?)))
+          (with-aws-environment [["AWS_ACCESS_KEY_ID" . "env-key"] files ...]
+            (lambda ()
+              (check-exception (client) s3-client-error?)
+              (check (credential-scope (client access-key: "own-key" secret-key: "own-secret"))
+                     => ["own-key" "eu-west-1"])))
+          (with-aws-environment [["AWS_SECRET_ACCESS_KEY" . "env-secret"] files ...]
+            (lambda ()
+              (check-exception (client) s3-client-error?)))
+          (with-aws-environment [["AWS_ACCESS_KEY_ID" . "env-key"]
+                                 ["AWS_SECRET_KEY" . "old-secret"]
+                                 ["AWS_SHARED_CREDENTIALS_FILE" . "/nonexistent/credentials"]
+                                 ["AWS_CONFIG_FILE" . "/nonexistent/config"]]
+            (lambda ()
+              (check (credential-scope (client)) => ["env-key" "us-east-1"]))))))
 
     (test-case "bucket lifecycle and both listing namespaces"
       (using (client (test-client) : S3Client)

@@ -36,7 +36,7 @@ time, as a string literal. A relative *path* is resolved against the directory
 of the source file that uses the macro.
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 ;; minimal.vert, next to the source file:
 ;; #version 420 core
 ;;

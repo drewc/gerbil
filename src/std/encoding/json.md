@@ -42,6 +42,7 @@ Writing JSON takes the same values, and also:
 
 ::: tip Examples
 ```scheme
+> (import :std/list/walist)
 > (def j (string->json "{\"a\": [1, 2.5, null, true], \"b\": \"x\"}"))
 > (walist->list j)
 (("a" 1 2.5 #!void #t) ("b" . "x"))
@@ -335,8 +336,8 @@ and with `'u8vector` it returns the bytes.
 
 ::: tip Examples
 ```scheme
-> (write-json (current-output-port) [1 "two" #t])
-[1,"two",true]
+> (write-json #f [1 "two" #t])
+"[1,\"two\",true]"
 ```
 :::
 

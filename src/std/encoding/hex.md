@@ -172,7 +172,6 @@ character.
 3
 > (unhex* #\i)
 #f
->
 ```
 :::
 

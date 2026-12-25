@@ -20,6 +20,18 @@ successive commands.
                   Subject: "Build complete" "All tests passed."))
 ```
 
+### Sign in to a mail server
+
+Mail submission usually needs TLS and an account. Port 465 speaks TLS from the start. Port 587 upgrades with STARTTLS, which `tls: #t` requires.
+
+```scheme
+(let (mail (smtp-connect "mail.example.org:465" tls: 'implicit))
+  (smtp-authenticate mail "sender" "secret")
+  (send-mail mail "<sender@example.org>" "<user@example.org>"
+             Subject: "Build complete" "All tests passed.")
+  (SMTP-QUIT mail))
+```
+
 ## Exports
 
 | Binding | Purpose |
@@ -33,6 +45,7 @@ successive commands.
 | [`send-mail`](#send-mail) | Submit a message. |
 | [`session-read-all`](#session-read-all) | Read a reply as bytes. |
 | [`session-read-lines`](#session-read-lines) | Read a multiline reply. |
+| [`smtp-authenticate`](#smtp-authenticate) | Sign in to the server. |
 | [`smtp-connect`](#smtp-connect) | Open an SMTP session. |
 | [`smtp-data-writer`](#smtp-data-writer) | Prepare a DATA writer. |
 | [`write-data`](#write-data) | Write a body range. |
@@ -152,6 +165,30 @@ Read from the underlying session. The `SMTP` method is `read-all`.
 
 Collect the server response lines for the current command.
 
+#### smtp-authenticate
+
+```scheme def
+(def (smtp-authenticate (smtp : SMTP)
+                        (user : :string)
+                        (password : :string)
+                        mechanism: (mechanism :? :string := #f)
+                        plaintext: (plaintext? : :boolean := #f))
+  => (List :string))
+```
+
+The client tries one mechanism per call. It selects the first eligible
+mechanism in the order `CRAM-MD5`, `PLAIN`, `LOGIN`, or the mechanism named
+by `mechanism:`. Success returns the server's reply. A rejected password
+raises an I/O error.
+
+If the server sends a malformed or unexpected challenge, the client cancels
+the exchange as specified in [RFC 4954 §4](https://www.rfc-editor.org/rfc/rfc4954.html#section-4)
+and raises an I/O error. You can retry on the same connection after the
+server acknowledges cancellation. If cancellation fails, the client closes
+the connection.
+
+`PLAIN` and `LOGIN` reveal the password to anybody who can read the connection. Without TLS they are refused before anything is sent. Pass `plaintext: #t` to allow them, for example to a server on the same machine.
+
 #### smtp-connect
 
 ```scheme def
@@ -159,13 +196,13 @@ Collect the server response lines for the current command.
                    timeout: (timeo :~ timeout? := 5)
                    input-timeout: (itimeo :~ timeout? := #f)
                    domain: (domain : :string := (##host-name))
-                   tls: (tls :~ (lambda (x) (memq x '(#t #f maybe))) := 'maybe)
+                   tls: (tls :~ (lambda (x) (memq x '(#t #f maybe implicit))) := 'maybe)
                    ssl-context: (context :~ SSL_CTX? :- :foreign
                                          := (default-client-ssl-context)))
   => SMTP)
 ```
 
-Supply an address or a host and port string. The default `tls: 'maybe` requests STARTTLS when advertised. Use `tls: #t` to require it. The client sends EHLO again after upgrading.
+Supply an address or a host and port string. The default `tls: 'maybe` requests STARTTLS when advertised. Use `tls: #t` to require it. The client sends EHLO again after upgrading. Use `tls: 'implicit` for a server that speaks TLS from the first byte, usually on port 465.
 
 #### smtp-data-writer
 

@@ -37,12 +37,52 @@ expression. For example, the contract prelude records type information
 for a verifier to consume. A backend can ignore an annotation it doesn't
 handle. Use a documented source declaration for checks that must run.
 
-### declare and include
+### declare
 
-`(declare declaration ...)` passes compiler declarations into the
-compilation unit. `(include "file")` reads forms relative to the source
-and expands them in the current context. An included file shares its
-surrounding scope. A separately imported module has its own.
+```scheme
+(declare declaration ...)
+```
+
+A declaration gives the compiler instructions about the surrounding
+code. Use a top-level declaration for a module or place a declaration
+at the start of a procedure body for a local policy. Gerbil consumes
+`pragma` clauses and passes the other declarations to Gambit. Both kinds
+of clause can appear in the same `declare` form.
+
+#### Warning pragmas
+
+```scheme
+(declare (pragma -Werror -Wno-traversal))
+```
+
+This module treats enabled warnings as errors and suppresses warnings
+about repeated contract traversals. A pragma accepts one or more options.
+Use the same group names as on the [gxc command line](../../tools/gxc.md#warning-pragmas).
+
+| Option | Effect |
+| --- | --- |
+| `-Wgroup` | Enable a group, for example `-Wconstructor`. |
+| `-Wno-group` | Silence that group. Other warnings keep their severity. |
+| `-Werror` | Treat enabled warnings as compilation errors. |
+| `-Wno-error` | Report enabled warnings without failing compilation. |
+
+The initial settings come from the command line. A module pragma
+overrides those settings throughout the module. A declaration inside a
+body applies within that body. The last setting for each option wins
+within a scope. An unknown option is an error. Set `-Wfixpoint` and
+`-Winference` at module scope because inference can span definitions.
+
+Prefer the narrowest scope that explains the exception. For example,
+when an imported helper initializes a slot, see
+[constructor analysis](objects.md#constructor-analysis) for how to
+silence `-Wconstructor` on just that method. Pragmas change diagnostics.
+They neither remove runtime checks nor waive a proven type error.
+
+### include
+
+`(include "file")` reads forms relative to the source and expands them
+in the current context. An included file shares its surrounding scope.
+A separately imported module has its own.
 
 ## Module forms
 

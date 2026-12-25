@@ -42,7 +42,8 @@
 
 (defmethod {:init! RBTreeOf::template}
   (lambda (self (cmp : :procedure) (root +empty+))
-    (struct-instance-init! self root cmp)))
+    (set! self.root root)
+    (set! self.cmp cmp)))
 
 (def* {K V D} rbtree-ref
   (((t : (RBTreeOf K V)) (key : K))

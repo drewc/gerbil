@@ -1,6 +1,6 @@
-(declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
+(declare (block) (standard-bindings) (extended-bindings))
 (begin
-  (define |gerbil/interpreter[1]#_g478316_|
+  (define |gerbil/interpreter[1]#_g490436_|
     (##structure
      gx#syntax-quote::t
      '::interpreter-calls
@@ -8,29 +8,29 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/interpreter[1]#_g478317_|
+  (define |gerbil/interpreter[1]#_g490437_|
     (gx#core-deserialize-mark
      '(0
-       ($obj . _%$obj477640%_)
-       (visit . _%visit477642%_)
-       ($%visit477698 . _%$%visit477698477705%_)
-       ($%visit477758 . _%$%visit477758477765%_)
-       ($%guards477760 . _%$%guards477760477769%_)
-       ($%record477759 . _%$%record477759477767%_)
-       ($%guards477700 . _%$%guards477700477709%_)
-       (guards . _%guards477717%_)
-       ($%record477699 . _%$%record477699477707%_)
-       (record . _%record477714%_))
+       (visit . _%visit489762%_)
+       ($%visit489878 . _%$%visit489878489885%_)
+       ($obj . _%$obj489760%_)
+       ($%record489819 . _%$%record489819489827%_)
+       ($%guards489880 . _%$%guards489880489889%_)
+       ($%visit489818 . _%$%visit489818489825%_)
+       (record . _%record489834%_)
+       (guards . _%guards489837%_)
+       ($%guards489820 . _%$%guards489820489829%_)
+       ($%record489879 . _%$%record489879489887%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions TypedMOP))))
-  (define |gerbil/interpreter[1]#_g478318_|
+  (define |gerbil/interpreter[1]#_g490438_|
     (##structure
      gx#syntax-quote::t
      'visit
      #f
      (gx#current-expander-context)
-     (list |gerbil/interpreter[1]#_g478317_|)
+     (list |gerbil/interpreter[1]#_g490437_|)
      #f))
-  (define |gerbil/interpreter[1]#_g478319_|
+  (define |gerbil/interpreter[1]#_g490439_|
     (##structure
      gx#syntax-quote::t
      'required
@@ -38,7 +38,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/interpreter[1]#_g478320_|
+  (define |gerbil/interpreter[1]#_g490440_|
     (##structure
      gx#syntax-quote::t
      ':
@@ -46,7 +46,7 @@
      (gx#import-module ':gerbil/compiler/method)
      '()
      #f))
-  (define |gerbil/interpreter[1]#_g478321_|
+  (define |gerbil/interpreter[1]#_g490441_|
     (##structure
      gx#syntax-quote::t
      'Fn
@@ -54,7 +54,7 @@
      (gx#import-module ':gerbil/compiler/method)
      '()
      #f))
-  (define |gerbil/interpreter[1]#_g478322_|
+  (define |gerbil/interpreter[1]#_g490442_|
     (##structure
      gx#syntax-quote::t
      ':t
@@ -62,15 +62,15 @@
      (gx#import-module ':gerbil/compiler/method)
      '()
      #f))
-  (define |gerbil/interpreter[1]#_g478323_|
+  (define |gerbil/interpreter[1]#_g490443_|
     (##structure
      gx#syntax-quote::t
      'record
      #f
      (gx#current-expander-context)
-     (list |gerbil/interpreter[1]#_g478317_|)
+     (list |gerbil/interpreter[1]#_g490437_|)
      #f))
-  (define |gerbil/interpreter[1]#_g478324_|
+  (define |gerbil/interpreter[1]#_g490444_|
     (##structure
      gx#syntax-quote::t
      'optional
@@ -78,27 +78,27 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/interpreter[1]#_g478325_|
+  (define |gerbil/interpreter[1]#_g490445_|
     (##structure
      gx#syntax-quote::t
      'guards
      #f
      (gx#current-expander-context)
-     (list |gerbil/interpreter[1]#_g478317_|)
+     (list |gerbil/interpreter[1]#_g490437_|)
      #f))
-  (define |gerbil/interpreter[1]#_g478326_|
+  (define |gerbil/interpreter[1]#_g490446_|
     (gx#core-deserialize-mark
-     '(0 (self . _%self477621%_) (stx . _%stx477512%_))
+     '(0 (self . _%self489741%_) (stx . _%stx489632%_))
      (gx#import-module ':gerbil/compiler/method)))
-  (define |gerbil/interpreter[1]#_g478327_|
+  (define |gerbil/interpreter[1]#_g490447_|
     (##structure
      gx#syntax-quote::t
      'stx
      #f
      (gx#current-expander-context)
-     (list |gerbil/interpreter[1]#_g478326_|)
+     (list |gerbil/interpreter[1]#_g490446_|)
      #f))
-  (define |gerbil/interpreter[1]#_g478328_|
+  (define |gerbil/interpreter[1]#_g490448_|
     (##structure
      gx#syntax-quote::t
      'visit
@@ -106,15 +106,15 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/interpreter[1]#_g478329_|
+  (define |gerbil/interpreter[1]#_g490449_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |gerbil/interpreter[1]#_g478326_|)
+     (list |gerbil/interpreter[1]#_g490446_|)
      #f))
-  (define |gerbil/interpreter[1]#_g478330_|
+  (define |gerbil/interpreter[1]#_g490450_|
     (##structure
      gx#syntax-quote::t
      '::interpreter-guards
@@ -122,26 +122,26 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/interpreter[1]#_g478331_|
+  (define |gerbil/interpreter[1]#_g490451_|
     (gx#core-deserialize-mark
      '(0
-       ($obj . _%$obj477142%_)
-       ($%guards477197 . _%$%guards477197477203%_)
-       ($%guards477247 . _%$%guards477247477253%_)
-       (result . _%result477210%_)
-       ($%result477198 . _%$%result477198477205%_)
-       (guards . _%guards477144%_)
-       ($%result477248 . _%$%result477248477255%_))
+       ($%guards489367 . _%$%guards489367489373%_)
+       ($%result489318 . _%$%result489318489325%_)
+       ($obj . _%$obj489262%_)
+       (guards . _%guards489264%_)
+       ($%result489368 . _%$%result489368489375%_)
+       (result . _%result489330%_)
+       ($%guards489317 . _%$%guards489317489323%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions TypedMOP))))
-  (define |gerbil/interpreter[1]#_g478332_|
+  (define |gerbil/interpreter[1]#_g490452_|
     (##structure
      gx#syntax-quote::t
      'guards
      #f
      (gx#current-expander-context)
-     (list |gerbil/interpreter[1]#_g478331_|)
+     (list |gerbil/interpreter[1]#_g490451_|)
      #f))
-  (define |gerbil/interpreter[1]#_g478333_|
+  (define |gerbil/interpreter[1]#_g490453_|
     (##structure
      gx#syntax-quote::t
      ':
@@ -149,7 +149,7 @@
      (gx#import-module ':gerbil/compiler/contract)
      '()
      #f))
-  (define |gerbil/interpreter[1]#_g478334_|
+  (define |gerbil/interpreter[1]#_g490454_|
     (##structure
      gx#syntax-quote::t
      'HashTable
@@ -157,27 +157,27 @@
      (gx#import-module ':gerbil/compiler/contract)
      '()
      #f))
-  (define |gerbil/interpreter[1]#_g478335_|
+  (define |gerbil/interpreter[1]#_g490455_|
     (##structure
      gx#syntax-quote::t
      'result
      #f
      (gx#current-expander-context)
-     (list |gerbil/interpreter[1]#_g478331_|)
+     (list |gerbil/interpreter[1]#_g490451_|)
      #f))
-  (define |gerbil/interpreter[1]#_g478336_|
+  (define |gerbil/interpreter[1]#_g490456_|
     (gx#core-deserialize-mark
-     '(0 (self . _%self477123%_) (stx . _%stx477032%_))
+     '(0 (self . _%self489243%_) (stx . _%stx489152%_))
      (gx#import-module ':gerbil/compiler/method)))
-  (define |gerbil/interpreter[1]#_g478337_|
+  (define |gerbil/interpreter[1]#_g490457_|
     (##structure
      gx#syntax-quote::t
      'stx
      #f
      (gx#current-expander-context)
-     (list |gerbil/interpreter[1]#_g478336_|)
+     (list |gerbil/interpreter[1]#_g490456_|)
      #f))
-  (define |gerbil/interpreter[1]#_g478338_|
+  (define |gerbil/interpreter[1]#_g490458_|
     (##structure
      gx#syntax-quote::t
      'guards
@@ -185,20 +185,20 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gerbil/interpreter[1]#_g478339_|
+  (define |gerbil/interpreter[1]#_g490459_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |gerbil/interpreter[1]#_g478336_|)
+     (list |gerbil/interpreter[1]#_g490456_|)
      #f))
   (begin
     (define gerbil/interpreter~0~types#::interpreter-calls?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        '#f
        '#f
        '#f))
@@ -206,7 +206,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        'record
        '#t
        '#f))
@@ -214,7 +214,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        'guards
        '#t
        '#f))
@@ -222,7 +222,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        'visit
        '#t
        '#f))
@@ -230,7 +230,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        'record
        '#t
        '#f))
@@ -238,7 +238,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        'guards
        '#t
        '#f))
@@ -246,7 +246,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        'visit
        '#t
        '#f))
@@ -254,7 +254,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        'record
        '#f
        '#f))
@@ -262,7 +262,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        'guards
        '#f
        '#f))
@@ -270,7 +270,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        'visit
        '#f
        '#f))
@@ -278,7 +278,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        'record
        '#f
        '#f))
@@ -286,7 +286,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        'guards
        '#f
        '#f))
@@ -294,61 +294,61 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        'visit
        '#f
        '#f))
     (define gerbil/interpreter~0~types#make-::interpreter-calls
       (gerbil/core/contract~TypeInfo#restore-signature
        (list (list (list (list (gx#datum->syntax
-                                |gerbil/interpreter[1]#_g478318_|
+                                |gerbil/interpreter[1]#_g490438_|
                                 'visit)
-                               |gerbil/interpreter[1]#_g478319_|
+                               |gerbil/interpreter[1]#_g490439_|
                                'visit:
-                               (list |gerbil/interpreter[1]#_g478320_|
-                                     (list |gerbil/interpreter[1]#_g478321_|
-                                           (list |gerbil/interpreter[1]#_g478322_|
-                                                 |gerbil/interpreter[1]#_g478322_|)
-                                           |gerbil/interpreter[1]#_g478322_|)))
+                               (list |gerbil/interpreter[1]#_g490440_|
+                                     (list |gerbil/interpreter[1]#_g490441_|
+                                           (list |gerbil/interpreter[1]#_g490442_|
+                                                 |gerbil/interpreter[1]#_g490442_|)
+                                           |gerbil/interpreter[1]#_g490442_|)))
                          (list (gx#datum->syntax
-                                |gerbil/interpreter[1]#_g478323_|
+                                |gerbil/interpreter[1]#_g490443_|
                                 'record)
-                               |gerbil/interpreter[1]#_g478324_|
+                               |gerbil/interpreter[1]#_g490444_|
                                'record:
                                '())
                          (list (gx#datum->syntax
-                                |gerbil/interpreter[1]#_g478325_|
+                                |gerbil/interpreter[1]#_g490445_|
                                 'guards)
-                               |gerbil/interpreter[1]#_g478324_|
+                               |gerbil/interpreter[1]#_g490444_|
                                'guards:
                                '()))
-                   |gerbil/interpreter[1]#_g478316_|))
+                   |gerbil/interpreter[1]#_g490436_|))
        '#f
        'lambda))
     (define gerbil/interpreter~0~types#::interpreter-calls-visit-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478316_|)
+        |gerbil/interpreter[1]#_g490436_|)
        'visit
        '#t
        '#t))
     (define gerbil/interpreter~0~types#collect-interpreter-calls
       (gerbil/core/contract~TypeInfo#restore-signature
        (list (list (list (list (gx#datum->syntax
-                                |gerbil/interpreter[1]#_g478327_|
+                                |gerbil/interpreter[1]#_g490447_|
                                 'stx)
-                               |gerbil/interpreter[1]#_g478319_|
+                               |gerbil/interpreter[1]#_g490439_|
                                '#f
                                '())
-                         (list |gerbil/interpreter[1]#_g478328_|
-                               |gerbil/interpreter[1]#_g478319_|
+                         (list |gerbil/interpreter[1]#_g490448_|
+                               |gerbil/interpreter[1]#_g490439_|
                                'visit:
-                               (list |gerbil/interpreter[1]#_g478329_|
-                                     (list |gerbil/interpreter[1]#_g478321_|
-                                           (list |gerbil/interpreter[1]#_g478322_|
-                                                 |gerbil/interpreter[1]#_g478322_|)
-                                           |gerbil/interpreter[1]#_g478322_|)))
+                               (list |gerbil/interpreter[1]#_g490449_|
+                                     (list |gerbil/interpreter[1]#_g490441_|
+                                           (list |gerbil/interpreter[1]#_g490442_|
+                                                 |gerbil/interpreter[1]#_g490442_|)
+                                           |gerbil/interpreter[1]#_g490442_|)))
                          (gerbil/core/contract~TypeInfo#local-signature-syntax
                           '(record required record: ()))
                          (gerbil/core/contract~TypeInfo#local-signature-syntax
@@ -372,7 +372,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478330_|)
+        |gerbil/interpreter[1]#_g490450_|)
        '#f
        '#f
        '#f))
@@ -380,7 +380,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478330_|)
+        |gerbil/interpreter[1]#_g490450_|)
        'result
        '#t
        '#f))
@@ -388,7 +388,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478330_|)
+        |gerbil/interpreter[1]#_g490450_|)
        'guards
        '#t
        '#f))
@@ -396,7 +396,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478330_|)
+        |gerbil/interpreter[1]#_g490450_|)
        'result
        '#t
        '#f))
@@ -404,7 +404,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478330_|)
+        |gerbil/interpreter[1]#_g490450_|)
        'guards
        '#t
        '#f))
@@ -412,7 +412,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478330_|)
+        |gerbil/interpreter[1]#_g490450_|)
        'result
        '#f
        '#f))
@@ -420,7 +420,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478330_|)
+        |gerbil/interpreter[1]#_g490450_|)
        'guards
        '#f
        '#f))
@@ -428,7 +428,7 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478330_|)
+        |gerbil/interpreter[1]#_g490450_|)
        'result
        '#f
        '#f))
@@ -436,49 +436,49 @@
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478330_|)
+        |gerbil/interpreter[1]#_g490450_|)
        'guards
        '#f
        '#f))
     (define gerbil/interpreter~0~types#make-::interpreter-guards
       (gerbil/core/contract~TypeInfo#restore-signature
        (list (list (list (list (gx#datum->syntax
-                                |gerbil/interpreter[1]#_g478332_|
+                                |gerbil/interpreter[1]#_g490452_|
                                 'guards)
-                               |gerbil/interpreter[1]#_g478319_|
+                               |gerbil/interpreter[1]#_g490439_|
                                'guards:
-                               (list |gerbil/interpreter[1]#_g478333_|
-                                     |gerbil/interpreter[1]#_g478334_|))
+                               (list |gerbil/interpreter[1]#_g490453_|
+                                     |gerbil/interpreter[1]#_g490454_|))
                          (list (gx#datum->syntax
-                                |gerbil/interpreter[1]#_g478335_|
+                                |gerbil/interpreter[1]#_g490455_|
                                 'result)
-                               |gerbil/interpreter[1]#_g478324_|
+                               |gerbil/interpreter[1]#_g490444_|
                                'result:
                                '()))
-                   |gerbil/interpreter[1]#_g478330_|))
+                   |gerbil/interpreter[1]#_g490450_|))
        '#f
        'lambda))
     (define gerbil/interpreter~0~types#::interpreter-guards-guards-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
        (gerbil/core/mop~MOP-2#declaration-type-value
-        |gerbil/interpreter[1]#_g478330_|)
+        |gerbil/interpreter[1]#_g490450_|)
        'guards
        '#t
        '#t))
     (define gerbil/interpreter~0~types#guard-interpreter-calls
       (gerbil/core/contract~TypeInfo#restore-signature
        (list (list (list (list (gx#datum->syntax
-                                |gerbil/interpreter[1]#_g478337_|
+                                |gerbil/interpreter[1]#_g490457_|
                                 'stx)
-                               |gerbil/interpreter[1]#_g478319_|
+                               |gerbil/interpreter[1]#_g490439_|
                                '#f
                                '())
-                         (list |gerbil/interpreter[1]#_g478338_|
-                               |gerbil/interpreter[1]#_g478319_|
+                         (list |gerbil/interpreter[1]#_g490458_|
+                               |gerbil/interpreter[1]#_g490439_|
                                'guards:
-                               (list |gerbil/interpreter[1]#_g478339_|
-                                     |gerbil/interpreter[1]#_g478334_|))
+                               (list |gerbil/interpreter[1]#_g490459_|
+                                     |gerbil/interpreter[1]#_g490454_|))
                          (gerbil/core/contract~TypeInfo#local-signature-syntax
                           '(result required result: ())))
                    '#f))

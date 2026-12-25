@@ -1,6 +1,6 @@
-(declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
+(declare (block) (standard-bindings) (extended-bindings))
 (begin
-  (define |[1]#_g223595_|
+  (define |[1]#_g226521_|
     (##structure
      gx#syntax-quote::t
      'UnboundKeyError
@@ -8,7 +8,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223596_|
+  (define |[1]#_g226522_|
     (##structure
      gx#syntax-quote::t
      'Table::template
@@ -16,15 +16,15 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223597_|
+  (define |[1]#_g226523_|
     (##structure
      gx#syntax-quote::t
-     'self206386
+     'self209305
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223598_|
+  (define |[1]#_g226524_|
     (##structure
      gx#syntax-quote::t
      'required
@@ -32,216 +32,216 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223599_|
+  (define |[1]#_g226525_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223600_|
+  (define |[1]#_g226526_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223599_|)
+     (list |[1]#_g226525_|)
      #f))
-  (define |[1]#_g223601_|
+  (define |[1]#_g226527_|
     (gx#core-deserialize-mark
      '(0
-       (self . _%self206273%_)
-       (args . _%args206328%_)
-       (proc . _%proc221748%_)
-       (size-hint . _%size-hint221966%_)
-       (use . _%use206277%_)
-       (default . _%default221750%_)
-       (value . _%value221829%_)
-       (K . _%K206269%_)
-       (Table . _%Table206375%_)
-       ($%D206379 . _%$%D206379206381%_)
-       (V . _%V206271%_)
-       (key . _%key221746%_)
-       ($%D206376 . _%$%D206376206378%_))
+       (Table . _%Table209294%_)
+       (default . _%default224669%_)
+       (args . _%args209247%_)
+       ($%D209298 . _%$%D209298209300%_)
+       (self . _%self209192%_)
+       (use . _%use209196%_)
+       (size-hint . _%size-hint224885%_)
+       (value . _%value224748%_)
+       (key . _%key224665%_)
+       (K . _%K209188%_)
+       (V . _%V209190%_)
+       ($%D209295 . _%$%D209295209297%_)
+       (proc . _%proc224667%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223602_|
+  (define |[1]#_g226528_|
     (##structure
      gx#syntax-quote::t
      ':void
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223601_|)
+     (list |[1]#_g226527_|)
      #f))
-  (define |[1]#_g223603_|
+  (define |[1]#_g226529_|
     (##structure
      gx#syntax-quote::t
-     'self206391
+     'self209310
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223604_|
+  (define |[1]#_g226530_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223605_|
+  (define |[1]#_g226531_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223604_|)
+     (list |[1]#_g226530_|)
      #f))
-  (define |[1]#_g223606_|
+  (define |[1]#_g226532_|
     (##structure
      gx#syntax-quote::t
      ':t
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223601_|)
+     (list |[1]#_g226527_|)
      #f))
-  (define |[1]#_g223607_|
+  (define |[1]#_g226533_|
     (##structure
      gx#syntax-quote::t
-     'self206396
+     'self209315
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223608_|
+  (define |[1]#_g226534_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223609_|
+  (define |[1]#_g226535_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223608_|)
+     (list |[1]#_g226534_|)
      #f))
-  (define |[1]#_g223610_|
+  (define |[1]#_g226536_|
     (##structure
      gx#syntax-quote::t
      'key
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223601_|)
+     (list |[1]#_g226527_|)
      #f))
-  (define |[1]#_g223611_|
+  (define |[1]#_g226537_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223601_|)
+     (list |[1]#_g226527_|)
      #f))
-  (define |[1]#_g223612_|
+  (define |[1]#_g226538_|
     (##structure
      gx#syntax-quote::t
-     '_%K206269%_
+     '_%K209188%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223613_|
+  (define |[1]#_g226539_|
     (##structure
      gx#syntax-quote::t
-     'self206401
+     'self209320
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223614_|
+  (define |[1]#_g226540_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223615_|
+  (define |[1]#_g226541_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223614_|)
+     (list |[1]#_g226540_|)
      #f))
-  (define |[1]#_g223616_|
+  (define |[1]#_g226542_|
     (##structure
      gx#syntax-quote::t
      'proc
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223601_|)
+     (list |[1]#_g226527_|)
      #f))
-  (define |[1]#_g223617_|
+  (define |[1]#_g226543_|
     (##structure
      gx#syntax-quote::t
      'Fn
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223601_|)
+     (list |[1]#_g226527_|)
      #f))
-  (define |[1]#_g223618_|
+  (define |[1]#_g226544_|
     (##structure
      gx#syntax-quote::t
-     '_%V206271%_
+     '_%V209190%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223619_|
+  (define |[1]#_g226545_|
     (##structure
      gx#syntax-quote::t
-     'self206406
+     'self209325
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223620_|
+  (define |[1]#_g226546_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223621_|
+  (define |[1]#_g226547_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223620_|)
+     (list |[1]#_g226546_|)
      #f))
-  (define |[1]#_g223622_|
+  (define |[1]#_g226548_|
     (##structure
      gx#syntax-quote::t
      ':fixnum
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223601_|)
+     (list |[1]#_g226527_|)
      #f))
-  (define |[1]#_g223623_|
+  (define |[1]#_g226549_|
     (##structure
      gx#syntax-quote::t
-     'self206411
+     'self209330
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223624_|
+  (define |[1]#_g226550_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223625_|
+  (define |[1]#_g226551_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223624_|)
+     (list |[1]#_g226550_|)
      #f))
-  (define |[1]#_g223626_|
+  (define |[1]#_g226552_|
     (##structure
      gx#syntax-quote::t
      'size-hint
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223601_|)
+     (list |[1]#_g226527_|)
      #f))
-  (define |[1]#_g223627_|
+  (define |[1]#_g226553_|
     (##structure
      gx#syntax-quote::t
      'optional
@@ -249,115 +249,115 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223628_|
+  (define |[1]#_g226554_|
     (##structure
      gx#syntax-quote::t
      ':?
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223601_|)
+     (list |[1]#_g226527_|)
      #f))
-  (define |[1]#_g223629_|
+  (define |[1]#_g226555_|
     (##structure
      gx#syntax-quote::t
-     '_%$%D206376206378%_
+     '_%$%D209295209297%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223630_|
+  (define |[1]#_g226556_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223631_|
+  (define |[1]#_g226557_|
     (##structure
      gx#syntax-quote::t
-     '$%self206416
+     '$%self209335
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223630_|)
+     (list |[1]#_g226556_|)
      #f))
-  (define |[1]#_g223632_|
+  (define |[1]#_g226558_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223630_|)
+     (list |[1]#_g226556_|)
      #f))
-  (define |[1]#_g223633_|
+  (define |[1]#_g226559_|
     (##structure
      gx#syntax-quote::t
      'default
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223601_|)
+     (list |[1]#_g226527_|)
      #f))
-  (define |[1]#_g223634_|
+  (define |[1]#_g226560_|
     (##structure
      gx#syntax-quote::t
      'U
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223601_|)
+     (list |[1]#_g226527_|)
      #f))
-  (define |[1]#_g223635_|
+  (define |[1]#_g226561_|
     (##structure
      gx#syntax-quote::t
-     'self206421
+     'self209340
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223636_|
+  (define |[1]#_g226562_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223637_|
+  (define |[1]#_g226563_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223636_|)
+     (list |[1]#_g226562_|)
      #f))
-  (define |[1]#_g223638_|
+  (define |[1]#_g226564_|
     (##structure
      gx#syntax-quote::t
      'value
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223601_|)
+     (list |[1]#_g226527_|)
      #f))
-  (define |[1]#_g223639_|
+  (define |[1]#_g226565_|
     (##structure
      gx#syntax-quote::t
-     '_%$%D206379206381%_
+     '_%$%D209298209300%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223640_|
+  (define |[1]#_g226566_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223641_|
+  (define |[1]#_g226567_|
     (##structure
      gx#syntax-quote::t
-     '$%self206426
+     '$%self209345
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223640_|)
+     (list |[1]#_g226566_|)
      #f))
-  (define |[1]#_g223642_|
+  (define |[1]#_g226568_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223640_|)
+     (list |[1]#_g226566_|)
      #f))
-  (define |[1]#_g223643_|
+  (define |[1]#_g226569_|
     (##structure
      gx#syntax-quote::t
      'HashTable
@@ -365,332 +365,332 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223644_|
+  (define |[1]#_g226570_|
     (##structure
      gx#syntax-quote::t
-     'self206549
+     'self209468
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223645_|
+  (define |[1]#_g226571_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223646_|
+  (define |[1]#_g226572_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223645_|)
+     (list |[1]#_g226571_|)
      #f))
-  (define |[1]#_g223647_|
+  (define |[1]#_g226573_|
     (gx#core-deserialize-mark
      '(0
-       (self . _%self206436%_)
-       (args . _%args206491%_)
-       ($%D206539 . _%$%D206539206541%_)
-       (proc . _%proc221138%_)
-       (size-hint . _%size-hint221356%_)
-       ($%D206542 . _%$%D206542206544%_)
-       (use . _%use206440%_)
-       (default . _%default221140%_)
-       (value . _%value221219%_)
-       (K . _%K206432%_)
-       (Table . _%Table206538%_)
-       (V . _%V206434%_)
-       (key . _%key221136%_))
+       (Table . _%Table209457%_)
+       (default . _%default224059%_)
+       (args . _%args209410%_)
+       (self . _%self209355%_)
+       (use . _%use209359%_)
+       (size-hint . _%size-hint224275%_)
+       ($%D209461 . _%$%D209461209463%_)
+       ($%D209458 . _%$%D209458209460%_)
+       (key . _%key224055%_)
+       (value . _%value224138%_)
+       (K . _%K209351%_)
+       (V . _%V209353%_)
+       (proc . _%proc224057%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223648_|
+  (define |[1]#_g226574_|
     (##structure
      gx#syntax-quote::t
      ':void
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223647_|)
+     (list |[1]#_g226573_|)
      #f))
-  (define |[1]#_g223649_|
+  (define |[1]#_g226575_|
     (##structure
      gx#syntax-quote::t
-     'self206554
+     'self209473
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223650_|
+  (define |[1]#_g226576_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223651_|
+  (define |[1]#_g226577_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223650_|)
+     (list |[1]#_g226576_|)
      #f))
-  (define |[1]#_g223652_|
+  (define |[1]#_g226578_|
     (##structure
      gx#syntax-quote::t
      ':t
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223647_|)
+     (list |[1]#_g226573_|)
      #f))
-  (define |[1]#_g223653_|
+  (define |[1]#_g226579_|
     (##structure
      gx#syntax-quote::t
-     'self206559
+     'self209478
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223654_|
+  (define |[1]#_g226580_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223655_|
+  (define |[1]#_g226581_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223654_|)
+     (list |[1]#_g226580_|)
      #f))
-  (define |[1]#_g223656_|
+  (define |[1]#_g226582_|
     (##structure
      gx#syntax-quote::t
      'key
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223647_|)
+     (list |[1]#_g226573_|)
      #f))
-  (define |[1]#_g223657_|
+  (define |[1]#_g226583_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223647_|)
+     (list |[1]#_g226573_|)
      #f))
-  (define |[1]#_g223658_|
+  (define |[1]#_g226584_|
     (##structure
      gx#syntax-quote::t
-     '_%K206432%_
+     '_%K209351%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223659_|
+  (define |[1]#_g226585_|
     (##structure
      gx#syntax-quote::t
-     'self206564
+     'self209483
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223660_|
+  (define |[1]#_g226586_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223661_|
+  (define |[1]#_g226587_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223660_|)
+     (list |[1]#_g226586_|)
      #f))
-  (define |[1]#_g223662_|
+  (define |[1]#_g226588_|
     (##structure
      gx#syntax-quote::t
      'proc
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223647_|)
+     (list |[1]#_g226573_|)
      #f))
-  (define |[1]#_g223663_|
+  (define |[1]#_g226589_|
     (##structure
      gx#syntax-quote::t
      'Fn
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223647_|)
+     (list |[1]#_g226573_|)
      #f))
-  (define |[1]#_g223664_|
+  (define |[1]#_g226590_|
     (##structure
      gx#syntax-quote::t
-     '_%V206434%_
+     '_%V209353%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223665_|
+  (define |[1]#_g226591_|
     (##structure
      gx#syntax-quote::t
-     'self206569
+     'self209488
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223666_|
+  (define |[1]#_g226592_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223667_|
+  (define |[1]#_g226593_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223666_|)
+     (list |[1]#_g226592_|)
      #f))
-  (define |[1]#_g223668_|
+  (define |[1]#_g226594_|
     (##structure
      gx#syntax-quote::t
      ':fixnum
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223647_|)
+     (list |[1]#_g226573_|)
      #f))
-  (define |[1]#_g223669_|
+  (define |[1]#_g226595_|
     (##structure
      gx#syntax-quote::t
-     'self206574
+     'self209493
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223670_|
+  (define |[1]#_g226596_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223671_|
+  (define |[1]#_g226597_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223670_|)
+     (list |[1]#_g226596_|)
      #f))
-  (define |[1]#_g223672_|
+  (define |[1]#_g226598_|
     (##structure
      gx#syntax-quote::t
      'size-hint
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223647_|)
+     (list |[1]#_g226573_|)
      #f))
-  (define |[1]#_g223673_|
+  (define |[1]#_g226599_|
     (##structure
      gx#syntax-quote::t
      ':?
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223647_|)
+     (list |[1]#_g226573_|)
      #f))
-  (define |[1]#_g223674_|
+  (define |[1]#_g226600_|
     (##structure
      gx#syntax-quote::t
-     '_%$%D206539206541%_
+     '_%$%D209458209460%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223675_|
+  (define |[1]#_g226601_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223676_|
+  (define |[1]#_g226602_|
     (##structure
      gx#syntax-quote::t
-     '$%self206579
+     '$%self209498
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223675_|)
+     (list |[1]#_g226601_|)
      #f))
-  (define |[1]#_g223677_|
+  (define |[1]#_g226603_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223675_|)
+     (list |[1]#_g226601_|)
      #f))
-  (define |[1]#_g223678_|
+  (define |[1]#_g226604_|
     (##structure
      gx#syntax-quote::t
      'default
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223647_|)
+     (list |[1]#_g226573_|)
      #f))
-  (define |[1]#_g223679_|
+  (define |[1]#_g226605_|
     (##structure
      gx#syntax-quote::t
      'U
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223647_|)
+     (list |[1]#_g226573_|)
      #f))
-  (define |[1]#_g223680_|
+  (define |[1]#_g226606_|
     (##structure
      gx#syntax-quote::t
-     'self206584
+     'self209503
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223681_|
+  (define |[1]#_g226607_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223682_|
+  (define |[1]#_g226608_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223681_|)
+     (list |[1]#_g226607_|)
      #f))
-  (define |[1]#_g223683_|
+  (define |[1]#_g226609_|
     (##structure
      gx#syntax-quote::t
      'value
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223647_|)
+     (list |[1]#_g226573_|)
      #f))
-  (define |[1]#_g223684_|
+  (define |[1]#_g226610_|
     (##structure
      gx#syntax-quote::t
-     '_%$%D206542206544%_
+     '_%$%D209461209463%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223685_|
+  (define |[1]#_g226611_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223686_|
+  (define |[1]#_g226612_|
     (##structure
      gx#syntax-quote::t
-     '$%self206589
+     '$%self209508
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223685_|)
+     (list |[1]#_g226611_|)
      #f))
-  (define |[1]#_g223687_|
+  (define |[1]#_g226613_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223685_|)
+     (list |[1]#_g226611_|)
      #f))
-  (define |[1]#_g223688_|
+  (define |[1]#_g226614_|
     (##structure
      gx#syntax-quote::t
      'StringTable
@@ -698,332 +698,332 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223689_|
+  (define |[1]#_g226615_|
     (##structure
      gx#syntax-quote::t
-     'self206712
+     'self209631
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223690_|
+  (define |[1]#_g226616_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223691_|
+  (define |[1]#_g226617_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223690_|)
+     (list |[1]#_g226616_|)
      #f))
-  (define |[1]#_g223692_|
+  (define |[1]#_g226618_|
     (gx#core-deserialize-mark
      '(0
-       (self . _%self206599%_)
-       (args . _%args206654%_)
-       (proc . _%proc220506%_)
-       (size-hint . _%size-hint220733%_)
-       (use . _%use206603%_)
-       ($%D206705 . _%$%D206705206707%_)
-       (default . _%default220508%_)
-       (K . _%K206595%_)
-       (Table . _%Table206701%_)
-       ($%D206702 . _%$%D206702206704%_)
-       (value . _%value220590%_)
-       (V . _%V206597%_)
-       (key . _%key220504%_))
+       (Table . _%Table209620%_)
+       (default . _%default223427%_)
+       (args . _%args209573%_)
+       ($%D209621 . _%$%D209621209623%_)
+       (self . _%self209518%_)
+       (use . _%use209522%_)
+       (size-hint . _%size-hint223652%_)
+       (key . _%key223423%_)
+       (value . _%value223509%_)
+       (K . _%K209514%_)
+       (V . _%V209516%_)
+       (proc . _%proc223425%_)
+       ($%D209624 . _%$%D209624209626%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223693_|
+  (define |[1]#_g226619_|
     (##structure
      gx#syntax-quote::t
      ':void
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223692_|)
+     (list |[1]#_g226618_|)
      #f))
-  (define |[1]#_g223694_|
+  (define |[1]#_g226620_|
     (##structure
      gx#syntax-quote::t
-     'self206717
+     'self209636
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223695_|
+  (define |[1]#_g226621_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223696_|
+  (define |[1]#_g226622_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223695_|)
+     (list |[1]#_g226621_|)
      #f))
-  (define |[1]#_g223697_|
+  (define |[1]#_g226623_|
     (##structure
      gx#syntax-quote::t
      ':t
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223692_|)
+     (list |[1]#_g226618_|)
      #f))
-  (define |[1]#_g223698_|
+  (define |[1]#_g226624_|
     (##structure
      gx#syntax-quote::t
-     'self206722
+     'self209641
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223699_|
+  (define |[1]#_g226625_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223700_|
+  (define |[1]#_g226626_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223699_|)
+     (list |[1]#_g226625_|)
      #f))
-  (define |[1]#_g223701_|
+  (define |[1]#_g226627_|
     (##structure
      gx#syntax-quote::t
      'key
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223692_|)
+     (list |[1]#_g226618_|)
      #f))
-  (define |[1]#_g223702_|
+  (define |[1]#_g226628_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223692_|)
+     (list |[1]#_g226618_|)
      #f))
-  (define |[1]#_g223703_|
+  (define |[1]#_g226629_|
     (##structure
      gx#syntax-quote::t
-     '_%K206595%_
+     '_%K209514%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223704_|
+  (define |[1]#_g226630_|
     (##structure
      gx#syntax-quote::t
-     'self206727
+     'self209646
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223705_|
+  (define |[1]#_g226631_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223706_|
+  (define |[1]#_g226632_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223705_|)
+     (list |[1]#_g226631_|)
      #f))
-  (define |[1]#_g223707_|
+  (define |[1]#_g226633_|
     (##structure
      gx#syntax-quote::t
      'proc
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223692_|)
+     (list |[1]#_g226618_|)
      #f))
-  (define |[1]#_g223708_|
+  (define |[1]#_g226634_|
     (##structure
      gx#syntax-quote::t
      'Fn
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223692_|)
+     (list |[1]#_g226618_|)
      #f))
-  (define |[1]#_g223709_|
+  (define |[1]#_g226635_|
     (##structure
      gx#syntax-quote::t
-     '_%V206597%_
+     '_%V209516%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223710_|
+  (define |[1]#_g226636_|
     (##structure
      gx#syntax-quote::t
-     'self206732
+     'self209651
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223711_|
+  (define |[1]#_g226637_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223712_|
+  (define |[1]#_g226638_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223711_|)
+     (list |[1]#_g226637_|)
      #f))
-  (define |[1]#_g223713_|
+  (define |[1]#_g226639_|
     (##structure
      gx#syntax-quote::t
      ':fixnum
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223692_|)
+     (list |[1]#_g226618_|)
      #f))
-  (define |[1]#_g223714_|
+  (define |[1]#_g226640_|
     (##structure
      gx#syntax-quote::t
-     'self206737
+     'self209656
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223715_|
+  (define |[1]#_g226641_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223716_|
+  (define |[1]#_g226642_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223715_|)
+     (list |[1]#_g226641_|)
      #f))
-  (define |[1]#_g223717_|
+  (define |[1]#_g226643_|
     (##structure
      gx#syntax-quote::t
      'size-hint
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223692_|)
+     (list |[1]#_g226618_|)
      #f))
-  (define |[1]#_g223718_|
+  (define |[1]#_g226644_|
     (##structure
      gx#syntax-quote::t
      ':?
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223692_|)
+     (list |[1]#_g226618_|)
      #f))
-  (define |[1]#_g223719_|
+  (define |[1]#_g226645_|
     (##structure
      gx#syntax-quote::t
-     '_%$%D206702206704%_
+     '_%$%D209621209623%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223720_|
+  (define |[1]#_g226646_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223721_|
+  (define |[1]#_g226647_|
     (##structure
      gx#syntax-quote::t
-     '$%self206742
+     '$%self209661
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223720_|)
+     (list |[1]#_g226646_|)
      #f))
-  (define |[1]#_g223722_|
+  (define |[1]#_g226648_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223720_|)
+     (list |[1]#_g226646_|)
      #f))
-  (define |[1]#_g223723_|
+  (define |[1]#_g226649_|
     (##structure
      gx#syntax-quote::t
      'default
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223692_|)
+     (list |[1]#_g226618_|)
      #f))
-  (define |[1]#_g223724_|
+  (define |[1]#_g226650_|
     (##structure
      gx#syntax-quote::t
      'U
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223692_|)
+     (list |[1]#_g226618_|)
      #f))
-  (define |[1]#_g223725_|
+  (define |[1]#_g226651_|
     (##structure
      gx#syntax-quote::t
-     'self206747
+     'self209666
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223726_|
+  (define |[1]#_g226652_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223727_|
+  (define |[1]#_g226653_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223726_|)
+     (list |[1]#_g226652_|)
      #f))
-  (define |[1]#_g223728_|
+  (define |[1]#_g226654_|
     (##structure
      gx#syntax-quote::t
      'value
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223692_|)
+     (list |[1]#_g226618_|)
      #f))
-  (define |[1]#_g223729_|
+  (define |[1]#_g226655_|
     (##structure
      gx#syntax-quote::t
-     '_%$%D206705206707%_
+     '_%$%D209624209626%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223730_|
+  (define |[1]#_g226656_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223731_|
+  (define |[1]#_g226657_|
     (##structure
      gx#syntax-quote::t
-     '$%self206752
+     '$%self209671
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223730_|)
+     (list |[1]#_g226656_|)
      #f))
-  (define |[1]#_g223732_|
+  (define |[1]#_g226658_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223730_|)
+     (list |[1]#_g226656_|)
      #f))
-  (define |[1]#_g223733_|
+  (define |[1]#_g226659_|
     (##structure
      gx#syntax-quote::t
      'SymbolicTable
@@ -1031,332 +1031,332 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223734_|
+  (define |[1]#_g226660_|
     (##structure
      gx#syntax-quote::t
-     'self206875
+     'self209794
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223735_|
+  (define |[1]#_g226661_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223736_|
+  (define |[1]#_g226662_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223735_|)
+     (list |[1]#_g226661_|)
      #f))
-  (define |[1]#_g223737_|
+  (define |[1]#_g226663_|
     (gx#core-deserialize-mark
      '(0
-       (self . _%self206762%_)
-       (args . _%args206817%_)
-       (proc . _%proc219868%_)
-       ($%D206868 . _%$%D206868206870%_)
-       (size-hint . _%size-hint220095%_)
-       (use . _%use206766%_)
-       (default . _%default219870%_)
-       ($%D206865 . _%$%D206865206867%_)
-       (K . _%K206758%_)
-       (Table . _%Table206864%_)
-       (value . _%value219952%_)
-       (V . _%V206760%_)
-       (key . _%key219866%_))
+       (Table . _%Table209783%_)
+       (default . _%default222789%_)
+       (args . _%args209736%_)
+       (self . _%self209681%_)
+       (use . _%use209685%_)
+       (size-hint . _%size-hint223014%_)
+       ($%D209784 . _%$%D209784209786%_)
+       (value . _%value222871%_)
+       (key . _%key222785%_)
+       (K . _%K209677%_)
+       (V . _%V209679%_)
+       ($%D209787 . _%$%D209787209789%_)
+       (proc . _%proc222787%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223738_|
+  (define |[1]#_g226664_|
     (##structure
      gx#syntax-quote::t
      ':void
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223737_|)
+     (list |[1]#_g226663_|)
      #f))
-  (define |[1]#_g223739_|
+  (define |[1]#_g226665_|
     (##structure
      gx#syntax-quote::t
-     'self206880
+     'self209799
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223740_|
+  (define |[1]#_g226666_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223741_|
+  (define |[1]#_g226667_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223740_|)
+     (list |[1]#_g226666_|)
      #f))
-  (define |[1]#_g223742_|
+  (define |[1]#_g226668_|
     (##structure
      gx#syntax-quote::t
      ':t
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223737_|)
+     (list |[1]#_g226663_|)
      #f))
-  (define |[1]#_g223743_|
+  (define |[1]#_g226669_|
     (##structure
      gx#syntax-quote::t
-     'self206885
+     'self209804
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223744_|
+  (define |[1]#_g226670_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223745_|
+  (define |[1]#_g226671_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223744_|)
+     (list |[1]#_g226670_|)
      #f))
-  (define |[1]#_g223746_|
+  (define |[1]#_g226672_|
     (##structure
      gx#syntax-quote::t
      'key
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223737_|)
+     (list |[1]#_g226663_|)
      #f))
-  (define |[1]#_g223747_|
+  (define |[1]#_g226673_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223737_|)
+     (list |[1]#_g226663_|)
      #f))
-  (define |[1]#_g223748_|
+  (define |[1]#_g226674_|
     (##structure
      gx#syntax-quote::t
-     '_%K206758%_
+     '_%K209677%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223749_|
+  (define |[1]#_g226675_|
     (##structure
      gx#syntax-quote::t
-     'self206890
+     'self209809
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223750_|
+  (define |[1]#_g226676_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223751_|
+  (define |[1]#_g226677_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223750_|)
+     (list |[1]#_g226676_|)
      #f))
-  (define |[1]#_g223752_|
+  (define |[1]#_g226678_|
     (##structure
      gx#syntax-quote::t
      'proc
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223737_|)
+     (list |[1]#_g226663_|)
      #f))
-  (define |[1]#_g223753_|
+  (define |[1]#_g226679_|
     (##structure
      gx#syntax-quote::t
      'Fn
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223737_|)
+     (list |[1]#_g226663_|)
      #f))
-  (define |[1]#_g223754_|
+  (define |[1]#_g226680_|
     (##structure
      gx#syntax-quote::t
-     '_%V206760%_
+     '_%V209679%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223755_|
+  (define |[1]#_g226681_|
     (##structure
      gx#syntax-quote::t
-     'self206895
+     'self209814
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223756_|
+  (define |[1]#_g226682_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223757_|
+  (define |[1]#_g226683_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223756_|)
+     (list |[1]#_g226682_|)
      #f))
-  (define |[1]#_g223758_|
+  (define |[1]#_g226684_|
     (##structure
      gx#syntax-quote::t
      ':fixnum
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223737_|)
+     (list |[1]#_g226663_|)
      #f))
-  (define |[1]#_g223759_|
+  (define |[1]#_g226685_|
     (##structure
      gx#syntax-quote::t
-     'self206900
+     'self209819
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223760_|
+  (define |[1]#_g226686_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223761_|
+  (define |[1]#_g226687_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223760_|)
+     (list |[1]#_g226686_|)
      #f))
-  (define |[1]#_g223762_|
+  (define |[1]#_g226688_|
     (##structure
      gx#syntax-quote::t
      'size-hint
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223737_|)
+     (list |[1]#_g226663_|)
      #f))
-  (define |[1]#_g223763_|
+  (define |[1]#_g226689_|
     (##structure
      gx#syntax-quote::t
      ':?
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223737_|)
+     (list |[1]#_g226663_|)
      #f))
-  (define |[1]#_g223764_|
+  (define |[1]#_g226690_|
     (##structure
      gx#syntax-quote::t
-     '_%$%D206865206867%_
+     '_%$%D209784209786%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223765_|
+  (define |[1]#_g226691_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223766_|
+  (define |[1]#_g226692_|
     (##structure
      gx#syntax-quote::t
-     '$%self206905
+     '$%self209824
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223765_|)
+     (list |[1]#_g226691_|)
      #f))
-  (define |[1]#_g223767_|
+  (define |[1]#_g226693_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223765_|)
+     (list |[1]#_g226691_|)
      #f))
-  (define |[1]#_g223768_|
+  (define |[1]#_g226694_|
     (##structure
      gx#syntax-quote::t
      'default
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223737_|)
+     (list |[1]#_g226663_|)
      #f))
-  (define |[1]#_g223769_|
+  (define |[1]#_g226695_|
     (##structure
      gx#syntax-quote::t
      'U
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223737_|)
+     (list |[1]#_g226663_|)
      #f))
-  (define |[1]#_g223770_|
+  (define |[1]#_g226696_|
     (##structure
      gx#syntax-quote::t
-     'self206910
+     'self209829
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223771_|
+  (define |[1]#_g226697_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223772_|
+  (define |[1]#_g226698_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223771_|)
+     (list |[1]#_g226697_|)
      #f))
-  (define |[1]#_g223773_|
+  (define |[1]#_g226699_|
     (##structure
      gx#syntax-quote::t
      'value
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223737_|)
+     (list |[1]#_g226663_|)
      #f))
-  (define |[1]#_g223774_|
+  (define |[1]#_g226700_|
     (##structure
      gx#syntax-quote::t
-     '_%$%D206868206870%_
+     '_%$%D209787209789%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223775_|
+  (define |[1]#_g226701_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223776_|
+  (define |[1]#_g226702_|
     (##structure
      gx#syntax-quote::t
-     '$%self206915
+     '$%self209834
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223775_|)
+     (list |[1]#_g226701_|)
      #f))
-  (define |[1]#_g223777_|
+  (define |[1]#_g226703_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223775_|)
+     (list |[1]#_g226701_|)
      #f))
-  (define |[1]#_g223778_|
+  (define |[1]#_g226704_|
     (##structure
      gx#syntax-quote::t
      'Locker
@@ -1364,27 +1364,27 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223779_|
+  (define |[1]#_g226705_|
     (##structure
      gx#syntax-quote::t
-     'self206924
+     'self209843
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223780_|
+  (define |[1]#_g226706_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223781_|
+  (define |[1]#_g226707_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223780_|)
+     (list |[1]#_g226706_|)
      #f))
-  (define |[1]#_g223782_|
+  (define |[1]#_g226708_|
     (##structure
      gx#syntax-quote::t
      ':void
@@ -1392,67 +1392,67 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223783_|
+  (define |[1]#_g226709_|
     (##structure
      gx#syntax-quote::t
-     'self206929
+     'self209848
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223784_|
+  (define |[1]#_g226710_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223785_|
+  (define |[1]#_g226711_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223784_|)
+     (list |[1]#_g226710_|)
      #f))
-  (define |[1]#_g223786_|
+  (define |[1]#_g226712_|
     (##structure
      gx#syntax-quote::t
-     'self206934
+     'self209853
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223787_|
+  (define |[1]#_g226713_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223788_|
+  (define |[1]#_g226714_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223787_|)
+     (list |[1]#_g226713_|)
      #f))
-  (define |[1]#_g223789_|
+  (define |[1]#_g226715_|
     (##structure
      gx#syntax-quote::t
-     'self206939
+     'self209858
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223790_|
+  (define |[1]#_g226716_|
     (gx#core-deserialize-mark
      '(0)
      (gx#import-module '(:gerbil/core/contract Interface))))
-  (define |[1]#_g223791_|
+  (define |[1]#_g226717_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223790_|)
+     (list |[1]#_g226716_|)
      #f))
-  (define |[1]#_g223792_|
+  (define |[1]#_g226718_|
     (##structure
      gx#syntax-quote::t
      'locked-hash-table
@@ -1460,22 +1460,22 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223793_|
+  (define |[1]#_g226719_|
     (gx#core-deserialize-mark
      '(0
-       ($obj . _%$obj218416%_)
-       (table . _%table218472%_)
-       (lock . _%lock218418%_))
+       (table . _%table221391%_)
+       (lock . _%lock221337%_)
+       ($obj . _%$obj221335%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions TypedMOP))))
-  (define |[1]#_g223794_|
+  (define |[1]#_g226720_|
     (##structure
      gx#syntax-quote::t
      'table
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223793_|)
+     (list |[1]#_g226719_|)
      #f))
-  (define |[1]#_g223795_|
+  (define |[1]#_g226721_|
     (##structure
      gx#syntax-quote::t
      '@contract-make-locked-hash-table-table-1
@@ -1483,15 +1483,15 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223796_|
+  (define |[1]#_g226722_|
     (##structure
      gx#syntax-quote::t
      'lock
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223793_|)
+     (list |[1]#_g226719_|)
      #f))
-  (define |[1]#_g223797_|
+  (define |[1]#_g226723_|
     (##structure
      gx#syntax-quote::t
      'K
@@ -1499,7 +1499,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223798_|
+  (define |[1]#_g226724_|
     (##structure
      gx#syntax-quote::t
      'V
@@ -1507,7 +1507,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223799_|
+  (define |[1]#_g226725_|
     (##structure
      gx#syntax-quote::t
      'D
@@ -1515,7 +1515,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223800_|
+  (define |[1]#_g226726_|
     (##structure
      gx#syntax-quote::t
      'Result
@@ -1523,152 +1523,152 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223801_|
+  (define |[1]#_g226727_|
     (gx#core-deserialize-mark
      '(0
-       (mode . _%mode207279%_)
-       (actuals . _%actuals207277%_)
-       (make . _%make215029%_)
-       (instance . _%instance207281%_))
+       (make . _%make217948%_)
+       (actuals . _%actuals210196%_)
+       (instance . _%instance210200%_)
+       (mode . _%mode210198%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions))))
-  (define |[1]#_g223802_|
+  (define |[1]#_g226728_|
     (##structure
      gx#syntax-quote::t
      'make
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223801_|)
+     (list |[1]#_g226727_|)
      #f))
-  (define |[1]#_g223803_|
+  (define |[1]#_g226729_|
     (gx#core-deserialize-mark
      '(0
-       ($%test214966 . _%$%test214966214979%_)
-       (weak-keys . _%weak-keys215005%_)
-       ($%hash214967 . _%$%hash214967214981%_)
-       ($%seed214965 . _%$%seed214965214977%_)
-       (Result . _%Result207291%_)
-       ($%size214964 . _%$%size214964214975%_)
-       (hash . _%hash214999%_)
-       (seed . _%seed214993%_)
-       (K . _%K207287%_)
-       (lock . _%lock215002%_)
-       (weak-values . _%weak-values215008%_)
-       ($%weak-values214970 . _%$%weak-values214970214987%_)
-       ($%lock214968 . _%$%lock214968214983%_)
-       (size . _%size214990%_)
-       (V . _%V207289%_)
-       ($%weak-keys214969 . _%$%weak-keys214969214985%_)
-       (test . _%test214996%_))
+       (size . _%size217909%_)
+       ($%test217885 . _%$%test217885217898%_)
+       (weak-keys . _%weak-keys217924%_)
+       (weak-values . _%weak-values217927%_)
+       ($%lock217887 . _%$%lock217887217902%_)
+       (hash . _%hash217918%_)
+       ($%size217883 . _%$%size217883217894%_)
+       ($%seed217884 . _%$%seed217884217896%_)
+       (seed . _%seed217912%_)
+       (K . _%K210206%_)
+       (V . _%V210208%_)
+       (lock . _%lock217921%_)
+       ($%weak-values217889 . _%$%weak-values217889217906%_)
+       (test . _%test217915%_)
+       (Result . _%Result210210%_)
+       ($%weak-keys217888 . _%$%weak-keys217888217904%_)
+       ($%hash217886 . _%$%hash217886217900%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223804_|
+  (define |[1]#_g226730_|
     (##structure
      gx#syntax-quote::t
      'size
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223803_|)
+     (list |[1]#_g226729_|)
      #f))
-  (define |[1]#_g223805_|
+  (define |[1]#_g226731_|
     (##structure
      gx#syntax-quote::t
      'seed
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223803_|)
+     (list |[1]#_g226729_|)
      #f))
-  (define |[1]#_g223806_|
+  (define |[1]#_g226732_|
     (##structure
      gx#syntax-quote::t
      'test
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223803_|)
+     (list |[1]#_g226729_|)
      #f))
-  (define |[1]#_g223807_|
+  (define |[1]#_g226733_|
     (##structure
      gx#syntax-quote::t
      'hash
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223803_|)
+     (list |[1]#_g226729_|)
      #f))
-  (define |[1]#_g223808_|
+  (define |[1]#_g226734_|
     (##structure
      gx#syntax-quote::t
      'lock
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223803_|)
+     (list |[1]#_g226729_|)
      #f))
-  (define |[1]#_g223809_|
+  (define |[1]#_g226735_|
     (##structure
      gx#syntax-quote::t
      'weak-keys
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223803_|)
+     (list |[1]#_g226729_|)
      #f))
-  (define |[1]#_g223810_|
+  (define |[1]#_g226736_|
     (##structure
      gx#syntax-quote::t
      'weak-values
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223803_|)
+     (list |[1]#_g226729_|)
      #f))
-  (define |[1]#_g223811_|
+  (define |[1]#_g226737_|
     (gx#core-deserialize-mark
-     '(0 (args . _%args214948%_) (Result . _%Result214943%_))
+     '(0 (args . _%args217867%_) (Result . _%Result217862%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223812_|
+  (define |[1]#_g226738_|
     (##structure
      gx#syntax-quote::t
      'Result
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223811_|)
+     (list |[1]#_g226737_|)
      #f))
-  (define |[1]#_g223813_|
+  (define |[1]#_g226739_|
     (gx#core-deserialize-mark
      '(0
-       (mode . _%mode207592%_)
-       (actuals . _%actuals207590%_)
-       (make . _%make214946%_)
-       (instance . _%instance207594%_))
+       (make . _%make217865%_)
+       (actuals . _%actuals210509%_)
+       (instance . _%instance210513%_)
+       (mode . _%mode210511%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions))))
-  (define |[1]#_g223814_|
+  (define |[1]#_g226740_|
     (##structure
      gx#syntax-quote::t
      'make
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223813_|)
+     (list |[1]#_g226739_|)
      #f))
-  (define |[1]#_g223815_|
+  (define |[1]#_g226741_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223811_|)
+     (list |[1]#_g226737_|)
      #f))
-  (define |[1]#_g223816_|
+  (define |[1]#_g226742_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args214937%_)
-       (Result . _%Result207604%_)
-       (K . _%K207600%_)
-       (V . _%V207602%_))
+       (args . _%args217856%_)
+       (Result . _%Result210523%_)
+       (K . _%K210519%_)
+       (V . _%V210521%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223817_|
+  (define |[1]#_g226743_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223816_| |[1]#_g223811_|)
+     (list |[1]#_g226742_| |[1]#_g226737_|)
      #f))
-  (define |[1]#_g223818_|
+  (define |[1]#_g226744_|
     (##structure
      gx#syntax-quote::t
      'rest
@@ -1676,207 +1676,207 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223819_|
+  (define |[1]#_g226745_|
     (gx#core-deserialize-mark
-     '(0 (args . _%args214921%_) (Result . _%Result214916%_))
+     '(0 (args . _%args217840%_) (Result . _%Result217835%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223820_|
+  (define |[1]#_g226746_|
     (##structure
      gx#syntax-quote::t
      'Result
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223819_|)
+     (list |[1]#_g226745_|)
      #f))
-  (define |[1]#_g223821_|
+  (define |[1]#_g226747_|
     (gx#core-deserialize-mark
      '(0
-       (mode . _%mode207685%_)
-       (actuals . _%actuals207683%_)
-       (make . _%make214919%_)
-       (instance . _%instance207687%_))
+       (make . _%make217838%_)
+       (actuals . _%actuals210602%_)
+       (instance . _%instance210606%_)
+       (mode . _%mode210604%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions))))
-  (define |[1]#_g223822_|
+  (define |[1]#_g226748_|
     (##structure
      gx#syntax-quote::t
      'make
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223821_|)
+     (list |[1]#_g226747_|)
      #f))
-  (define |[1]#_g223823_|
+  (define |[1]#_g226749_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223819_|)
+     (list |[1]#_g226745_|)
      #f))
-  (define |[1]#_g223824_|
+  (define |[1]#_g226750_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args214910%_)
-       (Result . _%Result207697%_)
-       (K . _%K207693%_)
-       (V . _%V207695%_))
+       (args . _%args217829%_)
+       (Result . _%Result210616%_)
+       (K . _%K210612%_)
+       (V . _%V210614%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223825_|
+  (define |[1]#_g226751_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223824_| |[1]#_g223819_|)
+     (list |[1]#_g226750_| |[1]#_g226745_|)
      #f))
-  (define |[1]#_g223826_|
+  (define |[1]#_g226752_|
     (gx#core-deserialize-mark
-     '(0 (args . _%args214894%_) (Result . _%Result214889%_))
+     '(0 (args . _%args217813%_) (Result . _%Result217808%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223827_|
+  (define |[1]#_g226753_|
     (##structure
      gx#syntax-quote::t
      'Result
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223826_|)
+     (list |[1]#_g226752_|)
      #f))
-  (define |[1]#_g223828_|
+  (define |[1]#_g226754_|
     (gx#core-deserialize-mark
      '(0
-       (mode . _%mode207778%_)
-       (actuals . _%actuals207776%_)
-       (make . _%make214892%_)
-       (instance . _%instance207780%_))
+       (make . _%make217811%_)
+       (actuals . _%actuals210695%_)
+       (instance . _%instance210699%_)
+       (mode . _%mode210697%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions))))
-  (define |[1]#_g223829_|
+  (define |[1]#_g226755_|
     (##structure
      gx#syntax-quote::t
      'make
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223828_|)
+     (list |[1]#_g226754_|)
      #f))
-  (define |[1]#_g223830_|
+  (define |[1]#_g226756_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223826_|)
+     (list |[1]#_g226752_|)
      #f))
-  (define |[1]#_g223831_|
+  (define |[1]#_g226757_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args214883%_)
-       (Result . _%Result207790%_)
-       (K . _%K207786%_)
-       (V . _%V207788%_))
+       (args . _%args217802%_)
+       (Result . _%Result210709%_)
+       (K . _%K210705%_)
+       (V . _%V210707%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223832_|
+  (define |[1]#_g226758_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223831_| |[1]#_g223826_|)
+     (list |[1]#_g226757_| |[1]#_g226752_|)
      #f))
-  (define |[1]#_g223833_|
+  (define |[1]#_g226759_|
     (gx#core-deserialize-mark
-     '(0 (args . _%args214867%_) (Result . _%Result214862%_))
+     '(0 (args . _%args217786%_) (Result . _%Result217781%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223834_|
+  (define |[1]#_g226760_|
     (##structure
      gx#syntax-quote::t
      'Result
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223833_|)
+     (list |[1]#_g226759_|)
      #f))
-  (define |[1]#_g223835_|
+  (define |[1]#_g226761_|
     (gx#core-deserialize-mark
      '(0
-       (mode . _%mode207871%_)
-       (actuals . _%actuals207869%_)
-       (make . _%make214865%_)
-       (instance . _%instance207873%_))
+       (make . _%make217784%_)
+       (actuals . _%actuals210788%_)
+       (instance . _%instance210792%_)
+       (mode . _%mode210790%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions))))
-  (define |[1]#_g223836_|
+  (define |[1]#_g226762_|
     (##structure
      gx#syntax-quote::t
      'make
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223835_|)
+     (list |[1]#_g226761_|)
      #f))
-  (define |[1]#_g223837_|
+  (define |[1]#_g226763_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223833_|)
+     (list |[1]#_g226759_|)
      #f))
-  (define |[1]#_g223838_|
+  (define |[1]#_g226764_|
     (gx#core-deserialize-mark
-     '(0 (args . _%args214857%_) (Result . _%Result207881%_) (V . _%V207879%_))
+     '(0 (args . _%args217776%_) (Result . _%Result210800%_) (V . _%V210798%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223839_|
+  (define |[1]#_g226765_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223838_| |[1]#_g223833_|)
+     (list |[1]#_g226764_| |[1]#_g226759_|)
      #f))
-  (define |[1]#_g223840_|
+  (define |[1]#_g226766_|
     (gx#core-deserialize-mark
-     '(0 (args . _%args214841%_) (Result . _%Result214836%_))
+     '(0 (args . _%args217760%_) (Result . _%Result217755%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223841_|
+  (define |[1]#_g226767_|
     (##structure
      gx#syntax-quote::t
      'Result
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223840_|)
+     (list |[1]#_g226766_|)
      #f))
-  (define |[1]#_g223842_|
+  (define |[1]#_g226768_|
     (gx#core-deserialize-mark
      '(0
-       (mode . _%mode207962%_)
-       (actuals . _%actuals207960%_)
-       (make . _%make214839%_)
-       (instance . _%instance207964%_))
+       (make . _%make217758%_)
+       (actuals . _%actuals210879%_)
+       (instance . _%instance210883%_)
+       (mode . _%mode210881%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions))))
-  (define |[1]#_g223843_|
+  (define |[1]#_g226769_|
     (##structure
      gx#syntax-quote::t
      'make
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223842_|)
+     (list |[1]#_g226768_|)
      #f))
-  (define |[1]#_g223844_|
+  (define |[1]#_g226770_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223840_|)
+     (list |[1]#_g226766_|)
      #f))
-  (define |[1]#_g223845_|
+  (define |[1]#_g226771_|
     (gx#core-deserialize-mark
-     '(0 (args . _%args214831%_) (Result . _%Result207972%_) (V . _%V207970%_))
+     '(0 (args . _%args217750%_) (Result . _%Result210891%_) (V . _%V210889%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223846_|
+  (define |[1]#_g226772_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223845_| |[1]#_g223840_|)
+     (list |[1]#_g226771_| |[1]#_g226766_|)
      #f))
-  (define |[1]#_g223847_|
+  (define |[1]#_g226773_|
     (##structure
      gx#syntax-quote::t
      'lst
@@ -1884,22 +1884,22 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223848_|
+  (define |[1]#_g226774_|
     (gx#core-deserialize-mark
      '(0
-       (@$%fill-typed-alist!208273 . _%@$%fill-typed-alist!208273208289%_)
-       ($%fill-typed-alist!208273 . _%$%fill-typed-alist!208273208293%_)
-       (__$%fill-typed-alist!208273 . _%__$%fill-typed-alist!208273208291%_))
+       ($%fill-typed-alist!211192 . _%$%fill-typed-alist!211192211212%_)
+       (@$%fill-typed-alist!211192 . _%@$%fill-typed-alist!211192211208%_)
+       (__$%fill-typed-alist!211192 . _%__$%fill-typed-alist!211192211210%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions))))
-  (define |[1]#_g223849_|
+  (define |[1]#_g226775_|
     (##structure
      gx#syntax-quote::t
      ':-
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223848_|)
+     (list |[1]#_g226774_|)
      #f))
-  (define |[1]#_g223850_|
+  (define |[1]#_g226776_|
     (##structure
      gx#syntax-quote::t
      'h
@@ -1907,738 +1907,738 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223851_|
+  (define |[1]#_g226777_|
     (gx#core-deserialize-mark
      '(0
-       (@$%fill-typed-plist!208294 . _%@$%fill-typed-plist!208294208310%_)
-       (__$%fill-typed-plist!208294 . _%__$%fill-typed-plist!208294208312%_)
-       ($%fill-typed-plist!208294 . _%$%fill-typed-plist!208294208314%_))
+       (__$%fill-typed-plist!211213 . _%__$%fill-typed-plist!211213211231%_)
+       (@$%fill-typed-plist!211213 . _%@$%fill-typed-plist!211213211229%_)
+       ($%fill-typed-plist!211213 . _%$%fill-typed-plist!211213211233%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions))))
-  (define |[1]#_g223852_|
+  (define |[1]#_g226778_|
     (##structure
      gx#syntax-quote::t
      ':-
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223851_|)
+     (list |[1]#_g226777_|)
      #f))
-  (define |[1]#_g223853_|
+  (define |[1]#_g226779_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args214203%_)
-       (Result . _%Result208681%_)
-       (lst . _%lst214201%_)
-       (K . _%K208677%_)
-       (h . _%h214242%_)
-       (V . _%V208679%_))
+       (args . _%args217122%_)
+       (K . _%K211596%_)
+       (V . _%V211598%_)
+       (h . _%h217161%_)
+       (lst . _%lst217120%_)
+       (Result . _%Result211600%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223854_|
+  (define |[1]#_g226780_|
     (gx#core-deserialize-mark '(0) (gx#current-expander-context)))
-  (define |[1]#_g223855_|
+  (define |[1]#_g226781_|
     (##structure
      gx#syntax-quote::t
      'lst
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223853_| |[1]#_g223854_|)
+     (list |[1]#_g226779_| |[1]#_g226780_|)
      #f))
-  (define |[1]#_g223856_|
+  (define |[1]#_g226782_|
     (##structure
      gx#syntax-quote::t
      ':^
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223853_| |[1]#_g223854_|)
+     (list |[1]#_g226779_| |[1]#_g226780_|)
      #f))
-  (define |[1]#_g223857_|
+  (define |[1]#_g226783_|
     (##structure
      gx#syntax-quote::t
      'AList
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223853_|)
+     (list |[1]#_g226779_|)
      #f))
-  (define |[1]#_g223858_|
+  (define |[1]#_g226784_|
     (##structure
      gx#syntax-quote::t
-     '_%K208677%_
+     '_%K211596%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223859_|
+  (define |[1]#_g226785_|
     (##structure
      gx#syntax-quote::t
-     '_%V208679%_
+     '_%V211598%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223860_|
+  (define |[1]#_g226786_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223853_| |[1]#_g223854_|)
+     (list |[1]#_g226779_| |[1]#_g226780_|)
      #f))
-  (define |[1]#_g223861_|
+  (define |[1]#_g226787_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args214135%_)
-       (Result . _%Result208774%_)
-       (lst . _%lst214133%_)
-       (K . _%K208770%_)
-       (h . _%h214174%_)
-       (V . _%V208772%_))
+       (args . _%args217054%_)
+       (K . _%K211689%_)
+       (V . _%V211691%_)
+       (h . _%h217093%_)
+       (lst . _%lst217052%_)
+       (Result . _%Result211693%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223862_|
+  (define |[1]#_g226788_|
     (gx#core-deserialize-mark '(0) (gx#current-expander-context)))
-  (define |[1]#_g223863_|
+  (define |[1]#_g226789_|
     (##structure
      gx#syntax-quote::t
      'lst
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223861_| |[1]#_g223862_|)
+     (list |[1]#_g226787_| |[1]#_g226788_|)
      #f))
-  (define |[1]#_g223864_|
+  (define |[1]#_g226790_|
     (##structure
      gx#syntax-quote::t
      ':^
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223861_| |[1]#_g223862_|)
+     (list |[1]#_g226787_| |[1]#_g226788_|)
      #f))
-  (define |[1]#_g223865_|
+  (define |[1]#_g226791_|
     (##structure
      gx#syntax-quote::t
      'AList
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223861_|)
+     (list |[1]#_g226787_|)
      #f))
-  (define |[1]#_g223866_|
+  (define |[1]#_g226792_|
     (##structure
      gx#syntax-quote::t
-     '_%K208770%_
+     '_%K211689%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223867_|
+  (define |[1]#_g226793_|
     (##structure
      gx#syntax-quote::t
-     '_%V208772%_
+     '_%V211691%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223868_|
+  (define |[1]#_g226794_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223861_| |[1]#_g223862_|)
+     (list |[1]#_g226787_| |[1]#_g226788_|)
      #f))
-  (define |[1]#_g223869_|
+  (define |[1]#_g226795_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args214067%_)
-       (Result . _%Result208867%_)
-       (lst . _%lst214065%_)
-       (K . _%K208863%_)
-       (h . _%h214106%_)
-       (V . _%V208865%_))
+       (args . _%args216986%_)
+       (K . _%K211782%_)
+       (V . _%V211784%_)
+       (h . _%h217025%_)
+       (lst . _%lst216984%_)
+       (Result . _%Result211786%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223870_|
+  (define |[1]#_g226796_|
     (gx#core-deserialize-mark '(0) (gx#current-expander-context)))
-  (define |[1]#_g223871_|
+  (define |[1]#_g226797_|
     (##structure
      gx#syntax-quote::t
      'lst
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223869_| |[1]#_g223870_|)
+     (list |[1]#_g226795_| |[1]#_g226796_|)
      #f))
-  (define |[1]#_g223872_|
+  (define |[1]#_g226798_|
     (##structure
      gx#syntax-quote::t
      ':^
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223869_| |[1]#_g223870_|)
+     (list |[1]#_g226795_| |[1]#_g226796_|)
      #f))
-  (define |[1]#_g223873_|
+  (define |[1]#_g226799_|
     (##structure
      gx#syntax-quote::t
      'AList
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223869_|)
+     (list |[1]#_g226795_|)
      #f))
-  (define |[1]#_g223874_|
+  (define |[1]#_g226800_|
     (##structure
      gx#syntax-quote::t
-     '_%K208863%_
+     '_%K211782%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223875_|
+  (define |[1]#_g226801_|
     (##structure
      gx#syntax-quote::t
-     '_%V208865%_
+     '_%V211784%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223876_|
+  (define |[1]#_g226802_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223869_| |[1]#_g223870_|)
+     (list |[1]#_g226795_| |[1]#_g226796_|)
      #f))
-  (define |[1]#_g223877_|
+  (define |[1]#_g226803_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args213999%_)
-       (Result . _%Result208958%_)
-       (lst . _%lst213997%_)
-       (h . _%h214038%_)
-       (V . _%V208956%_))
+       (args . _%args216918%_)
+       (lst . _%lst216916%_)
+       (Result . _%Result211877%_)
+       (V . _%V211875%_)
+       (h . _%h216957%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223878_|
+  (define |[1]#_g226804_|
     (gx#core-deserialize-mark '(0) (gx#current-expander-context)))
-  (define |[1]#_g223879_|
+  (define |[1]#_g226805_|
     (##structure
      gx#syntax-quote::t
      'lst
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223877_| |[1]#_g223878_|)
+     (list |[1]#_g226803_| |[1]#_g226804_|)
      #f))
-  (define |[1]#_g223880_|
+  (define |[1]#_g226806_|
     (##structure
      gx#syntax-quote::t
      ':^
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223877_| |[1]#_g223878_|)
+     (list |[1]#_g226803_| |[1]#_g226804_|)
      #f))
-  (define |[1]#_g223881_|
+  (define |[1]#_g226807_|
     (##structure
      gx#syntax-quote::t
      'AList
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223877_|)
+     (list |[1]#_g226803_|)
      #f))
-  (define |[1]#_g223882_|
+  (define |[1]#_g226808_|
     (##structure
      gx#syntax-quote::t
      ':symbolic
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223877_|)
+     (list |[1]#_g226803_|)
      #f))
-  (define |[1]#_g223883_|
+  (define |[1]#_g226809_|
     (##structure
      gx#syntax-quote::t
-     '_%V208956%_
+     '_%V211875%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223884_|
+  (define |[1]#_g226810_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223877_| |[1]#_g223878_|)
+     (list |[1]#_g226803_| |[1]#_g226804_|)
      #f))
-  (define |[1]#_g223885_|
+  (define |[1]#_g226811_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args213931%_)
-       (Result . _%Result209049%_)
-       (lst . _%lst213929%_)
-       (h . _%h213970%_)
-       (V . _%V209047%_))
+       (args . _%args216850%_)
+       (lst . _%lst216848%_)
+       (Result . _%Result211968%_)
+       (V . _%V211966%_)
+       (h . _%h216889%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223886_|
+  (define |[1]#_g226812_|
     (gx#core-deserialize-mark '(0) (gx#current-expander-context)))
-  (define |[1]#_g223887_|
+  (define |[1]#_g226813_|
     (##structure
      gx#syntax-quote::t
      'lst
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223885_| |[1]#_g223886_|)
+     (list |[1]#_g226811_| |[1]#_g226812_|)
      #f))
-  (define |[1]#_g223888_|
+  (define |[1]#_g226814_|
     (##structure
      gx#syntax-quote::t
      ':^
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223885_| |[1]#_g223886_|)
+     (list |[1]#_g226811_| |[1]#_g226812_|)
      #f))
-  (define |[1]#_g223889_|
+  (define |[1]#_g226815_|
     (##structure
      gx#syntax-quote::t
      'AList
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223885_|)
+     (list |[1]#_g226811_|)
      #f))
-  (define |[1]#_g223890_|
+  (define |[1]#_g226816_|
     (##structure
      gx#syntax-quote::t
      ':string
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223885_|)
+     (list |[1]#_g226811_|)
      #f))
-  (define |[1]#_g223891_|
+  (define |[1]#_g226817_|
     (##structure
      gx#syntax-quote::t
-     '_%V209047%_
+     '_%V211966%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223892_|
+  (define |[1]#_g226818_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223885_| |[1]#_g223886_|)
+     (list |[1]#_g226811_| |[1]#_g226812_|)
      #f))
-  (define |[1]#_g223893_|
+  (define |[1]#_g226819_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args213863%_)
-       (Result . _%Result209142%_)
-       (lst . _%lst213861%_)
-       (K . _%K209138%_)
-       (h . _%h213902%_)
-       (V . _%V209140%_))
+       (args . _%args216782%_)
+       (K . _%K212057%_)
+       (V . _%V212059%_)
+       (h . _%h216821%_)
+       (lst . _%lst216780%_)
+       (Result . _%Result212061%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223894_|
+  (define |[1]#_g226820_|
     (gx#core-deserialize-mark '(0) (gx#current-expander-context)))
-  (define |[1]#_g223895_|
+  (define |[1]#_g226821_|
     (##structure
      gx#syntax-quote::t
      'lst
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223893_| |[1]#_g223894_|)
+     (list |[1]#_g226819_| |[1]#_g226820_|)
      #f))
-  (define |[1]#_g223896_|
+  (define |[1]#_g226822_|
     (##structure
      gx#syntax-quote::t
      ':^
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223893_| |[1]#_g223894_|)
+     (list |[1]#_g226819_| |[1]#_g226820_|)
      #f))
-  (define |[1]#_g223897_|
+  (define |[1]#_g226823_|
     (##structure
      gx#syntax-quote::t
      'AList
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223893_|)
+     (list |[1]#_g226819_|)
      #f))
-  (define |[1]#_g223898_|
+  (define |[1]#_g226824_|
     (##structure
      gx#syntax-quote::t
-     '_%K209138%_
+     '_%K212057%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223899_|
+  (define |[1]#_g226825_|
     (##structure
      gx#syntax-quote::t
-     '_%V209140%_
+     '_%V212059%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223900_|
+  (define |[1]#_g226826_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223893_| |[1]#_g223894_|)
+     (list |[1]#_g226819_| |[1]#_g226820_|)
      #f))
-  (define |[1]#_g223901_|
+  (define |[1]#_g226827_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args213795%_)
-       (Result . _%Result209235%_)
-       (lst . _%lst213793%_)
-       (K . _%K209231%_)
-       (h . _%h213834%_)
-       (V . _%V209233%_))
+       (args . _%args216714%_)
+       (K . _%K212150%_)
+       (V . _%V212152%_)
+       (h . _%h216753%_)
+       (lst . _%lst216712%_)
+       (Result . _%Result212154%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223902_|
+  (define |[1]#_g226828_|
     (gx#core-deserialize-mark '(0) (gx#current-expander-context)))
-  (define |[1]#_g223903_|
+  (define |[1]#_g226829_|
     (##structure
      gx#syntax-quote::t
      'lst
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223901_| |[1]#_g223902_|)
+     (list |[1]#_g226827_| |[1]#_g226828_|)
      #f))
-  (define |[1]#_g223904_|
+  (define |[1]#_g226830_|
     (##structure
      gx#syntax-quote::t
      ':^
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223901_| |[1]#_g223902_|)
+     (list |[1]#_g226827_| |[1]#_g226828_|)
      #f))
-  (define |[1]#_g223905_|
+  (define |[1]#_g226831_|
     (##structure
      gx#syntax-quote::t
      'PList
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223901_|)
+     (list |[1]#_g226827_|)
      #f))
-  (define |[1]#_g223906_|
+  (define |[1]#_g226832_|
     (##structure
      gx#syntax-quote::t
-     '_%K209231%_
+     '_%K212150%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223907_|
+  (define |[1]#_g226833_|
     (##structure
      gx#syntax-quote::t
-     '_%V209233%_
+     '_%V212152%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223908_|
+  (define |[1]#_g226834_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223901_| |[1]#_g223902_|)
+     (list |[1]#_g226827_| |[1]#_g226828_|)
      #f))
-  (define |[1]#_g223909_|
+  (define |[1]#_g226835_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args213727%_)
-       (Result . _%Result209328%_)
-       (lst . _%lst213725%_)
-       (K . _%K209324%_)
-       (h . _%h213766%_)
-       (V . _%V209326%_))
+       (args . _%args216646%_)
+       (K . _%K212243%_)
+       (V . _%V212245%_)
+       (h . _%h216685%_)
+       (lst . _%lst216644%_)
+       (Result . _%Result212247%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223910_|
+  (define |[1]#_g226836_|
     (gx#core-deserialize-mark '(0) (gx#current-expander-context)))
-  (define |[1]#_g223911_|
+  (define |[1]#_g226837_|
     (##structure
      gx#syntax-quote::t
      'lst
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223909_| |[1]#_g223910_|)
+     (list |[1]#_g226835_| |[1]#_g226836_|)
      #f))
-  (define |[1]#_g223912_|
+  (define |[1]#_g226838_|
     (##structure
      gx#syntax-quote::t
      ':^
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223909_| |[1]#_g223910_|)
+     (list |[1]#_g226835_| |[1]#_g226836_|)
      #f))
-  (define |[1]#_g223913_|
+  (define |[1]#_g226839_|
     (##structure
      gx#syntax-quote::t
      'PList
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223909_|)
+     (list |[1]#_g226835_|)
      #f))
-  (define |[1]#_g223914_|
+  (define |[1]#_g226840_|
     (##structure
      gx#syntax-quote::t
-     '_%K209324%_
+     '_%K212243%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223915_|
+  (define |[1]#_g226841_|
     (##structure
      gx#syntax-quote::t
-     '_%V209326%_
+     '_%V212245%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223916_|
+  (define |[1]#_g226842_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223909_| |[1]#_g223910_|)
+     (list |[1]#_g226835_| |[1]#_g226836_|)
      #f))
-  (define |[1]#_g223917_|
+  (define |[1]#_g226843_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args213659%_)
-       (Result . _%Result209421%_)
-       (lst . _%lst213657%_)
-       (K . _%K209417%_)
-       (h . _%h213698%_)
-       (V . _%V209419%_))
+       (args . _%args216578%_)
+       (K . _%K212336%_)
+       (V . _%V212338%_)
+       (h . _%h216617%_)
+       (lst . _%lst216576%_)
+       (Result . _%Result212340%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223918_|
+  (define |[1]#_g226844_|
     (gx#core-deserialize-mark '(0) (gx#current-expander-context)))
-  (define |[1]#_g223919_|
+  (define |[1]#_g226845_|
     (##structure
      gx#syntax-quote::t
      'lst
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223917_| |[1]#_g223918_|)
+     (list |[1]#_g226843_| |[1]#_g226844_|)
      #f))
-  (define |[1]#_g223920_|
+  (define |[1]#_g226846_|
     (##structure
      gx#syntax-quote::t
      ':^
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223917_| |[1]#_g223918_|)
+     (list |[1]#_g226843_| |[1]#_g226844_|)
      #f))
-  (define |[1]#_g223921_|
+  (define |[1]#_g226847_|
     (##structure
      gx#syntax-quote::t
      'PList
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223917_|)
+     (list |[1]#_g226843_|)
      #f))
-  (define |[1]#_g223922_|
+  (define |[1]#_g226848_|
     (##structure
      gx#syntax-quote::t
-     '_%K209417%_
+     '_%K212336%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223923_|
+  (define |[1]#_g226849_|
     (##structure
      gx#syntax-quote::t
-     '_%V209419%_
+     '_%V212338%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223924_|
+  (define |[1]#_g226850_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223917_| |[1]#_g223918_|)
+     (list |[1]#_g226843_| |[1]#_g226844_|)
      #f))
-  (define |[1]#_g223925_|
+  (define |[1]#_g226851_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args213591%_)
-       (Result . _%Result209512%_)
-       (lst . _%lst213589%_)
-       (h . _%h213630%_)
-       (V . _%V209510%_))
+       (args . _%args216510%_)
+       (lst . _%lst216508%_)
+       (Result . _%Result212431%_)
+       (V . _%V212429%_)
+       (h . _%h216549%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223926_|
+  (define |[1]#_g226852_|
     (gx#core-deserialize-mark '(0) (gx#current-expander-context)))
-  (define |[1]#_g223927_|
+  (define |[1]#_g226853_|
     (##structure
      gx#syntax-quote::t
      'lst
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223925_| |[1]#_g223926_|)
+     (list |[1]#_g226851_| |[1]#_g226852_|)
      #f))
-  (define |[1]#_g223928_|
+  (define |[1]#_g226854_|
     (##structure
      gx#syntax-quote::t
      ':^
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223925_| |[1]#_g223926_|)
+     (list |[1]#_g226851_| |[1]#_g226852_|)
      #f))
-  (define |[1]#_g223929_|
+  (define |[1]#_g226855_|
     (##structure
      gx#syntax-quote::t
      'PList
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223925_|)
+     (list |[1]#_g226851_|)
      #f))
-  (define |[1]#_g223930_|
+  (define |[1]#_g226856_|
     (##structure
      gx#syntax-quote::t
      ':symbolic
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223925_|)
+     (list |[1]#_g226851_|)
      #f))
-  (define |[1]#_g223931_|
+  (define |[1]#_g226857_|
     (##structure
      gx#syntax-quote::t
-     '_%V209510%_
+     '_%V212429%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223932_|
+  (define |[1]#_g226858_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223925_| |[1]#_g223926_|)
+     (list |[1]#_g226851_| |[1]#_g226852_|)
      #f))
-  (define |[1]#_g223933_|
+  (define |[1]#_g226859_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args213523%_)
-       (Result . _%Result209603%_)
-       (lst . _%lst213521%_)
-       (h . _%h213562%_)
-       (V . _%V209601%_))
+       (args . _%args216442%_)
+       (lst . _%lst216440%_)
+       (Result . _%Result212522%_)
+       (V . _%V212520%_)
+       (h . _%h216481%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223934_|
+  (define |[1]#_g226860_|
     (gx#core-deserialize-mark '(0) (gx#current-expander-context)))
-  (define |[1]#_g223935_|
+  (define |[1]#_g226861_|
     (##structure
      gx#syntax-quote::t
      'lst
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223933_| |[1]#_g223934_|)
+     (list |[1]#_g226859_| |[1]#_g226860_|)
      #f))
-  (define |[1]#_g223936_|
+  (define |[1]#_g226862_|
     (##structure
      gx#syntax-quote::t
      ':^
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223933_| |[1]#_g223934_|)
+     (list |[1]#_g226859_| |[1]#_g226860_|)
      #f))
-  (define |[1]#_g223937_|
+  (define |[1]#_g226863_|
     (##structure
      gx#syntax-quote::t
      'PList
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223933_|)
+     (list |[1]#_g226859_|)
      #f))
-  (define |[1]#_g223938_|
+  (define |[1]#_g226864_|
     (##structure
      gx#syntax-quote::t
      ':string
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223933_|)
+     (list |[1]#_g226859_|)
      #f))
-  (define |[1]#_g223939_|
+  (define |[1]#_g226865_|
     (##structure
      gx#syntax-quote::t
-     '_%V209601%_
+     '_%V212520%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223940_|
+  (define |[1]#_g226866_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223933_| |[1]#_g223934_|)
+     (list |[1]#_g226859_| |[1]#_g226860_|)
      #f))
-  (define |[1]#_g223941_|
+  (define |[1]#_g226867_|
     (gx#core-deserialize-mark
      '(0
-       (args . _%args213455%_)
-       (Result . _%Result209696%_)
-       (lst . _%lst213453%_)
-       (K . _%K209692%_)
-       (h . _%h213494%_)
-       (V . _%V209694%_))
+       (args . _%args216374%_)
+       (K . _%K212611%_)
+       (V . _%V212613%_)
+       (h . _%h216413%_)
+       (lst . _%lst216372%_)
+       (Result . _%Result212615%_))
      (gx#current-expander-context)))
-  (define |[1]#_g223942_|
+  (define |[1]#_g226868_|
     (gx#core-deserialize-mark '(0) (gx#current-expander-context)))
-  (define |[1]#_g223943_|
+  (define |[1]#_g226869_|
     (##structure
      gx#syntax-quote::t
      'lst
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223941_| |[1]#_g223942_|)
+     (list |[1]#_g226867_| |[1]#_g226868_|)
      #f))
-  (define |[1]#_g223944_|
+  (define |[1]#_g226870_|
     (##structure
      gx#syntax-quote::t
      ':^
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223941_| |[1]#_g223942_|)
+     (list |[1]#_g226867_| |[1]#_g226868_|)
      #f))
-  (define |[1]#_g223945_|
+  (define |[1]#_g226871_|
     (##structure
      gx#syntax-quote::t
      'PList
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223941_|)
+     (list |[1]#_g226867_|)
      #f))
-  (define |[1]#_g223946_|
+  (define |[1]#_g226872_|
     (##structure
      gx#syntax-quote::t
-     '_%K209692%_
+     '_%K212611%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223947_|
+  (define |[1]#_g226873_|
     (##structure
      gx#syntax-quote::t
-     '_%V209694%_
+     '_%V212613%_
      #f
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223948_|
+  (define |[1]#_g226874_|
     (##structure
      gx#syntax-quote::t
      'args
      #f
      (gx#current-expander-context)
-     (list |[1]#_g223941_| |[1]#_g223942_|)
+     (list |[1]#_g226867_| |[1]#_g226868_|)
      #f))
-  (define |[1]#_g223949_|
+  (define |[1]#_g226875_|
     (##structure
      gx#syntax-quote::t
      'R
@@ -2646,7 +2646,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223950_|
+  (define |[1]#_g226876_|
     (##structure
      gx#syntax-quote::t
      'I
@@ -2654,7 +2654,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g223951_|
+  (define |[1]#_g226877_|
     (##structure
      gx#syntax-quote::t
      'H
@@ -2666,119 +2666,119 @@
     (define gerbil/runtime/hash~0~types#UnboundKeyError?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        '#f
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#UnboundKeyError-continuation
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'continuation
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#UnboundKeyError-message
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'message
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#UnboundKeyError-irritants
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'irritants
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#UnboundKeyError-where
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'where
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#UnboundKeyError-continuation-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'continuation
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#UnboundKeyError-message-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'message
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#UnboundKeyError-irritants-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'irritants
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#UnboundKeyError-where-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'where
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#&UnboundKeyError-continuation
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'continuation
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#&UnboundKeyError-message
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'message
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#&UnboundKeyError-irritants
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'irritants
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#&UnboundKeyError-where
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'where
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#&UnboundKeyError-continuation-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'continuation
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#&UnboundKeyError-message-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'message
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#&UnboundKeyError-irritants-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'irritants
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#&UnboundKeyError-where-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223595_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226521_|)
        'where
        '#f
        '#f))
@@ -2793,1665 +2793,1665 @@
     (define gerbil/runtime/hash~0~types#Table::template?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'instance-predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        '#f
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#is-Table::template?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'interface-satisfiability-predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        '#f
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#__Table::template-clear!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223597_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226523_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223600_| |[1]#_g223596_|)))
-                   |[1]#_g223602_|))
+                               (list |[1]#_g226526_| |[1]#_g226522_|)))
+                   |[1]#_g226528_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'clear!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::Table::template-clear!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223597_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226523_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223600_| |[1]#_g223596_|)))
-                   |[1]#_g223602_|))
+                               (list |[1]#_g226526_| |[1]#_g226522_|)))
+                   |[1]#_g226528_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'clear!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__Table::template-copy
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223603_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226529_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223605_| |[1]#_g223596_|)))
-                   |[1]#_g223606_|))
+                               (list |[1]#_g226531_| |[1]#_g226522_|)))
+                   |[1]#_g226532_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'copy
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::Table::template-copy
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223603_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226529_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223605_| |[1]#_g223596_|)))
-                   |[1]#_g223606_|))
+                               (list |[1]#_g226531_| |[1]#_g226522_|)))
+                   |[1]#_g226532_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'copy
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__Table::template-delete!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223607_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226533_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223609_| |[1]#_g223596_|))
-                         (list (gx#datum->syntax |[1]#_g223610_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226535_| |[1]#_g226522_|))
+                         (list (gx#datum->syntax |[1]#_g226536_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223611_| |[1]#_g223612_|)))
-                   |[1]#_g223602_|))
+                               (list |[1]#_g226537_| |[1]#_g226538_|)))
+                   |[1]#_g226528_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'delete!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::Table::template-delete!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223607_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226533_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223609_| |[1]#_g223596_|))
-                         (list (gx#datum->syntax |[1]#_g223610_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226535_| |[1]#_g226522_|))
+                         (list (gx#datum->syntax |[1]#_g226536_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223611_| |[1]#_g223612_|)))
-                   |[1]#_g223602_|))
+                               (list |[1]#_g226537_| |[1]#_g226538_|)))
+                   |[1]#_g226528_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'delete!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__Table::template-for-each
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223613_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226539_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223615_| |[1]#_g223596_|))
-                         (list (gx#datum->syntax |[1]#_g223616_| 'proc)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226541_| |[1]#_g226522_|))
+                         (list (gx#datum->syntax |[1]#_g226542_| 'proc)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223611_|
-                                     (list |[1]#_g223617_|
-                                           (list |[1]#_g223612_|
-                                                 |[1]#_g223618_|)
-                                           |[1]#_g223606_|))))
-                   |[1]#_g223602_|))
+                               (list |[1]#_g226537_|
+                                     (list |[1]#_g226543_|
+                                           (list |[1]#_g226538_|
+                                                 |[1]#_g226544_|)
+                                           |[1]#_g226532_|))))
+                   |[1]#_g226528_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'for-each
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::Table::template-for-each
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223613_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226539_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223615_| |[1]#_g223596_|))
-                         (list (gx#datum->syntax |[1]#_g223616_| 'proc)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226541_| |[1]#_g226522_|))
+                         (list (gx#datum->syntax |[1]#_g226542_| 'proc)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223611_|
-                                     (list |[1]#_g223617_|
-                                           (list |[1]#_g223612_|
-                                                 |[1]#_g223618_|)
-                                           |[1]#_g223606_|))))
-                   |[1]#_g223602_|))
+                               (list |[1]#_g226537_|
+                                     (list |[1]#_g226543_|
+                                           (list |[1]#_g226538_|
+                                                 |[1]#_g226544_|)
+                                           |[1]#_g226532_|))))
+                   |[1]#_g226528_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'for-each
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__Table::template-length
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223619_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226545_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223621_| |[1]#_g223596_|)))
-                   |[1]#_g223622_|))
+                               (list |[1]#_g226547_| |[1]#_g226522_|)))
+                   |[1]#_g226548_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'length
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::Table::template-length
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223619_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226545_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223621_| |[1]#_g223596_|)))
-                   |[1]#_g223622_|))
+                               (list |[1]#_g226547_| |[1]#_g226522_|)))
+                   |[1]#_g226548_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'length
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__Table::template-new
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223623_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226549_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223625_| |[1]#_g223596_|))
-                         (list (gx#datum->syntax |[1]#_g223626_| 'size-hint)
-                               |[1]#_g223627_|
+                               (list |[1]#_g226551_| |[1]#_g226522_|))
+                         (list (gx#datum->syntax |[1]#_g226552_| 'size-hint)
+                               |[1]#_g226553_|
                                '#f
-                               (list |[1]#_g223628_| |[1]#_g223622_|)))
-                   |[1]#_g223606_|))
+                               (list |[1]#_g226554_| |[1]#_g226548_|)))
+                   |[1]#_g226532_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'new
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::Table::template-new
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223623_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226549_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223625_| |[1]#_g223596_|))
-                         (list (gx#datum->syntax |[1]#_g223626_| 'size-hint)
-                               |[1]#_g223627_|
+                               (list |[1]#_g226551_| |[1]#_g226522_|))
+                         (list (gx#datum->syntax |[1]#_g226552_| 'size-hint)
+                               |[1]#_g226553_|
                                '#f
-                               (list |[1]#_g223628_| |[1]#_g223622_|)))
-                   |[1]#_g223606_|))
+                               (list |[1]#_g226554_| |[1]#_g226548_|)))
+                   |[1]#_g226532_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'new
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__Table::template-ref
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223629_|)
+       (list |[1]#_g226555_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223631_|
-                                 '$%self206416)
-                                |[1]#_g223598_|
+                                 |[1]#_g226557_|
+                                 '$%self209335)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223632_| |[1]#_g223596_|))
-                          (list (gx#datum->syntax |[1]#_g223610_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226558_| |[1]#_g226522_|))
+                          (list (gx#datum->syntax |[1]#_g226536_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223611_| |[1]#_g223612_|))
-                          (list (gx#datum->syntax |[1]#_g223633_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226537_| |[1]#_g226538_|))
+                          (list (gx#datum->syntax |[1]#_g226559_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223611_| |[1]#_g223629_|)))
-                    (list |[1]#_g223634_| |[1]#_g223618_| |[1]#_g223629_|)))
+                                (list |[1]#_g226537_| |[1]#_g226555_|)))
+                    (list |[1]#_g226560_| |[1]#_g226544_| |[1]#_g226555_|)))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
         'ref
         '#f
         '#f)))
     (define gerbil/runtime/hash~0~types#::Table::template-ref
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223629_|)
+       (list |[1]#_g226555_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223631_|
-                                 '$%self206416)
-                                |[1]#_g223598_|
+                                 |[1]#_g226557_|
+                                 '$%self209335)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223632_| |[1]#_g223596_|))
-                          (list (gx#datum->syntax |[1]#_g223610_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226558_| |[1]#_g226522_|))
+                          (list (gx#datum->syntax |[1]#_g226536_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223611_| |[1]#_g223612_|))
-                          (list (gx#datum->syntax |[1]#_g223633_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226537_| |[1]#_g226538_|))
+                          (list (gx#datum->syntax |[1]#_g226559_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223611_| |[1]#_g223629_|)))
-                    (list |[1]#_g223634_| |[1]#_g223618_| |[1]#_g223629_|)))
+                                (list |[1]#_g226537_| |[1]#_g226555_|)))
+                    (list |[1]#_g226560_| |[1]#_g226544_| |[1]#_g226555_|)))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
         'ref
         '#t
         '#f)))
     (define gerbil/runtime/hash~0~types#__Table::template-set!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223635_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226561_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223637_| |[1]#_g223596_|))
-                         (list (gx#datum->syntax |[1]#_g223610_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226563_| |[1]#_g226522_|))
+                         (list (gx#datum->syntax |[1]#_g226536_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223611_| |[1]#_g223612_|))
-                         (list (gx#datum->syntax |[1]#_g223638_| 'value)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226537_| |[1]#_g226538_|))
+                         (list (gx#datum->syntax |[1]#_g226564_| 'value)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223611_| |[1]#_g223618_|)))
-                   |[1]#_g223602_|))
+                               (list |[1]#_g226537_| |[1]#_g226544_|)))
+                   |[1]#_g226528_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'set!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::Table::template-set!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223635_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226561_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223637_| |[1]#_g223596_|))
-                         (list (gx#datum->syntax |[1]#_g223610_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226563_| |[1]#_g226522_|))
+                         (list (gx#datum->syntax |[1]#_g226536_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223611_| |[1]#_g223612_|))
-                         (list (gx#datum->syntax |[1]#_g223638_| 'value)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226537_| |[1]#_g226538_|))
+                         (list (gx#datum->syntax |[1]#_g226564_| 'value)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223611_| |[1]#_g223618_|)))
-                   |[1]#_g223602_|))
+                               (list |[1]#_g226537_| |[1]#_g226544_|)))
+                   |[1]#_g226528_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
        'set!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__Table::template-update!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223639_|)
+       (list |[1]#_g226565_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223641_|
-                                 '$%self206426)
-                                |[1]#_g223598_|
+                                 |[1]#_g226567_|
+                                 '$%self209345)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223642_| |[1]#_g223596_|))
-                          (list (gx#datum->syntax |[1]#_g223610_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226568_| |[1]#_g226522_|))
+                          (list (gx#datum->syntax |[1]#_g226536_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223611_| |[1]#_g223612_|))
-                          (list (gx#datum->syntax |[1]#_g223616_| 'proc)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226537_| |[1]#_g226538_|))
+                          (list (gx#datum->syntax |[1]#_g226542_| 'proc)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223611_|
-                                      (list |[1]#_g223617_|
-                                            (list (list |[1]#_g223634_|
-                                                        |[1]#_g223618_|
-                                                        |[1]#_g223639_|))
-                                            |[1]#_g223618_|)))
-                          (list (gx#datum->syntax |[1]#_g223633_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226537_|
+                                      (list |[1]#_g226543_|
+                                            (list (list |[1]#_g226560_|
+                                                        |[1]#_g226544_|
+                                                        |[1]#_g226565_|))
+                                            |[1]#_g226544_|)))
+                          (list (gx#datum->syntax |[1]#_g226559_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223611_| |[1]#_g223639_|)))
-                    |[1]#_g223602_|))
+                                (list |[1]#_g226537_| |[1]#_g226565_|)))
+                    |[1]#_g226528_|))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
         'update!
         '#f
         '#f)))
     (define gerbil/runtime/hash~0~types#::Table::template-update!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223639_|)
+       (list |[1]#_g226565_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223641_|
-                                 '$%self206426)
-                                |[1]#_g223598_|
+                                 |[1]#_g226567_|
+                                 '$%self209345)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223642_| |[1]#_g223596_|))
-                          (list (gx#datum->syntax |[1]#_g223610_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226568_| |[1]#_g226522_|))
+                          (list (gx#datum->syntax |[1]#_g226536_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223611_| |[1]#_g223612_|))
-                          (list (gx#datum->syntax |[1]#_g223616_| 'proc)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226537_| |[1]#_g226538_|))
+                          (list (gx#datum->syntax |[1]#_g226542_| 'proc)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223611_|
-                                      (list |[1]#_g223617_|
-                                            (list (list |[1]#_g223634_|
-                                                        |[1]#_g223618_|
-                                                        |[1]#_g223639_|))
-                                            |[1]#_g223618_|)))
-                          (list (gx#datum->syntax |[1]#_g223633_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226537_|
+                                      (list |[1]#_g226543_|
+                                            (list (list |[1]#_g226560_|
+                                                        |[1]#_g226544_|
+                                                        |[1]#_g226565_|))
+                                            |[1]#_g226544_|)))
+                          (list (gx#datum->syntax |[1]#_g226559_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223611_| |[1]#_g223639_|)))
-                    |[1]#_g223602_|))
+                                (list |[1]#_g226537_| |[1]#_g226565_|)))
+                    |[1]#_g226528_|))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223596_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226522_|)
         'update!
         '#t
         '#f)))
     (define gerbil/runtime/hash~0~types#HashTable?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'instance-predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        '#f
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#is-HashTable?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'interface-satisfiability-predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        '#f
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#__HashTable-clear!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223644_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226570_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223646_| |[1]#_g223643_|)))
-                   |[1]#_g223648_|))
+                               (list |[1]#_g226572_| |[1]#_g226569_|)))
+                   |[1]#_g226574_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'clear!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::HashTable-clear!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223644_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226570_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223646_| |[1]#_g223643_|)))
-                   |[1]#_g223648_|))
+                               (list |[1]#_g226572_| |[1]#_g226569_|)))
+                   |[1]#_g226574_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'clear!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__HashTable-copy
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223649_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226575_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223651_| |[1]#_g223643_|)))
-                   |[1]#_g223652_|))
+                               (list |[1]#_g226577_| |[1]#_g226569_|)))
+                   |[1]#_g226578_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'copy
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::HashTable-copy
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223649_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226575_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223651_| |[1]#_g223643_|)))
-                   |[1]#_g223652_|))
+                               (list |[1]#_g226577_| |[1]#_g226569_|)))
+                   |[1]#_g226578_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'copy
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__HashTable-delete!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223653_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226579_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223655_| |[1]#_g223643_|))
-                         (list (gx#datum->syntax |[1]#_g223656_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226581_| |[1]#_g226569_|))
+                         (list (gx#datum->syntax |[1]#_g226582_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223657_| |[1]#_g223658_|)))
-                   |[1]#_g223648_|))
+                               (list |[1]#_g226583_| |[1]#_g226584_|)))
+                   |[1]#_g226574_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'delete!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::HashTable-delete!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223653_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226579_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223655_| |[1]#_g223643_|))
-                         (list (gx#datum->syntax |[1]#_g223656_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226581_| |[1]#_g226569_|))
+                         (list (gx#datum->syntax |[1]#_g226582_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223657_| |[1]#_g223658_|)))
-                   |[1]#_g223648_|))
+                               (list |[1]#_g226583_| |[1]#_g226584_|)))
+                   |[1]#_g226574_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'delete!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__HashTable-for-each
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223659_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226585_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223661_| |[1]#_g223643_|))
-                         (list (gx#datum->syntax |[1]#_g223662_| 'proc)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226587_| |[1]#_g226569_|))
+                         (list (gx#datum->syntax |[1]#_g226588_| 'proc)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223657_|
-                                     (list |[1]#_g223663_|
-                                           (list |[1]#_g223658_|
-                                                 |[1]#_g223664_|)
-                                           |[1]#_g223652_|))))
-                   |[1]#_g223648_|))
+                               (list |[1]#_g226583_|
+                                     (list |[1]#_g226589_|
+                                           (list |[1]#_g226584_|
+                                                 |[1]#_g226590_|)
+                                           |[1]#_g226578_|))))
+                   |[1]#_g226574_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'for-each
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::HashTable-for-each
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223659_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226585_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223661_| |[1]#_g223643_|))
-                         (list (gx#datum->syntax |[1]#_g223662_| 'proc)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226587_| |[1]#_g226569_|))
+                         (list (gx#datum->syntax |[1]#_g226588_| 'proc)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223657_|
-                                     (list |[1]#_g223663_|
-                                           (list |[1]#_g223658_|
-                                                 |[1]#_g223664_|)
-                                           |[1]#_g223652_|))))
-                   |[1]#_g223648_|))
+                               (list |[1]#_g226583_|
+                                     (list |[1]#_g226589_|
+                                           (list |[1]#_g226584_|
+                                                 |[1]#_g226590_|)
+                                           |[1]#_g226578_|))))
+                   |[1]#_g226574_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'for-each
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__HashTable-length
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223665_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226591_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223667_| |[1]#_g223643_|)))
-                   |[1]#_g223668_|))
+                               (list |[1]#_g226593_| |[1]#_g226569_|)))
+                   |[1]#_g226594_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'length
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::HashTable-length
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223665_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226591_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223667_| |[1]#_g223643_|)))
-                   |[1]#_g223668_|))
+                               (list |[1]#_g226593_| |[1]#_g226569_|)))
+                   |[1]#_g226594_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'length
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__HashTable-new
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223669_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226595_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223671_| |[1]#_g223643_|))
-                         (list (gx#datum->syntax |[1]#_g223672_| 'size-hint)
-                               |[1]#_g223627_|
+                               (list |[1]#_g226597_| |[1]#_g226569_|))
+                         (list (gx#datum->syntax |[1]#_g226598_| 'size-hint)
+                               |[1]#_g226553_|
                                '#f
-                               (list |[1]#_g223673_| |[1]#_g223668_|)))
-                   |[1]#_g223652_|))
+                               (list |[1]#_g226599_| |[1]#_g226594_|)))
+                   |[1]#_g226578_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'new
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::HashTable-new
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223669_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226595_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223671_| |[1]#_g223643_|))
-                         (list (gx#datum->syntax |[1]#_g223672_| 'size-hint)
-                               |[1]#_g223627_|
+                               (list |[1]#_g226597_| |[1]#_g226569_|))
+                         (list (gx#datum->syntax |[1]#_g226598_| 'size-hint)
+                               |[1]#_g226553_|
                                '#f
-                               (list |[1]#_g223673_| |[1]#_g223668_|)))
-                   |[1]#_g223652_|))
+                               (list |[1]#_g226599_| |[1]#_g226594_|)))
+                   |[1]#_g226578_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'new
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__HashTable-ref
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223674_|)
+       (list |[1]#_g226600_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223676_|
-                                 '$%self206579)
-                                |[1]#_g223598_|
+                                 |[1]#_g226602_|
+                                 '$%self209498)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223677_| |[1]#_g223643_|))
-                          (list (gx#datum->syntax |[1]#_g223656_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226603_| |[1]#_g226569_|))
+                          (list (gx#datum->syntax |[1]#_g226582_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223657_| |[1]#_g223658_|))
-                          (list (gx#datum->syntax |[1]#_g223678_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226583_| |[1]#_g226584_|))
+                          (list (gx#datum->syntax |[1]#_g226604_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223657_| |[1]#_g223674_|)))
-                    (list |[1]#_g223679_| |[1]#_g223664_| |[1]#_g223674_|)))
+                                (list |[1]#_g226583_| |[1]#_g226600_|)))
+                    (list |[1]#_g226605_| |[1]#_g226590_| |[1]#_g226600_|)))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
         'ref
         '#f
         '#f)))
     (define gerbil/runtime/hash~0~types#::HashTable-ref
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223674_|)
+       (list |[1]#_g226600_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223676_|
-                                 '$%self206579)
-                                |[1]#_g223598_|
+                                 |[1]#_g226602_|
+                                 '$%self209498)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223677_| |[1]#_g223643_|))
-                          (list (gx#datum->syntax |[1]#_g223656_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226603_| |[1]#_g226569_|))
+                          (list (gx#datum->syntax |[1]#_g226582_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223657_| |[1]#_g223658_|))
-                          (list (gx#datum->syntax |[1]#_g223678_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226583_| |[1]#_g226584_|))
+                          (list (gx#datum->syntax |[1]#_g226604_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223657_| |[1]#_g223674_|)))
-                    (list |[1]#_g223679_| |[1]#_g223664_| |[1]#_g223674_|)))
+                                (list |[1]#_g226583_| |[1]#_g226600_|)))
+                    (list |[1]#_g226605_| |[1]#_g226590_| |[1]#_g226600_|)))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
         'ref
         '#t
         '#f)))
     (define gerbil/runtime/hash~0~types#__HashTable-set!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223680_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226606_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223682_| |[1]#_g223643_|))
-                         (list (gx#datum->syntax |[1]#_g223656_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226608_| |[1]#_g226569_|))
+                         (list (gx#datum->syntax |[1]#_g226582_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223657_| |[1]#_g223658_|))
-                         (list (gx#datum->syntax |[1]#_g223683_| 'value)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226583_| |[1]#_g226584_|))
+                         (list (gx#datum->syntax |[1]#_g226609_| 'value)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223657_| |[1]#_g223664_|)))
-                   |[1]#_g223648_|))
+                               (list |[1]#_g226583_| |[1]#_g226590_|)))
+                   |[1]#_g226574_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'set!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::HashTable-set!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223680_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226606_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223682_| |[1]#_g223643_|))
-                         (list (gx#datum->syntax |[1]#_g223656_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226608_| |[1]#_g226569_|))
+                         (list (gx#datum->syntax |[1]#_g226582_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223657_| |[1]#_g223658_|))
-                         (list (gx#datum->syntax |[1]#_g223683_| 'value)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226583_| |[1]#_g226584_|))
+                         (list (gx#datum->syntax |[1]#_g226609_| 'value)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223657_| |[1]#_g223664_|)))
-                   |[1]#_g223648_|))
+                               (list |[1]#_g226583_| |[1]#_g226590_|)))
+                   |[1]#_g226574_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
        'set!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__HashTable-update!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223684_|)
+       (list |[1]#_g226610_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223686_|
-                                 '$%self206589)
-                                |[1]#_g223598_|
+                                 |[1]#_g226612_|
+                                 '$%self209508)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223687_| |[1]#_g223643_|))
-                          (list (gx#datum->syntax |[1]#_g223656_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226613_| |[1]#_g226569_|))
+                          (list (gx#datum->syntax |[1]#_g226582_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223657_| |[1]#_g223658_|))
-                          (list (gx#datum->syntax |[1]#_g223662_| 'proc)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226583_| |[1]#_g226584_|))
+                          (list (gx#datum->syntax |[1]#_g226588_| 'proc)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223657_|
-                                      (list |[1]#_g223663_|
-                                            (list (list |[1]#_g223679_|
-                                                        |[1]#_g223664_|
-                                                        |[1]#_g223684_|))
-                                            |[1]#_g223664_|)))
-                          (list (gx#datum->syntax |[1]#_g223678_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226583_|
+                                      (list |[1]#_g226589_|
+                                            (list (list |[1]#_g226605_|
+                                                        |[1]#_g226590_|
+                                                        |[1]#_g226610_|))
+                                            |[1]#_g226590_|)))
+                          (list (gx#datum->syntax |[1]#_g226604_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223657_| |[1]#_g223684_|)))
-                    |[1]#_g223648_|))
+                                (list |[1]#_g226583_| |[1]#_g226610_|)))
+                    |[1]#_g226574_|))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
         'update!
         '#f
         '#f)))
     (define gerbil/runtime/hash~0~types#::HashTable-update!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223684_|)
+       (list |[1]#_g226610_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223686_|
-                                 '$%self206589)
-                                |[1]#_g223598_|
+                                 |[1]#_g226612_|
+                                 '$%self209508)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223687_| |[1]#_g223643_|))
-                          (list (gx#datum->syntax |[1]#_g223656_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226613_| |[1]#_g226569_|))
+                          (list (gx#datum->syntax |[1]#_g226582_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223657_| |[1]#_g223658_|))
-                          (list (gx#datum->syntax |[1]#_g223662_| 'proc)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226583_| |[1]#_g226584_|))
+                          (list (gx#datum->syntax |[1]#_g226588_| 'proc)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223657_|
-                                      (list |[1]#_g223663_|
-                                            (list (list |[1]#_g223679_|
-                                                        |[1]#_g223664_|
-                                                        |[1]#_g223684_|))
-                                            |[1]#_g223664_|)))
-                          (list (gx#datum->syntax |[1]#_g223678_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226583_|
+                                      (list |[1]#_g226589_|
+                                            (list (list |[1]#_g226605_|
+                                                        |[1]#_g226590_|
+                                                        |[1]#_g226610_|))
+                                            |[1]#_g226590_|)))
+                          (list (gx#datum->syntax |[1]#_g226604_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223657_| |[1]#_g223684_|)))
-                    |[1]#_g223648_|))
+                                (list |[1]#_g226583_| |[1]#_g226610_|)))
+                    |[1]#_g226574_|))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223643_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226569_|)
         'update!
         '#t
         '#f)))
     (define gerbil/runtime/hash~0~types#StringTable?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'instance-predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        '#f
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#is-StringTable?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'interface-satisfiability-predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        '#f
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#__StringTable-clear!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223689_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226615_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223691_| |[1]#_g223688_|)))
-                   |[1]#_g223693_|))
+                               (list |[1]#_g226617_| |[1]#_g226614_|)))
+                   |[1]#_g226619_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'clear!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::StringTable-clear!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223689_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226615_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223691_| |[1]#_g223688_|)))
-                   |[1]#_g223693_|))
+                               (list |[1]#_g226617_| |[1]#_g226614_|)))
+                   |[1]#_g226619_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'clear!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__StringTable-copy
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223694_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226620_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223696_| |[1]#_g223688_|)))
-                   |[1]#_g223697_|))
+                               (list |[1]#_g226622_| |[1]#_g226614_|)))
+                   |[1]#_g226623_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'copy
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::StringTable-copy
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223694_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226620_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223696_| |[1]#_g223688_|)))
-                   |[1]#_g223697_|))
+                               (list |[1]#_g226622_| |[1]#_g226614_|)))
+                   |[1]#_g226623_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'copy
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__StringTable-delete!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223698_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226624_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223700_| |[1]#_g223688_|))
-                         (list (gx#datum->syntax |[1]#_g223701_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226626_| |[1]#_g226614_|))
+                         (list (gx#datum->syntax |[1]#_g226627_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223702_| |[1]#_g223703_|)))
-                   |[1]#_g223693_|))
+                               (list |[1]#_g226628_| |[1]#_g226629_|)))
+                   |[1]#_g226619_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'delete!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::StringTable-delete!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223698_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226624_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223700_| |[1]#_g223688_|))
-                         (list (gx#datum->syntax |[1]#_g223701_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226626_| |[1]#_g226614_|))
+                         (list (gx#datum->syntax |[1]#_g226627_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223702_| |[1]#_g223703_|)))
-                   |[1]#_g223693_|))
+                               (list |[1]#_g226628_| |[1]#_g226629_|)))
+                   |[1]#_g226619_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'delete!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__StringTable-for-each
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223704_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226630_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223706_| |[1]#_g223688_|))
-                         (list (gx#datum->syntax |[1]#_g223707_| 'proc)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226632_| |[1]#_g226614_|))
+                         (list (gx#datum->syntax |[1]#_g226633_| 'proc)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223702_|
-                                     (list |[1]#_g223708_|
-                                           (list |[1]#_g223703_|
-                                                 |[1]#_g223709_|)
-                                           |[1]#_g223697_|))))
-                   |[1]#_g223693_|))
+                               (list |[1]#_g226628_|
+                                     (list |[1]#_g226634_|
+                                           (list |[1]#_g226629_|
+                                                 |[1]#_g226635_|)
+                                           |[1]#_g226623_|))))
+                   |[1]#_g226619_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'for-each
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::StringTable-for-each
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223704_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226630_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223706_| |[1]#_g223688_|))
-                         (list (gx#datum->syntax |[1]#_g223707_| 'proc)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226632_| |[1]#_g226614_|))
+                         (list (gx#datum->syntax |[1]#_g226633_| 'proc)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223702_|
-                                     (list |[1]#_g223708_|
-                                           (list |[1]#_g223703_|
-                                                 |[1]#_g223709_|)
-                                           |[1]#_g223697_|))))
-                   |[1]#_g223693_|))
+                               (list |[1]#_g226628_|
+                                     (list |[1]#_g226634_|
+                                           (list |[1]#_g226629_|
+                                                 |[1]#_g226635_|)
+                                           |[1]#_g226623_|))))
+                   |[1]#_g226619_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'for-each
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__StringTable-length
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223710_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226636_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223712_| |[1]#_g223688_|)))
-                   |[1]#_g223713_|))
+                               (list |[1]#_g226638_| |[1]#_g226614_|)))
+                   |[1]#_g226639_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'length
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::StringTable-length
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223710_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226636_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223712_| |[1]#_g223688_|)))
-                   |[1]#_g223713_|))
+                               (list |[1]#_g226638_| |[1]#_g226614_|)))
+                   |[1]#_g226639_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'length
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__StringTable-new
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223714_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226640_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223716_| |[1]#_g223688_|))
-                         (list (gx#datum->syntax |[1]#_g223717_| 'size-hint)
-                               |[1]#_g223627_|
+                               (list |[1]#_g226642_| |[1]#_g226614_|))
+                         (list (gx#datum->syntax |[1]#_g226643_| 'size-hint)
+                               |[1]#_g226553_|
                                '#f
-                               (list |[1]#_g223718_| |[1]#_g223713_|)))
-                   |[1]#_g223697_|))
+                               (list |[1]#_g226644_| |[1]#_g226639_|)))
+                   |[1]#_g226623_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'new
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::StringTable-new
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223714_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226640_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223716_| |[1]#_g223688_|))
-                         (list (gx#datum->syntax |[1]#_g223717_| 'size-hint)
-                               |[1]#_g223627_|
+                               (list |[1]#_g226642_| |[1]#_g226614_|))
+                         (list (gx#datum->syntax |[1]#_g226643_| 'size-hint)
+                               |[1]#_g226553_|
                                '#f
-                               (list |[1]#_g223718_| |[1]#_g223713_|)))
-                   |[1]#_g223697_|))
+                               (list |[1]#_g226644_| |[1]#_g226639_|)))
+                   |[1]#_g226623_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'new
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__StringTable-ref
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223719_|)
+       (list |[1]#_g226645_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223721_|
-                                 '$%self206742)
-                                |[1]#_g223598_|
+                                 |[1]#_g226647_|
+                                 '$%self209661)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223722_| |[1]#_g223688_|))
-                          (list (gx#datum->syntax |[1]#_g223701_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226648_| |[1]#_g226614_|))
+                          (list (gx#datum->syntax |[1]#_g226627_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223702_| |[1]#_g223703_|))
-                          (list (gx#datum->syntax |[1]#_g223723_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226628_| |[1]#_g226629_|))
+                          (list (gx#datum->syntax |[1]#_g226649_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223702_| |[1]#_g223719_|)))
-                    (list |[1]#_g223724_| |[1]#_g223709_| |[1]#_g223719_|)))
+                                (list |[1]#_g226628_| |[1]#_g226645_|)))
+                    (list |[1]#_g226650_| |[1]#_g226635_| |[1]#_g226645_|)))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
         'ref
         '#f
         '#f)))
     (define gerbil/runtime/hash~0~types#::StringTable-ref
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223719_|)
+       (list |[1]#_g226645_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223721_|
-                                 '$%self206742)
-                                |[1]#_g223598_|
+                                 |[1]#_g226647_|
+                                 '$%self209661)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223722_| |[1]#_g223688_|))
-                          (list (gx#datum->syntax |[1]#_g223701_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226648_| |[1]#_g226614_|))
+                          (list (gx#datum->syntax |[1]#_g226627_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223702_| |[1]#_g223703_|))
-                          (list (gx#datum->syntax |[1]#_g223723_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226628_| |[1]#_g226629_|))
+                          (list (gx#datum->syntax |[1]#_g226649_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223702_| |[1]#_g223719_|)))
-                    (list |[1]#_g223724_| |[1]#_g223709_| |[1]#_g223719_|)))
+                                (list |[1]#_g226628_| |[1]#_g226645_|)))
+                    (list |[1]#_g226650_| |[1]#_g226635_| |[1]#_g226645_|)))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
         'ref
         '#t
         '#f)))
     (define gerbil/runtime/hash~0~types#__StringTable-set!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223725_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226651_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223727_| |[1]#_g223688_|))
-                         (list (gx#datum->syntax |[1]#_g223701_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226653_| |[1]#_g226614_|))
+                         (list (gx#datum->syntax |[1]#_g226627_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223702_| |[1]#_g223703_|))
-                         (list (gx#datum->syntax |[1]#_g223728_| 'value)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226628_| |[1]#_g226629_|))
+                         (list (gx#datum->syntax |[1]#_g226654_| 'value)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223702_| |[1]#_g223709_|)))
-                   |[1]#_g223693_|))
+                               (list |[1]#_g226628_| |[1]#_g226635_|)))
+                   |[1]#_g226619_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'set!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::StringTable-set!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223725_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226651_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223727_| |[1]#_g223688_|))
-                         (list (gx#datum->syntax |[1]#_g223701_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226653_| |[1]#_g226614_|))
+                         (list (gx#datum->syntax |[1]#_g226627_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223702_| |[1]#_g223703_|))
-                         (list (gx#datum->syntax |[1]#_g223728_| 'value)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226628_| |[1]#_g226629_|))
+                         (list (gx#datum->syntax |[1]#_g226654_| 'value)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223702_| |[1]#_g223709_|)))
-                   |[1]#_g223693_|))
+                               (list |[1]#_g226628_| |[1]#_g226635_|)))
+                   |[1]#_g226619_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
        'set!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__StringTable-update!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223729_|)
+       (list |[1]#_g226655_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223731_|
-                                 '$%self206752)
-                                |[1]#_g223598_|
+                                 |[1]#_g226657_|
+                                 '$%self209671)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223732_| |[1]#_g223688_|))
-                          (list (gx#datum->syntax |[1]#_g223701_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226658_| |[1]#_g226614_|))
+                          (list (gx#datum->syntax |[1]#_g226627_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223702_| |[1]#_g223703_|))
-                          (list (gx#datum->syntax |[1]#_g223707_| 'proc)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226628_| |[1]#_g226629_|))
+                          (list (gx#datum->syntax |[1]#_g226633_| 'proc)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223702_|
-                                      (list |[1]#_g223708_|
-                                            (list (list |[1]#_g223724_|
-                                                        |[1]#_g223709_|
-                                                        |[1]#_g223729_|))
-                                            |[1]#_g223709_|)))
-                          (list (gx#datum->syntax |[1]#_g223723_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226628_|
+                                      (list |[1]#_g226634_|
+                                            (list (list |[1]#_g226650_|
+                                                        |[1]#_g226635_|
+                                                        |[1]#_g226655_|))
+                                            |[1]#_g226635_|)))
+                          (list (gx#datum->syntax |[1]#_g226649_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223702_| |[1]#_g223729_|)))
-                    |[1]#_g223693_|))
+                                (list |[1]#_g226628_| |[1]#_g226655_|)))
+                    |[1]#_g226619_|))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
         'update!
         '#f
         '#f)))
     (define gerbil/runtime/hash~0~types#::StringTable-update!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223729_|)
+       (list |[1]#_g226655_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223731_|
-                                 '$%self206752)
-                                |[1]#_g223598_|
+                                 |[1]#_g226657_|
+                                 '$%self209671)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223732_| |[1]#_g223688_|))
-                          (list (gx#datum->syntax |[1]#_g223701_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226658_| |[1]#_g226614_|))
+                          (list (gx#datum->syntax |[1]#_g226627_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223702_| |[1]#_g223703_|))
-                          (list (gx#datum->syntax |[1]#_g223707_| 'proc)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226628_| |[1]#_g226629_|))
+                          (list (gx#datum->syntax |[1]#_g226633_| 'proc)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223702_|
-                                      (list |[1]#_g223708_|
-                                            (list (list |[1]#_g223724_|
-                                                        |[1]#_g223709_|
-                                                        |[1]#_g223729_|))
-                                            |[1]#_g223709_|)))
-                          (list (gx#datum->syntax |[1]#_g223723_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226628_|
+                                      (list |[1]#_g226634_|
+                                            (list (list |[1]#_g226650_|
+                                                        |[1]#_g226635_|
+                                                        |[1]#_g226655_|))
+                                            |[1]#_g226635_|)))
+                          (list (gx#datum->syntax |[1]#_g226649_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223702_| |[1]#_g223729_|)))
-                    |[1]#_g223693_|))
+                                (list |[1]#_g226628_| |[1]#_g226655_|)))
+                    |[1]#_g226619_|))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223688_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226614_|)
         'update!
         '#t
         '#f)))
     (define gerbil/runtime/hash~0~types#SymbolicTable?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'instance-predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        '#f
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#is-SymbolicTable?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'interface-satisfiability-predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        '#f
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#__SymbolicTable-clear!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223734_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226660_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223736_| |[1]#_g223733_|)))
-                   |[1]#_g223738_|))
+                               (list |[1]#_g226662_| |[1]#_g226659_|)))
+                   |[1]#_g226664_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'clear!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::SymbolicTable-clear!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223734_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226660_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223736_| |[1]#_g223733_|)))
-                   |[1]#_g223738_|))
+                               (list |[1]#_g226662_| |[1]#_g226659_|)))
+                   |[1]#_g226664_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'clear!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__SymbolicTable-copy
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223739_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226665_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223741_| |[1]#_g223733_|)))
-                   |[1]#_g223742_|))
+                               (list |[1]#_g226667_| |[1]#_g226659_|)))
+                   |[1]#_g226668_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'copy
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::SymbolicTable-copy
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223739_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226665_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223741_| |[1]#_g223733_|)))
-                   |[1]#_g223742_|))
+                               (list |[1]#_g226667_| |[1]#_g226659_|)))
+                   |[1]#_g226668_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'copy
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__SymbolicTable-delete!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223743_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226669_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223745_| |[1]#_g223733_|))
-                         (list (gx#datum->syntax |[1]#_g223746_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226671_| |[1]#_g226659_|))
+                         (list (gx#datum->syntax |[1]#_g226672_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223747_| |[1]#_g223748_|)))
-                   |[1]#_g223738_|))
+                               (list |[1]#_g226673_| |[1]#_g226674_|)))
+                   |[1]#_g226664_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'delete!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::SymbolicTable-delete!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223743_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226669_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223745_| |[1]#_g223733_|))
-                         (list (gx#datum->syntax |[1]#_g223746_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226671_| |[1]#_g226659_|))
+                         (list (gx#datum->syntax |[1]#_g226672_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223747_| |[1]#_g223748_|)))
-                   |[1]#_g223738_|))
+                               (list |[1]#_g226673_| |[1]#_g226674_|)))
+                   |[1]#_g226664_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'delete!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__SymbolicTable-for-each
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223749_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226675_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223751_| |[1]#_g223733_|))
-                         (list (gx#datum->syntax |[1]#_g223752_| 'proc)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226677_| |[1]#_g226659_|))
+                         (list (gx#datum->syntax |[1]#_g226678_| 'proc)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223747_|
-                                     (list |[1]#_g223753_|
-                                           (list |[1]#_g223748_|
-                                                 |[1]#_g223754_|)
-                                           |[1]#_g223742_|))))
-                   |[1]#_g223738_|))
+                               (list |[1]#_g226673_|
+                                     (list |[1]#_g226679_|
+                                           (list |[1]#_g226674_|
+                                                 |[1]#_g226680_|)
+                                           |[1]#_g226668_|))))
+                   |[1]#_g226664_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'for-each
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::SymbolicTable-for-each
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223749_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226675_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223751_| |[1]#_g223733_|))
-                         (list (gx#datum->syntax |[1]#_g223752_| 'proc)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226677_| |[1]#_g226659_|))
+                         (list (gx#datum->syntax |[1]#_g226678_| 'proc)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223747_|
-                                     (list |[1]#_g223753_|
-                                           (list |[1]#_g223748_|
-                                                 |[1]#_g223754_|)
-                                           |[1]#_g223742_|))))
-                   |[1]#_g223738_|))
+                               (list |[1]#_g226673_|
+                                     (list |[1]#_g226679_|
+                                           (list |[1]#_g226674_|
+                                                 |[1]#_g226680_|)
+                                           |[1]#_g226668_|))))
+                   |[1]#_g226664_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'for-each
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__SymbolicTable-length
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223755_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226681_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223757_| |[1]#_g223733_|)))
-                   |[1]#_g223758_|))
+                               (list |[1]#_g226683_| |[1]#_g226659_|)))
+                   |[1]#_g226684_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'length
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::SymbolicTable-length
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223755_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226681_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223757_| |[1]#_g223733_|)))
-                   |[1]#_g223758_|))
+                               (list |[1]#_g226683_| |[1]#_g226659_|)))
+                   |[1]#_g226684_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'length
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__SymbolicTable-new
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223759_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226685_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223761_| |[1]#_g223733_|))
-                         (list (gx#datum->syntax |[1]#_g223762_| 'size-hint)
-                               |[1]#_g223627_|
+                               (list |[1]#_g226687_| |[1]#_g226659_|))
+                         (list (gx#datum->syntax |[1]#_g226688_| 'size-hint)
+                               |[1]#_g226553_|
                                '#f
-                               (list |[1]#_g223763_| |[1]#_g223758_|)))
-                   |[1]#_g223742_|))
+                               (list |[1]#_g226689_| |[1]#_g226684_|)))
+                   |[1]#_g226668_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'new
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::SymbolicTable-new
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223759_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226685_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223761_| |[1]#_g223733_|))
-                         (list (gx#datum->syntax |[1]#_g223762_| 'size-hint)
-                               |[1]#_g223627_|
+                               (list |[1]#_g226687_| |[1]#_g226659_|))
+                         (list (gx#datum->syntax |[1]#_g226688_| 'size-hint)
+                               |[1]#_g226553_|
                                '#f
-                               (list |[1]#_g223763_| |[1]#_g223758_|)))
-                   |[1]#_g223742_|))
+                               (list |[1]#_g226689_| |[1]#_g226684_|)))
+                   |[1]#_g226668_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'new
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__SymbolicTable-ref
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223764_|)
+       (list |[1]#_g226690_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223766_|
-                                 '$%self206905)
-                                |[1]#_g223598_|
+                                 |[1]#_g226692_|
+                                 '$%self209824)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223767_| |[1]#_g223733_|))
-                          (list (gx#datum->syntax |[1]#_g223746_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226693_| |[1]#_g226659_|))
+                          (list (gx#datum->syntax |[1]#_g226672_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223747_| |[1]#_g223748_|))
-                          (list (gx#datum->syntax |[1]#_g223768_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226673_| |[1]#_g226674_|))
+                          (list (gx#datum->syntax |[1]#_g226694_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223747_| |[1]#_g223764_|)))
-                    (list |[1]#_g223769_| |[1]#_g223754_| |[1]#_g223764_|)))
+                                (list |[1]#_g226673_| |[1]#_g226690_|)))
+                    (list |[1]#_g226695_| |[1]#_g226680_| |[1]#_g226690_|)))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
         'ref
         '#f
         '#f)))
     (define gerbil/runtime/hash~0~types#::SymbolicTable-ref
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223764_|)
+       (list |[1]#_g226690_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223766_|
-                                 '$%self206905)
-                                |[1]#_g223598_|
+                                 |[1]#_g226692_|
+                                 '$%self209824)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223767_| |[1]#_g223733_|))
-                          (list (gx#datum->syntax |[1]#_g223746_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226693_| |[1]#_g226659_|))
+                          (list (gx#datum->syntax |[1]#_g226672_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223747_| |[1]#_g223748_|))
-                          (list (gx#datum->syntax |[1]#_g223768_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226673_| |[1]#_g226674_|))
+                          (list (gx#datum->syntax |[1]#_g226694_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223747_| |[1]#_g223764_|)))
-                    (list |[1]#_g223769_| |[1]#_g223754_| |[1]#_g223764_|)))
+                                (list |[1]#_g226673_| |[1]#_g226690_|)))
+                    (list |[1]#_g226695_| |[1]#_g226680_| |[1]#_g226690_|)))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
         'ref
         '#t
         '#f)))
     (define gerbil/runtime/hash~0~types#__SymbolicTable-set!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223770_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226696_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223772_| |[1]#_g223733_|))
-                         (list (gx#datum->syntax |[1]#_g223746_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226698_| |[1]#_g226659_|))
+                         (list (gx#datum->syntax |[1]#_g226672_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223747_| |[1]#_g223748_|))
-                         (list (gx#datum->syntax |[1]#_g223773_| 'value)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226673_| |[1]#_g226674_|))
+                         (list (gx#datum->syntax |[1]#_g226699_| 'value)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223747_| |[1]#_g223754_|)))
-                   |[1]#_g223738_|))
+                               (list |[1]#_g226673_| |[1]#_g226680_|)))
+                   |[1]#_g226664_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'set!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::SymbolicTable-set!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223770_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226696_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223772_| |[1]#_g223733_|))
-                         (list (gx#datum->syntax |[1]#_g223746_| 'key)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226698_| |[1]#_g226659_|))
+                         (list (gx#datum->syntax |[1]#_g226672_| 'key)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223747_| |[1]#_g223748_|))
-                         (list (gx#datum->syntax |[1]#_g223773_| 'value)
-                               |[1]#_g223598_|
+                               (list |[1]#_g226673_| |[1]#_g226674_|))
+                         (list (gx#datum->syntax |[1]#_g226699_| 'value)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223747_| |[1]#_g223754_|)))
-                   |[1]#_g223738_|))
+                               (list |[1]#_g226673_| |[1]#_g226680_|)))
+                   |[1]#_g226664_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
        'set!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__SymbolicTable-update!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223774_|)
+       (list |[1]#_g226700_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223776_|
-                                 '$%self206915)
-                                |[1]#_g223598_|
+                                 |[1]#_g226702_|
+                                 '$%self209834)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223777_| |[1]#_g223733_|))
-                          (list (gx#datum->syntax |[1]#_g223746_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226703_| |[1]#_g226659_|))
+                          (list (gx#datum->syntax |[1]#_g226672_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223747_| |[1]#_g223748_|))
-                          (list (gx#datum->syntax |[1]#_g223752_| 'proc)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226673_| |[1]#_g226674_|))
+                          (list (gx#datum->syntax |[1]#_g226678_| 'proc)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223747_|
-                                      (list |[1]#_g223753_|
-                                            (list (list |[1]#_g223769_|
-                                                        |[1]#_g223754_|
-                                                        |[1]#_g223774_|))
-                                            |[1]#_g223754_|)))
-                          (list (gx#datum->syntax |[1]#_g223768_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226673_|
+                                      (list |[1]#_g226679_|
+                                            (list (list |[1]#_g226695_|
+                                                        |[1]#_g226680_|
+                                                        |[1]#_g226700_|))
+                                            |[1]#_g226680_|)))
+                          (list (gx#datum->syntax |[1]#_g226694_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223747_| |[1]#_g223774_|)))
-                    |[1]#_g223738_|))
+                                (list |[1]#_g226673_| |[1]#_g226700_|)))
+                    |[1]#_g226664_|))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
         'update!
         '#f
         '#f)))
     (define gerbil/runtime/hash~0~types#::SymbolicTable-update!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223774_|)
+       (list |[1]#_g226700_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         (list (list (list (list (gx#datum->syntax
-                                 |[1]#_g223776_|
-                                 '$%self206915)
-                                |[1]#_g223598_|
+                                 |[1]#_g226702_|
+                                 '$%self209834)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223777_| |[1]#_g223733_|))
-                          (list (gx#datum->syntax |[1]#_g223746_| 'key)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226703_| |[1]#_g226659_|))
+                          (list (gx#datum->syntax |[1]#_g226672_| 'key)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223747_| |[1]#_g223748_|))
-                          (list (gx#datum->syntax |[1]#_g223752_| 'proc)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226673_| |[1]#_g226674_|))
+                          (list (gx#datum->syntax |[1]#_g226678_| 'proc)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223747_|
-                                      (list |[1]#_g223753_|
-                                            (list (list |[1]#_g223769_|
-                                                        |[1]#_g223754_|
-                                                        |[1]#_g223774_|))
-                                            |[1]#_g223754_|)))
-                          (list (gx#datum->syntax |[1]#_g223768_| 'default)
-                                |[1]#_g223598_|
+                                (list |[1]#_g226673_|
+                                      (list |[1]#_g226679_|
+                                            (list (list |[1]#_g226695_|
+                                                        |[1]#_g226680_|
+                                                        |[1]#_g226700_|))
+                                            |[1]#_g226680_|)))
+                          (list (gx#datum->syntax |[1]#_g226694_| 'default)
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223747_| |[1]#_g223774_|)))
-                    |[1]#_g223738_|))
+                                (list |[1]#_g226673_| |[1]#_g226700_|)))
+                    |[1]#_g226664_|))
         '#f
         'interface-method
-        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223733_|)
+        (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226659_|)
         'update!
         '#t
         '#f)))
     (define gerbil/runtime/hash~0~types#Locker?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'instance-predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223778_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226704_|)
        '#f
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#is-Locker?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'interface-satisfiability-predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223778_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226704_|)
        '#f
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#__Locker-read-lock!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223779_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226705_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223781_| |[1]#_g223778_|)))
-                   |[1]#_g223782_|))
+                               (list |[1]#_g226707_| |[1]#_g226704_|)))
+                   |[1]#_g226708_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223778_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226704_|)
        'read-lock!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::Locker-read-lock!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223779_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226705_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223781_| |[1]#_g223778_|)))
-                   |[1]#_g223782_|))
+                               (list |[1]#_g226707_| |[1]#_g226704_|)))
+                   |[1]#_g226708_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223778_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226704_|)
        'read-lock!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__Locker-read-unlock!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223783_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226709_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223785_| |[1]#_g223778_|)))
-                   |[1]#_g223782_|))
+                               (list |[1]#_g226711_| |[1]#_g226704_|)))
+                   |[1]#_g226708_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223778_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226704_|)
        'read-unlock!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::Locker-read-unlock!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223783_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226709_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223785_| |[1]#_g223778_|)))
-                   |[1]#_g223782_|))
+                               (list |[1]#_g226711_| |[1]#_g226704_|)))
+                   |[1]#_g226708_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223778_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226704_|)
        'read-unlock!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__Locker-write-lock!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223786_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226712_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223788_| |[1]#_g223778_|)))
-                   |[1]#_g223782_|))
+                               (list |[1]#_g226714_| |[1]#_g226704_|)))
+                   |[1]#_g226708_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223778_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226704_|)
        'write-lock!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::Locker-write-lock!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223786_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226712_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223788_| |[1]#_g223778_|)))
-                   |[1]#_g223782_|))
+                               (list |[1]#_g226714_| |[1]#_g226704_|)))
+                   |[1]#_g226708_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223778_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226704_|)
        'write-lock!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#__Locker-write-unlock!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223789_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226715_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223791_| |[1]#_g223778_|)))
-                   |[1]#_g223782_|))
+                               (list |[1]#_g226717_| |[1]#_g226704_|)))
+                   |[1]#_g226708_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223778_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226704_|)
        'write-unlock!
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#::Locker-write-unlock!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list |[1]#_g223789_|
-                               |[1]#_g223598_|
+       (list (list (list (list |[1]#_g226715_|
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223791_| |[1]#_g223778_|)))
-                   |[1]#_g223782_|))
+                               (list |[1]#_g226717_| |[1]#_g226704_|)))
+                   |[1]#_g226708_|))
        '#f
        'interface-method
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223778_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226704_|)
        'write-unlock!
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#locked-hash-table?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223792_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226718_|)
        '#f
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#locked-hash-table-table
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223792_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226718_|)
        'table
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#locked-hash-table-lock
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223792_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226718_|)
        'lock
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#locked-hash-table-unchecked-table-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223792_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226718_|)
        'table
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#locked-hash-table-unchecked-lock-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223792_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226718_|)
        'lock
        '#t
        '#f))
     (define gerbil/runtime/hash~0~types#&locked-hash-table-table
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223792_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226718_|)
        'table
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#&locked-hash-table-lock
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223792_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226718_|)
        'lock
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#&locked-hash-table-unchecked-table-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223792_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226718_|)
        'table
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#&locked-hash-table-unchecked-lock-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223792_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226718_|)
        'lock
        '#f
        '#f))
     (define gerbil/runtime/hash~0~types#make-locked-hash-table
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223794_| 'table)
-                               |[1]#_g223598_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226720_| 'table)
+                               |[1]#_g226524_|
                                '#f
                                (gerbil/core/contract~TypeInfo#local-signature-syntax
                                 '(:~ Table::instance?))
-                               |[1]#_g223795_|)
-                         (list (gx#datum->syntax |[1]#_g223796_| 'lock)
-                               |[1]#_g223598_|
+                               |[1]#_g226721_|)
+                         (list (gx#datum->syntax |[1]#_g226722_| 'lock)
+                               |[1]#_g226524_|
                                '#f
                                (gerbil/core/contract~TypeInfo#local-signature-syntax
                                 '(: Locker))))
-                   |[1]#_g223792_|))
+                   |[1]#_g226718_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#locked-hash-table-table-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223792_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226718_|)
        'table
        '#t
        '#t))
     (define gerbil/runtime/hash~0~types#locked-hash-table-lock-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g223792_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g226718_|)
        'lock
        '#t
        '#t))
     (define gerbil/runtime/hash~0~types#__locked-table-ref
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((self required #f (:- locked-hash-table))
             (key required #f (: K))
@@ -4461,7 +4461,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#locked-table-ref
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((self required #f (:- locked-hash-table))
             (key required #f (: K))
@@ -4495,10 +4495,10 @@
        'lambda))
     (define gerbil/runtime/hash~0~types#__make-hash-table::construct
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223800_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226726_|)
        (gerbil/core/contract~TypeInfo#restore-signature
-        (list (list (list (list (gx#datum->syntax |[1]#_g223802_| 'make)
-                                |[1]#_g223598_|
+        (list (list (list (list (gx#datum->syntax |[1]#_g226728_| 'make)
+                                |[1]#_g226524_|
                                 '#f
                                 '())
                           (gerbil/core/contract~TypeInfo#local-signature-syntax
@@ -4515,168 +4515,168 @@
                            '(weak-keys required #f ()))
                           (gerbil/core/contract~TypeInfo#local-signature-syntax
                            '(weak-values required #f ())))
-                    |[1]#_g223800_|))
+                    |[1]#_g226726_|))
         '#f
         'lambda)))
     (define gerbil/runtime/hash~0~types#make-hash-table
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223804_| 'size)
-                               |[1]#_g223627_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226730_| 'size)
+                               |[1]#_g226553_|
                                'size:
                                '())
-                         (list (gx#datum->syntax |[1]#_g223805_| 'seed)
-                               |[1]#_g223627_|
+                         (list (gx#datum->syntax |[1]#_g226731_| 'seed)
+                               |[1]#_g226553_|
                                'seed:
                                '())
-                         (list (gx#datum->syntax |[1]#_g223806_| 'test)
-                               |[1]#_g223627_|
+                         (list (gx#datum->syntax |[1]#_g226732_| 'test)
+                               |[1]#_g226553_|
                                'test:
                                '())
-                         (list |[1]#_g223807_| |[1]#_g223627_| 'hash: '())
-                         (list (gx#datum->syntax |[1]#_g223808_| 'lock)
-                               |[1]#_g223627_|
+                         (list |[1]#_g226733_| |[1]#_g226553_| 'hash: '())
+                         (list (gx#datum->syntax |[1]#_g226734_| 'lock)
+                               |[1]#_g226553_|
                                'lock:
                                '())
-                         (list (gx#datum->syntax |[1]#_g223809_| 'weak-keys)
-                               |[1]#_g223627_|
+                         (list (gx#datum->syntax |[1]#_g226735_| 'weak-keys)
+                               |[1]#_g226553_|
                                'weak-keys:
                                '())
-                         (list (gx#datum->syntax |[1]#_g223810_| 'weak-values)
-                               |[1]#_g223627_|
+                         (list (gx#datum->syntax |[1]#_g226736_| 'weak-values)
+                               |[1]#_g226553_|
                                'weak-values:
                                '()))
-                   |[1]#_g223643_|))
+                   |[1]#_g226569_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#__make-hash-table-eq::construct
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_|
-             |[1]#_g223798_|
-             (gx#datum->syntax |[1]#_g223812_| 'Result))
+       (list |[1]#_g226723_|
+             |[1]#_g226724_|
+             (gx#datum->syntax |[1]#_g226738_| 'Result))
        (gerbil/core/contract~TypeInfo#restore-signature
-        (list (list (list (list (gx#datum->syntax |[1]#_g223814_| 'make)
-                                |[1]#_g223598_|
+        (list (list (list (list (gx#datum->syntax |[1]#_g226740_| 'make)
+                                |[1]#_g226524_|
                                 '#f
                                 '())
-                          (list (gx#datum->syntax |[1]#_g223815_| 'args)
-                                |[1]#_g223598_|
+                          (list (gx#datum->syntax |[1]#_g226741_| 'args)
+                                |[1]#_g226524_|
                                 '#f
                                 '()))
-                    (gx#datum->syntax |[1]#_g223812_| 'Result)))
+                    (gx#datum->syntax |[1]#_g226738_| 'Result)))
         '#f
         'lambda)))
     (define gerbil/runtime/hash~0~types#make-hash-table-eq
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223817_| 'args)
-                               |[1]#_g223818_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226743_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223643_|))
+                   |[1]#_g226569_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#__make-hash-table-eqv::construct
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_|
-             |[1]#_g223798_|
-             (gx#datum->syntax |[1]#_g223820_| 'Result))
+       (list |[1]#_g226723_|
+             |[1]#_g226724_|
+             (gx#datum->syntax |[1]#_g226746_| 'Result))
        (gerbil/core/contract~TypeInfo#restore-signature
-        (list (list (list (list (gx#datum->syntax |[1]#_g223822_| 'make)
-                                |[1]#_g223598_|
+        (list (list (list (list (gx#datum->syntax |[1]#_g226748_| 'make)
+                                |[1]#_g226524_|
                                 '#f
                                 '())
-                          (list (gx#datum->syntax |[1]#_g223823_| 'args)
-                                |[1]#_g223598_|
+                          (list (gx#datum->syntax |[1]#_g226749_| 'args)
+                                |[1]#_g226524_|
                                 '#f
                                 '()))
-                    (gx#datum->syntax |[1]#_g223820_| 'Result)))
+                    (gx#datum->syntax |[1]#_g226746_| 'Result)))
         '#f
         'lambda)))
     (define gerbil/runtime/hash~0~types#make-hash-table-eqv
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223825_| 'args)
-                               |[1]#_g223818_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226751_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223643_|))
+                   |[1]#_g226569_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#__make-hash-table-immediate::construct
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_|
-             |[1]#_g223798_|
-             (gx#datum->syntax |[1]#_g223827_| 'Result))
+       (list |[1]#_g226723_|
+             |[1]#_g226724_|
+             (gx#datum->syntax |[1]#_g226753_| 'Result))
        (gerbil/core/contract~TypeInfo#restore-signature
-        (list (list (list (list (gx#datum->syntax |[1]#_g223829_| 'make)
-                                |[1]#_g223598_|
+        (list (list (list (list (gx#datum->syntax |[1]#_g226755_| 'make)
+                                |[1]#_g226524_|
                                 '#f
                                 '())
-                          (list (gx#datum->syntax |[1]#_g223830_| 'args)
-                                |[1]#_g223598_|
+                          (list (gx#datum->syntax |[1]#_g226756_| 'args)
+                                |[1]#_g226524_|
                                 '#f
                                 '()))
-                    (gx#datum->syntax |[1]#_g223827_| 'Result)))
+                    (gx#datum->syntax |[1]#_g226753_| 'Result)))
         '#f
         'lambda)))
     (define gerbil/runtime/hash~0~types#make-hash-table-immediate
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223832_| 'args)
-                               |[1]#_g223818_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226758_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223643_|))
+                   |[1]#_g226569_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#__make-hash-table-symbolic::construct
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223798_| (gx#datum->syntax |[1]#_g223834_| 'Result))
+       (list |[1]#_g226724_| (gx#datum->syntax |[1]#_g226760_| 'Result))
        (gerbil/core/contract~TypeInfo#restore-signature
-        (list (list (list (list (gx#datum->syntax |[1]#_g223836_| 'make)
-                                |[1]#_g223598_|
+        (list (list (list (list (gx#datum->syntax |[1]#_g226762_| 'make)
+                                |[1]#_g226524_|
                                 '#f
                                 '())
-                          (list (gx#datum->syntax |[1]#_g223837_| 'args)
-                                |[1]#_g223598_|
+                          (list (gx#datum->syntax |[1]#_g226763_| 'args)
+                                |[1]#_g226524_|
                                 '#f
                                 '()))
-                    (gx#datum->syntax |[1]#_g223834_| 'Result)))
+                    (gx#datum->syntax |[1]#_g226760_| 'Result)))
         '#f
         'lambda)))
     (define gerbil/runtime/hash~0~types#make-hash-table-symbolic
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223839_| 'args)
-                               |[1]#_g223818_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226765_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223733_|))
+                   |[1]#_g226659_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#__make-hash-table-string::construct
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223798_| (gx#datum->syntax |[1]#_g223841_| 'Result))
+       (list |[1]#_g226724_| (gx#datum->syntax |[1]#_g226767_| 'Result))
        (gerbil/core/contract~TypeInfo#restore-signature
-        (list (list (list (list (gx#datum->syntax |[1]#_g223843_| 'make)
-                                |[1]#_g223598_|
+        (list (list (list (list (gx#datum->syntax |[1]#_g226769_| 'make)
+                                |[1]#_g226524_|
                                 '#f
                                 '())
-                          (list (gx#datum->syntax |[1]#_g223844_| 'args)
-                                |[1]#_g223598_|
+                          (list (gx#datum->syntax |[1]#_g226770_| 'args)
+                                |[1]#_g226524_|
                                 '#f
                                 '()))
-                    (gx#datum->syntax |[1]#_g223841_| 'Result)))
+                    (gx#datum->syntax |[1]#_g226767_| 'Result)))
         '#f
         'lambda)))
     (define gerbil/runtime/hash~0~types#make-hash-table-string
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223846_| 'args)
-                               |[1]#_g223818_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226772_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223688_|))
+                   |[1]#_g226614_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#__list->hash-table!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((lst required #f (:^ (AList K V))) (h required #f (: (Table K V))))
            #f))
@@ -4684,46 +4684,46 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#list->hash-table!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((lst required #f (:^ (AList K V))) (h required #f (: (Table K V))))
            #f))
         '#t
         'lambda)))
-    (define gerbil/runtime/hash~0~types#_%__$%fill-typed-alist!208273208291%_
+    (define gerbil/runtime/hash~0~types#_%__$%fill-typed-alist!211192211210%_
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
-        (list (list (list (list |[1]#_g223847_|
-                                |[1]#_g223598_|
+        (list (list (list (list |[1]#_g226773_|
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223849_|
+                                (list |[1]#_g226775_|
                                       (gerbil/core/contract~TypeInfo#local-signature-syntax
                                        '(AList K V))))
-                          (list |[1]#_g223850_|
-                                |[1]#_g223598_|
+                          (list |[1]#_g226776_|
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223849_|
+                                (list |[1]#_g226775_|
                                       (gerbil/core/contract~TypeInfo#local-signature-syntax
                                        '(Table K V)))))
                     (gerbil/core/contract~TypeInfo#local-signature-syntax
                      '(Table K V))))
         '#f
         'lambda)))
-    (define gerbil/runtime/hash~0~types#_%$%fill-typed-alist!208273208293%_
+    (define gerbil/runtime/hash~0~types#_%$%fill-typed-alist!211192211212%_
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
-        (list (list (list (list |[1]#_g223847_|
-                                |[1]#_g223598_|
+        (list (list (list (list |[1]#_g226773_|
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223849_|
+                                (list |[1]#_g226775_|
                                       (gerbil/core/contract~TypeInfo#local-signature-syntax
                                        '(AList K V))))
-                          (list |[1]#_g223850_|
-                                |[1]#_g223598_|
+                          (list |[1]#_g226776_|
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223849_|
+                                (list |[1]#_g226775_|
                                       (gerbil/core/contract~TypeInfo#local-signature-syntax
                                        '(Table K V)))))
                     (gerbil/core/contract~TypeInfo#local-signature-syntax
@@ -4732,7 +4732,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#__plist->hash-table!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((lst required #f (:^ (PList K V))) (h required #f (: (Table K V))))
            #f))
@@ -4740,46 +4740,46 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#plist->hash-table!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((lst required #f (:^ (PList K V))) (h required #f (: (Table K V))))
            #f))
         '#t
         'lambda)))
-    (define gerbil/runtime/hash~0~types#_%__$%fill-typed-plist!208294208312%_
+    (define gerbil/runtime/hash~0~types#_%__$%fill-typed-plist!211213211231%_
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
-        (list (list (list (list |[1]#_g223847_|
-                                |[1]#_g223598_|
+        (list (list (list (list |[1]#_g226773_|
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223852_|
+                                (list |[1]#_g226778_|
                                       (gerbil/core/contract~TypeInfo#local-signature-syntax
                                        '(PList K V))))
-                          (list |[1]#_g223850_|
-                                |[1]#_g223598_|
+                          (list |[1]#_g226776_|
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223852_|
+                                (list |[1]#_g226778_|
                                       (gerbil/core/contract~TypeInfo#local-signature-syntax
                                        '(Table K V)))))
                     (gerbil/core/contract~TypeInfo#local-signature-syntax
                      '(Table K V))))
         '#f
         'lambda)))
-    (define gerbil/runtime/hash~0~types#_%$%fill-typed-plist!208294208314%_
+    (define gerbil/runtime/hash~0~types#_%$%fill-typed-plist!211213211233%_
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
-        (list (list (list (list |[1]#_g223847_|
-                                |[1]#_g223598_|
+        (list (list (list (list |[1]#_g226773_|
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223852_|
+                                (list |[1]#_g226778_|
                                       (gerbil/core/contract~TypeInfo#local-signature-syntax
                                        '(PList K V))))
-                          (list |[1]#_g223850_|
-                                |[1]#_g223598_|
+                          (list |[1]#_g226776_|
+                                |[1]#_g226524_|
                                 '#f
-                                (list |[1]#_g223852_|
+                                (list |[1]#_g226778_|
                                       (gerbil/core/contract~TypeInfo#local-signature-syntax
                                        '(Table K V)))))
                     (gerbil/core/contract~TypeInfo#local-signature-syntax
@@ -4788,227 +4788,227 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#list->hash-table
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223855_| 'lst)
-                               |[1]#_g223598_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226781_| 'lst)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223856_|
-                                     (list |[1]#_g223857_|
-                                           |[1]#_g223858_|
-                                           |[1]#_g223859_|)))
-                         (list (gx#datum->syntax |[1]#_g223860_| 'args)
-                               |[1]#_g223818_|
+                               (list |[1]#_g226782_|
+                                     (list |[1]#_g226783_|
+                                           |[1]#_g226784_|
+                                           |[1]#_g226785_|)))
+                         (list (gx#datum->syntax |[1]#_g226786_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223643_|))
+                   |[1]#_g226569_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#list->hash-table-eq
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223863_| 'lst)
-                               |[1]#_g223598_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226789_| 'lst)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223864_|
-                                     (list |[1]#_g223865_|
-                                           |[1]#_g223866_|
-                                           |[1]#_g223867_|)))
-                         (list (gx#datum->syntax |[1]#_g223868_| 'args)
-                               |[1]#_g223818_|
+                               (list |[1]#_g226790_|
+                                     (list |[1]#_g226791_|
+                                           |[1]#_g226792_|
+                                           |[1]#_g226793_|)))
+                         (list (gx#datum->syntax |[1]#_g226794_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223643_|))
+                   |[1]#_g226569_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#list->hash-table-eqv
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223871_| 'lst)
-                               |[1]#_g223598_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226797_| 'lst)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223872_|
-                                     (list |[1]#_g223873_|
-                                           |[1]#_g223874_|
-                                           |[1]#_g223875_|)))
-                         (list (gx#datum->syntax |[1]#_g223876_| 'args)
-                               |[1]#_g223818_|
+                               (list |[1]#_g226798_|
+                                     (list |[1]#_g226799_|
+                                           |[1]#_g226800_|
+                                           |[1]#_g226801_|)))
+                         (list (gx#datum->syntax |[1]#_g226802_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223643_|))
+                   |[1]#_g226569_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#list->hash-table-symbolic
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223879_| 'lst)
-                               |[1]#_g223598_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226805_| 'lst)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223880_|
-                                     (list |[1]#_g223881_|
-                                           |[1]#_g223882_|
-                                           |[1]#_g223883_|)))
-                         (list (gx#datum->syntax |[1]#_g223884_| 'args)
-                               |[1]#_g223818_|
+                               (list |[1]#_g226806_|
+                                     (list |[1]#_g226807_|
+                                           |[1]#_g226808_|
+                                           |[1]#_g226809_|)))
+                         (list (gx#datum->syntax |[1]#_g226810_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223733_|))
+                   |[1]#_g226659_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#list->hash-table-string
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223887_| 'lst)
-                               |[1]#_g223598_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226813_| 'lst)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223888_|
-                                     (list |[1]#_g223889_|
-                                           |[1]#_g223890_|
-                                           |[1]#_g223891_|)))
-                         (list (gx#datum->syntax |[1]#_g223892_| 'args)
-                               |[1]#_g223818_|
+                               (list |[1]#_g226814_|
+                                     (list |[1]#_g226815_|
+                                           |[1]#_g226816_|
+                                           |[1]#_g226817_|)))
+                         (list (gx#datum->syntax |[1]#_g226818_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223688_|))
+                   |[1]#_g226614_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#list->hash-table-immediate
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223895_| 'lst)
-                               |[1]#_g223598_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226821_| 'lst)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223896_|
-                                     (list |[1]#_g223897_|
-                                           |[1]#_g223898_|
-                                           |[1]#_g223899_|)))
-                         (list (gx#datum->syntax |[1]#_g223900_| 'args)
-                               |[1]#_g223818_|
+                               (list |[1]#_g226822_|
+                                     (list |[1]#_g226823_|
+                                           |[1]#_g226824_|
+                                           |[1]#_g226825_|)))
+                         (list (gx#datum->syntax |[1]#_g226826_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223643_|))
+                   |[1]#_g226569_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#plist->hash-table
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223903_| 'lst)
-                               |[1]#_g223598_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226829_| 'lst)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223904_|
-                                     (list |[1]#_g223905_|
-                                           |[1]#_g223906_|
-                                           |[1]#_g223907_|)))
-                         (list (gx#datum->syntax |[1]#_g223908_| 'args)
-                               |[1]#_g223818_|
+                               (list |[1]#_g226830_|
+                                     (list |[1]#_g226831_|
+                                           |[1]#_g226832_|
+                                           |[1]#_g226833_|)))
+                         (list (gx#datum->syntax |[1]#_g226834_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223643_|))
+                   |[1]#_g226569_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#plist->hash-table-eq
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223911_| 'lst)
-                               |[1]#_g223598_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226837_| 'lst)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223912_|
-                                     (list |[1]#_g223913_|
-                                           |[1]#_g223914_|
-                                           |[1]#_g223915_|)))
-                         (list (gx#datum->syntax |[1]#_g223916_| 'args)
-                               |[1]#_g223818_|
+                               (list |[1]#_g226838_|
+                                     (list |[1]#_g226839_|
+                                           |[1]#_g226840_|
+                                           |[1]#_g226841_|)))
+                         (list (gx#datum->syntax |[1]#_g226842_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223643_|))
+                   |[1]#_g226569_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#plist->hash-table-eqv
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223919_| 'lst)
-                               |[1]#_g223598_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226845_| 'lst)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223920_|
-                                     (list |[1]#_g223921_|
-                                           |[1]#_g223922_|
-                                           |[1]#_g223923_|)))
-                         (list (gx#datum->syntax |[1]#_g223924_| 'args)
-                               |[1]#_g223818_|
+                               (list |[1]#_g226846_|
+                                     (list |[1]#_g226847_|
+                                           |[1]#_g226848_|
+                                           |[1]#_g226849_|)))
+                         (list (gx#datum->syntax |[1]#_g226850_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223643_|))
+                   |[1]#_g226569_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#plist->hash-table-symbolic
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223927_| 'lst)
-                               |[1]#_g223598_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226853_| 'lst)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223928_|
-                                     (list |[1]#_g223929_|
-                                           |[1]#_g223930_|
-                                           |[1]#_g223931_|)))
-                         (list (gx#datum->syntax |[1]#_g223932_| 'args)
-                               |[1]#_g223818_|
+                               (list |[1]#_g226854_|
+                                     (list |[1]#_g226855_|
+                                           |[1]#_g226856_|
+                                           |[1]#_g226857_|)))
+                         (list (gx#datum->syntax |[1]#_g226858_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223733_|))
+                   |[1]#_g226659_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#plist->hash-table-string
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223935_| 'lst)
-                               |[1]#_g223598_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226861_| 'lst)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223936_|
-                                     (list |[1]#_g223937_|
-                                           |[1]#_g223938_|
-                                           |[1]#_g223939_|)))
-                         (list (gx#datum->syntax |[1]#_g223940_| 'args)
-                               |[1]#_g223818_|
+                               (list |[1]#_g226862_|
+                                     (list |[1]#_g226863_|
+                                           |[1]#_g226864_|
+                                           |[1]#_g226865_|)))
+                         (list (gx#datum->syntax |[1]#_g226866_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223688_|))
+                   |[1]#_g226614_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#plist->hash-table-immediate
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g223943_| 'lst)
-                               |[1]#_g223598_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g226869_| 'lst)
+                               |[1]#_g226524_|
                                '#f
-                               (list |[1]#_g223944_|
-                                     (list |[1]#_g223945_|
-                                           |[1]#_g223946_|
-                                           |[1]#_g223947_|)))
-                         (list (gx#datum->syntax |[1]#_g223948_| 'args)
-                               |[1]#_g223818_|
+                               (list |[1]#_g226870_|
+                                     (list |[1]#_g226871_|
+                                           |[1]#_g226872_|
+                                           |[1]#_g226873_|)))
+                         (list (gx#datum->syntax |[1]#_g226874_| 'args)
+                               |[1]#_g226744_|
                                '#f
                                '()))
-                   |[1]#_g223643_|))
+                   |[1]#_g226569_|))
        '#f
        'lambda))
     (define gerbil/runtime/hash~0~types#__hash-length
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))) :fixnum))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-length
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))) :fixnum))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-ref__case0
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (key required #f (: K))) V))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-ref__case0
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (key required #f (: K))) V))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-ref__case1
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))
             (key required #f (: K))
@@ -5018,7 +5018,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-ref__case1
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))
             (key required #f (: K))
@@ -5028,7 +5028,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-ref
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (key required #f (: K))) V)
           (((h required #f (: (Table K V)))
@@ -5039,7 +5039,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-get
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (key required #f (: K)))
            (Maybe V)))
@@ -5047,7 +5047,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-get
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (key required #f (: K)))
            (Maybe V)))
@@ -5055,7 +5055,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-put!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))
             (key required #f (: K))
@@ -5065,7 +5065,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-put!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))
             (key required #f (: K))
@@ -5075,7 +5075,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-update!__case0
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))
             (key required #f (: K))
@@ -5085,7 +5085,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-update!__case0
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))
             (key required #f (: K))
@@ -5095,7 +5095,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-update!__case1
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))
             (key required #f (: K))
@@ -5106,7 +5106,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-update!__case1
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))
             (key required #f (: K))
@@ -5117,7 +5117,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-update!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))
             (key required #f (: K))
@@ -5132,63 +5132,63 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-remove!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (key required #f (: K))) :void))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-remove!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (key required #f (: K))) :void))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-key?
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (key required #f (: K))) :boolean))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-key?
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (key required #f (: K))) :boolean))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash->list
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))) (AList K V)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash->list
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))) (AList K V)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash->plist
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))) (PList K V)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash->plist
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))) (PList K V)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-for-each
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((proc required #f (: (Fn (K V) :t)))
             (h required #f (: (Table K V))))
@@ -5197,7 +5197,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-for-each
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((proc required #f (: (Fn (K V) :t)))
             (h required #f (: (Table K V))))
@@ -5206,7 +5206,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-map
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223949_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226875_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((proc required #f (: (Fn (K V) R)))
             (h required #f (: (Table K V))))
@@ -5215,7 +5215,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-map
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223949_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226875_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((proc required #f (: (Fn (K V) R)))
             (h required #f (: (Table K V))))
@@ -5224,7 +5224,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-fold
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223950_| |[1]#_g223949_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226876_| |[1]#_g226875_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((proc required #f (: (Fn (K V (U I R)) R)))
             (iv required #f (: I))
@@ -5234,7 +5234,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-fold
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223950_| |[1]#_g223949_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226876_| |[1]#_g226875_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((proc required #f (: (Fn (K V (U I R)) R)))
             (iv required #f (: I))
@@ -5244,7 +5244,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-find__case0
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223949_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226875_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((proc required #f (: (Fn (K V) R)))
             (h required #f (: (Table K V))))
@@ -5253,7 +5253,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-find__case0
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223949_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226875_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((proc required #f (: (Fn (K V) R)))
             (h required #f (: (Table K V))))
@@ -5262,7 +5262,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-find__case1
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223949_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226875_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((proc required #f (: (Fn (K V) R)))
             (h required #f (: (Table K V)))
@@ -5272,7 +5272,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-find__case1
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223949_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226875_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((proc required #f (: (Fn (K V) R)))
             (h required #f (: (Table K V)))
@@ -5282,7 +5282,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-find
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_| |[1]#_g223949_| |[1]#_g223799_|)
+       (list |[1]#_g226723_| |[1]#_g226724_| |[1]#_g226875_| |[1]#_g226725_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((proc required #f (: (Fn (K V) R)))
             (h required #f (: (Table K V))))
@@ -5295,35 +5295,35 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-keys
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))) (List K)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-keys
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))) (List K)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-values
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))) (List V)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-values
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))) (List V)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-copy
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223951_|)
+       (list |[1]#_g226877_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (:~ Table::instance? :- H) @contract-hash-copy-h-1))
            H))
@@ -5331,7 +5331,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-copy
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223951_|)
+       (list |[1]#_g226877_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (:~ Table::instance? :- H) @contract-hash-copy-h-1))
            H))
@@ -5339,7 +5339,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-new
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223951_|)
+       (list |[1]#_g226877_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (:~ Table::instance? :- H) @contract-hash-new-h-1))
            H))
@@ -5347,7 +5347,7 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-new
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223951_|)
+       (list |[1]#_g226877_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (:~ Table::instance? :- H) @contract-hash-new-h-1))
            H))
@@ -5355,70 +5355,70 @@
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-clear!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))) :void))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-clear!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V)))) :void))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-merge
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (rest rest #f ())) (Table K V)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-merge
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (rest rest #f ())) (Table K V)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-merge-right
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (rest rest #f ())) (Table K V)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-merge-right
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (rest rest #f ())) (Table K V)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-merge!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (rest rest #f ())) (Table K V)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-merge!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (rest rest #f ())) (Table K V)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#__hash-merge-right!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (rest rest #f ())) (Table K V)))
         '#t
         'lambda)))
     (define gerbil/runtime/hash~0~types#hash-merge-right!
       (gerbil/core/contract~TypeInfo#restore-quantified-type
-       (list |[1]#_g223797_| |[1]#_g223798_|)
+       (list |[1]#_g226723_| |[1]#_g226724_|)
        (gerbil/core/contract~TypeInfo#restore-signature
         '((((h required #f (: (Table K V))) (rest rest #f ())) (Table K V)))
         '#t

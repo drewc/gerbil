@@ -68,6 +68,7 @@ the compiler proves.
 | --- | --- |
 | `-O0` | Disable Gerbil optimizations. |
 | `-O1`, `-O` | Enable Gerbil optimizations (default). |
+| `-no-fast-call` | Call other modules' procedures through their checked entry. See [Reloading compiled callers](#reloading-compiled-callers). |
 | `-full-program-optimization` | Compile the executable and its dependencies together in Gambit. See [Choosing a link strategy](../dev/optimizing.md#choosing-a-link-strategy). |
 | `-portable-fixnums` | Use fixnum bounds common to 32- and 64-bit targets. |
 | `-portable` | Use portable fixnum bounds and leave host placement to Gambit. |
@@ -78,9 +79,82 @@ the compiler proves.
 | `-g` | Compile with debug symbols. |
 | `-V` | Show compilation steps. Lowercase `-v` prints the version. |
 
-The groups `specializer`, `traversal`, `fixpoint` and `inference` are
+The groups `constructor`, `specializer`, `traversal`, `fixpoint` and `inference` are
 enabled by default. For example, `-Werror -Wno-traversal` makes warnings
 fatal while allowing implicit traversals without a diagnostic.
+
+### Warning pragmas
+
+Use `declare` to change the warning policy in source. For example, an
+imported initializer can fill the inherited slots of a subclass even
+though the compiler cannot see those writes.
+
+```scheme
+(defmethod {:init! Packet}
+  (lambda (self payload)
+    (declare (pragma -Wno-constructor))
+    (initialize-header! self)
+    (set! self.payload payload)))
+```
+
+Here the exception applies only to this initializer. A proven missing
+write is still a compilation error. See
+[Constructor analysis](../gerbil/core/objects.md#constructor-analysis) for the
+distinction between an error and an inconclusive check.
+
+A top-level pragma applies to its module. An internal declaration
+overrides the enclosing settings inside its body. The last setting for
+each option wins. The initial settings come from the command line.
+Use `-Werror` or `-Wno-error` to change the severity of enabled warnings.
+Set budget warnings at module scope since inference can run across
+definitions.
+
+```scheme
+(declare (pragma -Werror -Wno-traversal))
+```
+
+Only `gxc` consumes the pragma. Other clauses in the same declaration
+still reach the backend.
+
+## Reloading compiled callers
+
+With optimization, a call to another module's procedure whose arity the
+compiler knows becomes `##fast-call`, which jumps to the procedure's
+entry without checking the argument count. If `reload!` then replaces
+that procedure, the compiled caller still jumps the same way into the
+new one. When the new procedure comes from source, the process can
+crash, even if the arity is unchanged.
+
+For a development build that you reload from the REPL, turn the fast
+call off. The setting applies to the code a module is compiled into, so
+it is the compiled *callers* that must be built without it. A build does
+not recompile a module that is up to date when the setting changes.
+Start from a clean build:
+
+```bash nocheck
+gerbil clean
+export GERBIL_BUILD_NO_FAST_CALL=1
+gerbil build
+```
+
+Only the exact value `1` disables fast calls. An unset, empty or zero value
+keeps the default. Keep the variable set for later development builds.
+`gerbil build` passes it to its compiler processes. To switch back, unset it and do
+another clean build. A module compiled by hand takes `-no-fast-call`:
+
+```bash nocheck
+gxc -no-fast-call -O app/server.ss
+```
+
+Disabling fast calls can slow programs down significantly, particularly
+code with frequent calls across modules. The other optimizations stay
+on. Use it only for development builds.
+
+The flag removes the assumption of a fixed procedure entry that makes a
+reloaded procedure crash its compiled callers (#1584). It does not make
+other compiled code current. Code inlined from another module stays as
+it was compiled, and changing a procedure's signature still requires
+rebuilding its callers.
 
 ## Backend options
 

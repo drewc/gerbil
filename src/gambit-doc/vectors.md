@@ -885,19 +885,19 @@ procedure, i.e. `(decoder (encoder X))` =
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define (make-adder x) (lambda (y) (+ x y)))
 > (define f (make-adder 10))
 > (define a (object->u8vector f))
 > (define b (u8vector->object a))
 > (u8vector-length a)
-1639
+4406
 > (f 5)
 15
 > (b 5)
 15
 > (pp b)
-(lambda (y) (+ x y))
+(lambda (#0=#:y74) (+ #:x72 #0#))
 ```
 
 ## Bytevectors

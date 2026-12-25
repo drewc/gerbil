@@ -30,7 +30,7 @@ session.
 
 `@doc` shows the documentation of a binding, without leaving the prompt:
 
-```scheme
+```scheme nocheck
 > (@doc list-sort)
 ;; :gambit-doc/pairs-and-lists  (src/gambit-doc/pairs-and-lists.md:476)
 ### list-sort list-sort!

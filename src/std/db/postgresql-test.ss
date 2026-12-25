@@ -12,6 +12,7 @@
            ./postgresql
            :std/sync/channel
            :std/list/plist
+           :std/net/ssl
            :std/error)
    (export postgresql-test
            test-setup!
@@ -65,6 +66,32 @@
                  ("postgres://foo:bar@server:5432/blah?connect_timeout=10"
                   "server" 5432 "blah" "foo" "bar" "connect_timeout=10")
                  ("mysql://server/db" . #f)))
+
+       (test-case "an ssl-context passes the contract"
+         ;; nothing listens on port 1, so this fails to connect, after the contract
+         (check-exception (postgresql-connect host: "127.0.0.1" port: 1 user: "test"
+                                              ssl: #t ssl-context: (insecure-client-ssl-context))
+                          (lambda (e) (not (ContractViolation? e)))))
+
+       ;; needs a server with ssl = on and a certificate that the system doesn't trust
+       (cond-expand
+         (enable-postgresql-ssl-test
+          (test-case "postgresql over TLS"
+            (def (connect . args)
+              (apply postgresql-connect host: "127.0.0.1" user: "test" passwd: "test" db: "test"
+                     args))
+            (def (select-one driver)
+              (def db (new-db driver))
+              (try (DB-query db "SELECT 1" [])
+                   (finally (DB-close db))))
+            ;; a context that accepts the server's certificate
+            (for (ssl [#t 'maybe])
+              (check (select-one (connect ssl: ssl ssl-context: (insecure-client-ssl-context)))
+                     => [1]))
+            ;; the default context verifies the certificate and refuses it
+            (for (ssl [#t 'maybe])
+              (check-exception (connect ssl: ssl) ssl-error?))))
+         (else (void)))
 
        (test-case "postgresql driver"
          (def pg (start-postgresql-driver! (DNSAddress "127.0.0.1" 5432) "test" "test" "test"))

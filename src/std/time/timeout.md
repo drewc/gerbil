@@ -104,7 +104,7 @@ optional argument.
 ::: tip Examples:
 ```scheme
 > (- (timeout->abs-timeout 5) (time->seconds (current-time)))
-4.999999284744263
+4.99...
 > (timeout->abs-timeout (seconds->time 100.))
 100.
 > (timeout->abs-timeout #f 'none)
@@ -135,7 +135,7 @@ Note that `#f` itself does not implement `AbsTimeout`, so `(timeout->deadline
 ::: tip Examples:
 ```scheme
 > (timeout->deadline 5)
-#<IOTimeout #7 t: #<time #8 time: 1797744980.051173>>
+#<IOTimeout #7 t: #<time #8 time: ...>>
 > (eq? (timeout->deadline !NoTimeout) !NoTimeout)
 #t
 ```

@@ -46,7 +46,7 @@ is then shuffled via `vector-shuffle!`, and finally converted back to a proper
 list.
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 > (def lst [1 2 3 4 5])
 
 > (shuffle lst)
@@ -77,7 +77,7 @@ Implementation detail: *vec* is copied first, and it is this very copy that is
 then shuffled via `vector-shuffle!`.
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 > (def vec #(1 2 3 4 5))
 
 > (vector-shuffle vec)
@@ -109,7 +109,7 @@ Implementation detail: The shuffling is performed with the Fisher-Yates
 algorithm.
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 > (def vec #(1 2 3 4 5))
 
 > (vector-shuffle! vec)

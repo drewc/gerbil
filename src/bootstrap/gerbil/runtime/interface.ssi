@@ -166,7 +166,9 @@ namespace: #f
           make-interface-descriptor
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax interface-descriptor)))
+                  (%#quote-syntax interface-descriptor))
+          type:
+          (%#ref gerbil/runtime/interface~0~types#make-interface-descriptor))
          (%#define-runtime
           interface-descriptor-type
           interface-descriptor-type
@@ -249,7 +251,7 @@ namespace: #f
           type:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
                   (%#let-values
-                   (((_g205721_)
+                   (((_g208640_)
                      (%#call (%#ref ##structure)
                              (%#ref gx#syntax-quote::t)
                              (%#quote :fixnum)
@@ -259,7 +261,7 @@ namespace: #f
                                                MOP-system-classes)))
                              (%#quote ())
                              (%#quote #f))))
-                   (%#ref _g205721_))))
+                   (%#ref _g208640_))))
          (%#define-runtime
           __next-interface-index-lock
           __next-interface-index-lock)
@@ -280,7 +282,9 @@ namespace: #f
           make-prototype-table
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax prototype-table)))
+                  (%#quote-syntax prototype-table))
+          type:
+          (%#ref gerbil/runtime/interface~0~types#make-prototype-table))
          (%#define-runtime
           prototype-table-lock
           prototype-table-lock

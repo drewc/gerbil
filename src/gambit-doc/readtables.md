@@ -181,7 +181,7 @@ has been changed to *new-value*.
 
 Here is a simple example:
 
-```scheme
+```scheme nocheck
 > (define (wr obj allow?)
     (call-with-output-string
       (lambda (p)
@@ -217,7 +217,7 @@ Here is a simple example:
   (set! f (lambda (x) (+ x free))))
 > (define s (wr f 'serialize))
 > (string-length s)
-4196
+9772
 > (define g (rd s 'serialize))
 > (eq? f g)
 #f
@@ -251,7 +251,7 @@ a dummy string-port has a serializable continuation.
 
 Here is an example where continuations are serialized:
 
-```scheme
+```scheme nocheck
 > (define (wr obj)
     (call-with-output-string
      (lambda (p)
@@ -302,7 +302,7 @@ Here is an example where continuations are serialized:
           ((rd s) 222)))))
 22200
 > (string-length s)
-13114
+18932
 ```
 
 ### readtable-eval-allowed? readtable-eval-allowed?-set
@@ -499,24 +499,26 @@ of *readtable* where only the `max-unescaped-char` field
 has been changed to *new-value*, which must be a character or
 `#f`.
 
+In Gerbil, the output port of the REPL has the default, `#f`, and writes UTF-8, so it writes `é` as it is.
+
 For example:
 
 ```scheme
 > (define rt (output-port-readtable (repl-output-port)))
 > (readtable-max-unescaped-char rt)
-#\delete
+#f
 > (string (integer->char 233))
-"\351"
+"é"
 > (define (f c)
     (with-output-to-string
      (list readtable: (readtable-max-unescaped-char-set rt c))
      (lambda () (write (string (integer->char 233))))))
 > (f #\delete)
-"\"\\351\""
+"\"\\xe9;\""
 > (string-length (f #\delete))
-6
+7
 > (f #\U0010ffff)
-"\"\351\""
+"\"é\""
 > (string-length (f #\U0010ffff))
 3
 > (output-port-readtable-set!
@@ -544,9 +546,11 @@ The procedure `readtable-start-syntax-set` returns a copy
 of *readtable* where only the `start-syntax` field
 has been changed to *new-value*.
 
+In Gerbil, the infix syntax reads, but `2+3;` raises an error: see SIX in [Syntax](syntax.md).
+
 For example:
 
-```scheme
+```scheme nocheck
 > (+ 2 3)
 5
 > (input-port-readtable-set!

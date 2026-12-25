@@ -1,0 +1,65 @@
+# GitHub only builds the bottles. The tap, the bottles and the sources are on
+# https://git.cons.io/mighty-gerbils: dist/macos/bottles.sh of the Gerbil
+# repository pushes a branch bottle/FORMULA here, and collects the artifacts.
+name: bottles
+
+on:
+  push:
+    branches:
+      - "bottle/*"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  bottle:
+    strategy:
+      fail-fast: false
+      matrix:
+        # A bottle of macOS 15 also installs on the later ones. The formulae
+        # with their own OpenSSL are only for macOS. The Linux one is built on an
+        # old Ubuntu, because it doesn't run with a glibc older than there.
+        os: ${{ fromJSON(endsWith(github.ref_name, '-with-ssl') && '["macos-15", "macos-15-intel"]' || '["macos-15", "macos-15-intel", "ubuntu-22.04"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 350
+    env:
+      HOMEBREW_NO_ANALYTICS: 1
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
+
+      - name: Name the formula
+        run: echo "FORMULA=mighty-gerbils/gerbil/${GITHUB_REF_NAME#bottle/}" >> "$GITHUB_ENV"
+
+      - run: brew trust --formula "$FORMULA"
+
+      - run: brew style "$FORMULA"
+
+      # Homebrew has no bottles for Intel anymore
+      - name: Build the dependencies
+        if: matrix.os == 'macos-15-intel'
+        run: brew deps --topological --include-build "$FORMULA" | xargs brew install --build-from-source
+
+      - run: brew install --build-bottle --verbose "$FORMULA"
+
+      - run: brew test --verbose "$FORMULA"
+
+      - name: Make the bottle
+        run: |
+          mkdir bottle && cd bottle
+          version=$(brew info --json=v2 --formula "$FORMULA" | jq -r '.formulae[0].versions.stable')
+          brew bottle --json --no-rebuild \
+            --root-url="https://git.cons.io/mighty-gerbils/homebrew-gerbil/releases/download/${FORMULA##*/}-$version" \
+            "$FORMULA"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bottle_${{ matrix.os }}
+          path: bottle/*
+          if-no-files-found: error

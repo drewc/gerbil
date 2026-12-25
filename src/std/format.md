@@ -70,7 +70,7 @@ A format string has the escapes of string literals, such as `\n` and `\t`. `\xHH
 the character with that hexadecimal code, and `\U` is followed by four hexadecimal digits.
 
 ```scheme
-> (format "100%%\tTAB\x41")
+> (format "100%%\tTAB\x41;")
 "100%\tTABA"
 ```
 

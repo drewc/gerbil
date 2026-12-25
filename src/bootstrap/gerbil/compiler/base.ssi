@@ -54,6 +54,9 @@ namespace: gxc
          (%#define-runtime
           current-compile-optimize
           gxc#current-compile-optimize)
+         (%#define-runtime
+          current-compile-fast-call
+          gxc#current-compile-fast-call)
          (%#define-runtime native-fixnum-bounds gxc#native-fixnum-bounds)
          (%#extern (macro-max-fixnum32 macro-max-fixnum32))
          (%#define-runtime portable-fixnum-bounds gxc#portable-fixnum-bounds)
@@ -96,7 +99,9 @@ namespace: gxc
           gxc#make-symbol-table
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax symbol-table)))
+                  (%#quote-syntax symbol-table))
+          type:
+          (%#ref gerbil/compiler/base~0~types#make-symbol-table))
          (%#define-runtime
           symbol-table-gensyms
           gxc#symbol-table-gensyms
@@ -231,6 +236,12 @@ namespace: gxc
           current-compile-warning-groups
           gxc#current-compile-warning-groups)
          (%#define-runtime compiler-warning-option gxc#compiler-warning-option)
+         (%#define-runtime current-module-pragmas gxc#current-module-pragmas)
+         (%#define-runtime current-body-pragmas gxc#current-body-pragmas)
+         (%#define-runtime warning-setting gxc#warning-setting)
+         (%#define-runtime pragma-options gxc#pragma-options)
+         (%#define-runtime collect-module-pragmas% gxc#collect-module-pragmas%)
+         (%#define-runtime with-body-pragmas gxc#with-body-pragmas)
          (%#define-runtime
           compile-warning
           gxc#compile-warning

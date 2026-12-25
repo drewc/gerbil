@@ -25,7 +25,7 @@ when tracing how a Gerbil value becomes a native argument.
 | [`CRYPTO_memcmp`](#crypto_memcmp) | Compare two byte vectors for equality. |
 | [`ENGINE?`](#engine) | Test whether the value represents an OpenSSL engine. |
 | [`ERR_error_string`](#err_error_string) | Render the diagnostic associated with an OpenSSL error code. |
-| [`ERR_func_error_string`](#err_func_error_string) | Look up the function component of an error code when available. |
+| [`ERR_func_error_string`](#err_func_error_string) | Return `#f`: OpenSSL 3 error codes have no function component. |
 | [`ERR_get_error`](#err_get_error) | Remove and return the oldest error code in the current thread's queue, or zero if empty. |
 | [`ERR_lib_error_string`](#err_lib_error_string) | Look up the library component of an error code. |
 | [`ERR_peek_last_error`](#err_peek_last_error) | Inspect the most recent error code without removing it from the queue. |
@@ -282,10 +282,10 @@ Render the diagnostic associated with an OpenSSL error code.
 #### ERR_func_error_string
 
 ```scheme def
-(def-C-lambda ERR_func_error_string (unsigned-long) char-string)
+(def-C-lambda ERR_func_error_string (unsigned-long) char-string "ffi_ERR_func_error_string")
 ```
 
-Look up the function component of an error code when available.
+Return `#f`, as OpenSSL 3 error codes have no function component. With LibreSSL, look it up.
 
 #### ERR_get_error
 
@@ -1125,7 +1125,7 @@ failure. Use [digest-copy](digest.md#digest-copy).
 #### EVP_MD_CTX_md
 
 ```scheme def
-(def-C-lambda EVP_MD_CTX_md (EVP_MD_CTX*) EVP_MD*)
+(def-C-lambda EVP_MD_CTX_md (EVP_MD_CTX*) EVP_MD* "ffi_EVP_MD_CTX_md")
 ```
 
 Return the digest algorithm associated with this context.
@@ -1595,10 +1595,10 @@ Test whether the value represents an incremental HMAC context.
 #### HMAC_CTX_new
 
 ```scheme def
-(def-C-lambda HMAC_CTX_new () HMAC_CTX*)
+(def-C-lambda HMAC_CTX_new () HMAC_CTX* "ffi_HMAC_CTX_new")
 ```
 
-Allocate a context for computing a message authentication code incrementally.
+Allocate a context for computing a message authentication code incrementally. With OpenSSL 3 it is an `EVP_MAC` context for HMAC; with LibreSSL, an `HMAC_CTX`.
 
 #### HMAC_Final
 

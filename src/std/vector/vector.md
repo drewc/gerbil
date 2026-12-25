@@ -117,6 +117,7 @@ discarding its results.
 
 ::: tip Examples:
 ```scheme
+> (import :std/list/list-builder)
 > (with-list-builder (c)
    (subvector-for-each
     c #(a b c d e f g h) start: 2 end: 5))

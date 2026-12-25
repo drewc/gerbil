@@ -11,7 +11,7 @@ alpine_image ?= localhost/gerbil/alpine-build:$(shell git rev-parse --short HEAD
 alpine_jobs = $(or $(GERBIL_BUILD_CORES),$(patsubst -j%,%,$(filter -j%,$(MAKEFLAGS))),1)
 
 alpine-image:
-	sh dist/docker/build-alpine.sh "$(docker)" "$(alpine_base)" "$(alpine_image)" "$(alpine_jobs)"
+	sh dist/container/alpine-build/build.sh "$(docker)" "$(alpine_base)" "$(alpine_image)" "$(alpine_jobs)"
 
 install:
 	DESTDIR="$(DESTDIR)" ./install.sh
@@ -71,6 +71,10 @@ doc-check:
 	./run.sh gxi doc/check-signatures-test.ss
 	./run.sh gxi doc/check-signatures.ss
 
+doc-examples:
+	./run.sh gxi doc/check-examples-test.ss
+	./run.sh gxi doc/check-examples.ss
+
 doc-app: doc-pages
 	if [ -d build-js/repl ]; then rm -rf build/doc/repl && cp -R build-js/repl build/doc/repl; \
 	else echo "no build-js/repl: the docs have no REPL"; fi
@@ -100,4 +104,4 @@ real-clean:
 	rm -rf bootstrap
 	cd src/gambit && make real-clean
 
-.PHONY: all build alpine-image install boot stage0 stage1 stdlib tools rebootstrap repl bash check doc doc-pages doc-index doc-check doc-app stdlib-clean tools-clean mostly-clean boot-clean clean real-clean
+.PHONY: all build alpine-image install boot stage0 stage1 stdlib tools rebootstrap repl bash check doc doc-pages doc-index doc-check doc-examples doc-app stdlib-clean tools-clean mostly-clean boot-clean clean real-clean

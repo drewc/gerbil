@@ -819,6 +819,7 @@ namespace: gerbil/core/contract
           (spec: 0 with-receiver with-receiver)
           (spec: 0 defmethod/c defmethod/c)
           (spec: 0 do-loop-result do-loop-result)
+          (spec: 0 definterface-extension-method definterface-extension-method)
           (spec: 0 alet*/c alet*/c)
           (spec: 0 do-loop-step do-loop-step)
           (spec: 0 TypedMOP TypedMOP)
@@ -930,7 +931,6 @@ namespace: gerbil/core/contract
            0
            with-interface-unchecked-method-signature
            with-interface-unchecked-method-signature)
-          (spec: 0 definterface-extension-method definterface-extension-method)
           (spec: 0 template-argument template-argument)
           (spec: 0 definterface-method definterface-method)
           (spec: 0 wrap-procedure-result wrap-procedure-result)
@@ -945,6 +945,7 @@ namespace: gerbil/core/contract
           (spec: 0 one-of one-of)
           (spec: 1 slot-result-type slot-result-type)
           (spec: 1 instantiated-arm-result instantiated-arm-result)
+          (spec: 1 extension-keywords? extension-keywords?)
           (spec: 1 get-slot-accessor get-slot-accessor)
           (spec: 1 declared-operation-result declared-operation-result)
           (spec: 1 dotted-identifier? dotted-identifier?)
@@ -953,9 +954,11 @@ namespace: gerbil/core/contract
           (spec: 1 declared-arm-result declared-arm-result)
           (spec: 1 call-signature call-signature)
           (spec: 1 !class-slot-default !class-slot-default)
+          (spec: 1 interface-extensions interface-extensions)
           (spec: 1 align-call-operands align-call-operands)
           (spec: 1 checked-fn-operands checked-fn-operands)
           (spec: 1 !class-slot-type !class-slot-type)
+          (spec: 1 extension-operands extension-operands)
           (spec: 1 template-slot-domain template-slot-domain)
           (spec:
            1
@@ -1062,6 +1065,10 @@ namespace: gerbil/core/contract
            type-constructor-info::apply-type-expander)
           (spec: 1 make-type-reference make-type-reference)
           (spec: 1 resolve-type-expression resolve-type-expression)
+          (spec:
+           1
+           class-type-info:::initializer-slots
+           class-type-info:::initializer-slots)
           (spec: 1 type-reference? type-reference?)
           (spec: 0 deftype deftype)
           (spec: 0 :list :list)
@@ -1139,6 +1146,9 @@ namespace: gerbil/core/contract
                     interface-info-prototype-call-macros
                     gerbil/core/contract~TypeInfo#interface-info-prototype-call-macros)
                    (%#define-runtime
+                    interface-info-extension-methods
+                    gerbil/core/contract~TypeInfo#interface-info-extension-methods)
+                   (%#define-runtime
                     interface-info-id
                     gerbil/core/contract~TypeInfo#interface-info-id)
                    (%#define-runtime
@@ -1192,6 +1202,9 @@ namespace: gerbil/core/contract
                    (%#define-runtime
                     interface-info-prototype-call-macros-set!
                     gerbil/core/contract~TypeInfo#interface-info-prototype-call-macros-set!)
+                   (%#define-runtime
+                    interface-info-extension-methods-set!
+                    gerbil/core/contract~TypeInfo#interface-info-extension-methods-set!)
                    (%#define-runtime
                     interface-info-id-set!
                     gerbil/core/contract~TypeInfo#interface-info-id-set!)
@@ -1247,6 +1260,9 @@ namespace: gerbil/core/contract
                     &interface-info-prototype-call-macros
                     gerbil/core/contract~TypeInfo#&interface-info-prototype-call-macros)
                    (%#define-runtime
+                    &interface-info-extension-methods
+                    gerbil/core/contract~TypeInfo#&interface-info-extension-methods)
+                   (%#define-runtime
                     &interface-info-id
                     gerbil/core/contract~TypeInfo#&interface-info-id)
                    (%#define-runtime
@@ -1300,6 +1316,9 @@ namespace: gerbil/core/contract
                    (%#define-runtime
                     &interface-info-prototype-call-macros-set!
                     gerbil/core/contract~TypeInfo#&interface-info-prototype-call-macros-set!)
+                   (%#define-runtime
+                    &interface-info-extension-methods-set!
+                    gerbil/core/contract~TypeInfo#&interface-info-extension-methods-set!)
                    (%#define-runtime
                     &interface-info-id-set!
                     gerbil/core/contract~TypeInfo#&interface-info-id-set!)
@@ -1373,6 +1392,9 @@ namespace: gerbil/core/contract
                     template-interface-info-prototype-call-macros
                     gerbil/core/contract~TypeInfo#template-interface-info-prototype-call-macros)
                    (%#define-runtime
+                    template-interface-info-extension-methods
+                    gerbil/core/contract~TypeInfo#template-interface-info-extension-methods)
+                   (%#define-runtime
                     template-interface-info-id
                     gerbil/core/contract~TypeInfo#template-interface-info-id)
                    (%#define-runtime
@@ -1429,6 +1451,9 @@ namespace: gerbil/core/contract
                    (%#define-runtime
                     template-interface-info-prototype-call-macros-set!
                     gerbil/core/contract~TypeInfo#template-interface-info-prototype-call-macros-set!)
+                   (%#define-runtime
+                    template-interface-info-extension-methods-set!
+                    gerbil/core/contract~TypeInfo#template-interface-info-extension-methods-set!)
                    (%#define-runtime
                     template-interface-info-id-set!
                     gerbil/core/contract~TypeInfo#template-interface-info-id-set!)
@@ -1487,6 +1512,9 @@ namespace: gerbil/core/contract
                     &template-interface-info-prototype-call-macros
                     gerbil/core/contract~TypeInfo#&template-interface-info-prototype-call-macros)
                    (%#define-runtime
+                    &template-interface-info-extension-methods
+                    gerbil/core/contract~TypeInfo#&template-interface-info-extension-methods)
+                   (%#define-runtime
                     &template-interface-info-id
                     gerbil/core/contract~TypeInfo#&template-interface-info-id)
                    (%#define-runtime
@@ -1543,6 +1571,9 @@ namespace: gerbil/core/contract
                    (%#define-runtime
                     &template-interface-info-prototype-call-macros-set!
                     gerbil/core/contract~TypeInfo#&template-interface-info-prototype-call-macros-set!)
+                   (%#define-runtime
+                    &template-interface-info-extension-methods-set!
+                    gerbil/core/contract~TypeInfo#&template-interface-info-extension-methods-set!)
                    (%#define-runtime
                     &template-interface-info-id-set!
                     gerbil/core/contract~TypeInfo#&template-interface-info-id-set!)
@@ -1610,6 +1641,9 @@ namespace: gerbil/core/contract
                     instantiated-interface-info-prototype-call-macros
                     gerbil/core/contract~TypeInfo#instantiated-interface-info-prototype-call-macros)
                    (%#define-runtime
+                    instantiated-interface-info-extension-methods
+                    gerbil/core/contract~TypeInfo#instantiated-interface-info-extension-methods)
+                   (%#define-runtime
                     instantiated-interface-info-id
                     gerbil/core/contract~TypeInfo#instantiated-interface-info-id)
                    (%#define-runtime
@@ -1663,6 +1697,9 @@ namespace: gerbil/core/contract
                    (%#define-runtime
                     instantiated-interface-info-prototype-call-macros-set!
                     gerbil/core/contract~TypeInfo#instantiated-interface-info-prototype-call-macros-set!)
+                   (%#define-runtime
+                    instantiated-interface-info-extension-methods-set!
+                    gerbil/core/contract~TypeInfo#instantiated-interface-info-extension-methods-set!)
                    (%#define-runtime
                     instantiated-interface-info-id-set!
                     gerbil/core/contract~TypeInfo#instantiated-interface-info-id-set!)
@@ -1718,6 +1755,9 @@ namespace: gerbil/core/contract
                     &instantiated-interface-info-prototype-call-macros
                     gerbil/core/contract~TypeInfo#&instantiated-interface-info-prototype-call-macros)
                    (%#define-runtime
+                    &instantiated-interface-info-extension-methods
+                    gerbil/core/contract~TypeInfo#&instantiated-interface-info-extension-methods)
+                   (%#define-runtime
                     &instantiated-interface-info-id
                     gerbil/core/contract~TypeInfo#&instantiated-interface-info-id)
                    (%#define-runtime
@@ -1771,6 +1811,9 @@ namespace: gerbil/core/contract
                    (%#define-runtime
                     &instantiated-interface-info-prototype-call-macros-set!
                     gerbil/core/contract~TypeInfo#&instantiated-interface-info-prototype-call-macros-set!)
+                   (%#define-runtime
+                    &instantiated-interface-info-extension-methods-set!
+                    gerbil/core/contract~TypeInfo#&instantiated-interface-info-extension-methods-set!)
                    (%#define-runtime
                     &instantiated-interface-info-id-set!
                     gerbil/core/contract~TypeInfo#&instantiated-interface-info-id-set!)
@@ -3028,6 +3071,81 @@ namespace: gerbil/core/contract
                    (%#define-runtime
                     restore-procedure-arms
                     gerbil/core/contract~TypeInfo#restore-procedure-arms)
+                   (%#define-runtime
+                    interface-extension::t
+                    gerbil/core/contract~TypeInfo#interface-extension::t)
+                   (%#define-runtime
+                    interface-extension?
+                    gerbil/core/contract~TypeInfo#interface-extension?)
+                   (%#define-runtime
+                    make-interface-extension
+                    gerbil/core/contract~TypeInfo#make-interface-extension)
+                   (%#define-runtime
+                    interface-extension-interface
+                    gerbil/core/contract~TypeInfo#interface-extension-interface)
+                   (%#define-runtime
+                    interface-extension-method
+                    gerbil/core/contract~TypeInfo#interface-extension-method)
+                   (%#define-runtime
+                    interface-extension-procedure
+                    gerbil/core/contract~TypeInfo#interface-extension-procedure)
+                   (%#define-runtime
+                    interface-extension-receiver
+                    gerbil/core/contract~TypeInfo#interface-extension-receiver)
+                   (%#define-runtime
+                    interface-extension-interface-set!
+                    gerbil/core/contract~TypeInfo#interface-extension-interface-set!)
+                   (%#define-runtime
+                    interface-extension-method-set!
+                    gerbil/core/contract~TypeInfo#interface-extension-method-set!)
+                   (%#define-runtime
+                    interface-extension-procedure-set!
+                    gerbil/core/contract~TypeInfo#interface-extension-procedure-set!)
+                   (%#define-runtime
+                    interface-extension-receiver-set!
+                    gerbil/core/contract~TypeInfo#interface-extension-receiver-set!)
+                   (%#define-runtime
+                    &interface-extension-interface
+                    gerbil/core/contract~TypeInfo#&interface-extension-interface)
+                   (%#define-runtime
+                    &interface-extension-method
+                    gerbil/core/contract~TypeInfo#&interface-extension-method)
+                   (%#define-runtime
+                    &interface-extension-procedure
+                    gerbil/core/contract~TypeInfo#&interface-extension-procedure)
+                   (%#define-runtime
+                    &interface-extension-receiver
+                    gerbil/core/contract~TypeInfo#&interface-extension-receiver)
+                   (%#define-runtime
+                    &interface-extension-interface-set!
+                    gerbil/core/contract~TypeInfo#&interface-extension-interface-set!)
+                   (%#define-runtime
+                    &interface-extension-method-set!
+                    gerbil/core/contract~TypeInfo#&interface-extension-method-set!)
+                   (%#define-runtime
+                    &interface-extension-procedure-set!
+                    gerbil/core/contract~TypeInfo#&interface-extension-procedure-set!)
+                   (%#define-runtime
+                    &interface-extension-receiver-set!
+                    gerbil/core/contract~TypeInfo#&interface-extension-receiver-set!)
+                   (%#define-syntax
+                    interface-extension
+                    |gerbil/core/contract~TypeInfo[:0:]#interface-extension|)
+                   (%#begin (%#define-runtime
+                             register-interface-extension!__%
+                             gerbil/core/contract~TypeInfo#register-interface-extension!__%)
+                            (%#begin (%#define-runtime
+                                      register-interface-extension!__0
+                                      gerbil/core/contract~TypeInfo#register-interface-extension!__0)
+                                     (%#define-runtime
+                                      register-interface-extension!
+                                      gerbil/core/contract~TypeInfo#register-interface-extension!)))
+                   (%#begin (%#define-runtime
+                             interface-extension:::repr
+                             gerbil/core/contract~TypeInfo#interface-extension:::repr)
+                            (%#define-runtime
+                             interface-extension:::repr::specialize
+                             gerbil/core/contract~TypeInfo#interface-extension:::repr::specialize))
                    (%#begin (%#define-runtime
                              restore-signature__%
                              gerbil/core/contract~TypeInfo#restore-signature__%)
@@ -3417,6 +3535,12 @@ namespace: gerbil/core/contract
                     (%#define-runtime
                      resolve-type-expression
                      |gerbil/core/contract~TypeReference[1]#resolve-type-expression|)
+                    (%#begin (%#define-runtime
+                              class-type-info:::initializer-slots
+                              |gerbil/core/contract~TypeReference[1]#class-type-info:::initializer-slots|)
+                             (%#define-runtime
+                              class-type-info:::initializer-slots::specialize
+                              |gerbil/core/contract~TypeReference[1]#class-type-info:::initializer-slots::specialize|))
                     (%#define-runtime
                      resolve-type->identifier
                      |gerbil/core/contract~TypeReference[1]#resolve-type->identifier|)
@@ -3847,6 +3971,15 @@ namespace: gerbil/core/contract
                      checked-fn-operands
                      |gerbil/core/contract~Using[1]#checked-fn-operands|)
                     (%#define-runtime
+                     interface-extensions
+                     |gerbil/core/contract~Using[1]#interface-extensions|)
+                    (%#define-runtime
+                     extension-keywords?
+                     |gerbil/core/contract~Using[1]#extension-keywords?|)
+                    (%#define-runtime
+                     extension-operands
+                     |gerbil/core/contract~Using[1]#extension-operands|)
+                    (%#define-runtime
                      qualified-interface
                      |gerbil/core/contract~Using[1]#qualified-interface|)
                     (%#define-runtime
@@ -4132,8 +4265,8 @@ namespace: gerbil/core/contract
                     with-dispatch-arguments
                     |gerbil/core/contract~Interface[:0:]#with-dispatch-arguments|)
                    (%#define-syntax
-                    definterface-extension-method
-                    |gerbil/core/contract~Interface[:0:]#definterface-extension-method|)
+                    define-interface-extension
+                    |gerbil/core/contract~Interface[:0:]#define-interface-extension|)
                    (%#begin-syntax
                     (%#begin (%#define-runtime
                               procedure-formal-info:::argument-type
@@ -4195,6 +4328,10 @@ namespace: gerbil/core/contract
                     (spec: 0 TypedMOP TypedMOP)
                     (spec: 0 do-loop-step do-loop-step)
                     (spec: 0 alet*/c alet*/c)
+                    (spec:
+                     0
+                     definterface-extension-method
+                     definterface-extension-method)
                     (spec: 0 do-loop-result do-loop-result)
                     (import: (in: #f TypedMOP))
                     (phi: 1 #t))
@@ -4247,6 +4384,9 @@ namespace: gerbil/core/contract
                    (%#define-syntax
                     call-case-procedure
                     |gerbil/core/contract~TypedDefinitions[:0:]#call-case-procedure|)
+                   (%#define-syntax
+                    definterface-extension-method
+                    |gerbil/core/contract~TypedDefinitions[:0:]#definterface-extension-method|)
                    (%#define-syntax
                     defspecializer
                     |gerbil/core/contract~TypedDefinitions[:0:]#defspecializer|)

@@ -59,6 +59,7 @@ See [`Address`](../address.md#address) in the Network addresses reference.
    (port     :- :fixnum)
    (resolved :- (List InetAddress)))
   transparent: #t
+  equal: (host port)
   acyclic: #t
   constructor: :init!
   final: #t)

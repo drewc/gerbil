@@ -86,7 +86,7 @@ error to mutate the string returned by `current-directory`.
 
 For example under UNIX:
 
-```scheme
+```scheme nocheck
 > (current-directory)
 "/Users/feeley/gambit/doc/"
 > (current-directory "..")
@@ -116,7 +116,7 @@ relative paths.  Components of the paths *path* and
 
 For example under UNIX:
 
-```scheme
+```scheme nocheck
 > (path-expand "foo")
 "/Users/feeley/gambit/doc/foo"
 > (path-expand "~/foo")
@@ -162,7 +162,7 @@ relative paths are typically easier to read than long absolute paths.
 
 For example under UNIX:
 
-```scheme
+```scheme nocheck
 > (path-expand "../foo")
 "/Users/feeley/gambit/doc/../foo"
 > (path-normalize "../foo")
@@ -202,7 +202,7 @@ with the volume stripped off.
 
 For example under UNIX:
 
-```scheme
+```scheme nocheck
 > (path-extension "/tmp/foo")
 ""
 > (path-extension "/tmp/foo.txt")
@@ -258,7 +258,7 @@ Here are the settings allowed:
 
 For example:
 
-```scheme
+```scheme nocheck
 > (create-directory "newdir")
 > (create-temporary-directory "~/foo")
 "/Users/feeley/foo91992"
@@ -292,7 +292,7 @@ allowed:
 
 For example:
 
-```scheme
+```scheme nocheck
 > (create-fifo "fifo")
 > (define a (open-input-file "fifo"))
 > (define b (open-output-file "fifo"))
@@ -420,7 +420,7 @@ settings allowed:
 
 For example:
 
-```scheme
+```scheme nocheck
 > (directory-files)
 ("complex" "README" "simple")
 > (directory-files "../include")
@@ -452,7 +452,7 @@ the shell `cmd.exe` is usually invoked.
 
 For example under UNIX:
 
-```scheme
+```scheme nocheck
 > (shell-command "ls -sk f*.scm")
 4 fact.scm   4 fib.scm
 0
@@ -464,7 +464,7 @@ For example under UNIX:
 
 For example under Windows:
 
-```scheme
+```scheme nocheck
 > (shell-command "echo x\\\\\\\\y %HOME%" #t)
 (0 . "x\\\\\\\\y C:\\Users\\feeley\r\n")
 ```
@@ -562,7 +562,7 @@ If *new-value* is not specified the binding is removed.
 
 For example under UNIX:
 
-```scheme
+```scheme nocheck
 > (getenv "HOME")
 "/Users/feeley"
 > (getenv "DOES_NOT_EXIST" #f)
@@ -619,7 +619,7 @@ time object.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (current-time)
 #<time #2>
 > (time? (current-time))
@@ -660,7 +660,7 @@ since the program was started.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (process-times)
 #f64(.02794 .021754 .159926176071167)
 > (cpu-time)
@@ -687,7 +687,7 @@ not specified, *port* defaults to the interaction channel
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define (f x)
     (let loop ((x x) (lst '()))
       (if (= x 0)
@@ -723,7 +723,7 @@ an existing file.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-exists? "nofile")
 #f
 ```
@@ -749,7 +749,7 @@ rather than the file it links to.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info "/dev/tty")
 #<file-info #2
    type: character-special
@@ -778,7 +778,7 @@ record and `#f` otherwise.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info? (file-info "/dev/tty"))
 #t
 > (file-info? 123)
@@ -806,7 +806,7 @@ The following types are possible:
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info-type (file-info "/dev/tty"))
 character-special
 > (file-info-type (file-info "/dev"))
@@ -824,7 +824,7 @@ Returns the device field of the file-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info-device (file-info "/dev/tty"))
 19513156
 ```
@@ -840,7 +840,7 @@ Returns the inode field of the file-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info-inode (file-info "/dev/tty"))
 20728196
 ```
@@ -856,7 +856,7 @@ Returns the mode field of the file-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info-mode (file-info "/dev/tty"))
 438
 ```
@@ -872,7 +872,7 @@ Returns the number-of-links field of the file-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info-number-of-links (file-info "/dev/tty"))
 1
 ```
@@ -888,7 +888,7 @@ Returns the owner field of the file-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info-owner (file-info "/dev/tty"))
 0
 ```
@@ -904,7 +904,7 @@ Returns the group field of the file-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info-group (file-info "/dev/tty"))
 0
 ```
@@ -920,7 +920,7 @@ Returns the size field of the file-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info-size (file-info "/dev/tty"))
 0
 ```
@@ -936,7 +936,7 @@ Returns the last-access-time field of the file-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info-last-access-time (file-info "/dev/tty"))
 #<time #2>
 ```
@@ -952,7 +952,7 @@ Returns the last-modification-time field of the file-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info-last-modification-time (file-info "/dev/tty"))
 #<time #2>
 ```
@@ -968,7 +968,7 @@ Returns the last-change-time field of the file-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info-last-change-time (file-info "/dev/tty"))
 #<time #2>
 ```
@@ -984,7 +984,7 @@ Returns the attributes field of the file-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info-attributes (file-info "/dev/tty"))
 128
 ```
@@ -1000,7 +1000,7 @@ Returns the creation-time field of the file-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (file-info-creation-time (file-info "/dev/tty"))
 #<time #2>
 ```
@@ -1046,7 +1046,7 @@ is set to *mtime*.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define (t path)
     (list (time->seconds (file-last-access-time path))
           (time->seconds (file-last-modification-time path))))
@@ -1082,7 +1082,7 @@ id (GID), and the group's members (list of symbolic user names).
 
 For example:
 
-```scheme
+```scheme nocheck
 > (group-info "staff")
 #<group-info #2 name: "staff" gid: 20 members: ("root")>
 > (group-info 29)
@@ -1106,7 +1106,7 @@ record and `#f` otherwise.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (group-info? (group-info "daemon"))
 #t
 > (group-info? 123)
@@ -1124,7 +1124,7 @@ Returns the symbolic name field of the group-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (group-info-name (group-info 29))
 "certusers"
 ```
@@ -1140,7 +1140,7 @@ Returns the group id field of the group-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (group-info-gid (group-info "staff"))
 20
 ```
@@ -1156,7 +1156,7 @@ Returns the members field of the group-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (group-info-members (group-info "staff"))
 ("root")
 ```
@@ -1173,7 +1173,7 @@ This procedure returns the user's name as a string.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (user-name)
 "feeley"
 ```
@@ -1193,7 +1193,7 @@ directory, and the user's login shell.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (user-info "feeley")
 #<user-info #2
    name: "feeley"
@@ -1219,7 +1219,7 @@ record and `#f` otherwise.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (user-info? (user-info "feeley"))
 #t
 > (user-info? 123)
@@ -1237,7 +1237,7 @@ Returns the symbolic name field of the user-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (user-info-name (user-info 0))
 "root"
 ```
@@ -1253,7 +1253,7 @@ Returns the user id field of the user-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (user-info-uid (user-info "feeley"))
 506
 ```
@@ -1269,7 +1269,7 @@ Returns the group id field of the user-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (user-info-gid (user-info "feeley"))
 506
 ```
@@ -1285,7 +1285,7 @@ Returns the home directory field of the user-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (user-info-home (user-info 0))
 "/var/root"
 ```
@@ -1301,7 +1301,7 @@ Returns the shell field of the user-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (user-info-shell (user-info 0))
 "/bin/sh"
 ```
@@ -1318,7 +1318,7 @@ This procedure returns the machine's host name as a string.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (host-name)
 "mega.iro.umontreal.ca"
 ```
@@ -1338,7 +1338,7 @@ list of IP addresses for this machine.  An exception is raised when
 
 For example:
 
-```scheme
+```scheme nocheck
 > (host-info "www.google.com")
 #<host-info #2
    name: "www.l.google.com"
@@ -1360,7 +1360,7 @@ record and `#f` otherwise.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (host-info? (host-info "www.google.com"))
 #t
 > (host-info? 123)
@@ -1378,7 +1378,7 @@ Returns the official name field of the host-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (host-info-name (host-info "www.google.com"))
 "www.l.google.com"
 ```
@@ -1394,7 +1394,7 @@ Returns the aliases field of the host-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (host-info-aliases (host-info "www.google.com"))
 ("www.google.com")
 ```
@@ -1411,7 +1411,7 @@ denoting IP addresses.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (host-info-addresses (host-info "www.google.com"))
 (#u8(66 249 85 99) #u8(66 249 85 104))
 ```
@@ -1433,7 +1433,7 @@ list of address-information records is returned.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (address-infos host: "ftp.at.debian.org")
 (#<address-info #2
     family: INET6
@@ -1499,7 +1499,7 @@ record and `#f` otherwise.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (map address-info?
        (address-infos host: "ftp.at.debian.org"))
 (#t #t #t #t)
@@ -1518,7 +1518,7 @@ Returns the family field of the address-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (map address-info-family
        (address-infos host: "ftp.at.debian.org"))
 (INET6 INET6 INET INET)
@@ -1535,7 +1535,7 @@ Returns the socket-type field of the address-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (map address-info-socket-type
        (address-infos host: "ftp.at.debian.org"))
 (DGRAM STREAM DGRAM STREAM)
@@ -1552,7 +1552,7 @@ Returns the protocol field of the address-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (map address-info-protocol
        (address-infos host: "ftp.at.debian.org"))
 (UDP TCP UDP TCP)
@@ -1569,7 +1569,7 @@ Returns the socket-info field of the address-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (map address-info-socket-info
        (address-infos host: "ftp.at.debian.org"))
 (#<socket-info #2
@@ -1609,7 +1609,7 @@ the database.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (service-info "http")
 #<service-info #2
    name: "http"
@@ -1635,7 +1635,7 @@ record and `#f` otherwise.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (service-info? (service-info "http"))
 #t
 > (service-info? 123)
@@ -1653,7 +1653,7 @@ Returns the symbolic name field of the service-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (service-info-name (service-info 80))
 "http"
 ```
@@ -1669,7 +1669,7 @@ Returns the aliases field of the service-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (service-info-aliases (service-info "http"))
 ("www" "www-http")
 ```
@@ -1685,7 +1685,7 @@ record *service-info*.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (service-info-port-number (service-info "http"))
 80
 ```
@@ -1701,7 +1701,7 @@ record *service-info*.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (service-info-protocol (service-info "http"))
 "udp"
 ```
@@ -1724,7 +1724,7 @@ raised when *protocol-name-or-id* does not appear in the database.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (protocol-info "tcp")
 #<protocol-info #2 name: "tcp" aliases: ("TCP") number: 6>
 > (protocol-info 6)
@@ -1742,7 +1742,7 @@ record and `#f` otherwise.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (protocol-info? (protocol-info "tcp"))
 #t
 > (protocol-info? 123)
@@ -1760,7 +1760,7 @@ Returns the symbolic name field of the protocol-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (protocol-info-name (protocol-info 6))
 "tcp"
 ```
@@ -1776,7 +1776,7 @@ Returns the aliases field of the protocol-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (protocol-info-aliases (protocol-info "tcp"))
 ("TCP")
 ```
@@ -1792,7 +1792,7 @@ Returns the protocol number field of the protocol-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (protocol-info-number (protocol-info "tcp"))
 6
 ```
@@ -1815,7 +1815,7 @@ raised when *network-name-or-id* does not appear in the database.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (network-info "loopback")
 #<network-info #2
    name: "loopback"
@@ -1839,7 +1839,7 @@ record and `#f` otherwise.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (network-info? (network-info "loopback"))
 #t
 > (network-info? 123)
@@ -1857,7 +1857,7 @@ Returns the symbolic name field of the network-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (network-info-name (network-info 127))
 "loopback"
 ```
@@ -1873,7 +1873,7 @@ Returns the aliases field of the network-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (network-info-aliases (network-info "loopback"))
 ("loopback-net")
 ```
@@ -1889,7 +1889,7 @@ Returns the network number field of the network-information record
 
 For example:
 
-```scheme
+```scheme nocheck
 > (network-info-number (network-info "loopback"))
 127
 ```

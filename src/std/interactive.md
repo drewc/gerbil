@@ -16,7 +16,7 @@ enough to see where a binding came from.
 
 ### Reading the documentation
 
-```scheme
+```scheme nocheck
 > (@doc list-sort)
 ;; :gambit-doc/pairs-and-lists  (src/gambit-doc/pairs-and-lists.md:476)
 ### list-sort list-sort!
@@ -137,6 +137,12 @@ Match non-builtin module paths already loaded in the process. This does not sear
 ```
 
 Expand a `reload1!` form per module, in order. Top-level initialization can run again.
+
+Compiled modules that call the reloaded module may use `##fast-call`,
+which skips the arity check. After a reload from source, such a caller
+can crash the process. Do a clean build of the code you reload with
+`GERBIL_BUILD_NO_FAST_CALL=1` set, or compile it with `gxc -no-fast-call`;
+see [Reloading compiled callers](../tools/gxc.md#reloading-compiled-callers).
 
 #### reload-all!
 

@@ -75,7 +75,8 @@ on each call. Otherwise the thunk returns `v-or-fn`.
 > (def fn (always 5))
 > (list (fn) (fn) (fn))
 (5 5 5)
-
+```
+```scheme nocheck
 > (def fn (always random-integer 10))
 > [(fn) (fn) (fn)]
 (4 3 8)
@@ -318,9 +319,8 @@ of a matching sequence. The list elements are compared using `equal?`.
 2
 
 > (let (fn (pred-sequence [1 2]))
-    (fn 0)  ; #f
-    (fn 1)  ; #f
-    (fn 2)) ; #t
+    [(fn 0) (fn 1) (fn 2)])
+(#f #f #t)
 ```
 :::
 
@@ -376,7 +376,8 @@ it to `args` once per element and collect the results. The count must be a fixnu
 
 > (repeat (lambda () 10) 3)
 (10 10 10)
-
+```
+```scheme nocheck
 > (repeat random-integer 3 10)
 (8 3 5)
 ```

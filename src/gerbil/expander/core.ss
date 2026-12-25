@@ -76,7 +76,9 @@ namespace: gx
 
 (defmethod {:init! phi-context}
   (lambda (self id (super (current-expander-context)) (view #f))
-    (struct-instance-init! self id (or view (make-symbolic-table #f 0)) super)))
+    (set! self.id id)
+    (set! self.table (or view (make-symbolic-table #f 0)))
+    (set! self.super super)))
 
 (defmethod {:init! local-context}
   (lambda (self (super (current-expander-context)))
@@ -84,7 +86,9 @@ namespace: gx
            (table (if super
                     (make-local-view id (&expander-context-table super) super)
                     (make-symbolic-table #f 0))))
-      (struct-instance-init! self id table super))))
+      (set! self.id id)
+      (set! self.table table)
+      (set! self.super super))))
 
 ;; bindings
 (defstruct binding (id key phi properties)

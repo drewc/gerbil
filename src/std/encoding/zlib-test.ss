@@ -24,8 +24,8 @@
               (loaded []) (opens 0) (ends 0) (reads 0))
           (def (instrument form)
             (cond
-             ((equal? form '(open-inflate-reader input-buffer))
-              '((current-reader-hook) input-buffer))
+             ((equal? form '(open-inflate-reader input-buffer raw: raw?))
+              '((current-reader-hook) input-buffer raw: raw?))
              ((and (pair? form) (memq (car form) '(__open-deflate __open-inflate)))
               (set! opens (+ opens 1))
               `((current-open-hook) ,(cadr form) ,(caddr form)))
@@ -65,7 +65,7 @@
                  (export open-deflate-writer open-inflate-reader uncompress
                          current-open-hook current-end-hook current-reader-hook current-read-hook)
                  (extern namespace: std/encoding/zlib
-                   make_z_stream inflateInit deflateInit deflateInit_gz
+                   make_z_stream inflateInit inflateInit_raw deflateInit deflateInit_gz deflateInit_raw
                    inflateEnd deflateEnd z_stream_msg
                    Z_OK Z_DEFAULT_COMPRESSION Z_SYNC_FLUSH Z_NO_FLUSH)
                  (def current-open-hook (make-parameter (lambda (native borrowed) (error "unarmed hook"))))
@@ -339,8 +339,8 @@
            (let ((object #f) (native #f))
              (parameterize
                  ((source#current-reader-hook
-                   (lambda (input)
-                     (let (reader (open-inflate-reader input))
+                   (lambda (input raw: (raw? #f))
+                     (let (reader (open-inflate-reader input raw: raw?))
                        (set! object (interface-instance-object reader))
                        (set! native (slot-ref object 'zstream))
                        reader)))
@@ -373,6 +373,33 @@
                           (cons data r)))))
            (check (uncompress (compress data)) => data)
              (check (uncompress (compress-gz data)) => data)))
+       (test-case "raw deflate has no header or trailer"
+         (let* ((data (string->utf8 "the quick brown fox jumped over the fence"))
+                (large (append-u8vectors (for/fold (r []) (i (in-range 10000)) (cons data r)))))
+           (check (uncompress (compress data raw: #t) raw: #t) => data)
+           (check (uncompress (compress large raw: #t) raw: #t) => large)
+           (check (uncompress (compress (u8vector) raw: #t) raw: #t) => (u8vector))
+           ;; what zlib.compressobj(9, zlib.DEFLATED, -15) gives in Python
+           (check (uncompress (u8vector 203 72 205 201 201 215 81 40 74 44 87 72 73 77 203 73 44 73 5 0)
+                              raw: #t)
+                  => (string->utf8 "hello, raw deflate"))
+           ;; a zlib stream is 6 bytes longer: its 2 byte header and 4 byte Adler-32
+           (check (- (u8vector-length (compress data)) (u8vector-length (compress data raw: #t)))
+                  => 6)
+           (check-exception (compress data gzip: #t raw: #t) ContractViolation?)))
+       (test-case "crc32"
+         (check (crc32 "123456789") => #xcbf43926)
+         (check (crc32 (u8vector)) => 0)
+         (check (crc32 "naïve café") => #x69eb83d5)
+         (check (crc32 (string->utf8 "0123456789") 0 1 10) => (crc32 "123456789"))
+         (check (crc32 "6789" (crc32 "12345")) => #xcbf43926)
+         (let (big (make-u8vector 100000 255))
+           (check (crc32 big 0 50000) => (crc32 (make-u8vector 50000 255)))
+           (check (crc32 big (crc32 big 0 0 99999) 99999) => (crc32 big)))
+         (check-exception (crc32 'foo) ContractViolation?)
+         (check-exception (crc32 "x" -1) ContractViolation?)
+         (check-exception (crc32 "x" #x100000000) ContractViolation?)
+         (check-exception (crc32 "x" 0 0 2) ContractViolation?))
        (test-case "fragmented inflate honors minimum reads and never reports false EOF"
          (let (data (string->utf8 "fragmented compressed input with a minimum read"))
            (for* ((gzip? [#f #t])

@@ -60,13 +60,11 @@
             (let (raw (__open-raw-device 'signal-handler read-fd DIRECTION-IN))
               (set! device (OSDevice raw read-fd DIRECTION-IN)))
             (ffi-set-signal-write-fd! write-fd)
-            (struct-instance-init!
-             self
-             (make-vector SIGMAX #f)
-             (make-vector SIGMAX #f)
-             (:- device OSDevice)
-             write-fd
-             (make-mutex 'signal-handler))
+            (set! self.handlers (make-vector SIGMAX #f))
+            (set! self.actions (make-vector SIGMAX #f))
+            (set! self.device (:- device OSDevice))
+            (set! self.write-fd write-fd)
+            (set! self.mx (make-mutex 'signal-handler))
             ;; TODO: coordinate fork-and-continue support with the runtime and
             ;; :std/sync/threads. A native fork inherits dispositions and pipe
             ;; descriptors, but not other native threads; child wakeups can reach
@@ -337,7 +335,10 @@ END-C
               (default-handlers (make-vector SIGMAX no-signal-handler))
               (kq (kqueue))
               (mx (make-mutex 'signal-handler)))
-         (struct-instance-init! self handlers default-handlers kq mx)
+         (set! self.handlers handlers)
+         (set! self.default-handlers default-handlers)
+         (set! self.kq kq)
+         (set! self.mx mx)
          (spawn/name 'signal-handler signal-handler-wait self))))
 
    (def (signal-handler-wait (sh : signal-handler))

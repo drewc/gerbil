@@ -7,36 +7,42 @@ tools and the libraries listed under [Installation](./README.md#installation).
 
 ## Build from source
 
-Install the developer tools with `xcode-select --install` if necessary.
-With Homebrew you can put the dependency prefixes on the include and
-library search paths explicitly. This also covers libraries installed
-outside the system search path.
+Install the developer tools with `xcode-select --install` if necessary,
+and the libraries with Homebrew. `pkg-config` tells the build where they
+are; `openssl@3` isn't in its default path.
 
 ```sh
-brew install openssl@3 sqlite zlib
-ssl=$(brew --prefix openssl@3)
-sqlite=$(brew --prefix sqlite)
-zlib=$(brew --prefix zlib)
-export CFLAGS="-I$ssl/include -I$sqlite/include -I$zlib/include ${CFLAGS:-}"
-export LDFLAGS="-L$ssl/lib -L$sqlite/lib -L$zlib/lib ${LDFLAGS:-}"
+brew install pkgconf openssl@3 sqlite
+export PKG_CONFIG_PATH="$(brew --prefix openssl@3)/lib/pkgconfig:$(brew --prefix sqlite)/lib/pkgconfig"
 ```
 
-From the Gerbil checkout, build with the selected toolchain.
+With MacPorts:
+
+```sh
+sudo port install pkgconfig openssl3 sqlite3 zlib
+export PKG_CONFIG_PATH=/opt/local/libexec/openssl3/lib/pkgconfig:/opt/local/lib/pkgconfig
+```
+
+From the Gerbil checkout, build with the selected toolchain. Set the
+number of jobs with `GERBIL_BUILD_CORES`: the `make` of macOS doesn't
+pass on the number of its `-j`.
 
 ```sh
 ./configure --prefix="$HOME/opt/gerbil"
-make -j4
+GERBIL_BUILD_CORES=4 make
 make install
 export PATH="$HOME/opt/gerbil/bin:$PATH"
 gerbil version
 ```
 
-For MacPorts, substitute its include and library directories. If you
-use an alternative C compiler, select it with `CC` before configuration.
-The Gerbil compiler driver links with the same compiler; set `GERBIL_GCC`
-only to use a different one. Use a toolchain
+If you use an alternative C compiler, select it with `CC` before
+configuration. The Gerbil compiler driver links with the same compiler;
+set `GERBIL_GCC` only to use a different one. Use a toolchain
 and libraries built for the same architecture, particularly if you have
 both Intel and Apple Silicon installations on your machine.
+
+If GCC can't create executables after an update of macOS or of the
+developer tools, reinstall it: it was built for an SDK that is gone.
 
 ## Check the toolchain
 

@@ -21,7 +21,8 @@
           (vector-set! dec (char->integer a) i))
         (iota (string-length str))
         alpha)
-      (struct-instance-init! self enc dec))))
+      (set! self.enc enc)
+      (set! self.dec dec))))
 
 (def (alphabet-encode ab i)
   (vector-ref (&alphabet-enc ab) i))

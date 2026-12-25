@@ -8,7 +8,12 @@
 (
  ("with-exception-handler"
   ("#<type-exception #2>10"
-   "#<RuntimeException #2 continuation: #<continuation #3> exception: #<type-exception #4>>10"))
+   "#<RuntimeException #2 continuation: #<continuation #3> exception: #<type-exception #4>>10")
+  ;; the last example is an infinite loop
+  ("```scheme
+> (with-exception-handler"
+   "```scheme nocheck
+> (with-exception-handler"))
  ("with-exception-catcher"
   ("#<type-exception #2>5"
    "#<RuntimeException #2 continuation: #<continuation #3> exception: #<type-exception #4>>5")
@@ -478,4 +483,393 @@ allocates by length and `f64vector` takes the elements directly. `f64vector-set`
 returns an updated copy and `f64vector-set!` changes the original.")
  ("vectors.md"
   ("> (v)" "> v"))
+ ("char->integer"
+  ("> (integer->char (char->integer #\\u1234))
+#\\u1234"
+   "> (integer->char (char->integer #\\u1234))
+#\\ሴ"))
+ ("current-exception-handler"
+  ("```scheme
+> (current-exception-handler)"
+   "```scheme nocheck
+> (current-exception-handler)"))
+ ("random-integer"
+  ("```scheme
+> (random-integer 100)"
+   "```scheme nocheck
+> (random-integer 100)"))
+ ("random-real"
+  ("```scheme
+> (random-real)"
+   "```scheme nocheck
+> (random-real)"))
+ ("random-u8vector"
+  ("```scheme
+> (random-u8vector 10)"
+   "```scheme nocheck
+> (random-u8vector 10)"))
+ ("random-f64vector"
+  ("```scheme
+> (random-f64vector 3)"
+   "```scheme nocheck
+> (random-f64vector 3)"))
+ ("random-source-state-ref"
+  ("```scheme
+> (define s (random-source-state-ref default-random-source))"
+   "```scheme nocheck
+> (define s (random-source-state-ref default-random-source))"))
+ ("random-source-randomize!"
+  ("```scheme
+> (define s (random-source-state-ref default-random-source))"
+   "```scheme nocheck
+> (define s (random-source-state-ref default-random-source))"))
+ ("random-source-make-reals"
+  ("
+.857402537562821
+"
+   "
+.8574025375628211
+"))
+ ("string->uninterned-symbol"
+  ("> (string->uninterned-symbol \"foo\")
+#:foo:"
+   "> (string->uninterned-symbol \"foo\")
+#:foo"))
+ ("display-continuation-backtrace"
+  ("```scheme
+> (define x #f)"
+   "```scheme nocheck
+> (define x #f)"))
+ ("readtable-sharing-allowed?"
+  ("```scheme
+> (define (wr obj allow?)"
+   "```scheme nocheck
+> (define (wr obj allow?)")
+  ("
+4196
+"
+   "
+9772
+")
+  ("```scheme
+> (define (wr obj)"
+   "```scheme nocheck
+> (define (wr obj)")
+  ("
+13114
+"
+   "
+18932
+"))
+ ("readtable-max-unescaped-char"
+  ("`#f`.
+
+For example:
+
+```scheme
+> (define rt"
+   "`#f`.
+
+In Gerbil, the output port of the REPL has the default, `#f`, and writes UTF-8, so it writes `é` as it is.
+
+For example:
+
+```scheme
+> (define rt")
+  ("> (readtable-max-unescaped-char rt)
+#\\delete"
+   "> (readtable-max-unescaped-char rt)
+#f")
+  ("> (string (integer->char 233))
+\"\\351\""
+   "> (string (integer->char 233))
+\"é\"")
+  ("> (f #\\delete)
+\"\\\"\\\\351\\\"\""
+   "> (f #\\delete)
+\"\\\"\\\\xe9;\\\"\"")
+  ("> (string-length (f #\\delete))
+6"
+   "> (string-length (f #\\delete))
+7")
+  ("> (f #\\U0010ffff)
+\"\\\"\\351\\\"\""
+   "> (f #\\U0010ffff)
+\"\\\"é\\\"\""))
+ ("readtable-start-syntax"
+  ("For example:
+
+```scheme
+> (+ 2 3)"
+   "In Gerbil, the infix syntax reads, but `2+3;` raises an error: see SIX in [Syntax](syntax.md).
+
+For example:
+
+```scheme nocheck
+> (+ 2 3)"))
+ ("object->serial-number"
+  ("```scheme
+> (define z (list (lambda (x) (* x x)) (lambda (y) (/ 1 y))))"
+   "```scheme nocheck
+> (define z (list (lambda (x) (* x x)) (lambda (y) (/ 1 y))))"))
+ ("object->u8vector"
+  ("```scheme
+> (define (make-adder x) (lambda (y) (+ x y)))"
+   "```scheme nocheck
+> (define (make-adder x) (lambda (y) (+ x y)))")
+  ("
+1639
+"
+   "
+4406
+")
+  ("> (pp b)
+(lambda (y) (+ x y))"
+   "> (pp b)
+(lambda (#0=#:y74) (+ #:x72 #0#))"))
+ ("thread-quantum"
+  ("```scheme
+> (thread-quantum-set! (current-thread) 1.5)"
+   "```scheme nocheck
+> (thread-quantum-set! (current-thread) 1.5)"))
+ ("thread-start!"
+  ("```scheme
+> (let ((t (thread-start! (make-thread (lambda () (write 'a))))))"
+   "```scheme nocheck
+> (let ((t (thread-start! (make-thread (lambda () (write 'a))))))"))
+ ("syntax.md"
+  ("Here is an example showing some of the predefined syntax and
+semantics of SIX:
+
+```scheme
+"
+   "Here is an example showing some of the predefined syntax and
+semantics of SIX. In Gerbil, the reader reads SIX, but the `six.` forms don't have the meaning that Gambit gives them, so these examples raise an error at the prompt of `gxi`. In Gerbil, SIX is JavaScript: see [JavaScript interoperation](../std/js.md).
+
+```scheme nocheck
+"))
+ ("force-output"
+  ("```scheme
+> (define p (open-tcp-client \"www.iro.umontreal.ca:80\"))"
+   "```scheme nocheck
+> (define p (open-tcp-client \"www.iro.umontreal.ca:80\"))"))
+ ("close-input-port"
+  ("```scheme
+> (define p (open-tcp-client \"www.iro.umontreal.ca:80\"))"
+   "```scheme nocheck
+> (define p (open-tcp-client \"www.iro.umontreal.ca:80\"))"))
+ ("input-port-timeout-set!"
+  ("```scheme
+> (input-port-timeout-set! (repl-input-port) 60)"
+   "```scheme nocheck
+> (input-port-timeout-set! (repl-input-port) 60)"))
+ ("read-line"
+  ("```scheme
+> (define (split sep)"
+   "```scheme nocheck
+> (define (split sep)"))
+ ("read-substring"
+  ("```scheme
+> (define s (make-string 10 #\\x))"
+   "```scheme nocheck
+> (define s (make-string 10 #\\x))"))
+ ("read-subu8vector"
+  ("```scheme
+> (define v (make-u8vector 10))"
+   "```scheme nocheck
+> (define v (make-u8vector 10))"))
+ ("open-process"
+  ("```scheme
+> (with-input-from-process \"date\" read-line)"
+   "```scheme nocheck
+> (with-input-from-process \"date\" read-line)"))
+ ("process-pid"
+  ("```scheme
+> (let ((p (open-process \"sort\")))"
+   "```scheme nocheck
+> (let ((p (open-process \"sort\")))"))
+ ("open-tcp-client"
+  ("```scheme
+> (define p (open-tcp-client (list port-number: 8080"
+   "```scheme nocheck
+> (define p (open-tcp-client (list port-number: 8080"))
+ ("open-tcp-server"
+  ("```scheme
+> (define s (open-tcp-server (list local-address: \"*\""
+   "```scheme nocheck
+> (define s (open-tcp-server (list local-address: \"*\""))
+ ("tcp-service-register!"
+  ("```scheme
+> (tcp-service-register!"
+   "```scheme nocheck
+> (tcp-service-register!"))
+ ("make-tls-context"
+  ("```scheme
+(define (https-get host document)"
+   "```scheme nocheck
+(define (https-get host document)"))
+ ("thread-priority-boost"
+  ("```scheme
+> (thread-priority-boost-set! (current-thread) 2.5)"
+   "```scheme nocheck
+> (thread-priority-boost-set! (current-thread) 2.5)"))
+ ("symbol-hash"
+  ("
+444471047
+"
+   "
+74733793
+"))
+ ("keyword-hash"
+  ("
+444471047
+"
+   "
+74733793
+"))
+ ("string=?-hash"
+  ("
+444471047
+"
+   "
+74733793
+"))
+ ("string-ci=?-hash"
+  ("
+444471047
+"
+   "
+74733793
+"))
+ ("eqv?-hash"
+  ("
+496387656
+"
+   "
+362620328
+"))
+ ("equal?-hash"
+  ("
+442438567
+"
+   "
+34653708
+"))
+ ("make-will"
+  ("```scheme
+> (define a (list 123))"
+   "```scheme nocheck
+> (define a (list 123))"))
+ ("table-for-each"
+  ("square)
+(2 4)
+(3 9)
+"
+   "square)
+(3 9)
+(2 4)
+"))
+ ("table->list"
+  ("
+((3 . 9) (2 . 4))
+"
+   "
+((2 . 4) (3 . 9))
+"))
+ ("list->table"
+  ("
+((a . 1) (b . 2) (c . 3))
+"
+   "
+((c . 3) (b . 2) (a . 1))
+"))
+ ("table-copy"
+  ("
+((a . 1) (b . 99) (c . 3))
+"
+   "
+((c . 3) (b . 99) (a . 1))
+")
+  ("
+((a . 1) (b . 2) (c . 3))
+"
+   "
+((c . 3) (b . 2) (a . 1))
+"))
+ ("table-merge!"
+  ("
+((a . 1) (b . 2) (c . 3) (z . 6))
+"
+   "
+((a . 1) (z . 6) (b . 2) (c . 3))
+")
+  ("
+((a . 4) (b . 5) (c . 3) (z . 6))
+"
+   "
+((a . 4) (z . 6) (b . 5) (c . 3))
+"))
+ ("table-merge"
+  ("
+((a . 1) (b . 2) (c . 3) (z . 6))
+"
+   "
+((a . 1) (z . 6) (b . 2) (c . 3))
+")
+  ("
+((a . 4) (b . 5) (c . 3) (z . 6))
+"
+   "
+((a . 4) (z . 6) (b . 5) (c . 3))
+"))
+ ("heap-overflow-exception?"
+  ("```scheme
+> (define (handler exc)
+    (if (heap-overflow-exception? exc)"
+   "```scheme nocheck
+> (define (handler exc)
+    (if (heap-overflow-exception? exc)"))
+ ("thread-base-priority"
+  ("```scheme
+> (thread-base-priority-set! (current-thread) 12.3)"
+   "```scheme nocheck
+> (thread-base-priority-set! (current-thread) 12.3)"))
+ ("stack-overflow-exception?"
+  ("```scheme
+> (define (handler exc)
+    (if (stack-overflow-exception? exc)"
+   "```scheme nocheck
+> (define (handler exc)
+    (if (stack-overflow-exception? exc)"))
+ ("thread-sleep!"
+  ("```scheme
+; a clock with a gradual drift:"
+   "```scheme nocheck
+; a clock with a gradual drift:"))
+ ("open-directory"
+  ("```scheme
+> (let ((p (open-directory (list path: \"../examples\""
+   "```scheme nocheck
+> (let ((p (open-directory (list path: \"../examples\""))
+ ("current-thread"
+  ("```scheme
+> (current-thread)
+#<thread #1 primordial>"
+   "```scheme nocheck
+> (current-thread)
+#<thread #1 primordial>"))
+ ("file-exists-exception?"
+  ("```scheme
+> (define (handler exc)
+    (if (file-exists-exception? exc)"
+   "```scheme nocheck
+> (define (handler exc)
+    (if (file-exists-exception? exc)"))
+ ("permission-denied-exception?"
+  ("```scheme
+> (define (handler exc)
+    (if (permission-denied-exception? exc)"
+   "```scheme nocheck
+> (define (handler exc)
+    (if (permission-denied-exception? exc)"))
 )

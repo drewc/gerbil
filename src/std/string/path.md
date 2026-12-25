@@ -95,9 +95,9 @@ compute an absolute path out of it.
 > (ensure-absolute-path "foo" "/bar")
 "/bar/foo"
 > (ensure-absolute-path "foo" current-directory)
-"/home/user/foo" ;; depends on your actual current-directory
+".../foo" ;; in your actual current-directory
 > (ensure-absolute-path "foo" #f)
-"/home/user/foo" ;; same as above
+".../foo" ;; same as above
 > (ensure-absolute-path "foo" "bar")
 *** ERROR IN ? [Error]: Path not absolute
 --- irritants: "bar"
@@ -129,7 +129,7 @@ Raise an error if the designator is invalid or does not designate an absolute pa
 "/opt/my-application" ;; or wherever that environment variable points to,
                       ;; or an error if that is not an absolute path
 > (get-absolute-path #f)
-"/home/user" ;; or wherever your (current-directory) points to
+"..." ;; wherever your (current-directory) points to
 ```
 :::
 

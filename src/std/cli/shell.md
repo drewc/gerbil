@@ -132,6 +132,7 @@ other character as UTF-8. It does not write the surrounding quotes;
 `writer`. The result is not meaningful.
 
 ```scheme
+> (import :std/io)
 > (displayln (with-buffered-writer (w #f)
     (write-double-quoted-shell-string-content w "say \"$HOME\" `x` \\")))
 say \"\$HOME\" \`x\` \\

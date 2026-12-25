@@ -475,7 +475,7 @@ namespace: gxc
 (def (with-loop-parameters (self :- ::lower-proofs) expr)
   (ast-case expr (%#call %#letrec-values %#lambda)
     ((%#call (%#letrec-values (((loop) (%#lambda (formal ...) body))) _) . _)
-     (and self.rewrite? (agetq 'traversal (current-compile-warning-groups)))
+     (and self.rewrite? (warning-setting 'traversal))
      (let (inner (struct-copy self) :- ::lower-proofs)
        (set! inner.traversals
          (foldl (lambda (id names)
@@ -520,6 +520,9 @@ namespace: gxc
 ;; entry assumptions to the implementation that receives them.
 (def (lower-proof-annotation% (self :- ::lower-proofs) expr)
   (ast-case expr (@loop @assume-predicates @result-check @structural-check @component-read @template-argument @template-inputs @template-procedure-result @procedure-result @template-membership %#let-values %#call)
+    ((_ ((key . args) . rest) _)
+     (with-body-pragmas expr #'((key . args) . rest)
+       (lambda () (xform-begin-annotation% self expr))))
     ;; A live component proof discharges only the result guard. The accessor
     ;; still checks its own preconditions, including any index bounds.
     ((_ (@component-read type) (%#let-values (((_) read)) _))

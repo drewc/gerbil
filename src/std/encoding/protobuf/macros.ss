@@ -246,10 +246,13 @@
     (with-syntax ((id id)
                   ((arg ...) (constructor-args fields))
                   ((field ...) (map cadr fields))
+                  ((setf ...) (map (cut stx-identifier id "&" id "-" <> "-set!")
+                                   (map cadr fields)))
                   (:init! (stx-identifier id ':init!)))
       #'(defmethod {:init! id}
           (lambda (self arg ...)
-            (struct-instance-init! self field ...)))))
+            (setf self field) ...
+            (void)))))
 
   (def (make-oneofs id fields)
     (let lp ((rest fields) (defs []))

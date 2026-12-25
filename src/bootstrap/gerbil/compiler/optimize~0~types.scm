@@ -1,6 +1,6 @@
-(declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
+(declare (block) (standard-bindings) (extended-bindings))
 (begin
-  (define |gxc[1]#_g462849_|
+  (define |gxc[1]#_g474862_|
     (##structure
      gx#syntax-quote::t
      '::generate-ssxi
@@ -8,7 +8,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g462850_|
+  (define |gxc[1]#_g474863_|
     (##structure
      gx#syntax-quote::t
      '::method-declarations
@@ -16,23 +16,23 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g462851_|
+  (define |gxc[1]#_g474864_|
     (gx#core-deserialize-mark
      '(0
-       ($obj . _%$obj458649%_)
-       (emit . _%emit458651%_)
-       ($%emit458753 . _%$%emit458753458758%_)
-       ($%emit458707 . _%$%emit458707458712%_))
+       ($%emit470712 . _%$%emit470712470717%_)
+       ($%emit470758 . _%$%emit470758470763%_)
+       (emit . _%emit470656%_)
+       ($obj . _%$obj470654%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions TypedMOP))))
-  (define |gxc[1]#_g462852_|
+  (define |gxc[1]#_g474865_|
     (##structure
      gx#syntax-quote::t
      'emit
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g462851_|)
+     (list |gxc[1]#_g474864_|)
      #f))
-  (define |gxc[1]#_g462853_|
+  (define |gxc[1]#_g474866_|
     (##structure
      gx#syntax-quote::t
      'required
@@ -40,19 +40,19 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g462854_|
+  (define |gxc[1]#_g474867_|
     (gx#core-deserialize-mark
-     '(0 (self . _%self458630%_) (stx . _%stx458545%_))
+     '(0 (self . _%self470635%_) (stx . _%stx470550%_))
      (gx#import-module ':gerbil/compiler/method)))
-  (define |gxc[1]#_g462855_|
+  (define |gxc[1]#_g474868_|
     (##structure
      gx#syntax-quote::t
      'stx
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g462854_|)
+     (list |gxc[1]#_g474867_|)
      #f))
-  (define |gxc[1]#_g462856_|
+  (define |gxc[1]#_g474869_|
     (##structure
      gx#syntax-quote::t
      'emit
@@ -60,15 +60,15 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g462857_|
+  (define |gxc[1]#_g474870_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g462854_|)
+     (list |gxc[1]#_g474867_|)
      #f))
-  (define |gxc[1]#_g462858_|
+  (define |gxc[1]#_g474871_|
     (##structure
      gx#syntax-quote::t
      ':procedure
@@ -121,72 +121,72 @@
     (define gerbil/compiler/optimize~0~types#::generate-ssxi?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g462849_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g474862_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/optimize~0~types#::method-declarations?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g462850_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g474863_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/optimize~0~types#::method-declarations-emit
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g462850_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g474863_|)
        'emit
        '#t
        '#f))
     (define gerbil/compiler/optimize~0~types#::method-declarations-unchecked-emit-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g462850_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g474863_|)
        'emit
        '#t
        '#f))
     (define gerbil/compiler/optimize~0~types#&::method-declarations-emit
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g462850_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g474863_|)
        'emit
        '#f
        '#f))
     (define gerbil/compiler/optimize~0~types#&::method-declarations-unchecked-emit-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g462850_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g474863_|)
        'emit
        '#f
        '#f))
     (define gerbil/compiler/optimize~0~types#make-::method-declarations
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |gxc[1]#_g462852_| 'emit)
-                               |gxc[1]#_g462853_|
+       (list (list (list (list (gx#datum->syntax |gxc[1]#_g474865_| 'emit)
+                               |gxc[1]#_g474866_|
                                'emit:
                                (gerbil/core/contract~TypeInfo#local-signature-syntax
                                 '(: :procedure))))
-                   |gxc[1]#_g462850_|))
+                   |gxc[1]#_g474863_|))
        '#f
        'lambda))
     (define gerbil/compiler/optimize~0~types#::method-declarations-emit-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g462850_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g474863_|)
        'emit
        '#t
        '#t))
     (define gerbil/compiler/optimize~0~types#collect-method-declarations
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |gxc[1]#_g462855_| 'stx)
-                               |gxc[1]#_g462853_|
+       (list (list (list (list (gx#datum->syntax |gxc[1]#_g474868_| 'stx)
+                               |gxc[1]#_g474866_|
                                '#f
                                '())
-                         (list |gxc[1]#_g462856_|
-                               |gxc[1]#_g462853_|
+                         (list |gxc[1]#_g474869_|
+                               |gxc[1]#_g474866_|
                                'emit:
-                               (list |gxc[1]#_g462857_| |gxc[1]#_g462858_|)))
+                               (list |gxc[1]#_g474870_| |gxc[1]#_g474871_|)))
                    '#f))
        '#f
        'lambda))

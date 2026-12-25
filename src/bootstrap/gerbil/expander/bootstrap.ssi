@@ -237,7 +237,7 @@ namespace: #f
           inferred-type:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
                   (%#let-values
-                   (((_g254469_)
+                   (((_g257847_)
                      (%#call (%#ref ##structure)
                              (%#ref gx#syntax-quote::t)
                              (%#quote HashTable)
@@ -246,7 +246,7 @@ namespace: #f
                                      (%#quote :gerbil/runtime/hash))
                              (%#quote ())
                              (%#quote #f))))
-                   (%#ref _g254469_))))
+                   (%#ref _g257847_))))
          (%#define-runtime __core-resolve __core-resolve)
          (%#begin (%#define-runtime __core-bound-id?__% __core-bound-id?__%)
                   (%#begin (%#define-runtime
@@ -284,6 +284,16 @@ namespace: #f
           (%#ref gerbil/expander/bootstrap~0~types#__check-values)
           macro:
           @__check-values)
+         (%#define-syntax @__values-rest |[:0:]#@__values-rest|)
+         (%#define-runtime ____values-rest ____values-rest)
+         (%#define-runtime
+          __values-rest
+          __values-rest
+          type:
+          (%#ref gerbil/expander/bootstrap~0~types#__values-rest)
+          macro:
+          @__values-rest)
+         (%#define-runtime __compile-values-rest __compile-values-rest)
          (%#define-runtime __compile __compile)
          (%#begin (%#define-runtime __compile-error__% __compile-error__%)
                   (%#begin (%#define-runtime

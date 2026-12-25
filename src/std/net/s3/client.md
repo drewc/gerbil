@@ -30,9 +30,11 @@ See also [Amazon S3 client](../s3.md).
 ```scheme def
 (def (s3-client
       endpoint: (endpoint : :string := "https://s3.amazonaws.com")
-      access-key: (access-key :? :string := (getenv "AWS_ACCESS_KEY_ID" #f))
-      secret-key: (secret-key :? :string := (getenv "AWS_SECRET_KEY" #f))
-      region: (region : :string := (getenv "AWS_DEFAULT_REGION" "us-east-1"))
+      access-key: (access-key :? :string := #f)
+      secret-key: (secret-key :? :string := #f)
+      region: (region :? :string := (or (getenv "AWS_REGION" #f)
+                                        (getenv "AWS_DEFAULT_REGION" #f)))
+      profile: (profile : :string := (getenv "AWS_PROFILE" "default"))
       path-style: (path-style? : :boolean := #f))
   => S3Client)
 ```

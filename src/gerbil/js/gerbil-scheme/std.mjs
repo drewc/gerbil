@@ -9,6 +9,15 @@ import { minify } from '../gambit/gambit-scheme/minify.mjs';
 
 const isTest = (id) => /-test$/.test(id);
 
+// The phase of a compiled file: <id>.js has none, <id>~<phase>.js, <id>~<phase>~types.js and,
+// for a module inside another, <id>~<name>~<phase>.js have the number after a ~.
+// A pattern with an optional (?:~.*?)? before (?:~(\d+))? lets the first take the ~1
+// and leaves the phase undefined, so macro code was taken for runtime code.
+export const phaseOf = (name) => {
+  const phase = name.split('~').slice(1).filter((part) => /^\d+$/.test(part)).pop();
+  return phase === undefined ? 0 : Number(phase);
+};
+
 // the compiled modules: id -> { ssi, ssxi, code: phase -> path }
 function findModules(lib) {
   const modules = new Map();
@@ -16,10 +25,10 @@ function findModules(lib) {
     // <id>.js, <id>~<phase>.js, and the same for a module inside another: <id>~<name>~<phase>.js
     const match = /^([^~]*?)(?:~.*?)?(?:~(\d+))?\.(ssi|ssxi|js)$/.exec(`std/${file}`);
     if (!match) continue;
-    const [name, id, phase, extension] = match;
+    const [name, id, , extension] = match;
     if (!modules.has(id)) modules.set(id, { id, files: [], code: [] });
     const module = modules.get(id);
-    if (extension === 'js') module.code.push({ name: name.slice(0, -3), forMacros: phase > 0 });
+    if (extension === 'js') module.code.push({ name: name.slice(0, -3), forMacros: phaseOf(name.slice(0, -3)) > 0 });
     else module.files.push(name);
   }
   return new Map([...modules].filter(([id, { files }]) => files.includes(`${id}.ssi`) && !isTest(id)));
@@ -36,8 +45,9 @@ function expanderModules(lib) {
     const from = path.join(lib, 'static', dir);
     for (const file of fs.existsSync(from) ? fs.readdirSync(from).sort() : []) {
       const match = /^(gerbil\/expander\/[^~]*?)(?:~.*?)?(?:~(\d+))?\.js$/.exec(file.replaceAll('__', '/'));
-      if (!match || match[2] > 0) continue;
+      if (!match) continue;
       const name = match[0].slice(0, -'.js'.length);
+      if (phaseOf(name) > 0) continue;
       if (!modules.has(match[1])) modules.set(match[1], []);
       const code = modules.get(match[1]);
       if (!code.some((other) => other.name === name)) code.push({ name, file: `static/${dir}/${file}` });

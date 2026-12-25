@@ -13,9 +13,9 @@
 (export
   proxy-test)
 
-(def upstream-address "inet4:127.0.0.1:20013")
-(def proxy-address (InetAddress localhost4 20014))
-(def proxy-listen-address "inet4:127.0.0.1:20014")
+(def upstream-address "inet4:127.0.0.1:20025")
+(def proxy-address (InetAddress localhost4 20026))
+(def proxy-listen-address "inet4:127.0.0.1:20026")
 
 (def (body-of (req : Request))
   (let ((reader (Request-body req)) (buffer (make-u8vector 4096)))

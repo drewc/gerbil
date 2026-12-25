@@ -91,10 +91,12 @@
          (let (xtab (make-hash-table-eq)) ; binding-id -> [export-name ...]
           (for-each
             (lambda (xport)
-              (let (bind (core-resolve-module-export xport))
-                (hash-update! xtab (binding-id bind)
-                              (cut cons (module-export-name xport) <>)
-                              [])))
+              ;; Wildcard exports can include hygienic names introduced by
+              ;; macros. Only symbols have a source name an editor can look up.
+              (let (name (module-export-name xport))
+                (when (symbol? name)
+                  (let (bind (core-resolve-module-export xport))
+                    (hash-update! xtab (binding-id bind) (cut cons name <>) [])))))
             (module-context-export ctx))
           (write-tags (module-tags ctx xtab) filename output))))
    (else

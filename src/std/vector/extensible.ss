@@ -67,11 +67,13 @@
 
 (defmethod {:init! ExtensibleU8Vector}
   (lambda (self (bytes : :u8vector) (fp :~ nonnegative-fixnum? :- :fixnum))
-    (struct-instance-init! self bytes fp)))
+    (set! self.u8vector bytes)
+    (set! self.fill-pointer fp)))
 
 (defmethod {:init! ExtensibleBitVector}
   (lambda (self (bytes : :u8vector) (fp :~ nonnegative-fixnum? :- :fixnum))
-    (struct-instance-init! self bytes fp)))
+    (set! self.bits bytes)
+    (set! self.fill-pointer fp)))
 
 (def {T :> Result : (ExtensibleVectorOf T) := ExtensibleVector}
   (vector->ExtensibleVector (v : :vector))

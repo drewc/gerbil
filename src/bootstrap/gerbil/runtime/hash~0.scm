@@ -1,20 +1,20 @@
 (declare (block) (standard-bindings) (extended-bindings))
 (begin
   (define UnboundKeyError::t
-    (let ((__tmp223485 (list Error::t)))
+    (let ((__tmp226404 (list Error::t)))
       (##fast-call
        make-class-type
        'UnboundKeyError::t
        'UnboundKeyError
-       __tmp223485
+       __tmp226404
        '()
        '()
        ':init!)))
   (define UnboundKeyError?
     (let () (##fast-call __make-class-predicate UnboundKeyError::t)))
   (define make-UnboundKeyError
-    (lambda _%$args222480%_
-      (##apply make-instance UnboundKeyError::t _%$args222480%_)))
+    (lambda _%$args225399%_
+      (##apply make-instance UnboundKeyError::t _%$args225399%_)))
   (define UnboundKeyError-continuation
     (let ()
       (##fast-call
@@ -101,38 +101,38 @@
      UnboundKeyError:::init!
      '#f))
   (define raise-unbound-key-error
-    (lambda (_%where222354%_ _%message222355%_ . _%irritants222356%_)
-      (let ((__tmp223486
-             (let ((__obj223325
+    (lambda (_%where225273%_ _%message225274%_ . _%irritants225275%_)
+      (let ((__tmp226405
+             (let ((__obj226244
                     (##structure UnboundKeyError::t '#f '#f '#f '#f)))
                (let ()
                  (declare (not safe))
                  (UnboundKeyError:::init!
-                  __obj223325
-                  _%message222355%_
+                  __obj226244
+                  _%message225274%_
                   'where:
-                  _%where222354%_
+                  _%where225273%_
                   'irritants:
-                  _%irritants222356%_))
-               __obj223325)))
-        (##fast-call raise __tmp223486))))
+                  _%irritants225275%_))
+               __obj226244)))
+        (##fast-call raise __tmp226405))))
   (define unbound-key-error? UnboundKeyError?)
   (define Table::template::t
-    (let ((__tmp223487 (cons interface-instance::t '())))
+    (let ((__tmp226406 (cons interface-instance::t '())))
       (##fast-call
        make-class-type
        'Table::template::t
        'Table::template
-       __tmp223487
+       __tmp226406
        '(clear! copy delete! for-each length new ref set! update!)
        '((abstract: . #t) (struct: . #t))
        '#f)))
   (define Table::template::interface
-    (let ((__obj223343 (##structure interface-descriptor::t '#f '#f '#f)))
+    (let ((__obj226262 (##structure interface-descriptor::t '#f '#f '#f)))
       (let ()
         (##fast-call
          interface-descriptor:::init!
-         __obj223343
+         __obj226262
          Table::template::t
          '((Table::template::clear!)
            (Table::template::copy)
@@ -143,7 +143,7 @@
            (Table::template::ref)
            (Table::template::set!)
            (Table::template::update!))))
-      __obj223343))
+      __obj226262))
   (let ()
     (##fast-call
      class-type-properties-put!
@@ -151,175 +151,175 @@
      'interface-descriptor:
      Table::template::interface))
   (define make-Table::template
-    (lambda (_%obj222346%_)
-      (let ((_g223344_ _%obj222346%_))
-        (if (##structure-direct-instance-of? _g223344_ 'Table::template::t)
-            _g223344_
+    (lambda (_%obj225265%_)
+      (let ((_g226263_ _%obj225265%_))
+        (if (##structure-direct-instance-of? _g226263_ 'Table::template::t)
+            _g226263_
             (let ()
               (##fast-call
                cast-adapt
                Table::template::interface
-               _g223344_))))))
+               _g226263_))))))
   (define try-Table::template
-    (lambda (_%obj222338%_)
+    (lambda (_%obj225257%_)
       (let ()
-        (##fast-call try-cast Table::template::interface _%obj222338%_))))
+        (##fast-call try-cast Table::template::interface _%obj225257%_))))
   (define Table::template?
-    (lambda (_%obj222336%_)
-      (let ((__tmp223488 (##type-id Table::template::t)))
+    (lambda (_%obj225255%_)
+      (let ((__tmp226407 (##type-id Table::template::t)))
         (declare (not safe))
-        (##structure-instance-of? _%obj222336%_ __tmp223488))))
+        (##structure-instance-of? _%obj225255%_ __tmp226407))))
   (define is-Table::template?
-    (lambda (_%obj222333%_)
+    (lambda (_%obj225252%_)
       (if (let ()
-            (##fast-call satisfies? Table::template::interface _%obj222333%_))
+            (##fast-call satisfies? Table::template::interface _%obj225252%_))
           '#t
           '#f)))
   (define __Table::template-clear!
-    (lambda (_%self206387222307%_)
-      (let ((_%self206387222315%_ _%self206387222307%_))
+    (lambda (_%self209306225226%_)
+      (let ((_%self209306225234%_ _%self209306225226%_))
         (declare (not safe))
-        (let ((_%object222325222330%_
-               (##unchecked-structure-ref _%self206387222315%_ '1 '#f 'clear!))
-              (_%method222326222331%_
+        (let ((_%object225244225249%_
+               (##unchecked-structure-ref _%self209306225234%_ '1 '#f 'clear!))
+              (_%method225245225250%_
                (##unchecked-structure-ref
-                _%self206387222315%_
+                _%self209306225234%_
                 '2
                 '#f
                 'clear!)))
-          (_%method222326222331%_ _%object222325222330%_)))))
+          (_%method225245225250%_ _%object225244225249%_)))))
   (define ::Table::template-clear!
-    (lambda (_%self206388222281%_)
-      (let ((_%self206388222289%_
-             (let ((_g223346_ _%self206388222281%_))
+    (lambda (_%self209307225200%_)
+      (let ((_%self209307225208%_
+             (let ((_g226265_ _%self209307225200%_))
                (if (##structure-direct-instance-of?
-                    _g223346_
+                    _g226265_
                     'Table::template::t)
-                   _g223346_
+                   _g226265_
                    (let ()
                      (##fast-call
                       cast-adapt
                       Table::template::interface
-                      _g223346_))))))
+                      _g226265_))))))
         (declare (not safe))
-        (let ((_%object222299222304%_
-               (##unchecked-structure-ref _%self206388222289%_ '1 '#f 'clear!))
-              (_%method222300222305%_
+        (let ((_%object225218225223%_
+               (##unchecked-structure-ref _%self209307225208%_ '1 '#f 'clear!))
+              (_%method225219225224%_
                (##unchecked-structure-ref
-                _%self206388222289%_
+                _%self209307225208%_
                 '2
                 '#f
                 'clear!)))
-          (_%method222300222305%_ _%object222299222304%_)))))
+          (_%method225219225224%_ _%object225218225223%_)))))
   (define __Table::template-copy
-    (lambda (_%self206392222255%_)
-      (let ((_%self206392222263%_ _%self206392222255%_))
+    (lambda (_%self209311225174%_)
+      (let ((_%self209311225182%_ _%self209311225174%_))
         (declare (not safe))
-        (let ((_%object222273222278%_
-               (##unchecked-structure-ref _%self206392222263%_ '1 '#f 'copy))
-              (_%method222274222279%_
-               (##unchecked-structure-ref _%self206392222263%_ '3 '#f 'copy)))
-          (_%method222274222279%_ _%object222273222278%_)))))
+        (let ((_%object225192225197%_
+               (##unchecked-structure-ref _%self209311225182%_ '1 '#f 'copy))
+              (_%method225193225198%_
+               (##unchecked-structure-ref _%self209311225182%_ '3 '#f 'copy)))
+          (_%method225193225198%_ _%object225192225197%_)))))
   (define ::Table::template-copy
-    (lambda (_%self206393222229%_)
-      (let ((_%self206393222237%_
-             (let ((_g223347_ _%self206393222229%_))
+    (lambda (_%self209312225148%_)
+      (let ((_%self209312225156%_
+             (let ((_g226266_ _%self209312225148%_))
                (if (##structure-direct-instance-of?
-                    _g223347_
+                    _g226266_
                     'Table::template::t)
-                   _g223347_
+                   _g226266_
                    (let ()
                      (##fast-call
                       cast-adapt
                       Table::template::interface
-                      _g223347_))))))
+                      _g226266_))))))
         (declare (not safe))
-        (let ((_%object222247222252%_
-               (##unchecked-structure-ref _%self206393222237%_ '1 '#f 'copy))
-              (_%method222248222253%_
-               (##unchecked-structure-ref _%self206393222237%_ '3 '#f 'copy)))
-          (_%method222248222253%_ _%object222247222252%_)))))
+        (let ((_%object225166225171%_
+               (##unchecked-structure-ref _%self209312225156%_ '1 '#f 'copy))
+              (_%method225167225172%_
+               (##unchecked-structure-ref _%self209312225156%_ '3 '#f 'copy)))
+          (_%method225167225172%_ _%object225166225171%_)))))
   (define __Table::template-delete!
-    (lambda (_%self206397222199%_ _%key222200%_)
-      (let* ((_%self206397222208%_ _%self206397222199%_)
-             (_%key222212%_ _%key222200%_))
+    (lambda (_%self209316225118%_ _%key225119%_)
+      (let* ((_%self209316225127%_ _%self209316225118%_)
+             (_%key225131%_ _%key225119%_))
         (declare (not safe))
-        (let ((_%object222221222226%_
+        (let ((_%object225140225145%_
                (##unchecked-structure-ref
-                _%self206397222208%_
+                _%self209316225127%_
                 '1
                 '#f
                 'delete!))
-              (_%method222222222227%_
+              (_%method225141225146%_
                (##unchecked-structure-ref
-                _%self206397222208%_
+                _%self209316225127%_
                 '4
                 '#f
                 'delete!)))
-          (_%method222222222227%_ _%object222221222226%_ _%key222212%_)))))
+          (_%method225141225146%_ _%object225140225145%_ _%key225131%_)))))
   (define ::Table::template-delete!
-    (lambda (_%self206398222169%_ _%key222170%_)
-      (let* ((_%self206398222178%_
-              (let ((_g223348_ _%self206398222169%_))
+    (lambda (_%self209317225088%_ _%key225089%_)
+      (let* ((_%self209317225097%_
+              (let ((_g226267_ _%self209317225088%_))
                 (if (##structure-direct-instance-of?
-                     _g223348_
+                     _g226267_
                      'Table::template::t)
-                    _g223348_
+                    _g226267_
                     (let ()
                       (##fast-call
                        cast-adapt
                        Table::template::interface
-                       _g223348_)))))
-             (_%key222182%_ _%key222170%_))
+                       _g226267_)))))
+             (_%key225101%_ _%key225089%_))
         (declare (not safe))
-        (let ((_%object222191222196%_
+        (let ((_%object225110225115%_
                (##unchecked-structure-ref
-                _%self206398222178%_
+                _%self209317225097%_
                 '1
                 '#f
                 'delete!))
-              (_%method222192222197%_
+              (_%method225111225116%_
                (##unchecked-structure-ref
-                _%self206398222178%_
+                _%self209317225097%_
                 '4
                 '#f
                 'delete!)))
-          (_%method222192222197%_ _%object222191222196%_ _%key222182%_)))))
+          (_%method225111225116%_ _%object225110225115%_ _%key225101%_)))))
   (define __Table::template-for-each
-    (lambda (_%self206402222139%_ _%proc222140%_)
-      (let* ((_%self206402222148%_ _%self206402222139%_)
-             (_%proc222152%_ _%proc222140%_))
+    (lambda (_%self209321225058%_ _%proc225059%_)
+      (let* ((_%self209321225067%_ _%self209321225058%_)
+             (_%proc225071%_ _%proc225059%_))
         (declare (not safe))
-        (let ((_%object222161222166%_
+        (let ((_%object225080225085%_
                (##unchecked-structure-ref
-                _%self206402222148%_
+                _%self209321225067%_
                 '1
                 '#f
                 'for-each))
-              (_%method222162222167%_
+              (_%method225081225086%_
                (##unchecked-structure-ref
-                _%self206402222148%_
+                _%self209321225067%_
                 '5
                 '#f
                 'for-each)))
-          (_%method222162222167%_ _%object222161222166%_ _%proc222152%_)))))
+          (_%method225081225086%_ _%object225080225085%_ _%proc225071%_)))))
   (define ::Table::template-for-each
-    (lambda (_%self206403222106%_ _%proc222107%_)
-      (let* ((_%self206403222115%_
-              (let ((_g223349_ _%self206403222106%_))
+    (lambda (_%self209322225025%_ _%proc225026%_)
+      (let* ((_%self209322225034%_
+              (let ((_g226268_ _%self209322225025%_))
                 (if (##structure-direct-instance-of?
-                     _g223349_
+                     _g226268_
                      'Table::template::t)
-                    _g223349_
+                    _g226268_
                     (let ()
                       (##fast-call
                        cast-adapt
                        Table::template::interface
-                       _g223349_)))))
-             (_%proc222122%_
-              (let ((_%val222119%_ _%proc222107%_))
-                (if (procedure? _%val222119%_)
-                    _%val222119%_
+                       _g226268_)))))
+             (_%proc225041%_
+              (let ((_%val225038%_ _%proc225026%_))
+                (if (procedure? _%val225038%_)
+                    _%val225038%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -330,96 +330,96 @@
                          'contract:
                          '(procedure? val)
                          'value:
-                         _%val222119%_))
+                         _%val225038%_))
                       '#!void)))))
         (declare (not safe))
-        (let ((_%object222131222136%_
+        (let ((_%object225050225055%_
                (##unchecked-structure-ref
-                _%self206403222115%_
+                _%self209322225034%_
                 '1
                 '#f
                 'for-each))
-              (_%method222132222137%_
+              (_%method225051225056%_
                (##unchecked-structure-ref
-                _%self206403222115%_
+                _%self209322225034%_
                 '5
                 '#f
                 'for-each)))
-          (_%method222132222137%_ _%object222131222136%_ _%proc222122%_)))))
+          (_%method225051225056%_ _%object225050225055%_ _%proc225041%_)))))
   (define __Table::template-length
-    (lambda (_%self206407222080%_)
-      (let ((_%self206407222088%_ _%self206407222080%_))
+    (lambda (_%self209326224999%_)
+      (let ((_%self209326225007%_ _%self209326224999%_))
         (declare (not safe))
-        (let ((_%object222098222103%_
-               (##unchecked-structure-ref _%self206407222088%_ '1 '#f 'length))
-              (_%method222099222104%_
+        (let ((_%object225017225022%_
+               (##unchecked-structure-ref _%self209326225007%_ '1 '#f 'length))
+              (_%method225018225023%_
                (##unchecked-structure-ref
-                _%self206407222088%_
+                _%self209326225007%_
                 '6
                 '#f
                 'length)))
-          (_%method222099222104%_ _%object222098222103%_)))))
+          (_%method225018225023%_ _%object225017225022%_)))))
   (define ::Table::template-length
-    (lambda (_%self206408222054%_)
-      (let ((_%self206408222062%_
-             (let ((_g223350_ _%self206408222054%_))
+    (lambda (_%self209327224973%_)
+      (let ((_%self209327224981%_
+             (let ((_g226269_ _%self209327224973%_))
                (if (##structure-direct-instance-of?
-                    _g223350_
+                    _g226269_
                     'Table::template::t)
-                   _g223350_
+                   _g226269_
                    (let ()
                      (##fast-call
                       cast-adapt
                       Table::template::interface
-                      _g223350_))))))
+                      _g226269_))))))
         (declare (not safe))
-        (let ((_%object222072222077%_
-               (##unchecked-structure-ref _%self206408222062%_ '1 '#f 'length))
-              (_%method222073222078%_
+        (let ((_%object224991224996%_
+               (##unchecked-structure-ref _%self209327224981%_ '1 '#f 'length))
+              (_%method224992224997%_
                (##unchecked-structure-ref
-                _%self206408222062%_
+                _%self209327224981%_
                 '6
                 '#f
                 'length)))
-          (_%method222073222078%_ _%object222072222077%_)))))
+          (_%method224992224997%_ _%object224991224996%_)))))
   (define __Table::template-new__%
-    (lambda (_%self206412222014%_ _%size-hint222015%_)
-      (let* ((_%self206412222023%_ _%self206412222014%_)
-             (_%size-hint222027%_ _%size-hint222015%_))
+    (lambda (_%self209331224933%_ _%size-hint224934%_)
+      (let* ((_%self209331224942%_ _%self209331224933%_)
+             (_%size-hint224946%_ _%size-hint224934%_))
         (declare (not safe))
-        (let ((_%object222036222041%_
-               (##unchecked-structure-ref _%self206412222023%_ '1 '#f 'new))
-              (_%method222037222042%_
-               (##unchecked-structure-ref _%self206412222023%_ '7 '#f 'new)))
-          (_%method222037222042%_
-           _%object222036222041%_
-           _%size-hint222027%_)))))
+        (let ((_%object224955224960%_
+               (##unchecked-structure-ref _%self209331224942%_ '1 '#f 'new))
+              (_%method224956224961%_
+               (##unchecked-structure-ref _%self209331224942%_ '7 '#f 'new)))
+          (_%method224956224961%_
+           _%object224955224960%_
+           _%size-hint224946%_)))))
   (define __Table::template-new__0
-    (lambda (_%self206412222047%_)
-      (let ((_%size-hint222049%_ '#f))
-        (__Table::template-new__% _%self206412222047%_ _%size-hint222049%_))))
+    (lambda (_%self209331224966%_)
+      (let ((_%size-hint224968%_ '#f))
+        (__Table::template-new__% _%self209331224966%_ _%size-hint224968%_))))
   (define __Table::template-new
-    (lambda (_g223489_ #!optional (_g223490_ '#!missing-argument))
-      (cond ((##eq? _g223490_ '#!missing-argument)
-             (__Table::template-new__0 _g223489_))
-            (else (__Table::template-new__% _g223489_ _g223490_)))))
+    (lambda (_g226408_ #!optional (_g226409_ '#!missing-argument))
+      (cond ((##eq? _g226409_ '#!missing-argument)
+             (__Table::template-new__0 _g226408_))
+            (else (__Table::template-new__% _g226408_ _g226409_)))))
   (define ::Table::template-new__%
-    (lambda (_%self206413221964%_ _%size-hint221965%_)
-      (let* ((_%self206413221974%_
-              (let ((_g223351_ _%self206413221964%_))
+    (lambda (_%self209332224883%_ _%size-hint224884%_)
+      (let* ((_%self209332224893%_
+              (let ((_g226270_ _%self209332224883%_))
                 (if (##structure-direct-instance-of?
-                     _g223351_
+                     _g226270_
                      'Table::template::t)
-                    _g223351_
+                    _g226270_
                     (let ()
                       (##fast-call
                        cast-adapt
                        Table::template::interface
-                       _g223351_)))))
-             (_%size-hint221986%_
-              (let ((_%val221978%_ _%size-hint221965%_))
-                (if (or (not _%val221978%_) (fixnum? _%val221978%_))
-                    _%val221978%_
+                       _g226270_)))))
+             (_%size-hint224905%_
+              (let ((_%val224897%_ _%size-hint224884%_))
+                (if (or (not _%val224897%_) (fixnum? _%val224897%_))
+                    _%val224897%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -430,149 +430,149 @@
                          'contract:
                          '((lambda (val) (or (not val) (fixnum? val))) val)
                          'value:
-                         _%val221978%_))
+                         _%val224897%_))
                       '#!void)))))
         (declare (not safe))
-        (let ((_%object221995222000%_
-               (##unchecked-structure-ref _%self206413221974%_ '1 '#f 'new))
-              (_%method221996222001%_
-               (##unchecked-structure-ref _%self206413221974%_ '7 '#f 'new)))
-          (_%method221996222001%_
-           _%object221995222000%_
-           _%size-hint221986%_)))))
+        (let ((_%object224914224919%_
+               (##unchecked-structure-ref _%self209332224893%_ '1 '#f 'new))
+              (_%method224915224920%_
+               (##unchecked-structure-ref _%self209332224893%_ '7 '#f 'new)))
+          (_%method224915224920%_
+           _%object224914224919%_
+           _%size-hint224905%_)))))
   (define ::Table::template-new__0
-    (lambda (_%self206413222006%_)
-      (let ((_%size-hint222008%_ '#f))
-        (::Table::template-new__% _%self206413222006%_ _%size-hint222008%_))))
+    (lambda (_%self209332224925%_)
+      (let ((_%size-hint224927%_ '#f))
+        (::Table::template-new__% _%self209332224925%_ _%size-hint224927%_))))
   (define ::Table::template-new
-    (lambda (_g223491_ #!optional (_g223492_ '#!missing-argument))
-      (cond ((##eq? _g223492_ '#!missing-argument)
-             (::Table::template-new__0 _g223491_))
-            (else (::Table::template-new__% _g223491_ _g223492_)))))
+    (lambda (_g226410_ #!optional (_g226411_ '#!missing-argument))
+      (cond ((##eq? _g226411_ '#!missing-argument)
+             (::Table::template-new__0 _g226410_))
+            (else (::Table::template-new__% _g226410_ _g226411_)))))
   (define __Table::template-ref
-    (lambda (_%self206417221929%_ _%key221930%_ _%default221931%_)
-      (let* ((_%self206417221939%_ _%self206417221929%_)
-             (_%key221943%_ _%key221930%_)
-             (_%default221946%_ _%default221931%_))
+    (lambda (_%self209336224848%_ _%key224849%_ _%default224850%_)
+      (let* ((_%self209336224858%_ _%self209336224848%_)
+             (_%key224862%_ _%key224849%_)
+             (_%default224865%_ _%default224850%_))
         (declare (not safe))
-        (let ((_%object221955221960%_
-               (##unchecked-structure-ref _%self206417221939%_ '1 '#f 'ref))
-              (_%method221956221961%_
-               (##unchecked-structure-ref _%self206417221939%_ '8 '#f 'ref)))
-          (_%method221956221961%_
-           _%object221955221960%_
-           _%key221943%_
-           _%default221946%_)))))
+        (let ((_%object224874224879%_
+               (##unchecked-structure-ref _%self209336224858%_ '1 '#f 'ref))
+              (_%method224875224880%_
+               (##unchecked-structure-ref _%self209336224858%_ '8 '#f 'ref)))
+          (_%method224875224880%_
+           _%object224874224879%_
+           _%key224862%_
+           _%default224865%_)))))
   (define ::Table::template-ref
-    (lambda (_%self206418221895%_ _%key221896%_ _%default221897%_)
-      (let* ((_%self206418221905%_
-              (let ((_g223352_ _%self206418221895%_))
+    (lambda (_%self209337224814%_ _%key224815%_ _%default224816%_)
+      (let* ((_%self209337224824%_
+              (let ((_g226271_ _%self209337224814%_))
                 (if (##structure-direct-instance-of?
-                     _g223352_
+                     _g226271_
                      'Table::template::t)
-                    _g223352_
+                    _g226271_
                     (let ()
                       (##fast-call
                        cast-adapt
                        Table::template::interface
-                       _g223352_)))))
-             (_%key221909%_ _%key221896%_)
-             (_%default221912%_ _%default221897%_))
+                       _g226271_)))))
+             (_%key224828%_ _%key224815%_)
+             (_%default224831%_ _%default224816%_))
         (declare (not safe))
-        (let ((_%object221921221926%_
-               (##unchecked-structure-ref _%self206418221905%_ '1 '#f 'ref))
-              (_%method221922221927%_
-               (##unchecked-structure-ref _%self206418221905%_ '8 '#f 'ref)))
-          (_%method221922221927%_
-           _%object221921221926%_
-           _%key221909%_
-           _%default221912%_)))))
+        (let ((_%object224840224845%_
+               (##unchecked-structure-ref _%self209337224824%_ '1 '#f 'ref))
+              (_%method224841224846%_
+               (##unchecked-structure-ref _%self209337224824%_ '8 '#f 'ref)))
+          (_%method224841224846%_
+           _%object224840224845%_
+           _%key224828%_
+           _%default224831%_)))))
   (define __Table::template-set!
-    (lambda (_%self206422221861%_ _%key221862%_ _%value221863%_)
-      (let* ((_%self206422221871%_ _%self206422221861%_)
-             (_%key221875%_ _%key221862%_)
-             (_%value221878%_ _%value221863%_))
+    (lambda (_%self209341224780%_ _%key224781%_ _%value224782%_)
+      (let* ((_%self209341224790%_ _%self209341224780%_)
+             (_%key224794%_ _%key224781%_)
+             (_%value224797%_ _%value224782%_))
         (declare (not safe))
-        (let ((_%object221887221892%_
-               (##unchecked-structure-ref _%self206422221871%_ '1 '#f 'set!))
-              (_%method221888221893%_
-               (##unchecked-structure-ref _%self206422221871%_ '9 '#f 'set!)))
-          (_%method221888221893%_
-           _%object221887221892%_
-           _%key221875%_
-           _%value221878%_)))))
+        (let ((_%object224806224811%_
+               (##unchecked-structure-ref _%self209341224790%_ '1 '#f 'set!))
+              (_%method224807224812%_
+               (##unchecked-structure-ref _%self209341224790%_ '9 '#f 'set!)))
+          (_%method224807224812%_
+           _%object224806224811%_
+           _%key224794%_
+           _%value224797%_)))))
   (define ::Table::template-set!
-    (lambda (_%self206423221826%_ _%key221827%_ _%value221828%_)
-      (let* ((_%self206423221837%_
-              (let ((_g223353_ _%self206423221826%_))
+    (lambda (_%self209342224745%_ _%key224746%_ _%value224747%_)
+      (let* ((_%self209342224756%_
+              (let ((_g226272_ _%self209342224745%_))
                 (if (##structure-direct-instance-of?
-                     _g223353_
+                     _g226272_
                      'Table::template::t)
-                    _g223353_
+                    _g226272_
                     (let ()
                       (##fast-call
                        cast-adapt
                        Table::template::interface
-                       _g223353_)))))
-             (_%key221841%_ _%key221827%_)
-             (_%value221844%_ _%value221828%_))
+                       _g226272_)))))
+             (_%key224760%_ _%key224746%_)
+             (_%value224763%_ _%value224747%_))
         (declare (not safe))
-        (let ((_%object221853221858%_
-               (##unchecked-structure-ref _%self206423221837%_ '1 '#f 'set!))
-              (_%method221854221859%_
-               (##unchecked-structure-ref _%self206423221837%_ '9 '#f 'set!)))
-          (_%method221854221859%_
-           _%object221853221858%_
-           _%key221841%_
-           _%value221844%_)))))
+        (let ((_%object224772224777%_
+               (##unchecked-structure-ref _%self209342224756%_ '1 '#f 'set!))
+              (_%method224773224778%_
+               (##unchecked-structure-ref _%self209342224756%_ '9 '#f 'set!)))
+          (_%method224773224778%_
+           _%object224772224777%_
+           _%key224760%_
+           _%value224763%_)))))
   (define __Table::template-update!
-    (lambda (_%self206427221788%_
-             _%key221789%_
-             _%proc221790%_
-             _%default221791%_)
-      (let* ((_%self206427221799%_ _%self206427221788%_)
-             (_%key221803%_ _%key221789%_)
-             (_%proc221806%_ _%proc221790%_)
-             (_%default221809%_ _%default221791%_))
+    (lambda (_%self209346224707%_
+             _%key224708%_
+             _%proc224709%_
+             _%default224710%_)
+      (let* ((_%self209346224718%_ _%self209346224707%_)
+             (_%key224722%_ _%key224708%_)
+             (_%proc224725%_ _%proc224709%_)
+             (_%default224728%_ _%default224710%_))
         (declare (not safe))
-        (let ((_%object221818221823%_
+        (let ((_%object224737224742%_
                (##unchecked-structure-ref
-                _%self206427221799%_
+                _%self209346224718%_
                 '1
                 '#f
                 'update!))
-              (_%method221819221824%_
+              (_%method224738224743%_
                (##unchecked-structure-ref
-                _%self206427221799%_
+                _%self209346224718%_
                 '10
                 '#f
                 'update!)))
-          (_%method221819221824%_
-           _%object221818221823%_
-           _%key221803%_
-           _%proc221806%_
-           _%default221809%_)))))
+          (_%method224738224743%_
+           _%object224737224742%_
+           _%key224722%_
+           _%proc224725%_
+           _%default224728%_)))))
   (define ::Table::template-update!
-    (lambda (_%self206428221744%_
-             _%key221745%_
-             _%proc221747%_
-             _%default221749%_)
-      (let* ((_%self206428221758%_
-              (let ((_g223354_ _%self206428221744%_))
+    (lambda (_%self209347224663%_
+             _%key224664%_
+             _%proc224666%_
+             _%default224668%_)
+      (let* ((_%self209347224677%_
+              (let ((_g226273_ _%self209347224663%_))
                 (if (##structure-direct-instance-of?
-                     _g223354_
+                     _g226273_
                      'Table::template::t)
-                    _g223354_
+                    _g226273_
                     (let ()
                       (##fast-call
                        cast-adapt
                        Table::template::interface
-                       _g223354_)))))
-             (_%key221762%_ _%key221745%_)
-             (_%proc221768%_
-              (let ((_%val221765%_ _%proc221747%_))
-                (if (procedure? _%val221765%_)
-                    _%val221765%_
+                       _g226273_)))))
+             (_%key224681%_ _%key224664%_)
+             (_%proc224687%_
+              (let ((_%val224684%_ _%proc224666%_))
+                (if (procedure? _%val224684%_)
+                    _%val224684%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -583,44 +583,44 @@
                          'contract:
                          '(procedure? val)
                          'value:
-                         _%val221765%_))
+                         _%val224684%_))
                       '#!void))))
-             (_%default221771%_ _%default221749%_))
+             (_%default224690%_ _%default224668%_))
         (declare (not safe))
-        (let ((_%object221780221785%_
+        (let ((_%object224699224704%_
                (##unchecked-structure-ref
-                _%self206428221758%_
+                _%self209347224677%_
                 '1
                 '#f
                 'update!))
-              (_%method221781221786%_
+              (_%method224700224705%_
                (##unchecked-structure-ref
-                _%self206428221758%_
+                _%self209347224677%_
                 '10
                 '#f
                 'update!)))
-          (_%method221781221786%_
-           _%object221780221785%_
-           _%key221762%_
-           _%proc221768%_
-           _%default221771%_)))))
+          (_%method224700224705%_
+           _%object224699224704%_
+           _%key224681%_
+           _%proc224687%_
+           _%default224690%_)))))
   (define Table::instance? Table::template?)
   (define HashTable::t
-    (let ((__tmp223493 (cons Table::template::t '())))
+    (let ((__tmp226412 (cons Table::template::t '())))
       (##fast-call
        make-class-type
        'HashTable::t
        'HashTable
-       __tmp223493
+       __tmp226412
        '()
        '((final: . #t) (struct: . #t))
        '#f)))
   (define HashTable::interface
-    (let ((__obj223361 (##structure interface-descriptor::t '#f '#f '#f)))
+    (let ((__obj226280 (##structure interface-descriptor::t '#f '#f '#f)))
       (let ()
         (##fast-call
          interface-descriptor:::init!
-         __obj223361
+         __obj226280
          HashTable::t
          '((HashTable::clear! Table::template::clear!)
            (HashTable::copy Table::template::copy)
@@ -631,7 +631,7 @@
            (HashTable::ref Table::template::ref)
            (HashTable::set! Table::template::set!)
            (HashTable::update! Table::template::update!))))
-      __obj223361))
+      __obj226280))
   (let ()
     (##fast-call
      class-type-properties-put!
@@ -639,162 +639,162 @@
      'interface-descriptor:
      HashTable::interface))
   (define make-HashTable
-    (lambda (_%obj221736%_)
-      (let ((_g223362_ _%obj221736%_))
-        (if (##structure-direct-instance-of? _g223362_ 'HashTable::t)
-            _g223362_
+    (lambda (_%obj224655%_)
+      (let ((_g226281_ _%obj224655%_))
+        (if (##structure-direct-instance-of? _g226281_ 'HashTable::t)
+            _g226281_
             (let ()
-              (##fast-call cast-adapt HashTable::interface _g223362_))))))
+              (##fast-call cast-adapt HashTable::interface _g226281_))))))
   (define try-HashTable
-    (lambda (_%obj221728%_)
-      (let () (##fast-call try-cast HashTable::interface _%obj221728%_))))
+    (lambda (_%obj224647%_)
+      (let () (##fast-call try-cast HashTable::interface _%obj224647%_))))
   (define HashTable?
-    (lambda (_%obj221726%_)
-      (let ((__tmp223494 (##type-id HashTable::t)))
+    (lambda (_%obj224645%_)
+      (let ((__tmp226413 (##type-id HashTable::t)))
         (declare (not safe))
-        (##structure-direct-instance-of? _%obj221726%_ __tmp223494))))
+        (##structure-direct-instance-of? _%obj224645%_ __tmp226413))))
   (define is-HashTable?
-    (lambda (_%obj221723%_)
-      (if (let () (##fast-call satisfies? HashTable::interface _%obj221723%_))
+    (lambda (_%obj224642%_)
+      (if (let () (##fast-call satisfies? HashTable::interface _%obj224642%_))
           '#t
           '#f)))
   (define __HashTable-clear!
-    (lambda (_%self206550221697%_)
-      (let ((_%self206550221705%_ _%self206550221697%_))
+    (lambda (_%self209469224616%_)
+      (let ((_%self209469224624%_ _%self209469224616%_))
         (declare (not safe))
-        (let ((_%object221715221720%_
-               (##unchecked-structure-ref _%self206550221705%_ '1 '#f 'clear!))
-              (_%method221716221721%_
+        (let ((_%object224634224639%_
+               (##unchecked-structure-ref _%self209469224624%_ '1 '#f 'clear!))
+              (_%method224635224640%_
                (##unchecked-structure-ref
-                _%self206550221705%_
+                _%self209469224624%_
                 '2
                 '#f
                 'clear!)))
-          (_%method221716221721%_ _%object221715221720%_)))))
+          (_%method224635224640%_ _%object224634224639%_)))))
   (define ::HashTable-clear!
-    (lambda (_%self206551221671%_)
-      (let ((_%self206551221679%_
-             (let ((_g223364_ _%self206551221671%_))
-               (if (##structure-direct-instance-of? _g223364_ 'HashTable::t)
-                   _g223364_
+    (lambda (_%self209470224590%_)
+      (let ((_%self209470224598%_
+             (let ((_g226283_ _%self209470224590%_))
+               (if (##structure-direct-instance-of? _g226283_ 'HashTable::t)
+                   _g226283_
                    (let ()
                      (##fast-call
                       cast-adapt
                       HashTable::interface
-                      _g223364_))))))
+                      _g226283_))))))
         (declare (not safe))
-        (let ((_%object221689221694%_
-               (##unchecked-structure-ref _%self206551221679%_ '1 '#f 'clear!))
-              (_%method221690221695%_
+        (let ((_%object224608224613%_
+               (##unchecked-structure-ref _%self209470224598%_ '1 '#f 'clear!))
+              (_%method224609224614%_
                (##unchecked-structure-ref
-                _%self206551221679%_
+                _%self209470224598%_
                 '2
                 '#f
                 'clear!)))
-          (_%method221690221695%_ _%object221689221694%_)))))
+          (_%method224609224614%_ _%object224608224613%_)))))
   (define __HashTable-copy
-    (lambda (_%self206555221645%_)
-      (let ((_%self206555221653%_ _%self206555221645%_))
+    (lambda (_%self209474224564%_)
+      (let ((_%self209474224572%_ _%self209474224564%_))
         (declare (not safe))
-        (let ((_%object221663221668%_
-               (##unchecked-structure-ref _%self206555221653%_ '1 '#f 'copy))
-              (_%method221664221669%_
-               (##unchecked-structure-ref _%self206555221653%_ '3 '#f 'copy)))
-          (_%method221664221669%_ _%object221663221668%_)))))
+        (let ((_%object224582224587%_
+               (##unchecked-structure-ref _%self209474224572%_ '1 '#f 'copy))
+              (_%method224583224588%_
+               (##unchecked-structure-ref _%self209474224572%_ '3 '#f 'copy)))
+          (_%method224583224588%_ _%object224582224587%_)))))
   (define ::HashTable-copy
-    (lambda (_%self206556221619%_)
-      (let ((_%self206556221627%_
-             (let ((_g223365_ _%self206556221619%_))
-               (if (##structure-direct-instance-of? _g223365_ 'HashTable::t)
-                   _g223365_
+    (lambda (_%self209475224538%_)
+      (let ((_%self209475224546%_
+             (let ((_g226284_ _%self209475224538%_))
+               (if (##structure-direct-instance-of? _g226284_ 'HashTable::t)
+                   _g226284_
                    (let ()
                      (##fast-call
                       cast-adapt
                       HashTable::interface
-                      _g223365_))))))
+                      _g226284_))))))
         (declare (not safe))
-        (let ((_%object221637221642%_
-               (##unchecked-structure-ref _%self206556221627%_ '1 '#f 'copy))
-              (_%method221638221643%_
-               (##unchecked-structure-ref _%self206556221627%_ '3 '#f 'copy)))
-          (_%method221638221643%_ _%object221637221642%_)))))
+        (let ((_%object224556224561%_
+               (##unchecked-structure-ref _%self209475224546%_ '1 '#f 'copy))
+              (_%method224557224562%_
+               (##unchecked-structure-ref _%self209475224546%_ '3 '#f 'copy)))
+          (_%method224557224562%_ _%object224556224561%_)))))
   (define __HashTable-delete!
-    (lambda (_%self206560221589%_ _%key221590%_)
-      (let* ((_%self206560221598%_ _%self206560221589%_)
-             (_%key221602%_ _%key221590%_))
+    (lambda (_%self209479224508%_ _%key224509%_)
+      (let* ((_%self209479224517%_ _%self209479224508%_)
+             (_%key224521%_ _%key224509%_))
         (declare (not safe))
-        (let ((_%object221611221616%_
+        (let ((_%object224530224535%_
                (##unchecked-structure-ref
-                _%self206560221598%_
+                _%self209479224517%_
                 '1
                 '#f
                 'delete!))
-              (_%method221612221617%_
+              (_%method224531224536%_
                (##unchecked-structure-ref
-                _%self206560221598%_
+                _%self209479224517%_
                 '4
                 '#f
                 'delete!)))
-          (_%method221612221617%_ _%object221611221616%_ _%key221602%_)))))
+          (_%method224531224536%_ _%object224530224535%_ _%key224521%_)))))
   (define ::HashTable-delete!
-    (lambda (_%self206561221559%_ _%key221560%_)
-      (let* ((_%self206561221568%_
-              (let ((_g223366_ _%self206561221559%_))
-                (if (##structure-direct-instance-of? _g223366_ 'HashTable::t)
-                    _g223366_
+    (lambda (_%self209480224478%_ _%key224479%_)
+      (let* ((_%self209480224487%_
+              (let ((_g226285_ _%self209480224478%_))
+                (if (##structure-direct-instance-of? _g226285_ 'HashTable::t)
+                    _g226285_
                     (let ()
                       (##fast-call
                        cast-adapt
                        HashTable::interface
-                       _g223366_)))))
-             (_%key221572%_ _%key221560%_))
+                       _g226285_)))))
+             (_%key224491%_ _%key224479%_))
         (declare (not safe))
-        (let ((_%object221581221586%_
+        (let ((_%object224500224505%_
                (##unchecked-structure-ref
-                _%self206561221568%_
+                _%self209480224487%_
                 '1
                 '#f
                 'delete!))
-              (_%method221582221587%_
+              (_%method224501224506%_
                (##unchecked-structure-ref
-                _%self206561221568%_
+                _%self209480224487%_
                 '4
                 '#f
                 'delete!)))
-          (_%method221582221587%_ _%object221581221586%_ _%key221572%_)))))
+          (_%method224501224506%_ _%object224500224505%_ _%key224491%_)))))
   (define __HashTable-for-each
-    (lambda (_%self206565221529%_ _%proc221530%_)
-      (let* ((_%self206565221538%_ _%self206565221529%_)
-             (_%proc221542%_ _%proc221530%_))
+    (lambda (_%self209484224448%_ _%proc224449%_)
+      (let* ((_%self209484224457%_ _%self209484224448%_)
+             (_%proc224461%_ _%proc224449%_))
         (declare (not safe))
-        (let ((_%object221551221556%_
+        (let ((_%object224470224475%_
                (##unchecked-structure-ref
-                _%self206565221538%_
+                _%self209484224457%_
                 '1
                 '#f
                 'for-each))
-              (_%method221552221557%_
+              (_%method224471224476%_
                (##unchecked-structure-ref
-                _%self206565221538%_
+                _%self209484224457%_
                 '5
                 '#f
                 'for-each)))
-          (_%method221552221557%_ _%object221551221556%_ _%proc221542%_)))))
+          (_%method224471224476%_ _%object224470224475%_ _%proc224461%_)))))
   (define ::HashTable-for-each
-    (lambda (_%self206566221496%_ _%proc221497%_)
-      (let* ((_%self206566221505%_
-              (let ((_g223367_ _%self206566221496%_))
-                (if (##structure-direct-instance-of? _g223367_ 'HashTable::t)
-                    _g223367_
+    (lambda (_%self209485224415%_ _%proc224416%_)
+      (let* ((_%self209485224424%_
+              (let ((_g226286_ _%self209485224415%_))
+                (if (##structure-direct-instance-of? _g226286_ 'HashTable::t)
+                    _g226286_
                     (let ()
                       (##fast-call
                        cast-adapt
                        HashTable::interface
-                       _g223367_)))))
-             (_%proc221512%_
-              (let ((_%val221509%_ _%proc221497%_))
-                (if (procedure? _%val221509%_)
-                    _%val221509%_
+                       _g226286_)))))
+             (_%proc224431%_
+              (let ((_%val224428%_ _%proc224416%_))
+                (if (procedure? _%val224428%_)
+                    _%val224428%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -805,92 +805,92 @@
                          'contract:
                          '(procedure? val)
                          'value:
-                         _%val221509%_))
+                         _%val224428%_))
                       '#!void)))))
         (declare (not safe))
-        (let ((_%object221521221526%_
+        (let ((_%object224440224445%_
                (##unchecked-structure-ref
-                _%self206566221505%_
+                _%self209485224424%_
                 '1
                 '#f
                 'for-each))
-              (_%method221522221527%_
+              (_%method224441224446%_
                (##unchecked-structure-ref
-                _%self206566221505%_
+                _%self209485224424%_
                 '5
                 '#f
                 'for-each)))
-          (_%method221522221527%_ _%object221521221526%_ _%proc221512%_)))))
+          (_%method224441224446%_ _%object224440224445%_ _%proc224431%_)))))
   (define __HashTable-length
-    (lambda (_%self206570221470%_)
-      (let ((_%self206570221478%_ _%self206570221470%_))
+    (lambda (_%self209489224389%_)
+      (let ((_%self209489224397%_ _%self209489224389%_))
         (declare (not safe))
-        (let ((_%object221488221493%_
-               (##unchecked-structure-ref _%self206570221478%_ '1 '#f 'length))
-              (_%method221489221494%_
+        (let ((_%object224407224412%_
+               (##unchecked-structure-ref _%self209489224397%_ '1 '#f 'length))
+              (_%method224408224413%_
                (##unchecked-structure-ref
-                _%self206570221478%_
+                _%self209489224397%_
                 '6
                 '#f
                 'length)))
-          (_%method221489221494%_ _%object221488221493%_)))))
+          (_%method224408224413%_ _%object224407224412%_)))))
   (define ::HashTable-length
-    (lambda (_%self206571221444%_)
-      (let ((_%self206571221452%_
-             (let ((_g223368_ _%self206571221444%_))
-               (if (##structure-direct-instance-of? _g223368_ 'HashTable::t)
-                   _g223368_
+    (lambda (_%self209490224363%_)
+      (let ((_%self209490224371%_
+             (let ((_g226287_ _%self209490224363%_))
+               (if (##structure-direct-instance-of? _g226287_ 'HashTable::t)
+                   _g226287_
                    (let ()
                      (##fast-call
                       cast-adapt
                       HashTable::interface
-                      _g223368_))))))
+                      _g226287_))))))
         (declare (not safe))
-        (let ((_%object221462221467%_
-               (##unchecked-structure-ref _%self206571221452%_ '1 '#f 'length))
-              (_%method221463221468%_
+        (let ((_%object224381224386%_
+               (##unchecked-structure-ref _%self209490224371%_ '1 '#f 'length))
+              (_%method224382224387%_
                (##unchecked-structure-ref
-                _%self206571221452%_
+                _%self209490224371%_
                 '6
                 '#f
                 'length)))
-          (_%method221463221468%_ _%object221462221467%_)))))
+          (_%method224382224387%_ _%object224381224386%_)))))
   (define __HashTable-new__%
-    (lambda (_%self206575221404%_ _%size-hint221405%_)
-      (let* ((_%self206575221413%_ _%self206575221404%_)
-             (_%size-hint221417%_ _%size-hint221405%_))
+    (lambda (_%self209494224323%_ _%size-hint224324%_)
+      (let* ((_%self209494224332%_ _%self209494224323%_)
+             (_%size-hint224336%_ _%size-hint224324%_))
         (declare (not safe))
-        (let ((_%object221426221431%_
-               (##unchecked-structure-ref _%self206575221413%_ '1 '#f 'new))
-              (_%method221427221432%_
-               (##unchecked-structure-ref _%self206575221413%_ '7 '#f 'new)))
-          (_%method221427221432%_
-           _%object221426221431%_
-           _%size-hint221417%_)))))
+        (let ((_%object224345224350%_
+               (##unchecked-structure-ref _%self209494224332%_ '1 '#f 'new))
+              (_%method224346224351%_
+               (##unchecked-structure-ref _%self209494224332%_ '7 '#f 'new)))
+          (_%method224346224351%_
+           _%object224345224350%_
+           _%size-hint224336%_)))))
   (define __HashTable-new__0
-    (lambda (_%self206575221437%_)
-      (let ((_%size-hint221439%_ '#f))
-        (__HashTable-new__% _%self206575221437%_ _%size-hint221439%_))))
+    (lambda (_%self209494224356%_)
+      (let ((_%size-hint224358%_ '#f))
+        (__HashTable-new__% _%self209494224356%_ _%size-hint224358%_))))
   (define __HashTable-new
-    (lambda (_g223495_ #!optional (_g223496_ '#!missing-argument))
-      (cond ((##eq? _g223496_ '#!missing-argument)
-             (__HashTable-new__0 _g223495_))
-            (else (__HashTable-new__% _g223495_ _g223496_)))))
+    (lambda (_g226414_ #!optional (_g226415_ '#!missing-argument))
+      (cond ((##eq? _g226415_ '#!missing-argument)
+             (__HashTable-new__0 _g226414_))
+            (else (__HashTable-new__% _g226414_ _g226415_)))))
   (define ::HashTable-new__%
-    (lambda (_%self206576221354%_ _%size-hint221355%_)
-      (let* ((_%self206576221364%_
-              (let ((_g223369_ _%self206576221354%_))
-                (if (##structure-direct-instance-of? _g223369_ 'HashTable::t)
-                    _g223369_
+    (lambda (_%self209495224273%_ _%size-hint224274%_)
+      (let* ((_%self209495224283%_
+              (let ((_g226288_ _%self209495224273%_))
+                (if (##structure-direct-instance-of? _g226288_ 'HashTable::t)
+                    _g226288_
                     (let ()
                       (##fast-call
                        cast-adapt
                        HashTable::interface
-                       _g223369_)))))
-             (_%size-hint221376%_
-              (let ((_%val221368%_ _%size-hint221355%_))
-                (if (or (not _%val221368%_) (fixnum? _%val221368%_))
-                    _%val221368%_
+                       _g226288_)))))
+             (_%size-hint224295%_
+              (let ((_%val224287%_ _%size-hint224274%_))
+                (if (or (not _%val224287%_) (fixnum? _%val224287%_))
+                    _%val224287%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -901,143 +901,143 @@
                          'contract:
                          '((lambda (val) (or (not val) (fixnum? val))) val)
                          'value:
-                         _%val221368%_))
+                         _%val224287%_))
                       '#!void)))))
         (declare (not safe))
-        (let ((_%object221385221390%_
-               (##unchecked-structure-ref _%self206576221364%_ '1 '#f 'new))
-              (_%method221386221391%_
-               (##unchecked-structure-ref _%self206576221364%_ '7 '#f 'new)))
-          (_%method221386221391%_
-           _%object221385221390%_
-           _%size-hint221376%_)))))
+        (let ((_%object224304224309%_
+               (##unchecked-structure-ref _%self209495224283%_ '1 '#f 'new))
+              (_%method224305224310%_
+               (##unchecked-structure-ref _%self209495224283%_ '7 '#f 'new)))
+          (_%method224305224310%_
+           _%object224304224309%_
+           _%size-hint224295%_)))))
   (define ::HashTable-new__0
-    (lambda (_%self206576221396%_)
-      (let ((_%size-hint221398%_ '#f))
-        (::HashTable-new__% _%self206576221396%_ _%size-hint221398%_))))
+    (lambda (_%self209495224315%_)
+      (let ((_%size-hint224317%_ '#f))
+        (::HashTable-new__% _%self209495224315%_ _%size-hint224317%_))))
   (define ::HashTable-new
-    (lambda (_g223497_ #!optional (_g223498_ '#!missing-argument))
-      (cond ((##eq? _g223498_ '#!missing-argument)
-             (::HashTable-new__0 _g223497_))
-            (else (::HashTable-new__% _g223497_ _g223498_)))))
+    (lambda (_g226416_ #!optional (_g226417_ '#!missing-argument))
+      (cond ((##eq? _g226417_ '#!missing-argument)
+             (::HashTable-new__0 _g226416_))
+            (else (::HashTable-new__% _g226416_ _g226417_)))))
   (define __HashTable-ref
-    (lambda (_%self206580221319%_ _%key221320%_ _%default221321%_)
-      (let* ((_%self206580221329%_ _%self206580221319%_)
-             (_%key221333%_ _%key221320%_)
-             (_%default221336%_ _%default221321%_))
+    (lambda (_%self209499224238%_ _%key224239%_ _%default224240%_)
+      (let* ((_%self209499224248%_ _%self209499224238%_)
+             (_%key224252%_ _%key224239%_)
+             (_%default224255%_ _%default224240%_))
         (declare (not safe))
-        (let ((_%object221345221350%_
-               (##unchecked-structure-ref _%self206580221329%_ '1 '#f 'ref))
-              (_%method221346221351%_
-               (##unchecked-structure-ref _%self206580221329%_ '8 '#f 'ref)))
-          (_%method221346221351%_
-           _%object221345221350%_
-           _%key221333%_
-           _%default221336%_)))))
+        (let ((_%object224264224269%_
+               (##unchecked-structure-ref _%self209499224248%_ '1 '#f 'ref))
+              (_%method224265224270%_
+               (##unchecked-structure-ref _%self209499224248%_ '8 '#f 'ref)))
+          (_%method224265224270%_
+           _%object224264224269%_
+           _%key224252%_
+           _%default224255%_)))))
   (define ::HashTable-ref
-    (lambda (_%self206581221285%_ _%key221286%_ _%default221287%_)
-      (let* ((_%self206581221295%_
-              (let ((_g223370_ _%self206581221285%_))
-                (if (##structure-direct-instance-of? _g223370_ 'HashTable::t)
-                    _g223370_
+    (lambda (_%self209500224204%_ _%key224205%_ _%default224206%_)
+      (let* ((_%self209500224214%_
+              (let ((_g226289_ _%self209500224204%_))
+                (if (##structure-direct-instance-of? _g226289_ 'HashTable::t)
+                    _g226289_
                     (let ()
                       (##fast-call
                        cast-adapt
                        HashTable::interface
-                       _g223370_)))))
-             (_%key221299%_ _%key221286%_)
-             (_%default221302%_ _%default221287%_))
+                       _g226289_)))))
+             (_%key224218%_ _%key224205%_)
+             (_%default224221%_ _%default224206%_))
         (declare (not safe))
-        (let ((_%object221311221316%_
-               (##unchecked-structure-ref _%self206581221295%_ '1 '#f 'ref))
-              (_%method221312221317%_
-               (##unchecked-structure-ref _%self206581221295%_ '8 '#f 'ref)))
-          (_%method221312221317%_
-           _%object221311221316%_
-           _%key221299%_
-           _%default221302%_)))))
+        (let ((_%object224230224235%_
+               (##unchecked-structure-ref _%self209500224214%_ '1 '#f 'ref))
+              (_%method224231224236%_
+               (##unchecked-structure-ref _%self209500224214%_ '8 '#f 'ref)))
+          (_%method224231224236%_
+           _%object224230224235%_
+           _%key224218%_
+           _%default224221%_)))))
   (define __HashTable-set!
-    (lambda (_%self206585221251%_ _%key221252%_ _%value221253%_)
-      (let* ((_%self206585221261%_ _%self206585221251%_)
-             (_%key221265%_ _%key221252%_)
-             (_%value221268%_ _%value221253%_))
+    (lambda (_%self209504224170%_ _%key224171%_ _%value224172%_)
+      (let* ((_%self209504224180%_ _%self209504224170%_)
+             (_%key224184%_ _%key224171%_)
+             (_%value224187%_ _%value224172%_))
         (declare (not safe))
-        (let ((_%object221277221282%_
-               (##unchecked-structure-ref _%self206585221261%_ '1 '#f 'set!))
-              (_%method221278221283%_
-               (##unchecked-structure-ref _%self206585221261%_ '9 '#f 'set!)))
-          (_%method221278221283%_
-           _%object221277221282%_
-           _%key221265%_
-           _%value221268%_)))))
+        (let ((_%object224196224201%_
+               (##unchecked-structure-ref _%self209504224180%_ '1 '#f 'set!))
+              (_%method224197224202%_
+               (##unchecked-structure-ref _%self209504224180%_ '9 '#f 'set!)))
+          (_%method224197224202%_
+           _%object224196224201%_
+           _%key224184%_
+           _%value224187%_)))))
   (define ::HashTable-set!
-    (lambda (_%self206586221216%_ _%key221217%_ _%value221218%_)
-      (let* ((_%self206586221227%_
-              (let ((_g223371_ _%self206586221216%_))
-                (if (##structure-direct-instance-of? _g223371_ 'HashTable::t)
-                    _g223371_
+    (lambda (_%self209505224135%_ _%key224136%_ _%value224137%_)
+      (let* ((_%self209505224146%_
+              (let ((_g226290_ _%self209505224135%_))
+                (if (##structure-direct-instance-of? _g226290_ 'HashTable::t)
+                    _g226290_
                     (let ()
                       (##fast-call
                        cast-adapt
                        HashTable::interface
-                       _g223371_)))))
-             (_%key221231%_ _%key221217%_)
-             (_%value221234%_ _%value221218%_))
+                       _g226290_)))))
+             (_%key224150%_ _%key224136%_)
+             (_%value224153%_ _%value224137%_))
         (declare (not safe))
-        (let ((_%object221243221248%_
-               (##unchecked-structure-ref _%self206586221227%_ '1 '#f 'set!))
-              (_%method221244221249%_
-               (##unchecked-structure-ref _%self206586221227%_ '9 '#f 'set!)))
-          (_%method221244221249%_
-           _%object221243221248%_
-           _%key221231%_
-           _%value221234%_)))))
+        (let ((_%object224162224167%_
+               (##unchecked-structure-ref _%self209505224146%_ '1 '#f 'set!))
+              (_%method224163224168%_
+               (##unchecked-structure-ref _%self209505224146%_ '9 '#f 'set!)))
+          (_%method224163224168%_
+           _%object224162224167%_
+           _%key224150%_
+           _%value224153%_)))))
   (define __HashTable-update!
-    (lambda (_%self206590221178%_
-             _%key221179%_
-             _%proc221180%_
-             _%default221181%_)
-      (let* ((_%self206590221189%_ _%self206590221178%_)
-             (_%key221193%_ _%key221179%_)
-             (_%proc221196%_ _%proc221180%_)
-             (_%default221199%_ _%default221181%_))
+    (lambda (_%self209509224097%_
+             _%key224098%_
+             _%proc224099%_
+             _%default224100%_)
+      (let* ((_%self209509224108%_ _%self209509224097%_)
+             (_%key224112%_ _%key224098%_)
+             (_%proc224115%_ _%proc224099%_)
+             (_%default224118%_ _%default224100%_))
         (declare (not safe))
-        (let ((_%object221208221213%_
+        (let ((_%object224127224132%_
                (##unchecked-structure-ref
-                _%self206590221189%_
+                _%self209509224108%_
                 '1
                 '#f
                 'update!))
-              (_%method221209221214%_
+              (_%method224128224133%_
                (##unchecked-structure-ref
-                _%self206590221189%_
+                _%self209509224108%_
                 '10
                 '#f
                 'update!)))
-          (_%method221209221214%_
-           _%object221208221213%_
-           _%key221193%_
-           _%proc221196%_
-           _%default221199%_)))))
+          (_%method224128224133%_
+           _%object224127224132%_
+           _%key224112%_
+           _%proc224115%_
+           _%default224118%_)))))
   (define ::HashTable-update!
-    (lambda (_%self206591221134%_
-             _%key221135%_
-             _%proc221137%_
-             _%default221139%_)
-      (let* ((_%self206591221148%_
-              (let ((_g223372_ _%self206591221134%_))
-                (if (##structure-direct-instance-of? _g223372_ 'HashTable::t)
-                    _g223372_
+    (lambda (_%self209510224053%_
+             _%key224054%_
+             _%proc224056%_
+             _%default224058%_)
+      (let* ((_%self209510224067%_
+              (let ((_g226291_ _%self209510224053%_))
+                (if (##structure-direct-instance-of? _g226291_ 'HashTable::t)
+                    _g226291_
                     (let ()
                       (##fast-call
                        cast-adapt
                        HashTable::interface
-                       _g223372_)))))
-             (_%key221152%_ _%key221135%_)
-             (_%proc221158%_
-              (let ((_%val221155%_ _%proc221137%_))
-                (if (procedure? _%val221155%_)
-                    _%val221155%_
+                       _g226291_)))))
+             (_%key224071%_ _%key224054%_)
+             (_%proc224077%_
+              (let ((_%val224074%_ _%proc224056%_))
+                (if (procedure? _%val224074%_)
+                    _%val224074%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -1048,57 +1048,57 @@
                          'contract:
                          '(procedure? val)
                          'value:
-                         _%val221155%_))
+                         _%val224074%_))
                       '#!void))))
-             (_%default221161%_ _%default221139%_))
+             (_%default224080%_ _%default224058%_))
         (declare (not safe))
-        (let ((_%object221170221175%_
+        (let ((_%object224089224094%_
                (##unchecked-structure-ref
-                _%self206591221148%_
+                _%self209510224067%_
                 '1
                 '#f
                 'update!))
-              (_%method221171221176%_
+              (_%method224090224095%_
                (##unchecked-structure-ref
-                _%self206591221148%_
+                _%self209510224067%_
                 '10
                 '#f
                 'update!)))
-          (_%method221171221176%_
-           _%object221170221175%_
-           _%key221152%_
-           _%proc221158%_
-           _%default221161%_)))))
-  (let* ((_%check221130%_ identity)
-         (__tmp223499 (lambda (_%_221132%_) _%check221130%_)))
+          (_%method224090224095%_
+           _%object224089224094%_
+           _%key224071%_
+           _%proc224077%_
+           _%default224080%_)))))
+  (let* ((_%check224049%_ identity)
+         (__tmp226418 (lambda (_%_224051%_) _%check224049%_)))
     (##fast-call
      bind-method!__0
      HashTable::t
      '|[:0:]#Table::check-argument-0|
-     __tmp223499))
-  (let* ((_%check221124%_ identity)
-         (__tmp223500 (lambda (_%_221127%_) _%check221124%_)))
+     __tmp226418))
+  (let* ((_%check224043%_ identity)
+         (__tmp226419 (lambda (_%_224046%_) _%check224043%_)))
     (##fast-call
      bind-method!__0
      HashTable::t
      '|[:0:]#Table::check-argument-1|
-     __tmp223500))
+     __tmp226419))
   (define StringTable::t
-    (let ((__tmp223501 (cons Table::template::t '())))
+    (let ((__tmp226420 (cons Table::template::t '())))
       (##fast-call
        make-class-type
        'StringTable::t
        'StringTable
-       __tmp223501
+       __tmp226420
        '()
        '((final: . #t) (struct: . #t))
        '#f)))
   (define StringTable::interface
-    (let ((__obj223379 (##structure interface-descriptor::t '#f '#f '#f)))
+    (let ((__obj226298 (##structure interface-descriptor::t '#f '#f '#f)))
       (let ()
         (##fast-call
          interface-descriptor:::init!
-         __obj223379
+         __obj226298
          StringTable::t
          '((StringTable::clear! Table::template::clear!)
            (StringTable::copy Table::template::copy)
@@ -1109,7 +1109,7 @@
            (StringTable::ref Table::template::ref)
            (StringTable::set! Table::template::set!)
            (StringTable::update! Table::template::update!))))
-      __obj223379))
+      __obj226298))
   (let ()
     (##fast-call
      class-type-properties-put!
@@ -1117,119 +1117,119 @@
      'interface-descriptor:
      StringTable::interface))
   (define make-StringTable
-    (lambda (_%obj221116%_)
-      (let ((_g223380_ _%obj221116%_))
-        (if (##structure-direct-instance-of? _g223380_ 'StringTable::t)
-            _g223380_
+    (lambda (_%obj224035%_)
+      (let ((_g226299_ _%obj224035%_))
+        (if (##structure-direct-instance-of? _g226299_ 'StringTable::t)
+            _g226299_
             (let ()
-              (##fast-call cast-adapt StringTable::interface _g223380_))))))
+              (##fast-call cast-adapt StringTable::interface _g226299_))))))
   (define try-StringTable
-    (lambda (_%obj221108%_)
-      (let () (##fast-call try-cast StringTable::interface _%obj221108%_))))
+    (lambda (_%obj224027%_)
+      (let () (##fast-call try-cast StringTable::interface _%obj224027%_))))
   (define StringTable?
-    (lambda (_%obj221106%_)
-      (let ((__tmp223502 (##type-id StringTable::t)))
+    (lambda (_%obj224025%_)
+      (let ((__tmp226421 (##type-id StringTable::t)))
         (declare (not safe))
-        (##structure-direct-instance-of? _%obj221106%_ __tmp223502))))
+        (##structure-direct-instance-of? _%obj224025%_ __tmp226421))))
   (define is-StringTable?
-    (lambda (_%obj221103%_)
+    (lambda (_%obj224022%_)
       (if (let ()
-            (##fast-call satisfies? StringTable::interface _%obj221103%_))
+            (##fast-call satisfies? StringTable::interface _%obj224022%_))
           '#t
           '#f)))
   (define __StringTable-clear!
-    (lambda (_%self206713221077%_)
-      (let ((_%self206713221085%_ _%self206713221077%_))
+    (lambda (_%self209632223996%_)
+      (let ((_%self209632224004%_ _%self209632223996%_))
         (declare (not safe))
-        (let ((_%object221095221100%_
-               (##unchecked-structure-ref _%self206713221085%_ '1 '#f 'clear!))
-              (_%method221096221101%_
+        (let ((_%object224014224019%_
+               (##unchecked-structure-ref _%self209632224004%_ '1 '#f 'clear!))
+              (_%method224015224020%_
                (##unchecked-structure-ref
-                _%self206713221085%_
+                _%self209632224004%_
                 '2
                 '#f
                 'clear!)))
-          (_%method221096221101%_ _%object221095221100%_)))))
+          (_%method224015224020%_ _%object224014224019%_)))))
   (define ::StringTable-clear!
-    (lambda (_%self206714221051%_)
-      (let ((_%self206714221059%_
-             (let ((_g223382_ _%self206714221051%_))
-               (if (##structure-direct-instance-of? _g223382_ 'StringTable::t)
-                   _g223382_
+    (lambda (_%self209633223970%_)
+      (let ((_%self209633223978%_
+             (let ((_g226301_ _%self209633223970%_))
+               (if (##structure-direct-instance-of? _g226301_ 'StringTable::t)
+                   _g226301_
                    (let ()
                      (##fast-call
                       cast-adapt
                       StringTable::interface
-                      _g223382_))))))
+                      _g226301_))))))
         (declare (not safe))
-        (let ((_%object221069221074%_
-               (##unchecked-structure-ref _%self206714221059%_ '1 '#f 'clear!))
-              (_%method221070221075%_
+        (let ((_%object223988223993%_
+               (##unchecked-structure-ref _%self209633223978%_ '1 '#f 'clear!))
+              (_%method223989223994%_
                (##unchecked-structure-ref
-                _%self206714221059%_
+                _%self209633223978%_
                 '2
                 '#f
                 'clear!)))
-          (_%method221070221075%_ _%object221069221074%_)))))
+          (_%method223989223994%_ _%object223988223993%_)))))
   (define __StringTable-copy
-    (lambda (_%self206718221025%_)
-      (let ((_%self206718221033%_ _%self206718221025%_))
+    (lambda (_%self209637223944%_)
+      (let ((_%self209637223952%_ _%self209637223944%_))
         (declare (not safe))
-        (let ((_%object221043221048%_
-               (##unchecked-structure-ref _%self206718221033%_ '1 '#f 'copy))
-              (_%method221044221049%_
-               (##unchecked-structure-ref _%self206718221033%_ '3 '#f 'copy)))
-          (_%method221044221049%_ _%object221043221048%_)))))
+        (let ((_%object223962223967%_
+               (##unchecked-structure-ref _%self209637223952%_ '1 '#f 'copy))
+              (_%method223963223968%_
+               (##unchecked-structure-ref _%self209637223952%_ '3 '#f 'copy)))
+          (_%method223963223968%_ _%object223962223967%_)))))
   (define ::StringTable-copy
-    (lambda (_%self206719220999%_)
-      (let ((_%self206719221007%_
-             (let ((_g223383_ _%self206719220999%_))
-               (if (##structure-direct-instance-of? _g223383_ 'StringTable::t)
-                   _g223383_
+    (lambda (_%self209638223918%_)
+      (let ((_%self209638223926%_
+             (let ((_g226302_ _%self209638223918%_))
+               (if (##structure-direct-instance-of? _g226302_ 'StringTable::t)
+                   _g226302_
                    (let ()
                      (##fast-call
                       cast-adapt
                       StringTable::interface
-                      _g223383_))))))
+                      _g226302_))))))
         (declare (not safe))
-        (let ((_%object221017221022%_
-               (##unchecked-structure-ref _%self206719221007%_ '1 '#f 'copy))
-              (_%method221018221023%_
-               (##unchecked-structure-ref _%self206719221007%_ '3 '#f 'copy)))
-          (_%method221018221023%_ _%object221017221022%_)))))
+        (let ((_%object223936223941%_
+               (##unchecked-structure-ref _%self209638223926%_ '1 '#f 'copy))
+              (_%method223937223942%_
+               (##unchecked-structure-ref _%self209638223926%_ '3 '#f 'copy)))
+          (_%method223937223942%_ _%object223936223941%_)))))
   (define __StringTable-delete!
-    (lambda (_%self206723220969%_ _%key220970%_)
-      (let* ((_%self206723220978%_ _%self206723220969%_)
-             (_%key220982%_ _%key220970%_))
+    (lambda (_%self209642223888%_ _%key223889%_)
+      (let* ((_%self209642223897%_ _%self209642223888%_)
+             (_%key223901%_ _%key223889%_))
         (declare (not safe))
-        (let ((_%object220991220996%_
+        (let ((_%object223910223915%_
                (##unchecked-structure-ref
-                _%self206723220978%_
+                _%self209642223897%_
                 '1
                 '#f
                 'delete!))
-              (_%method220992220997%_
+              (_%method223911223916%_
                (##unchecked-structure-ref
-                _%self206723220978%_
+                _%self209642223897%_
                 '4
                 '#f
                 'delete!)))
-          (_%method220992220997%_ _%object220991220996%_ _%key220982%_)))))
+          (_%method223911223916%_ _%object223910223915%_ _%key223901%_)))))
   (define ::StringTable-delete!
-    (lambda (_%self206724220936%_ _%key220937%_)
-      (let* ((_%self206724220945%_
-              (let ((_g223384_ _%self206724220936%_))
-                (if (##structure-direct-instance-of? _g223384_ 'StringTable::t)
-                    _g223384_
+    (lambda (_%self209643223855%_ _%key223856%_)
+      (let* ((_%self209643223864%_
+              (let ((_g226303_ _%self209643223855%_))
+                (if (##structure-direct-instance-of? _g226303_ 'StringTable::t)
+                    _g226303_
                     (let ()
                       (##fast-call
                        cast-adapt
                        StringTable::interface
-                       _g223384_)))))
-             (_%key220952%_
-              (let ((_%val220949%_ _%key220937%_))
-                (if (string? _%val220949%_)
-                    _%val220949%_
+                       _g226303_)))))
+             (_%key223871%_
+              (let ((_%val223868%_ _%key223856%_))
+                (if (string? _%val223868%_)
+                    _%val223868%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -1240,55 +1240,55 @@
                          'contract:
                          '(string? val)
                          'value:
-                         _%val220949%_))
+                         _%val223868%_))
                       '#!void)))))
         (declare (not safe))
-        (let ((_%object220961220966%_
+        (let ((_%object223880223885%_
                (##unchecked-structure-ref
-                _%self206724220945%_
+                _%self209643223864%_
                 '1
                 '#f
                 'delete!))
-              (_%method220962220967%_
+              (_%method223881223886%_
                (##unchecked-structure-ref
-                _%self206724220945%_
+                _%self209643223864%_
                 '4
                 '#f
                 'delete!)))
-          (_%method220962220967%_ _%object220961220966%_ _%key220952%_)))))
+          (_%method223881223886%_ _%object223880223885%_ _%key223871%_)))))
   (define __StringTable-for-each
-    (lambda (_%self206728220906%_ _%proc220907%_)
-      (let* ((_%self206728220915%_ _%self206728220906%_)
-             (_%proc220919%_ _%proc220907%_))
+    (lambda (_%self209647223825%_ _%proc223826%_)
+      (let* ((_%self209647223834%_ _%self209647223825%_)
+             (_%proc223838%_ _%proc223826%_))
         (declare (not safe))
-        (let ((_%object220928220933%_
+        (let ((_%object223847223852%_
                (##unchecked-structure-ref
-                _%self206728220915%_
+                _%self209647223834%_
                 '1
                 '#f
                 'for-each))
-              (_%method220929220934%_
+              (_%method223848223853%_
                (##unchecked-structure-ref
-                _%self206728220915%_
+                _%self209647223834%_
                 '5
                 '#f
                 'for-each)))
-          (_%method220929220934%_ _%object220928220933%_ _%proc220919%_)))))
+          (_%method223848223853%_ _%object223847223852%_ _%proc223838%_)))))
   (define ::StringTable-for-each
-    (lambda (_%self206729220873%_ _%proc220874%_)
-      (let* ((_%self206729220882%_
-              (let ((_g223385_ _%self206729220873%_))
-                (if (##structure-direct-instance-of? _g223385_ 'StringTable::t)
-                    _g223385_
+    (lambda (_%self209648223792%_ _%proc223793%_)
+      (let* ((_%self209648223801%_
+              (let ((_g226304_ _%self209648223792%_))
+                (if (##structure-direct-instance-of? _g226304_ 'StringTable::t)
+                    _g226304_
                     (let ()
                       (##fast-call
                        cast-adapt
                        StringTable::interface
-                       _g223385_)))))
-             (_%proc220889%_
-              (let ((_%val220886%_ _%proc220874%_))
-                (if (procedure? _%val220886%_)
-                    _%val220886%_
+                       _g226304_)))))
+             (_%proc223808%_
+              (let ((_%val223805%_ _%proc223793%_))
+                (if (procedure? _%val223805%_)
+                    _%val223805%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -1299,92 +1299,92 @@
                          'contract:
                          '(procedure? val)
                          'value:
-                         _%val220886%_))
+                         _%val223805%_))
                       '#!void)))))
         (declare (not safe))
-        (let ((_%object220898220903%_
+        (let ((_%object223817223822%_
                (##unchecked-structure-ref
-                _%self206729220882%_
+                _%self209648223801%_
                 '1
                 '#f
                 'for-each))
-              (_%method220899220904%_
+              (_%method223818223823%_
                (##unchecked-structure-ref
-                _%self206729220882%_
+                _%self209648223801%_
                 '5
                 '#f
                 'for-each)))
-          (_%method220899220904%_ _%object220898220903%_ _%proc220889%_)))))
+          (_%method223818223823%_ _%object223817223822%_ _%proc223808%_)))))
   (define __StringTable-length
-    (lambda (_%self206733220847%_)
-      (let ((_%self206733220855%_ _%self206733220847%_))
+    (lambda (_%self209652223766%_)
+      (let ((_%self209652223774%_ _%self209652223766%_))
         (declare (not safe))
-        (let ((_%object220865220870%_
-               (##unchecked-structure-ref _%self206733220855%_ '1 '#f 'length))
-              (_%method220866220871%_
+        (let ((_%object223784223789%_
+               (##unchecked-structure-ref _%self209652223774%_ '1 '#f 'length))
+              (_%method223785223790%_
                (##unchecked-structure-ref
-                _%self206733220855%_
+                _%self209652223774%_
                 '6
                 '#f
                 'length)))
-          (_%method220866220871%_ _%object220865220870%_)))))
+          (_%method223785223790%_ _%object223784223789%_)))))
   (define ::StringTable-length
-    (lambda (_%self206734220821%_)
-      (let ((_%self206734220829%_
-             (let ((_g223386_ _%self206734220821%_))
-               (if (##structure-direct-instance-of? _g223386_ 'StringTable::t)
-                   _g223386_
+    (lambda (_%self209653223740%_)
+      (let ((_%self209653223748%_
+             (let ((_g226305_ _%self209653223740%_))
+               (if (##structure-direct-instance-of? _g226305_ 'StringTable::t)
+                   _g226305_
                    (let ()
                      (##fast-call
                       cast-adapt
                       StringTable::interface
-                      _g223386_))))))
+                      _g226305_))))))
         (declare (not safe))
-        (let ((_%object220839220844%_
-               (##unchecked-structure-ref _%self206734220829%_ '1 '#f 'length))
-              (_%method220840220845%_
+        (let ((_%object223758223763%_
+               (##unchecked-structure-ref _%self209653223748%_ '1 '#f 'length))
+              (_%method223759223764%_
                (##unchecked-structure-ref
-                _%self206734220829%_
+                _%self209653223748%_
                 '6
                 '#f
                 'length)))
-          (_%method220840220845%_ _%object220839220844%_)))))
+          (_%method223759223764%_ _%object223758223763%_)))))
   (define __StringTable-new__%
-    (lambda (_%self206738220781%_ _%size-hint220782%_)
-      (let* ((_%self206738220790%_ _%self206738220781%_)
-             (_%size-hint220794%_ _%size-hint220782%_))
+    (lambda (_%self209657223700%_ _%size-hint223701%_)
+      (let* ((_%self209657223709%_ _%self209657223700%_)
+             (_%size-hint223713%_ _%size-hint223701%_))
         (declare (not safe))
-        (let ((_%object220803220808%_
-               (##unchecked-structure-ref _%self206738220790%_ '1 '#f 'new))
-              (_%method220804220809%_
-               (##unchecked-structure-ref _%self206738220790%_ '7 '#f 'new)))
-          (_%method220804220809%_
-           _%object220803220808%_
-           _%size-hint220794%_)))))
+        (let ((_%object223722223727%_
+               (##unchecked-structure-ref _%self209657223709%_ '1 '#f 'new))
+              (_%method223723223728%_
+               (##unchecked-structure-ref _%self209657223709%_ '7 '#f 'new)))
+          (_%method223723223728%_
+           _%object223722223727%_
+           _%size-hint223713%_)))))
   (define __StringTable-new__0
-    (lambda (_%self206738220814%_)
-      (let ((_%size-hint220816%_ '#f))
-        (__StringTable-new__% _%self206738220814%_ _%size-hint220816%_))))
+    (lambda (_%self209657223733%_)
+      (let ((_%size-hint223735%_ '#f))
+        (__StringTable-new__% _%self209657223733%_ _%size-hint223735%_))))
   (define __StringTable-new
-    (lambda (_g223503_ #!optional (_g223504_ '#!missing-argument))
-      (cond ((##eq? _g223504_ '#!missing-argument)
-             (__StringTable-new__0 _g223503_))
-            (else (__StringTable-new__% _g223503_ _g223504_)))))
+    (lambda (_g226422_ #!optional (_g226423_ '#!missing-argument))
+      (cond ((##eq? _g226423_ '#!missing-argument)
+             (__StringTable-new__0 _g226422_))
+            (else (__StringTable-new__% _g226422_ _g226423_)))))
   (define ::StringTable-new__%
-    (lambda (_%self206739220731%_ _%size-hint220732%_)
-      (let* ((_%self206739220741%_
-              (let ((_g223387_ _%self206739220731%_))
-                (if (##structure-direct-instance-of? _g223387_ 'StringTable::t)
-                    _g223387_
+    (lambda (_%self209658223650%_ _%size-hint223651%_)
+      (let* ((_%self209658223660%_
+              (let ((_g226306_ _%self209658223650%_))
+                (if (##structure-direct-instance-of? _g226306_ 'StringTable::t)
+                    _g226306_
                     (let ()
                       (##fast-call
                        cast-adapt
                        StringTable::interface
-                       _g223387_)))))
-             (_%size-hint220753%_
-              (let ((_%val220745%_ _%size-hint220732%_))
-                (if (or (not _%val220745%_) (fixnum? _%val220745%_))
-                    _%val220745%_
+                       _g226306_)))))
+             (_%size-hint223672%_
+              (let ((_%val223664%_ _%size-hint223651%_))
+                (if (or (not _%val223664%_) (fixnum? _%val223664%_))
+                    _%val223664%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -1395,54 +1395,54 @@
                          'contract:
                          '((lambda (val) (or (not val) (fixnum? val))) val)
                          'value:
-                         _%val220745%_))
+                         _%val223664%_))
                       '#!void)))))
         (declare (not safe))
-        (let ((_%object220762220767%_
-               (##unchecked-structure-ref _%self206739220741%_ '1 '#f 'new))
-              (_%method220763220768%_
-               (##unchecked-structure-ref _%self206739220741%_ '7 '#f 'new)))
-          (_%method220763220768%_
-           _%object220762220767%_
-           _%size-hint220753%_)))))
+        (let ((_%object223681223686%_
+               (##unchecked-structure-ref _%self209658223660%_ '1 '#f 'new))
+              (_%method223682223687%_
+               (##unchecked-structure-ref _%self209658223660%_ '7 '#f 'new)))
+          (_%method223682223687%_
+           _%object223681223686%_
+           _%size-hint223672%_)))))
   (define ::StringTable-new__0
-    (lambda (_%self206739220773%_)
-      (let ((_%size-hint220775%_ '#f))
-        (::StringTable-new__% _%self206739220773%_ _%size-hint220775%_))))
+    (lambda (_%self209658223692%_)
+      (let ((_%size-hint223694%_ '#f))
+        (::StringTable-new__% _%self209658223692%_ _%size-hint223694%_))))
   (define ::StringTable-new
-    (lambda (_g223505_ #!optional (_g223506_ '#!missing-argument))
-      (cond ((##eq? _g223506_ '#!missing-argument)
-             (::StringTable-new__0 _g223505_))
-            (else (::StringTable-new__% _g223505_ _g223506_)))))
+    (lambda (_g226424_ #!optional (_g226425_ '#!missing-argument))
+      (cond ((##eq? _g226425_ '#!missing-argument)
+             (::StringTable-new__0 _g226424_))
+            (else (::StringTable-new__% _g226424_ _g226425_)))))
   (define __StringTable-ref
-    (lambda (_%self206743220696%_ _%key220697%_ _%default220698%_)
-      (let* ((_%self206743220706%_ _%self206743220696%_)
-             (_%key220710%_ _%key220697%_)
-             (_%default220713%_ _%default220698%_))
+    (lambda (_%self209662223615%_ _%key223616%_ _%default223617%_)
+      (let* ((_%self209662223625%_ _%self209662223615%_)
+             (_%key223629%_ _%key223616%_)
+             (_%default223632%_ _%default223617%_))
         (declare (not safe))
-        (let ((_%object220722220727%_
-               (##unchecked-structure-ref _%self206743220706%_ '1 '#f 'ref))
-              (_%method220723220728%_
-               (##unchecked-structure-ref _%self206743220706%_ '8 '#f 'ref)))
-          (_%method220723220728%_
-           _%object220722220727%_
-           _%key220710%_
-           _%default220713%_)))))
+        (let ((_%object223641223646%_
+               (##unchecked-structure-ref _%self209662223625%_ '1 '#f 'ref))
+              (_%method223642223647%_
+               (##unchecked-structure-ref _%self209662223625%_ '8 '#f 'ref)))
+          (_%method223642223647%_
+           _%object223641223646%_
+           _%key223629%_
+           _%default223632%_)))))
   (define ::StringTable-ref
-    (lambda (_%self206744220659%_ _%key220660%_ _%default220661%_)
-      (let* ((_%self206744220669%_
-              (let ((_g223388_ _%self206744220659%_))
-                (if (##structure-direct-instance-of? _g223388_ 'StringTable::t)
-                    _g223388_
+    (lambda (_%self209663223578%_ _%key223579%_ _%default223580%_)
+      (let* ((_%self209663223588%_
+              (let ((_g226307_ _%self209663223578%_))
+                (if (##structure-direct-instance-of? _g226307_ 'StringTable::t)
+                    _g226307_
                     (let ()
                       (##fast-call
                        cast-adapt
                        StringTable::interface
-                       _g223388_)))))
-             (_%key220676%_
-              (let ((_%val220673%_ _%key220660%_))
-                (if (string? _%val220673%_)
-                    _%val220673%_
+                       _g226307_)))))
+             (_%key223595%_
+              (let ((_%val223592%_ _%key223579%_))
+                (if (string? _%val223592%_)
+                    _%val223592%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -1453,47 +1453,47 @@
                          'contract:
                          '(string? val)
                          'value:
-                         _%val220673%_))
+                         _%val223592%_))
                       '#!void))))
-             (_%default220679%_ _%default220661%_))
+             (_%default223598%_ _%default223580%_))
         (declare (not safe))
-        (let ((_%object220688220693%_
-               (##unchecked-structure-ref _%self206744220669%_ '1 '#f 'ref))
-              (_%method220689220694%_
-               (##unchecked-structure-ref _%self206744220669%_ '8 '#f 'ref)))
-          (_%method220689220694%_
-           _%object220688220693%_
-           _%key220676%_
-           _%default220679%_)))))
+        (let ((_%object223607223612%_
+               (##unchecked-structure-ref _%self209663223588%_ '1 '#f 'ref))
+              (_%method223608223613%_
+               (##unchecked-structure-ref _%self209663223588%_ '8 '#f 'ref)))
+          (_%method223608223613%_
+           _%object223607223612%_
+           _%key223595%_
+           _%default223598%_)))))
   (define __StringTable-set!
-    (lambda (_%self206748220625%_ _%key220626%_ _%value220627%_)
-      (let* ((_%self206748220635%_ _%self206748220625%_)
-             (_%key220639%_ _%key220626%_)
-             (_%value220642%_ _%value220627%_))
+    (lambda (_%self209667223544%_ _%key223545%_ _%value223546%_)
+      (let* ((_%self209667223554%_ _%self209667223544%_)
+             (_%key223558%_ _%key223545%_)
+             (_%value223561%_ _%value223546%_))
         (declare (not safe))
-        (let ((_%object220651220656%_
-               (##unchecked-structure-ref _%self206748220635%_ '1 '#f 'set!))
-              (_%method220652220657%_
-               (##unchecked-structure-ref _%self206748220635%_ '9 '#f 'set!)))
-          (_%method220652220657%_
-           _%object220651220656%_
-           _%key220639%_
-           _%value220642%_)))))
+        (let ((_%object223570223575%_
+               (##unchecked-structure-ref _%self209667223554%_ '1 '#f 'set!))
+              (_%method223571223576%_
+               (##unchecked-structure-ref _%self209667223554%_ '9 '#f 'set!)))
+          (_%method223571223576%_
+           _%object223570223575%_
+           _%key223558%_
+           _%value223561%_)))))
   (define ::StringTable-set!
-    (lambda (_%self206749220587%_ _%key220588%_ _%value220589%_)
-      (let* ((_%self206749220598%_
-              (let ((_g223389_ _%self206749220587%_))
-                (if (##structure-direct-instance-of? _g223389_ 'StringTable::t)
-                    _g223389_
+    (lambda (_%self209668223506%_ _%key223507%_ _%value223508%_)
+      (let* ((_%self209668223517%_
+              (let ((_g226308_ _%self209668223506%_))
+                (if (##structure-direct-instance-of? _g226308_ 'StringTable::t)
+                    _g226308_
                     (let ()
                       (##fast-call
                        cast-adapt
                        StringTable::interface
-                       _g223389_)))))
-             (_%key220605%_
-              (let ((_%val220602%_ _%key220588%_))
-                (if (string? _%val220602%_)
-                    _%val220602%_
+                       _g226308_)))))
+             (_%key223524%_
+              (let ((_%val223521%_ _%key223507%_))
+                (if (string? _%val223521%_)
+                    _%val223521%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -1504,63 +1504,63 @@
                          'contract:
                          '(string? val)
                          'value:
-                         _%val220602%_))
+                         _%val223521%_))
                       '#!void))))
-             (_%value220608%_ _%value220589%_))
+             (_%value223527%_ _%value223508%_))
         (declare (not safe))
-        (let ((_%object220617220622%_
-               (##unchecked-structure-ref _%self206749220598%_ '1 '#f 'set!))
-              (_%method220618220623%_
-               (##unchecked-structure-ref _%self206749220598%_ '9 '#f 'set!)))
-          (_%method220618220623%_
-           _%object220617220622%_
-           _%key220605%_
-           _%value220608%_)))))
+        (let ((_%object223536223541%_
+               (##unchecked-structure-ref _%self209668223517%_ '1 '#f 'set!))
+              (_%method223537223542%_
+               (##unchecked-structure-ref _%self209668223517%_ '9 '#f 'set!)))
+          (_%method223537223542%_
+           _%object223536223541%_
+           _%key223524%_
+           _%value223527%_)))))
   (define __StringTable-update!
-    (lambda (_%self206753220549%_
-             _%key220550%_
-             _%proc220551%_
-             _%default220552%_)
-      (let* ((_%self206753220560%_ _%self206753220549%_)
-             (_%key220564%_ _%key220550%_)
-             (_%proc220567%_ _%proc220551%_)
-             (_%default220570%_ _%default220552%_))
+    (lambda (_%self209672223468%_
+             _%key223469%_
+             _%proc223470%_
+             _%default223471%_)
+      (let* ((_%self209672223479%_ _%self209672223468%_)
+             (_%key223483%_ _%key223469%_)
+             (_%proc223486%_ _%proc223470%_)
+             (_%default223489%_ _%default223471%_))
         (declare (not safe))
-        (let ((_%object220579220584%_
+        (let ((_%object223498223503%_
                (##unchecked-structure-ref
-                _%self206753220560%_
+                _%self209672223479%_
                 '1
                 '#f
                 'update!))
-              (_%method220580220585%_
+              (_%method223499223504%_
                (##unchecked-structure-ref
-                _%self206753220560%_
+                _%self209672223479%_
                 '10
                 '#f
                 'update!)))
-          (_%method220580220585%_
-           _%object220579220584%_
-           _%key220564%_
-           _%proc220567%_
-           _%default220570%_)))))
+          (_%method223499223504%_
+           _%object223498223503%_
+           _%key223483%_
+           _%proc223486%_
+           _%default223489%_)))))
   (define ::StringTable-update!
-    (lambda (_%self206754220502%_
-             _%key220503%_
-             _%proc220505%_
-             _%default220507%_)
-      (let* ((_%self206754220516%_
-              (let ((_g223390_ _%self206754220502%_))
-                (if (##structure-direct-instance-of? _g223390_ 'StringTable::t)
-                    _g223390_
+    (lambda (_%self209673223421%_
+             _%key223422%_
+             _%proc223424%_
+             _%default223426%_)
+      (let* ((_%self209673223435%_
+              (let ((_g226309_ _%self209673223421%_))
+                (if (##structure-direct-instance-of? _g226309_ 'StringTable::t)
+                    _g226309_
                     (let ()
                       (##fast-call
                        cast-adapt
                        StringTable::interface
-                       _g223390_)))))
-             (_%key220523%_
-              (let ((_%val220520%_ _%key220503%_))
-                (if (string? _%val220520%_)
-                    _%val220520%_
+                       _g226309_)))))
+             (_%key223442%_
+              (let ((_%val223439%_ _%key223422%_))
+                (if (string? _%val223439%_)
+                    _%val223439%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -1571,12 +1571,12 @@
                          'contract:
                          '(string? val)
                          'value:
-                         _%val220520%_))
+                         _%val223439%_))
                       '#!void))))
-             (_%proc220529%_
-              (let ((_%val220526%_ _%proc220505%_))
-                (if (procedure? _%val220526%_)
-                    _%val220526%_
+             (_%proc223448%_
+              (let ((_%val223445%_ _%proc223424%_))
+                (if (procedure? _%val223445%_)
+                    _%val223445%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -1587,32 +1587,32 @@
                          'contract:
                          '(procedure? val)
                          'value:
-                         _%val220526%_))
+                         _%val223445%_))
                       '#!void))))
-             (_%default220532%_ _%default220507%_))
+             (_%default223451%_ _%default223426%_))
         (declare (not safe))
-        (let ((_%object220541220546%_
+        (let ((_%object223460223465%_
                (##unchecked-structure-ref
-                _%self206754220516%_
+                _%self209673223435%_
                 '1
                 '#f
                 'update!))
-              (_%method220542220547%_
+              (_%method223461223466%_
                (##unchecked-structure-ref
-                _%self206754220516%_
+                _%self209673223435%_
                 '10
                 '#f
                 'update!)))
-          (_%method220542220547%_
-           _%object220541220546%_
-           _%key220523%_
-           _%proc220529%_
-           _%default220532%_)))))
-  (let* ((_%check220498%_
-          (lambda (_%x220492%_)
-            (let ((_%val220495%_ _%x220492%_))
-              (if (string? _%val220495%_)
-                  _%val220495%_
+          (_%method223461223466%_
+           _%object223460223465%_
+           _%key223442%_
+           _%proc223448%_
+           _%default223451%_)))))
+  (let* ((_%check223417%_
+          (lambda (_%x223411%_)
+            (let ((_%val223414%_ _%x223411%_))
+              (if (string? _%val223414%_)
+                  _%val223414%_
                   (begin
                     (let ()
                       (declare (not safe))
@@ -1623,37 +1623,37 @@
                        'contract:
                        '(string? val)
                        'value:
-                       _%val220495%_))
+                       _%val223414%_))
                     '#!void)))))
-         (__tmp223507 (lambda (_%_220500%_) _%check220498%_)))
+         (__tmp226426 (lambda (_%_223419%_) _%check223417%_)))
     (##fast-call
      bind-method!__0
      StringTable::t
      '|[:0:]#Table::check-argument-0|
-     __tmp223507))
-  (let* ((_%check220486%_ identity)
-         (__tmp223508 (lambda (_%_220489%_) _%check220486%_)))
+     __tmp226426))
+  (let* ((_%check223405%_ identity)
+         (__tmp226427 (lambda (_%_223408%_) _%check223405%_)))
     (##fast-call
      bind-method!__0
      StringTable::t
      '|[:0:]#Table::check-argument-1|
-     __tmp223508))
+     __tmp226427))
   (define SymbolicTable::t
-    (let ((__tmp223509 (cons Table::template::t '())))
+    (let ((__tmp226428 (cons Table::template::t '())))
       (##fast-call
        make-class-type
        'SymbolicTable::t
        'SymbolicTable
-       __tmp223509
+       __tmp226428
        '()
        '((final: . #t) (struct: . #t))
        '#f)))
   (define SymbolicTable::interface
-    (let ((__obj223397 (##structure interface-descriptor::t '#f '#f '#f)))
+    (let ((__obj226316 (##structure interface-descriptor::t '#f '#f '#f)))
       (let ()
         (##fast-call
          interface-descriptor:::init!
-         __obj223397
+         __obj226316
          SymbolicTable::t
          '((SymbolicTable::clear! Table::template::clear!)
            (SymbolicTable::copy Table::template::copy)
@@ -1664,7 +1664,7 @@
            (SymbolicTable::ref Table::template::ref)
            (SymbolicTable::set! Table::template::set!)
            (SymbolicTable::update! Table::template::update!))))
-      __obj223397))
+      __obj226316))
   (let ()
     (##fast-call
      class-type-properties-put!
@@ -1672,125 +1672,125 @@
      'interface-descriptor:
      SymbolicTable::interface))
   (define make-SymbolicTable
-    (lambda (_%obj220478%_)
-      (let ((_g223398_ _%obj220478%_))
-        (if (##structure-direct-instance-of? _g223398_ 'SymbolicTable::t)
-            _g223398_
+    (lambda (_%obj223397%_)
+      (let ((_g226317_ _%obj223397%_))
+        (if (##structure-direct-instance-of? _g226317_ 'SymbolicTable::t)
+            _g226317_
             (let ()
-              (##fast-call cast-adapt SymbolicTable::interface _g223398_))))))
+              (##fast-call cast-adapt SymbolicTable::interface _g226317_))))))
   (define try-SymbolicTable
-    (lambda (_%obj220470%_)
-      (let () (##fast-call try-cast SymbolicTable::interface _%obj220470%_))))
+    (lambda (_%obj223389%_)
+      (let () (##fast-call try-cast SymbolicTable::interface _%obj223389%_))))
   (define SymbolicTable?
-    (lambda (_%obj220468%_)
-      (let ((__tmp223510 (##type-id SymbolicTable::t)))
+    (lambda (_%obj223387%_)
+      (let ((__tmp226429 (##type-id SymbolicTable::t)))
         (declare (not safe))
-        (##structure-direct-instance-of? _%obj220468%_ __tmp223510))))
+        (##structure-direct-instance-of? _%obj223387%_ __tmp226429))))
   (define is-SymbolicTable?
-    (lambda (_%obj220465%_)
+    (lambda (_%obj223384%_)
       (if (let ()
-            (##fast-call satisfies? SymbolicTable::interface _%obj220465%_))
+            (##fast-call satisfies? SymbolicTable::interface _%obj223384%_))
           '#t
           '#f)))
   (define __SymbolicTable-clear!
-    (lambda (_%self206876220439%_)
-      (let ((_%self206876220447%_ _%self206876220439%_))
+    (lambda (_%self209795223358%_)
+      (let ((_%self209795223366%_ _%self209795223358%_))
         (declare (not safe))
-        (let ((_%object220457220462%_
-               (##unchecked-structure-ref _%self206876220447%_ '1 '#f 'clear!))
-              (_%method220458220463%_
+        (let ((_%object223376223381%_
+               (##unchecked-structure-ref _%self209795223366%_ '1 '#f 'clear!))
+              (_%method223377223382%_
                (##unchecked-structure-ref
-                _%self206876220447%_
+                _%self209795223366%_
                 '2
                 '#f
                 'clear!)))
-          (_%method220458220463%_ _%object220457220462%_)))))
+          (_%method223377223382%_ _%object223376223381%_)))))
   (define ::SymbolicTable-clear!
-    (lambda (_%self206877220413%_)
-      (let ((_%self206877220421%_
-             (let ((_g223400_ _%self206877220413%_))
+    (lambda (_%self209796223332%_)
+      (let ((_%self209796223340%_
+             (let ((_g226319_ _%self209796223332%_))
                (if (##structure-direct-instance-of?
-                    _g223400_
+                    _g226319_
                     'SymbolicTable::t)
-                   _g223400_
+                   _g226319_
                    (let ()
                      (##fast-call
                       cast-adapt
                       SymbolicTable::interface
-                      _g223400_))))))
+                      _g226319_))))))
         (declare (not safe))
-        (let ((_%object220431220436%_
-               (##unchecked-structure-ref _%self206877220421%_ '1 '#f 'clear!))
-              (_%method220432220437%_
+        (let ((_%object223350223355%_
+               (##unchecked-structure-ref _%self209796223340%_ '1 '#f 'clear!))
+              (_%method223351223356%_
                (##unchecked-structure-ref
-                _%self206877220421%_
+                _%self209796223340%_
                 '2
                 '#f
                 'clear!)))
-          (_%method220432220437%_ _%object220431220436%_)))))
+          (_%method223351223356%_ _%object223350223355%_)))))
   (define __SymbolicTable-copy
-    (lambda (_%self206881220387%_)
-      (let ((_%self206881220395%_ _%self206881220387%_))
+    (lambda (_%self209800223306%_)
+      (let ((_%self209800223314%_ _%self209800223306%_))
         (declare (not safe))
-        (let ((_%object220405220410%_
-               (##unchecked-structure-ref _%self206881220395%_ '1 '#f 'copy))
-              (_%method220406220411%_
-               (##unchecked-structure-ref _%self206881220395%_ '3 '#f 'copy)))
-          (_%method220406220411%_ _%object220405220410%_)))))
+        (let ((_%object223324223329%_
+               (##unchecked-structure-ref _%self209800223314%_ '1 '#f 'copy))
+              (_%method223325223330%_
+               (##unchecked-structure-ref _%self209800223314%_ '3 '#f 'copy)))
+          (_%method223325223330%_ _%object223324223329%_)))))
   (define ::SymbolicTable-copy
-    (lambda (_%self206882220361%_)
-      (let ((_%self206882220369%_
-             (let ((_g223401_ _%self206882220361%_))
+    (lambda (_%self209801223280%_)
+      (let ((_%self209801223288%_
+             (let ((_g226320_ _%self209801223280%_))
                (if (##structure-direct-instance-of?
-                    _g223401_
+                    _g226320_
                     'SymbolicTable::t)
-                   _g223401_
+                   _g226320_
                    (let ()
                      (##fast-call
                       cast-adapt
                       SymbolicTable::interface
-                      _g223401_))))))
+                      _g226320_))))))
         (declare (not safe))
-        (let ((_%object220379220384%_
-               (##unchecked-structure-ref _%self206882220369%_ '1 '#f 'copy))
-              (_%method220380220385%_
-               (##unchecked-structure-ref _%self206882220369%_ '3 '#f 'copy)))
-          (_%method220380220385%_ _%object220379220384%_)))))
+        (let ((_%object223298223303%_
+               (##unchecked-structure-ref _%self209801223288%_ '1 '#f 'copy))
+              (_%method223299223304%_
+               (##unchecked-structure-ref _%self209801223288%_ '3 '#f 'copy)))
+          (_%method223299223304%_ _%object223298223303%_)))))
   (define __SymbolicTable-delete!
-    (lambda (_%self206886220331%_ _%key220332%_)
-      (let* ((_%self206886220340%_ _%self206886220331%_)
-             (_%key220344%_ _%key220332%_))
+    (lambda (_%self209805223250%_ _%key223251%_)
+      (let* ((_%self209805223259%_ _%self209805223250%_)
+             (_%key223263%_ _%key223251%_))
         (declare (not safe))
-        (let ((_%object220353220358%_
+        (let ((_%object223272223277%_
                (##unchecked-structure-ref
-                _%self206886220340%_
+                _%self209805223259%_
                 '1
                 '#f
                 'delete!))
-              (_%method220354220359%_
+              (_%method223273223278%_
                (##unchecked-structure-ref
-                _%self206886220340%_
+                _%self209805223259%_
                 '4
                 '#f
                 'delete!)))
-          (_%method220354220359%_ _%object220353220358%_ _%key220344%_)))))
+          (_%method223273223278%_ _%object223272223277%_ _%key223263%_)))))
   (define ::SymbolicTable-delete!
-    (lambda (_%self206887220298%_ _%key220299%_)
-      (let* ((_%self206887220307%_
-              (let ((_g223402_ _%self206887220298%_))
+    (lambda (_%self209806223217%_ _%key223218%_)
+      (let* ((_%self209806223226%_
+              (let ((_g226321_ _%self209806223217%_))
                 (if (##structure-direct-instance-of?
-                     _g223402_
+                     _g226321_
                      'SymbolicTable::t)
-                    _g223402_
+                    _g226321_
                     (let ()
                       (##fast-call
                        cast-adapt
                        SymbolicTable::interface
-                       _g223402_)))))
-             (_%key220314%_
-              (let ((_%val220311%_ _%key220299%_))
-                (if (let () (##fast-call symbolic? _%val220311%_))
-                    _%val220311%_
+                       _g226321_)))))
+             (_%key223233%_
+              (let ((_%val223230%_ _%key223218%_))
+                (if (let () (##fast-call symbolic? _%val223230%_))
+                    _%val223230%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -1801,57 +1801,57 @@
                          'contract:
                          '(symbolic? val)
                          'value:
-                         _%val220311%_))
+                         _%val223230%_))
                       '#!void)))))
         (declare (not safe))
-        (let ((_%object220323220328%_
+        (let ((_%object223242223247%_
                (##unchecked-structure-ref
-                _%self206887220307%_
+                _%self209806223226%_
                 '1
                 '#f
                 'delete!))
-              (_%method220324220329%_
+              (_%method223243223248%_
                (##unchecked-structure-ref
-                _%self206887220307%_
+                _%self209806223226%_
                 '4
                 '#f
                 'delete!)))
-          (_%method220324220329%_ _%object220323220328%_ _%key220314%_)))))
+          (_%method223243223248%_ _%object223242223247%_ _%key223233%_)))))
   (define __SymbolicTable-for-each
-    (lambda (_%self206891220268%_ _%proc220269%_)
-      (let* ((_%self206891220277%_ _%self206891220268%_)
-             (_%proc220281%_ _%proc220269%_))
+    (lambda (_%self209810223187%_ _%proc223188%_)
+      (let* ((_%self209810223196%_ _%self209810223187%_)
+             (_%proc223200%_ _%proc223188%_))
         (declare (not safe))
-        (let ((_%object220290220295%_
+        (let ((_%object223209223214%_
                (##unchecked-structure-ref
-                _%self206891220277%_
+                _%self209810223196%_
                 '1
                 '#f
                 'for-each))
-              (_%method220291220296%_
+              (_%method223210223215%_
                (##unchecked-structure-ref
-                _%self206891220277%_
+                _%self209810223196%_
                 '5
                 '#f
                 'for-each)))
-          (_%method220291220296%_ _%object220290220295%_ _%proc220281%_)))))
+          (_%method223210223215%_ _%object223209223214%_ _%proc223200%_)))))
   (define ::SymbolicTable-for-each
-    (lambda (_%self206892220235%_ _%proc220236%_)
-      (let* ((_%self206892220244%_
-              (let ((_g223403_ _%self206892220235%_))
+    (lambda (_%self209811223154%_ _%proc223155%_)
+      (let* ((_%self209811223163%_
+              (let ((_g226322_ _%self209811223154%_))
                 (if (##structure-direct-instance-of?
-                     _g223403_
+                     _g226322_
                      'SymbolicTable::t)
-                    _g223403_
+                    _g226322_
                     (let ()
                       (##fast-call
                        cast-adapt
                        SymbolicTable::interface
-                       _g223403_)))))
-             (_%proc220251%_
-              (let ((_%val220248%_ _%proc220236%_))
-                (if (procedure? _%val220248%_)
-                    _%val220248%_
+                       _g226322_)))))
+             (_%proc223170%_
+              (let ((_%val223167%_ _%proc223155%_))
+                (if (procedure? _%val223167%_)
+                    _%val223167%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -1862,96 +1862,96 @@
                          'contract:
                          '(procedure? val)
                          'value:
-                         _%val220248%_))
+                         _%val223167%_))
                       '#!void)))))
         (declare (not safe))
-        (let ((_%object220260220265%_
+        (let ((_%object223179223184%_
                (##unchecked-structure-ref
-                _%self206892220244%_
+                _%self209811223163%_
                 '1
                 '#f
                 'for-each))
-              (_%method220261220266%_
+              (_%method223180223185%_
                (##unchecked-structure-ref
-                _%self206892220244%_
+                _%self209811223163%_
                 '5
                 '#f
                 'for-each)))
-          (_%method220261220266%_ _%object220260220265%_ _%proc220251%_)))))
+          (_%method223180223185%_ _%object223179223184%_ _%proc223170%_)))))
   (define __SymbolicTable-length
-    (lambda (_%self206896220209%_)
-      (let ((_%self206896220217%_ _%self206896220209%_))
+    (lambda (_%self209815223128%_)
+      (let ((_%self209815223136%_ _%self209815223128%_))
         (declare (not safe))
-        (let ((_%object220227220232%_
-               (##unchecked-structure-ref _%self206896220217%_ '1 '#f 'length))
-              (_%method220228220233%_
+        (let ((_%object223146223151%_
+               (##unchecked-structure-ref _%self209815223136%_ '1 '#f 'length))
+              (_%method223147223152%_
                (##unchecked-structure-ref
-                _%self206896220217%_
+                _%self209815223136%_
                 '6
                 '#f
                 'length)))
-          (_%method220228220233%_ _%object220227220232%_)))))
+          (_%method223147223152%_ _%object223146223151%_)))))
   (define ::SymbolicTable-length
-    (lambda (_%self206897220183%_)
-      (let ((_%self206897220191%_
-             (let ((_g223404_ _%self206897220183%_))
+    (lambda (_%self209816223102%_)
+      (let ((_%self209816223110%_
+             (let ((_g226323_ _%self209816223102%_))
                (if (##structure-direct-instance-of?
-                    _g223404_
+                    _g226323_
                     'SymbolicTable::t)
-                   _g223404_
+                   _g226323_
                    (let ()
                      (##fast-call
                       cast-adapt
                       SymbolicTable::interface
-                      _g223404_))))))
+                      _g226323_))))))
         (declare (not safe))
-        (let ((_%object220201220206%_
-               (##unchecked-structure-ref _%self206897220191%_ '1 '#f 'length))
-              (_%method220202220207%_
+        (let ((_%object223120223125%_
+               (##unchecked-structure-ref _%self209816223110%_ '1 '#f 'length))
+              (_%method223121223126%_
                (##unchecked-structure-ref
-                _%self206897220191%_
+                _%self209816223110%_
                 '6
                 '#f
                 'length)))
-          (_%method220202220207%_ _%object220201220206%_)))))
+          (_%method223121223126%_ _%object223120223125%_)))))
   (define __SymbolicTable-new__%
-    (lambda (_%self206901220143%_ _%size-hint220144%_)
-      (let* ((_%self206901220152%_ _%self206901220143%_)
-             (_%size-hint220156%_ _%size-hint220144%_))
+    (lambda (_%self209820223062%_ _%size-hint223063%_)
+      (let* ((_%self209820223071%_ _%self209820223062%_)
+             (_%size-hint223075%_ _%size-hint223063%_))
         (declare (not safe))
-        (let ((_%object220165220170%_
-               (##unchecked-structure-ref _%self206901220152%_ '1 '#f 'new))
-              (_%method220166220171%_
-               (##unchecked-structure-ref _%self206901220152%_ '7 '#f 'new)))
-          (_%method220166220171%_
-           _%object220165220170%_
-           _%size-hint220156%_)))))
+        (let ((_%object223084223089%_
+               (##unchecked-structure-ref _%self209820223071%_ '1 '#f 'new))
+              (_%method223085223090%_
+               (##unchecked-structure-ref _%self209820223071%_ '7 '#f 'new)))
+          (_%method223085223090%_
+           _%object223084223089%_
+           _%size-hint223075%_)))))
   (define __SymbolicTable-new__0
-    (lambda (_%self206901220176%_)
-      (let ((_%size-hint220178%_ '#f))
-        (__SymbolicTable-new__% _%self206901220176%_ _%size-hint220178%_))))
+    (lambda (_%self209820223095%_)
+      (let ((_%size-hint223097%_ '#f))
+        (__SymbolicTable-new__% _%self209820223095%_ _%size-hint223097%_))))
   (define __SymbolicTable-new
-    (lambda (_g223511_ #!optional (_g223512_ '#!missing-argument))
-      (cond ((##eq? _g223512_ '#!missing-argument)
-             (__SymbolicTable-new__0 _g223511_))
-            (else (__SymbolicTable-new__% _g223511_ _g223512_)))))
+    (lambda (_g226430_ #!optional (_g226431_ '#!missing-argument))
+      (cond ((##eq? _g226431_ '#!missing-argument)
+             (__SymbolicTable-new__0 _g226430_))
+            (else (__SymbolicTable-new__% _g226430_ _g226431_)))))
   (define ::SymbolicTable-new__%
-    (lambda (_%self206902220093%_ _%size-hint220094%_)
-      (let* ((_%self206902220103%_
-              (let ((_g223405_ _%self206902220093%_))
+    (lambda (_%self209821223012%_ _%size-hint223013%_)
+      (let* ((_%self209821223022%_
+              (let ((_g226324_ _%self209821223012%_))
                 (if (##structure-direct-instance-of?
-                     _g223405_
+                     _g226324_
                      'SymbolicTable::t)
-                    _g223405_
+                    _g226324_
                     (let ()
                       (##fast-call
                        cast-adapt
                        SymbolicTable::interface
-                       _g223405_)))))
-             (_%size-hint220115%_
-              (let ((_%val220107%_ _%size-hint220094%_))
-                (if (or (not _%val220107%_) (fixnum? _%val220107%_))
-                    _%val220107%_
+                       _g226324_)))))
+             (_%size-hint223034%_
+              (let ((_%val223026%_ _%size-hint223013%_))
+                (if (or (not _%val223026%_) (fixnum? _%val223026%_))
+                    _%val223026%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -1962,56 +1962,56 @@
                          'contract:
                          '((lambda (val) (or (not val) (fixnum? val))) val)
                          'value:
-                         _%val220107%_))
+                         _%val223026%_))
                       '#!void)))))
         (declare (not safe))
-        (let ((_%object220124220129%_
-               (##unchecked-structure-ref _%self206902220103%_ '1 '#f 'new))
-              (_%method220125220130%_
-               (##unchecked-structure-ref _%self206902220103%_ '7 '#f 'new)))
-          (_%method220125220130%_
-           _%object220124220129%_
-           _%size-hint220115%_)))))
+        (let ((_%object223043223048%_
+               (##unchecked-structure-ref _%self209821223022%_ '1 '#f 'new))
+              (_%method223044223049%_
+               (##unchecked-structure-ref _%self209821223022%_ '7 '#f 'new)))
+          (_%method223044223049%_
+           _%object223043223048%_
+           _%size-hint223034%_)))))
   (define ::SymbolicTable-new__0
-    (lambda (_%self206902220135%_)
-      (let ((_%size-hint220137%_ '#f))
-        (::SymbolicTable-new__% _%self206902220135%_ _%size-hint220137%_))))
+    (lambda (_%self209821223054%_)
+      (let ((_%size-hint223056%_ '#f))
+        (::SymbolicTable-new__% _%self209821223054%_ _%size-hint223056%_))))
   (define ::SymbolicTable-new
-    (lambda (_g223513_ #!optional (_g223514_ '#!missing-argument))
-      (cond ((##eq? _g223514_ '#!missing-argument)
-             (::SymbolicTable-new__0 _g223513_))
-            (else (::SymbolicTable-new__% _g223513_ _g223514_)))))
+    (lambda (_g226432_ #!optional (_g226433_ '#!missing-argument))
+      (cond ((##eq? _g226433_ '#!missing-argument)
+             (::SymbolicTable-new__0 _g226432_))
+            (else (::SymbolicTable-new__% _g226432_ _g226433_)))))
   (define __SymbolicTable-ref
-    (lambda (_%self206906220058%_ _%key220059%_ _%default220060%_)
-      (let* ((_%self206906220068%_ _%self206906220058%_)
-             (_%key220072%_ _%key220059%_)
-             (_%default220075%_ _%default220060%_))
+    (lambda (_%self209825222977%_ _%key222978%_ _%default222979%_)
+      (let* ((_%self209825222987%_ _%self209825222977%_)
+             (_%key222991%_ _%key222978%_)
+             (_%default222994%_ _%default222979%_))
         (declare (not safe))
-        (let ((_%object220084220089%_
-               (##unchecked-structure-ref _%self206906220068%_ '1 '#f 'ref))
-              (_%method220085220090%_
-               (##unchecked-structure-ref _%self206906220068%_ '8 '#f 'ref)))
-          (_%method220085220090%_
-           _%object220084220089%_
-           _%key220072%_
-           _%default220075%_)))))
+        (let ((_%object223003223008%_
+               (##unchecked-structure-ref _%self209825222987%_ '1 '#f 'ref))
+              (_%method223004223009%_
+               (##unchecked-structure-ref _%self209825222987%_ '8 '#f 'ref)))
+          (_%method223004223009%_
+           _%object223003223008%_
+           _%key222991%_
+           _%default222994%_)))))
   (define ::SymbolicTable-ref
-    (lambda (_%self206907220021%_ _%key220022%_ _%default220023%_)
-      (let* ((_%self206907220031%_
-              (let ((_g223406_ _%self206907220021%_))
+    (lambda (_%self209826222940%_ _%key222941%_ _%default222942%_)
+      (let* ((_%self209826222950%_
+              (let ((_g226325_ _%self209826222940%_))
                 (if (##structure-direct-instance-of?
-                     _g223406_
+                     _g226325_
                      'SymbolicTable::t)
-                    _g223406_
+                    _g226325_
                     (let ()
                       (##fast-call
                        cast-adapt
                        SymbolicTable::interface
-                       _g223406_)))))
-             (_%key220038%_
-              (let ((_%val220035%_ _%key220022%_))
-                (if (let () (##fast-call symbolic? _%val220035%_))
-                    _%val220035%_
+                       _g226325_)))))
+             (_%key222957%_
+              (let ((_%val222954%_ _%key222941%_))
+                (if (let () (##fast-call symbolic? _%val222954%_))
+                    _%val222954%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -2022,49 +2022,49 @@
                          'contract:
                          '(symbolic? val)
                          'value:
-                         _%val220035%_))
+                         _%val222954%_))
                       '#!void))))
-             (_%default220041%_ _%default220023%_))
+             (_%default222960%_ _%default222942%_))
         (declare (not safe))
-        (let ((_%object220050220055%_
-               (##unchecked-structure-ref _%self206907220031%_ '1 '#f 'ref))
-              (_%method220051220056%_
-               (##unchecked-structure-ref _%self206907220031%_ '8 '#f 'ref)))
-          (_%method220051220056%_
-           _%object220050220055%_
-           _%key220038%_
-           _%default220041%_)))))
+        (let ((_%object222969222974%_
+               (##unchecked-structure-ref _%self209826222950%_ '1 '#f 'ref))
+              (_%method222970222975%_
+               (##unchecked-structure-ref _%self209826222950%_ '8 '#f 'ref)))
+          (_%method222970222975%_
+           _%object222969222974%_
+           _%key222957%_
+           _%default222960%_)))))
   (define __SymbolicTable-set!
-    (lambda (_%self206911219987%_ _%key219988%_ _%value219989%_)
-      (let* ((_%self206911219997%_ _%self206911219987%_)
-             (_%key220001%_ _%key219988%_)
-             (_%value220004%_ _%value219989%_))
+    (lambda (_%self209830222906%_ _%key222907%_ _%value222908%_)
+      (let* ((_%self209830222916%_ _%self209830222906%_)
+             (_%key222920%_ _%key222907%_)
+             (_%value222923%_ _%value222908%_))
         (declare (not safe))
-        (let ((_%object220013220018%_
-               (##unchecked-structure-ref _%self206911219997%_ '1 '#f 'set!))
-              (_%method220014220019%_
-               (##unchecked-structure-ref _%self206911219997%_ '9 '#f 'set!)))
-          (_%method220014220019%_
-           _%object220013220018%_
-           _%key220001%_
-           _%value220004%_)))))
+        (let ((_%object222932222937%_
+               (##unchecked-structure-ref _%self209830222916%_ '1 '#f 'set!))
+              (_%method222933222938%_
+               (##unchecked-structure-ref _%self209830222916%_ '9 '#f 'set!)))
+          (_%method222933222938%_
+           _%object222932222937%_
+           _%key222920%_
+           _%value222923%_)))))
   (define ::SymbolicTable-set!
-    (lambda (_%self206912219949%_ _%key219950%_ _%value219951%_)
-      (let* ((_%self206912219960%_
-              (let ((_g223407_ _%self206912219949%_))
+    (lambda (_%self209831222868%_ _%key222869%_ _%value222870%_)
+      (let* ((_%self209831222879%_
+              (let ((_g226326_ _%self209831222868%_))
                 (if (##structure-direct-instance-of?
-                     _g223407_
+                     _g226326_
                      'SymbolicTable::t)
-                    _g223407_
+                    _g226326_
                     (let ()
                       (##fast-call
                        cast-adapt
                        SymbolicTable::interface
-                       _g223407_)))))
-             (_%key219967%_
-              (let ((_%val219964%_ _%key219950%_))
-                (if (let () (##fast-call symbolic? _%val219964%_))
-                    _%val219964%_
+                       _g226326_)))))
+             (_%key222886%_
+              (let ((_%val222883%_ _%key222869%_))
+                (if (let () (##fast-call symbolic? _%val222883%_))
+                    _%val222883%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -2075,65 +2075,65 @@
                          'contract:
                          '(symbolic? val)
                          'value:
-                         _%val219964%_))
+                         _%val222883%_))
                       '#!void))))
-             (_%value219970%_ _%value219951%_))
+             (_%value222889%_ _%value222870%_))
         (declare (not safe))
-        (let ((_%object219979219984%_
-               (##unchecked-structure-ref _%self206912219960%_ '1 '#f 'set!))
-              (_%method219980219985%_
-               (##unchecked-structure-ref _%self206912219960%_ '9 '#f 'set!)))
-          (_%method219980219985%_
-           _%object219979219984%_
-           _%key219967%_
-           _%value219970%_)))))
+        (let ((_%object222898222903%_
+               (##unchecked-structure-ref _%self209831222879%_ '1 '#f 'set!))
+              (_%method222899222904%_
+               (##unchecked-structure-ref _%self209831222879%_ '9 '#f 'set!)))
+          (_%method222899222904%_
+           _%object222898222903%_
+           _%key222886%_
+           _%value222889%_)))))
   (define __SymbolicTable-update!
-    (lambda (_%self206916219911%_
-             _%key219912%_
-             _%proc219913%_
-             _%default219914%_)
-      (let* ((_%self206916219922%_ _%self206916219911%_)
-             (_%key219926%_ _%key219912%_)
-             (_%proc219929%_ _%proc219913%_)
-             (_%default219932%_ _%default219914%_))
+    (lambda (_%self209835222830%_
+             _%key222831%_
+             _%proc222832%_
+             _%default222833%_)
+      (let* ((_%self209835222841%_ _%self209835222830%_)
+             (_%key222845%_ _%key222831%_)
+             (_%proc222848%_ _%proc222832%_)
+             (_%default222851%_ _%default222833%_))
         (declare (not safe))
-        (let ((_%object219941219946%_
+        (let ((_%object222860222865%_
                (##unchecked-structure-ref
-                _%self206916219922%_
+                _%self209835222841%_
                 '1
                 '#f
                 'update!))
-              (_%method219942219947%_
+              (_%method222861222866%_
                (##unchecked-structure-ref
-                _%self206916219922%_
+                _%self209835222841%_
                 '10
                 '#f
                 'update!)))
-          (_%method219942219947%_
-           _%object219941219946%_
-           _%key219926%_
-           _%proc219929%_
-           _%default219932%_)))))
+          (_%method222861222866%_
+           _%object222860222865%_
+           _%key222845%_
+           _%proc222848%_
+           _%default222851%_)))))
   (define ::SymbolicTable-update!
-    (lambda (_%self206917219864%_
-             _%key219865%_
-             _%proc219867%_
-             _%default219869%_)
-      (let* ((_%self206917219878%_
-              (let ((_g223408_ _%self206917219864%_))
+    (lambda (_%self209836222783%_
+             _%key222784%_
+             _%proc222786%_
+             _%default222788%_)
+      (let* ((_%self209836222797%_
+              (let ((_g226327_ _%self209836222783%_))
                 (if (##structure-direct-instance-of?
-                     _g223408_
+                     _g226327_
                      'SymbolicTable::t)
-                    _g223408_
+                    _g226327_
                     (let ()
                       (##fast-call
                        cast-adapt
                        SymbolicTable::interface
-                       _g223408_)))))
-             (_%key219885%_
-              (let ((_%val219882%_ _%key219865%_))
-                (if (let () (##fast-call symbolic? _%val219882%_))
-                    _%val219882%_
+                       _g226327_)))))
+             (_%key222804%_
+              (let ((_%val222801%_ _%key222784%_))
+                (if (let () (##fast-call symbolic? _%val222801%_))
+                    _%val222801%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -2144,12 +2144,12 @@
                          'contract:
                          '(symbolic? val)
                          'value:
-                         _%val219882%_))
+                         _%val222801%_))
                       '#!void))))
-             (_%proc219891%_
-              (let ((_%val219888%_ _%proc219867%_))
-                (if (procedure? _%val219888%_)
-                    _%val219888%_
+             (_%proc222810%_
+              (let ((_%val222807%_ _%proc222786%_))
+                (if (procedure? _%val222807%_)
+                    _%val222807%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -2160,32 +2160,32 @@
                          'contract:
                          '(procedure? val)
                          'value:
-                         _%val219888%_))
+                         _%val222807%_))
                       '#!void))))
-             (_%default219894%_ _%default219869%_))
+             (_%default222813%_ _%default222788%_))
         (declare (not safe))
-        (let ((_%object219903219908%_
+        (let ((_%object222822222827%_
                (##unchecked-structure-ref
-                _%self206917219878%_
+                _%self209836222797%_
                 '1
                 '#f
                 'update!))
-              (_%method219904219909%_
+              (_%method222823222828%_
                (##unchecked-structure-ref
-                _%self206917219878%_
+                _%self209836222797%_
                 '10
                 '#f
                 'update!)))
-          (_%method219904219909%_
-           _%object219903219908%_
-           _%key219885%_
-           _%proc219891%_
-           _%default219894%_)))))
-  (let* ((_%check219860%_
-          (lambda (_%x219854%_)
-            (let ((_%val219857%_ _%x219854%_))
-              (if (let () (##fast-call symbolic? _%val219857%_))
-                  _%val219857%_
+          (_%method222823222828%_
+           _%object222822222827%_
+           _%key222804%_
+           _%proc222810%_
+           _%default222813%_)))))
+  (let* ((_%check222779%_
+          (lambda (_%x222773%_)
+            (let ((_%val222776%_ _%x222773%_))
+              (if (let () (##fast-call symbolic? _%val222776%_))
+                  _%val222776%_
                   (begin
                     (let ()
                       (declare (not safe))
@@ -2196,43 +2196,43 @@
                        'contract:
                        '(symbolic? val)
                        'value:
-                       _%val219857%_))
+                       _%val222776%_))
                     '#!void)))))
-         (__tmp223515 (lambda (_%_219862%_) _%check219860%_)))
+         (__tmp226434 (lambda (_%_222781%_) _%check222779%_)))
     (##fast-call
      bind-method!__0
      SymbolicTable::t
      '|[:0:]#Table::check-argument-0|
-     __tmp223515))
-  (let* ((_%check219848%_ identity)
-         (__tmp223516 (lambda (_%_219851%_) _%check219848%_)))
+     __tmp226434))
+  (let* ((_%check222767%_ identity)
+         (__tmp226435 (lambda (_%_222770%_) _%check222767%_)))
     (##fast-call
      bind-method!__0
      SymbolicTable::t
      '|[:0:]#Table::check-argument-1|
-     __tmp223516))
+     __tmp226435))
   (define Locker::t
-    (let ((__tmp223517 (cons interface-instance::t '())))
+    (let ((__tmp226436 (cons interface-instance::t '())))
       (##fast-call
        make-class-type
        'Locker::t
        'Locker
-       __tmp223517
+       __tmp226436
        '(read-lock! read-unlock! write-lock! write-unlock!)
        '((final: . #t) (struct: . #t))
        '#f)))
   (define Locker::interface
-    (let ((__obj223409 (##structure interface-descriptor::t '#f '#f '#f)))
+    (let ((__obj226328 (##structure interface-descriptor::t '#f '#f '#f)))
       (let ()
         (##fast-call
          interface-descriptor:::init!
-         __obj223409
+         __obj226328
          Locker::t
          '((Locker::read-lock!)
            (Locker::read-unlock!)
            (Locker::write-lock!)
            (Locker::write-unlock!))))
-      __obj223409))
+      __obj226328))
   (let ()
     (##fast-call
      class-type-properties-put!
@@ -2240,538 +2240,538 @@
      'interface-descriptor:
      Locker::interface))
   (define make-Locker
-    (lambda (_%obj219840%_)
-      (let ((_g223410_ _%obj219840%_))
-        (if (##structure-direct-instance-of? _g223410_ 'Locker::t)
-            _g223410_
-            (let () (##fast-call cast-adapt Locker::interface _g223410_))))))
+    (lambda (_%obj222759%_)
+      (let ((_g226329_ _%obj222759%_))
+        (if (##structure-direct-instance-of? _g226329_ 'Locker::t)
+            _g226329_
+            (let () (##fast-call cast-adapt Locker::interface _g226329_))))))
   (define try-Locker
-    (lambda (_%obj219832%_)
-      (let () (##fast-call try-cast Locker::interface _%obj219832%_))))
+    (lambda (_%obj222751%_)
+      (let () (##fast-call try-cast Locker::interface _%obj222751%_))))
   (define Locker?
-    (lambda (_%obj219830%_)
-      (let ((__tmp223518 (##type-id Locker::t)))
+    (lambda (_%obj222749%_)
+      (let ((__tmp226437 (##type-id Locker::t)))
         (declare (not safe))
-        (##structure-direct-instance-of? _%obj219830%_ __tmp223518))))
+        (##structure-direct-instance-of? _%obj222749%_ __tmp226437))))
   (define is-Locker?
-    (lambda (_%obj219827%_)
-      (if (let () (##fast-call satisfies? Locker::interface _%obj219827%_))
+    (lambda (_%obj222746%_)
+      (if (let () (##fast-call satisfies? Locker::interface _%obj222746%_))
           '#t
           '#f)))
   (define __Locker-read-lock!
-    (lambda (_%self206925219801%_)
-      (let ((_%self206925219809%_ _%self206925219801%_))
+    (lambda (_%self209844222720%_)
+      (let ((_%self209844222728%_ _%self209844222720%_))
         (declare (not safe))
-        (let ((_%object219819219824%_
+        (let ((_%object222738222743%_
                (##unchecked-structure-ref
-                _%self206925219809%_
+                _%self209844222728%_
                 '1
                 '#f
                 'read-lock!))
-              (_%method219820219825%_
+              (_%method222739222744%_
                (##unchecked-structure-ref
-                _%self206925219809%_
+                _%self209844222728%_
                 '2
                 '#f
                 'read-lock!)))
-          (_%method219820219825%_ _%object219819219824%_)))))
+          (_%method222739222744%_ _%object222738222743%_)))))
   (define ::Locker-read-lock!
-    (lambda (_%self206926219775%_)
-      (let ((_%self206926219783%_
-             (let ((_g223412_ _%self206926219775%_))
-               (if (##structure-direct-instance-of? _g223412_ 'Locker::t)
-                   _g223412_
+    (lambda (_%self209845222694%_)
+      (let ((_%self209845222702%_
+             (let ((_g226331_ _%self209845222694%_))
+               (if (##structure-direct-instance-of? _g226331_ 'Locker::t)
+                   _g226331_
                    (let ()
-                     (##fast-call cast-adapt Locker::interface _g223412_))))))
+                     (##fast-call cast-adapt Locker::interface _g226331_))))))
         (declare (not safe))
-        (let ((_%object219793219798%_
+        (let ((_%object222712222717%_
                (##unchecked-structure-ref
-                _%self206926219783%_
+                _%self209845222702%_
                 '1
                 '#f
                 'read-lock!))
-              (_%method219794219799%_
+              (_%method222713222718%_
                (##unchecked-structure-ref
-                _%self206926219783%_
+                _%self209845222702%_
                 '2
                 '#f
                 'read-lock!)))
-          (_%method219794219799%_ _%object219793219798%_)))))
+          (_%method222713222718%_ _%object222712222717%_)))))
   (define __Locker-read-unlock!
-    (lambda (_%self206930219749%_)
-      (let ((_%self206930219757%_ _%self206930219749%_))
+    (lambda (_%self209849222668%_)
+      (let ((_%self209849222676%_ _%self209849222668%_))
         (declare (not safe))
-        (let ((_%object219767219772%_
+        (let ((_%object222686222691%_
                (##unchecked-structure-ref
-                _%self206930219757%_
+                _%self209849222676%_
                 '1
                 '#f
                 'read-unlock!))
-              (_%method219768219773%_
+              (_%method222687222692%_
                (##unchecked-structure-ref
-                _%self206930219757%_
+                _%self209849222676%_
                 '3
                 '#f
                 'read-unlock!)))
-          (_%method219768219773%_ _%object219767219772%_)))))
+          (_%method222687222692%_ _%object222686222691%_)))))
   (define ::Locker-read-unlock!
-    (lambda (_%self206931219723%_)
-      (let ((_%self206931219731%_
-             (let ((_g223413_ _%self206931219723%_))
-               (if (##structure-direct-instance-of? _g223413_ 'Locker::t)
-                   _g223413_
+    (lambda (_%self209850222642%_)
+      (let ((_%self209850222650%_
+             (let ((_g226332_ _%self209850222642%_))
+               (if (##structure-direct-instance-of? _g226332_ 'Locker::t)
+                   _g226332_
                    (let ()
-                     (##fast-call cast-adapt Locker::interface _g223413_))))))
+                     (##fast-call cast-adapt Locker::interface _g226332_))))))
         (declare (not safe))
-        (let ((_%object219741219746%_
+        (let ((_%object222660222665%_
                (##unchecked-structure-ref
-                _%self206931219731%_
+                _%self209850222650%_
                 '1
                 '#f
                 'read-unlock!))
-              (_%method219742219747%_
+              (_%method222661222666%_
                (##unchecked-structure-ref
-                _%self206931219731%_
+                _%self209850222650%_
                 '3
                 '#f
                 'read-unlock!)))
-          (_%method219742219747%_ _%object219741219746%_)))))
+          (_%method222661222666%_ _%object222660222665%_)))))
   (define __Locker-write-lock!
-    (lambda (_%self206935219697%_)
-      (let ((_%self206935219705%_ _%self206935219697%_))
+    (lambda (_%self209854222616%_)
+      (let ((_%self209854222624%_ _%self209854222616%_))
         (declare (not safe))
-        (let ((_%object219715219720%_
+        (let ((_%object222634222639%_
                (##unchecked-structure-ref
-                _%self206935219705%_
+                _%self209854222624%_
                 '1
                 '#f
                 'write-lock!))
-              (_%method219716219721%_
+              (_%method222635222640%_
                (##unchecked-structure-ref
-                _%self206935219705%_
+                _%self209854222624%_
                 '4
                 '#f
                 'write-lock!)))
-          (_%method219716219721%_ _%object219715219720%_)))))
+          (_%method222635222640%_ _%object222634222639%_)))))
   (define ::Locker-write-lock!
-    (lambda (_%self206936219671%_)
-      (let ((_%self206936219679%_
-             (let ((_g223414_ _%self206936219671%_))
-               (if (##structure-direct-instance-of? _g223414_ 'Locker::t)
-                   _g223414_
+    (lambda (_%self209855222590%_)
+      (let ((_%self209855222598%_
+             (let ((_g226333_ _%self209855222590%_))
+               (if (##structure-direct-instance-of? _g226333_ 'Locker::t)
+                   _g226333_
                    (let ()
-                     (##fast-call cast-adapt Locker::interface _g223414_))))))
+                     (##fast-call cast-adapt Locker::interface _g226333_))))))
         (declare (not safe))
-        (let ((_%object219689219694%_
+        (let ((_%object222608222613%_
                (##unchecked-structure-ref
-                _%self206936219679%_
+                _%self209855222598%_
                 '1
                 '#f
                 'write-lock!))
-              (_%method219690219695%_
+              (_%method222609222614%_
                (##unchecked-structure-ref
-                _%self206936219679%_
+                _%self209855222598%_
                 '4
                 '#f
                 'write-lock!)))
-          (_%method219690219695%_ _%object219689219694%_)))))
+          (_%method222609222614%_ _%object222608222613%_)))))
   (define __Locker-write-unlock!
-    (lambda (_%self206940219645%_)
-      (let ((_%self206940219653%_ _%self206940219645%_))
+    (lambda (_%self209859222564%_)
+      (let ((_%self209859222572%_ _%self209859222564%_))
         (declare (not safe))
-        (let ((_%object219663219668%_
+        (let ((_%object222582222587%_
                (##unchecked-structure-ref
-                _%self206940219653%_
+                _%self209859222572%_
                 '1
                 '#f
                 'write-unlock!))
-              (_%method219664219669%_
+              (_%method222583222588%_
                (##unchecked-structure-ref
-                _%self206940219653%_
+                _%self209859222572%_
                 '5
                 '#f
                 'write-unlock!)))
-          (_%method219664219669%_ _%object219663219668%_)))))
+          (_%method222583222588%_ _%object222582222587%_)))))
   (define ::Locker-write-unlock!
-    (lambda (_%self206941219619%_)
-      (let ((_%self206941219627%_
-             (let ((_g223415_ _%self206941219619%_))
-               (if (##structure-direct-instance-of? _g223415_ 'Locker::t)
-                   _g223415_
+    (lambda (_%self209860222538%_)
+      (let ((_%self209860222546%_
+             (let ((_g226334_ _%self209860222538%_))
+               (if (##structure-direct-instance-of? _g226334_ 'Locker::t)
+                   _g226334_
                    (let ()
-                     (##fast-call cast-adapt Locker::interface _g223415_))))))
+                     (##fast-call cast-adapt Locker::interface _g226334_))))))
         (declare (not safe))
-        (let ((_%object219637219642%_
+        (let ((_%object222556222561%_
                (##unchecked-structure-ref
-                _%self206941219627%_
+                _%self209860222546%_
                 '1
                 '#f
                 'write-unlock!))
-              (_%method219638219643%_
+              (_%method222557222562%_
                (##unchecked-structure-ref
-                _%self206941219627%_
+                _%self209860222546%_
                 '5
                 '#f
                 'write-unlock!)))
-          (_%method219638219643%_ _%object219637219642%_)))))
-  (let* ((_%klass219588%_ __table::t)
-         (_%id219591%_ 'Table::template::ref)
-         (_%proc219594%_ raw-table-ref)
-         (_%rebind?219597%_ '#f)
-         (_%id219604%_ (let ((_%val219601%_ _%id219591%_)) _%val219601%_))
-         (_%proc219615%_ (let ((_%val219612%_ _%proc219594%_)) _%val219612%_)))
+          (_%method222557222562%_ _%object222556222561%_)))))
+  (let* ((_%klass222507%_ __table::t)
+         (_%id222510%_ 'Table::template::ref)
+         (_%proc222513%_ raw-table-ref)
+         (_%rebind?222516%_ '#f)
+         (_%id222523%_ (let ((_%val222520%_ _%id222510%_)) _%val222520%_))
+         (_%proc222534%_ (let ((_%val222531%_ _%proc222513%_)) _%val222531%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219588%_
-     _%id219604%_
-     _%proc219615%_
-     _%rebind?219597%_))
-  (let* ((_%klass219557%_ __table::t)
-         (_%id219560%_ 'Table::template::set!)
-         (_%proc219563%_ raw-table-set!)
-         (_%rebind?219566%_ '#f)
-         (_%id219573%_ (let ((_%val219570%_ _%id219560%_)) _%val219570%_))
-         (_%proc219584%_ (let ((_%val219581%_ _%proc219563%_)) _%val219581%_)))
+     _%klass222507%_
+     _%id222523%_
+     _%proc222534%_
+     _%rebind?222516%_))
+  (let* ((_%klass222476%_ __table::t)
+         (_%id222479%_ 'Table::template::set!)
+         (_%proc222482%_ raw-table-set!)
+         (_%rebind?222485%_ '#f)
+         (_%id222492%_ (let ((_%val222489%_ _%id222479%_)) _%val222489%_))
+         (_%proc222503%_ (let ((_%val222500%_ _%proc222482%_)) _%val222500%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219557%_
-     _%id219573%_
-     _%proc219584%_
-     _%rebind?219566%_))
-  (let* ((_%klass219526%_ __table::t)
-         (_%id219529%_ 'Table::template::update!)
-         (_%proc219532%_ raw-table-update!)
-         (_%rebind?219535%_ '#f)
-         (_%id219542%_ (let ((_%val219539%_ _%id219529%_)) _%val219539%_))
-         (_%proc219553%_ (let ((_%val219550%_ _%proc219532%_)) _%val219550%_)))
+     _%klass222476%_
+     _%id222492%_
+     _%proc222503%_
+     _%rebind?222485%_))
+  (let* ((_%klass222445%_ __table::t)
+         (_%id222448%_ 'Table::template::update!)
+         (_%proc222451%_ raw-table-update!)
+         (_%rebind?222454%_ '#f)
+         (_%id222461%_ (let ((_%val222458%_ _%id222448%_)) _%val222458%_))
+         (_%proc222472%_ (let ((_%val222469%_ _%proc222451%_)) _%val222469%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219526%_
-     _%id219542%_
-     _%proc219553%_
-     _%rebind?219535%_))
-  (let* ((_%klass219495%_ __table::t)
-         (_%id219498%_ 'Table::template::delete!)
-         (_%proc219501%_ raw-table-delete!)
-         (_%rebind?219504%_ '#f)
-         (_%id219511%_ (let ((_%val219508%_ _%id219498%_)) _%val219508%_))
-         (_%proc219522%_ (let ((_%val219519%_ _%proc219501%_)) _%val219519%_)))
+     _%klass222445%_
+     _%id222461%_
+     _%proc222472%_
+     _%rebind?222454%_))
+  (let* ((_%klass222414%_ __table::t)
+         (_%id222417%_ 'Table::template::delete!)
+         (_%proc222420%_ raw-table-delete!)
+         (_%rebind?222423%_ '#f)
+         (_%id222430%_ (let ((_%val222427%_ _%id222417%_)) _%val222427%_))
+         (_%proc222441%_ (let ((_%val222438%_ _%proc222420%_)) _%val222438%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219495%_
-     _%id219511%_
-     _%proc219522%_
-     _%rebind?219504%_))
-  (let* ((_%klass219464%_ __table::t)
-         (_%id219467%_ 'Table::template::for-each)
-         (_%proc219470%_ raw-table-for-each)
-         (_%rebind?219473%_ '#f)
-         (_%id219480%_ (let ((_%val219477%_ _%id219467%_)) _%val219477%_))
-         (_%proc219491%_ (let ((_%val219488%_ _%proc219470%_)) _%val219488%_)))
+     _%klass222414%_
+     _%id222430%_
+     _%proc222441%_
+     _%rebind?222423%_))
+  (let* ((_%klass222383%_ __table::t)
+         (_%id222386%_ 'Table::template::for-each)
+         (_%proc222389%_ raw-table-for-each)
+         (_%rebind?222392%_ '#f)
+         (_%id222399%_ (let ((_%val222396%_ _%id222386%_)) _%val222396%_))
+         (_%proc222410%_ (let ((_%val222407%_ _%proc222389%_)) _%val222407%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219464%_
-     _%id219480%_
-     _%proc219491%_
-     _%rebind?219473%_))
-  (let* ((_%klass219433%_ __table::t)
-         (_%id219436%_ 'Table::template::length)
-         (_%proc219439%_ &raw-table-count)
-         (_%rebind?219442%_ '#f)
-         (_%id219449%_ (let ((_%val219446%_ _%id219436%_)) _%val219446%_))
-         (_%proc219460%_ (let ((_%val219457%_ _%proc219439%_)) _%val219457%_)))
+     _%klass222383%_
+     _%id222399%_
+     _%proc222410%_
+     _%rebind?222392%_))
+  (let* ((_%klass222352%_ __table::t)
+         (_%id222355%_ 'Table::template::length)
+         (_%proc222358%_ &raw-table-count)
+         (_%rebind?222361%_ '#f)
+         (_%id222368%_ (let ((_%val222365%_ _%id222355%_)) _%val222365%_))
+         (_%proc222379%_ (let ((_%val222376%_ _%proc222358%_)) _%val222376%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219433%_
-     _%id219449%_
-     _%proc219460%_
-     _%rebind?219442%_))
-  (let* ((_%klass219402%_ __table::t)
-         (_%id219405%_ 'Table::template::copy)
-         (_%proc219408%_ raw-table-copy)
-         (_%rebind?219411%_ '#f)
-         (_%id219418%_ (let ((_%val219415%_ _%id219405%_)) _%val219415%_))
-         (_%proc219429%_ (let ((_%val219426%_ _%proc219408%_)) _%val219426%_)))
+     _%klass222352%_
+     _%id222368%_
+     _%proc222379%_
+     _%rebind?222361%_))
+  (let* ((_%klass222321%_ __table::t)
+         (_%id222324%_ 'Table::template::copy)
+         (_%proc222327%_ raw-table-copy)
+         (_%rebind?222330%_ '#f)
+         (_%id222337%_ (let ((_%val222334%_ _%id222324%_)) _%val222334%_))
+         (_%proc222348%_ (let ((_%val222345%_ _%proc222327%_)) _%val222345%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219402%_
-     _%id219418%_
-     _%proc219429%_
-     _%rebind?219411%_))
-  (let* ((_%klass219371%_ __table::t)
-         (_%id219374%_ 'Table::template::new)
-         (_%proc219377%_ raw-table-new)
-         (_%rebind?219380%_ '#f)
-         (_%id219387%_ (let ((_%val219384%_ _%id219374%_)) _%val219384%_))
-         (_%proc219398%_ (let ((_%val219395%_ _%proc219377%_)) _%val219395%_)))
+     _%klass222321%_
+     _%id222337%_
+     _%proc222348%_
+     _%rebind?222330%_))
+  (let* ((_%klass222290%_ __table::t)
+         (_%id222293%_ 'Table::template::new)
+         (_%proc222296%_ raw-table-new)
+         (_%rebind?222299%_ '#f)
+         (_%id222306%_ (let ((_%val222303%_ _%id222293%_)) _%val222303%_))
+         (_%proc222317%_ (let ((_%val222314%_ _%proc222296%_)) _%val222314%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219371%_
-     _%id219387%_
-     _%proc219398%_
-     _%rebind?219380%_))
-  (let* ((_%klass219340%_ __table::t)
-         (_%id219343%_ 'Table::template::clear!)
-         (_%proc219346%_ raw-table-clear!)
-         (_%rebind?219349%_ '#f)
-         (_%id219356%_ (let ((_%val219353%_ _%id219343%_)) _%val219353%_))
-         (_%proc219367%_ (let ((_%val219364%_ _%proc219346%_)) _%val219364%_)))
+     _%klass222290%_
+     _%id222306%_
+     _%proc222317%_
+     _%rebind?222299%_))
+  (let* ((_%klass222259%_ __table::t)
+         (_%id222262%_ 'Table::template::clear!)
+         (_%proc222265%_ raw-table-clear!)
+         (_%rebind?222268%_ '#f)
+         (_%id222275%_ (let ((_%val222272%_ _%id222262%_)) _%val222272%_))
+         (_%proc222286%_ (let ((_%val222283%_ _%proc222265%_)) _%val222283%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219340%_
-     _%id219356%_
-     _%proc219367%_
-     _%rebind?219349%_))
-  (let* ((_%klass219309%_ __gc-table::t)
-         (_%id219312%_ 'Table::template::ref)
-         (_%proc219315%_ gc-table-ref)
-         (_%rebind?219318%_ '#f)
-         (_%id219325%_ (let ((_%val219322%_ _%id219312%_)) _%val219322%_))
-         (_%proc219336%_ (let ((_%val219333%_ _%proc219315%_)) _%val219333%_)))
+     _%klass222259%_
+     _%id222275%_
+     _%proc222286%_
+     _%rebind?222268%_))
+  (let* ((_%klass222228%_ __gc-table::t)
+         (_%id222231%_ 'Table::template::ref)
+         (_%proc222234%_ gc-table-ref)
+         (_%rebind?222237%_ '#f)
+         (_%id222244%_ (let ((_%val222241%_ _%id222231%_)) _%val222241%_))
+         (_%proc222255%_ (let ((_%val222252%_ _%proc222234%_)) _%val222252%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219309%_
-     _%id219325%_
-     _%proc219336%_
-     _%rebind?219318%_))
-  (let* ((_%klass219278%_ __gc-table::t)
-         (_%id219281%_ 'Table::template::set!)
-         (_%proc219284%_ gc-table-set!)
-         (_%rebind?219287%_ '#f)
-         (_%id219294%_ (let ((_%val219291%_ _%id219281%_)) _%val219291%_))
-         (_%proc219305%_ (let ((_%val219302%_ _%proc219284%_)) _%val219302%_)))
+     _%klass222228%_
+     _%id222244%_
+     _%proc222255%_
+     _%rebind?222237%_))
+  (let* ((_%klass222197%_ __gc-table::t)
+         (_%id222200%_ 'Table::template::set!)
+         (_%proc222203%_ gc-table-set!)
+         (_%rebind?222206%_ '#f)
+         (_%id222213%_ (let ((_%val222210%_ _%id222200%_)) _%val222210%_))
+         (_%proc222224%_ (let ((_%val222221%_ _%proc222203%_)) _%val222221%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219278%_
-     _%id219294%_
-     _%proc219305%_
-     _%rebind?219287%_))
-  (let* ((_%klass219247%_ __gc-table::t)
-         (_%id219250%_ 'Table::template::update!)
-         (_%proc219253%_ gc-table-update!)
-         (_%rebind?219256%_ '#f)
-         (_%id219263%_ (let ((_%val219260%_ _%id219250%_)) _%val219260%_))
-         (_%proc219274%_ (let ((_%val219271%_ _%proc219253%_)) _%val219271%_)))
+     _%klass222197%_
+     _%id222213%_
+     _%proc222224%_
+     _%rebind?222206%_))
+  (let* ((_%klass222166%_ __gc-table::t)
+         (_%id222169%_ 'Table::template::update!)
+         (_%proc222172%_ gc-table-update!)
+         (_%rebind?222175%_ '#f)
+         (_%id222182%_ (let ((_%val222179%_ _%id222169%_)) _%val222179%_))
+         (_%proc222193%_ (let ((_%val222190%_ _%proc222172%_)) _%val222190%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219247%_
-     _%id219263%_
-     _%proc219274%_
-     _%rebind?219256%_))
-  (let* ((_%klass219216%_ __gc-table::t)
-         (_%id219219%_ 'Table::template::delete!)
-         (_%proc219222%_ gc-table-delete!)
-         (_%rebind?219225%_ '#f)
-         (_%id219232%_ (let ((_%val219229%_ _%id219219%_)) _%val219229%_))
-         (_%proc219243%_ (let ((_%val219240%_ _%proc219222%_)) _%val219240%_)))
+     _%klass222166%_
+     _%id222182%_
+     _%proc222193%_
+     _%rebind?222175%_))
+  (let* ((_%klass222135%_ __gc-table::t)
+         (_%id222138%_ 'Table::template::delete!)
+         (_%proc222141%_ gc-table-delete!)
+         (_%rebind?222144%_ '#f)
+         (_%id222151%_ (let ((_%val222148%_ _%id222138%_)) _%val222148%_))
+         (_%proc222162%_ (let ((_%val222159%_ _%proc222141%_)) _%val222159%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219216%_
-     _%id219232%_
-     _%proc219243%_
-     _%rebind?219225%_))
-  (let* ((_%klass219185%_ __gc-table::t)
-         (_%id219188%_ 'Table::template::for-each)
-         (_%proc219191%_ gc-table-for-each)
-         (_%rebind?219194%_ '#f)
-         (_%id219201%_ (let ((_%val219198%_ _%id219188%_)) _%val219198%_))
-         (_%proc219212%_ (let ((_%val219209%_ _%proc219191%_)) _%val219209%_)))
+     _%klass222135%_
+     _%id222151%_
+     _%proc222162%_
+     _%rebind?222144%_))
+  (let* ((_%klass222104%_ __gc-table::t)
+         (_%id222107%_ 'Table::template::for-each)
+         (_%proc222110%_ gc-table-for-each)
+         (_%rebind?222113%_ '#f)
+         (_%id222120%_ (let ((_%val222117%_ _%id222107%_)) _%val222117%_))
+         (_%proc222131%_ (let ((_%val222128%_ _%proc222110%_)) _%val222128%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219185%_
-     _%id219201%_
-     _%proc219212%_
-     _%rebind?219194%_))
-  (let* ((_%klass219154%_ __gc-table::t)
-         (_%id219157%_ 'Table::template::length)
-         (_%proc219160%_ gc-table-length)
-         (_%rebind?219163%_ '#f)
-         (_%id219170%_ (let ((_%val219167%_ _%id219157%_)) _%val219167%_))
-         (_%proc219181%_ (let ((_%val219178%_ _%proc219160%_)) _%val219178%_)))
+     _%klass222104%_
+     _%id222120%_
+     _%proc222131%_
+     _%rebind?222113%_))
+  (let* ((_%klass222073%_ __gc-table::t)
+         (_%id222076%_ 'Table::template::length)
+         (_%proc222079%_ gc-table-length)
+         (_%rebind?222082%_ '#f)
+         (_%id222089%_ (let ((_%val222086%_ _%id222076%_)) _%val222086%_))
+         (_%proc222100%_ (let ((_%val222097%_ _%proc222079%_)) _%val222097%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219154%_
-     _%id219170%_
-     _%proc219181%_
-     _%rebind?219163%_))
-  (let* ((_%klass219123%_ __gc-table::t)
-         (_%id219126%_ 'Table::template::copy)
-         (_%proc219129%_ gc-table-copy)
-         (_%rebind?219132%_ '#f)
-         (_%id219139%_ (let ((_%val219136%_ _%id219126%_)) _%val219136%_))
-         (_%proc219150%_ (let ((_%val219147%_ _%proc219129%_)) _%val219147%_)))
+     _%klass222073%_
+     _%id222089%_
+     _%proc222100%_
+     _%rebind?222082%_))
+  (let* ((_%klass222042%_ __gc-table::t)
+         (_%id222045%_ 'Table::template::copy)
+         (_%proc222048%_ gc-table-copy)
+         (_%rebind?222051%_ '#f)
+         (_%id222058%_ (let ((_%val222055%_ _%id222045%_)) _%val222055%_))
+         (_%proc222069%_ (let ((_%val222066%_ _%proc222048%_)) _%val222066%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219123%_
-     _%id219139%_
-     _%proc219150%_
-     _%rebind?219132%_))
-  (let* ((_%klass219092%_ __gc-table::t)
-         (_%id219095%_ 'Table::template::new)
-         (_%proc219098%_ gc-table-new)
-         (_%rebind?219101%_ '#f)
-         (_%id219108%_ (let ((_%val219105%_ _%id219095%_)) _%val219105%_))
-         (_%proc219119%_ (let ((_%val219116%_ _%proc219098%_)) _%val219116%_)))
+     _%klass222042%_
+     _%id222058%_
+     _%proc222069%_
+     _%rebind?222051%_))
+  (let* ((_%klass222011%_ __gc-table::t)
+         (_%id222014%_ 'Table::template::new)
+         (_%proc222017%_ gc-table-new)
+         (_%rebind?222020%_ '#f)
+         (_%id222027%_ (let ((_%val222024%_ _%id222014%_)) _%val222024%_))
+         (_%proc222038%_ (let ((_%val222035%_ _%proc222017%_)) _%val222035%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219092%_
-     _%id219108%_
-     _%proc219119%_
-     _%rebind?219101%_))
-  (let* ((_%klass219061%_ __gc-table::t)
-         (_%id219064%_ 'Table::template::clear!)
-         (_%proc219067%_ gc-table-clear!)
-         (_%rebind?219070%_ '#f)
-         (_%id219077%_ (let ((_%val219074%_ _%id219064%_)) _%val219074%_))
-         (_%proc219088%_ (let ((_%val219085%_ _%proc219067%_)) _%val219085%_)))
+     _%klass222011%_
+     _%id222027%_
+     _%proc222038%_
+     _%rebind?222020%_))
+  (let* ((_%klass221980%_ __gc-table::t)
+         (_%id221983%_ 'Table::template::clear!)
+         (_%proc221986%_ gc-table-clear!)
+         (_%rebind?221989%_ '#f)
+         (_%id221996%_ (let ((_%val221993%_ _%id221983%_)) _%val221993%_))
+         (_%proc222007%_ (let ((_%val222004%_ _%proc221986%_)) _%val222004%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219061%_
-     _%id219077%_
-     _%proc219088%_
-     _%rebind?219070%_))
+     _%klass221980%_
+     _%id221996%_
+     _%proc222007%_
+     _%rebind?221989%_))
   (define gambit-table-update!
-    (lambda (_%table219054%_ _%key219055%_ _%update219056%_ _%default219057%_)
-      (let ((_%result219059%_
-             (table-ref _%table219054%_ _%key219055%_ _%default219057%_)))
+    (lambda (_%table221973%_ _%key221974%_ _%update221975%_ _%default221976%_)
+      (let ((_%result221978%_
+             (table-ref _%table221973%_ _%key221974%_ _%default221976%_)))
         (table-set!
-         _%table219054%_
-         _%key219055%_
-         (_%update219056%_ _%result219059%_)))))
+         _%table221973%_
+         _%key221974%_
+         (_%update221975%_ _%result221978%_)))))
   (define gambit-table-for-each
-    (lambda (_%table219051%_ _%proc219052%_)
-      (table-for-each _%proc219052%_ _%table219051%_)))
+    (lambda (_%table221970%_ _%proc221971%_)
+      (table-for-each _%proc221971%_ _%table221970%_)))
   (define gambit-table-clear!
-    (lambda (_%table219049%_)
-      (##unchecked-structure-set! _%table219049%_ '0 '5 '#f '#f)))
-  (let* ((_%klass219018%_ (macro-type-table))
-         (_%id219021%_ 'Table::template::ref)
-         (_%proc219024%_ table-ref)
-         (_%rebind?219027%_ '#f)
-         (_%id219034%_ (let ((_%val219031%_ _%id219021%_)) _%val219031%_))
-         (_%proc219045%_ (let ((_%val219042%_ _%proc219024%_)) _%val219042%_)))
+    (lambda (_%table221968%_)
+      (##unchecked-structure-set! _%table221968%_ '0 '5 '#f '#f)))
+  (let* ((_%klass221937%_ (macro-type-table))
+         (_%id221940%_ 'Table::template::ref)
+         (_%proc221943%_ table-ref)
+         (_%rebind?221946%_ '#f)
+         (_%id221953%_ (let ((_%val221950%_ _%id221940%_)) _%val221950%_))
+         (_%proc221964%_ (let ((_%val221961%_ _%proc221943%_)) _%val221961%_)))
     (##fast-call
      __bind-method!__%
-     _%klass219018%_
-     _%id219034%_
-     _%proc219045%_
-     _%rebind?219027%_))
-  (let* ((_%klass218987%_ (macro-type-table))
-         (_%id218990%_ 'Table::template::set!)
-         (_%proc218993%_ table-set!)
-         (_%rebind?218996%_ '#f)
-         (_%id219003%_ (let ((_%val219000%_ _%id218990%_)) _%val219000%_))
-         (_%proc219014%_ (let ((_%val219011%_ _%proc218993%_)) _%val219011%_)))
+     _%klass221937%_
+     _%id221953%_
+     _%proc221964%_
+     _%rebind?221946%_))
+  (let* ((_%klass221906%_ (macro-type-table))
+         (_%id221909%_ 'Table::template::set!)
+         (_%proc221912%_ table-set!)
+         (_%rebind?221915%_ '#f)
+         (_%id221922%_ (let ((_%val221919%_ _%id221909%_)) _%val221919%_))
+         (_%proc221933%_ (let ((_%val221930%_ _%proc221912%_)) _%val221930%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218987%_
-     _%id219003%_
-     _%proc219014%_
-     _%rebind?218996%_))
-  (let* ((_%klass218956%_ (macro-type-table))
-         (_%id218959%_ 'Table::template::update!)
-         (_%proc218962%_ gambit-table-update!)
-         (_%rebind?218965%_ '#f)
-         (_%id218972%_ (let ((_%val218969%_ _%id218959%_)) _%val218969%_))
-         (_%proc218983%_ (let ((_%val218980%_ _%proc218962%_)) _%val218980%_)))
+     _%klass221906%_
+     _%id221922%_
+     _%proc221933%_
+     _%rebind?221915%_))
+  (let* ((_%klass221875%_ (macro-type-table))
+         (_%id221878%_ 'Table::template::update!)
+         (_%proc221881%_ gambit-table-update!)
+         (_%rebind?221884%_ '#f)
+         (_%id221891%_ (let ((_%val221888%_ _%id221878%_)) _%val221888%_))
+         (_%proc221902%_ (let ((_%val221899%_ _%proc221881%_)) _%val221899%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218956%_
-     _%id218972%_
-     _%proc218983%_
-     _%rebind?218965%_))
-  (let* ((_%klass218925%_ (macro-type-table))
-         (_%id218928%_ 'Table::template::delete!)
-         (_%proc218931%_ table-set!)
-         (_%rebind?218934%_ '#f)
-         (_%id218941%_ (let ((_%val218938%_ _%id218928%_)) _%val218938%_))
-         (_%proc218952%_ (let ((_%val218949%_ _%proc218931%_)) _%val218949%_)))
+     _%klass221875%_
+     _%id221891%_
+     _%proc221902%_
+     _%rebind?221884%_))
+  (let* ((_%klass221844%_ (macro-type-table))
+         (_%id221847%_ 'Table::template::delete!)
+         (_%proc221850%_ table-set!)
+         (_%rebind?221853%_ '#f)
+         (_%id221860%_ (let ((_%val221857%_ _%id221847%_)) _%val221857%_))
+         (_%proc221871%_ (let ((_%val221868%_ _%proc221850%_)) _%val221868%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218925%_
-     _%id218941%_
-     _%proc218952%_
-     _%rebind?218934%_))
-  (let* ((_%klass218894%_ (macro-type-table))
-         (_%id218897%_ 'Table::template::for-each)
-         (_%proc218900%_ gambit-table-for-each)
-         (_%rebind?218903%_ '#f)
-         (_%id218910%_ (let ((_%val218907%_ _%id218897%_)) _%val218907%_))
-         (_%proc218921%_ (let ((_%val218918%_ _%proc218900%_)) _%val218918%_)))
+     _%klass221844%_
+     _%id221860%_
+     _%proc221871%_
+     _%rebind?221853%_))
+  (let* ((_%klass221813%_ (macro-type-table))
+         (_%id221816%_ 'Table::template::for-each)
+         (_%proc221819%_ gambit-table-for-each)
+         (_%rebind?221822%_ '#f)
+         (_%id221829%_ (let ((_%val221826%_ _%id221816%_)) _%val221826%_))
+         (_%proc221840%_ (let ((_%val221837%_ _%proc221819%_)) _%val221837%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218894%_
-     _%id218910%_
-     _%proc218921%_
-     _%rebind?218903%_))
-  (let* ((_%klass218863%_ (macro-type-table))
-         (_%id218866%_ 'Table::template::length)
-         (_%proc218869%_ table-length)
-         (_%rebind?218872%_ '#f)
-         (_%id218879%_ (let ((_%val218876%_ _%id218866%_)) _%val218876%_))
-         (_%proc218890%_ (let ((_%val218887%_ _%proc218869%_)) _%val218887%_)))
+     _%klass221813%_
+     _%id221829%_
+     _%proc221840%_
+     _%rebind?221822%_))
+  (let* ((_%klass221782%_ (macro-type-table))
+         (_%id221785%_ 'Table::template::length)
+         (_%proc221788%_ table-length)
+         (_%rebind?221791%_ '#f)
+         (_%id221798%_ (let ((_%val221795%_ _%id221785%_)) _%val221795%_))
+         (_%proc221809%_ (let ((_%val221806%_ _%proc221788%_)) _%val221806%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218863%_
-     _%id218879%_
-     _%proc218890%_
-     _%rebind?218872%_))
-  (let* ((_%klass218832%_ (macro-type-table))
-         (_%id218835%_ 'Table::template::copy)
-         (_%proc218838%_ table-copy)
-         (_%rebind?218841%_ '#f)
-         (_%id218848%_ (let ((_%val218845%_ _%id218835%_)) _%val218845%_))
-         (_%proc218859%_ (let ((_%val218856%_ _%proc218838%_)) _%val218856%_)))
+     _%klass221782%_
+     _%id221798%_
+     _%proc221809%_
+     _%rebind?221791%_))
+  (let* ((_%klass221751%_ (macro-type-table))
+         (_%id221754%_ 'Table::template::copy)
+         (_%proc221757%_ table-copy)
+         (_%rebind?221760%_ '#f)
+         (_%id221767%_ (let ((_%val221764%_ _%id221754%_)) _%val221764%_))
+         (_%proc221778%_ (let ((_%val221775%_ _%proc221757%_)) _%val221775%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218832%_
-     _%id218848%_
-     _%proc218859%_
-     _%rebind?218841%_))
-  (let* ((_%klass218801%_ (macro-type-table))
-         (_%id218804%_ 'Table::template::new)
-         (_%proc218807%_ table-new)
-         (_%rebind?218810%_ '#f)
-         (_%id218817%_ (let ((_%val218814%_ _%id218804%_)) _%val218814%_))
-         (_%proc218828%_ (let ((_%val218825%_ _%proc218807%_)) _%val218825%_)))
+     _%klass221751%_
+     _%id221767%_
+     _%proc221778%_
+     _%rebind?221760%_))
+  (let* ((_%klass221720%_ (macro-type-table))
+         (_%id221723%_ 'Table::template::new)
+         (_%proc221726%_ table-new)
+         (_%rebind?221729%_ '#f)
+         (_%id221736%_ (let ((_%val221733%_ _%id221723%_)) _%val221733%_))
+         (_%proc221747%_ (let ((_%val221744%_ _%proc221726%_)) _%val221744%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218801%_
-     _%id218817%_
-     _%proc218828%_
-     _%rebind?218810%_))
-  (let* ((_%klass218770%_ (macro-type-table))
-         (_%id218773%_ 'Table::template::clear!)
-         (_%proc218776%_ gambit-table-clear!)
-         (_%rebind?218779%_ '#f)
-         (_%id218786%_ (let ((_%val218783%_ _%id218773%_)) _%val218783%_))
-         (_%proc218797%_ (let ((_%val218794%_ _%proc218776%_)) _%val218794%_)))
+     _%klass221720%_
+     _%id221736%_
+     _%proc221747%_
+     _%rebind?221729%_))
+  (let* ((_%klass221689%_ (macro-type-table))
+         (_%id221692%_ 'Table::template::clear!)
+         (_%proc221695%_ gambit-table-clear!)
+         (_%rebind?221698%_ '#f)
+         (_%id221705%_ (let ((_%val221702%_ _%id221692%_)) _%val221702%_))
+         (_%proc221716%_ (let ((_%val221713%_ _%proc221695%_)) _%val221713%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218770%_
-     _%id218786%_
-     _%proc218797%_
-     _%rebind?218779%_))
+     _%klass221689%_
+     _%id221705%_
+     _%proc221716%_
+     _%rebind?221698%_))
   (define hash-table::t
-    (let* ((_%slots218735%_ '(table count free hash test seed lock))
-           (_%slot-vector218737%_ (list->vector (cons '#f _%slots218735%_)))
-           (_%slot-table218761%_
-            (let ((_%slot-table218739%_
+    (let* ((_%slots221654%_ '(table count free hash test seed lock))
+           (_%slot-vector221656%_ (list->vector (cons '#f _%slots221654%_)))
+           (_%slot-table221680%_
+            (let ((_%slot-table221658%_
                    (let () (##fast-call make-symbolic-table__% '#f '0))))
               (for-each
-               (lambda (_%slot218741%_ _%field218742%_)
+               (lambda (_%slot221660%_ _%field221661%_)
                  (let ()
                    (##fast-call
                     symbolic-table-set!
-                    _%slot-table218739%_
-                    _%slot218741%_
-                    _%field218742%_))
-                 (let ((__tmp223519
-                        (let* ((_%sym218744%_ _%slot218741%_)
-                               (_%sym218751%_
-                                (let ((_%val218748%_ _%sym218744%_))
-                                  (if (symbol? _%val218748%_)
-                                      _%val218748%_
+                    _%slot-table221658%_
+                    _%slot221660%_
+                    _%field221661%_))
+                 (let ((__tmp226438
+                        (let* ((_%sym221663%_ _%slot221660%_)
+                               (_%sym221670%_
+                                (let ((_%val221667%_ _%sym221663%_))
+                                  (if (symbol? _%val221667%_)
+                                      _%val221667%_
                                       (begin
                                         (let ()
                                           (declare (not safe))
@@ -2782,61 +2782,61 @@
                                            'contract:
                                            '(symbol? val)
                                            'value:
-                                           _%val218748%_))
+                                           _%val221667%_))
                                         '#!void)))))
-                          (##fast-call __symbol->keyword _%sym218751%_))))
+                          (##fast-call __symbol->keyword _%sym221670%_))))
                    (##fast-call
                     symbolic-table-set!
-                    _%slot-table218739%_
-                    __tmp223519
-                    _%field218742%_)))
-               _%slots218735%_
-               (##iota (length _%slots218735%_) '1))
-              _%slot-table218739%_))
-           (_%flags218763%_
+                    _%slot-table221658%_
+                    __tmp226438
+                    _%field221661%_)))
+               _%slots221654%_
+               (##iota (length _%slots221654%_) '1))
+              _%slot-table221658%_))
+           (_%flags221682%_
             (##fxior type-flag-extensible
                      type-flag-concrete
                      type-flag-id
                      class-type-flag-struct))
-           (_%fields218765%_ '#())
-           (_%properties218767%_
-            (cons (cons 'direct-slots: _%slots218735%_) '((struct: . #t)))))
+           (_%fields221684%_ '#())
+           (_%properties221686%_
+            (cons (cons 'direct-slots: _%slots221654%_) '((struct: . #t)))))
       (##structure
        class::t
        'hash-table::t
        'hash-table
-       _%flags218763%_
+       _%flags221682%_
        __table::t
-       _%fields218765%_
+       _%fields221684%_
        (cons object::t (cons t::t '()))
-       _%slot-vector218737%_
-       _%slot-table218761%_
-       _%properties218767%_
+       _%slot-vector221656%_
+       _%slot-table221680%_
+       _%properties221686%_
        '#f
        '#f
        '#f
        '#f
        '#f)))
   (define gc-hash-table::t
-    (let* ((_%slots218700%_ '(gcht immediate))
-           (_%slot-vector218702%_ (list->vector (cons '#f _%slots218700%_)))
-           (_%slot-table218726%_
-            (let ((_%slot-table218704%_
+    (let* ((_%slots221619%_ '(gcht immediate))
+           (_%slot-vector221621%_ (list->vector (cons '#f _%slots221619%_)))
+           (_%slot-table221645%_
+            (let ((_%slot-table221623%_
                    (let () (##fast-call make-symbolic-table__% '#f '0))))
               (for-each
-               (lambda (_%slot218706%_ _%field218707%_)
+               (lambda (_%slot221625%_ _%field221626%_)
                  (let ()
                    (##fast-call
                     symbolic-table-set!
-                    _%slot-table218704%_
-                    _%slot218706%_
-                    _%field218707%_))
-                 (let ((__tmp223520
-                        (let* ((_%sym218709%_ _%slot218706%_)
-                               (_%sym218716%_
-                                (let ((_%val218713%_ _%sym218709%_))
-                                  (if (symbol? _%val218713%_)
-                                      _%val218713%_
+                    _%slot-table221623%_
+                    _%slot221625%_
+                    _%field221626%_))
+                 (let ((__tmp226439
+                        (let* ((_%sym221628%_ _%slot221625%_)
+                               (_%sym221635%_
+                                (let ((_%val221632%_ _%sym221628%_))
+                                  (if (symbol? _%val221632%_)
+                                      _%val221632%_
                                       (begin
                                         (let ()
                                           (declare (not safe))
@@ -2847,52 +2847,52 @@
                                            'contract:
                                            '(symbol? val)
                                            'value:
-                                           _%val218713%_))
+                                           _%val221632%_))
                                         '#!void)))))
-                          (##fast-call __symbol->keyword _%sym218716%_))))
+                          (##fast-call __symbol->keyword _%sym221635%_))))
                    (##fast-call
                     symbolic-table-set!
-                    _%slot-table218704%_
-                    __tmp223520
-                    _%field218707%_)))
-               _%slots218700%_
-               (##iota (length _%slots218700%_) '1))
-              _%slot-table218704%_))
-           (_%flags218728%_
+                    _%slot-table221623%_
+                    __tmp226439
+                    _%field221626%_)))
+               _%slots221619%_
+               (##iota (length _%slots221619%_) '1))
+              _%slot-table221623%_))
+           (_%flags221647%_
             (##fxior type-flag-extensible
                      type-flag-concrete
                      type-flag-id
                      class-type-flag-struct))
-           (_%fields218730%_ '#())
-           (_%properties218732%_
-            (cons (cons 'direct-slots: _%slots218700%_) '((struct: . #t)))))
+           (_%fields221649%_ '#())
+           (_%properties221651%_
+            (cons (cons 'direct-slots: _%slots221619%_) '((struct: . #t)))))
       (##structure
        class::t
        'gc-hash-table::t
        'gc-hash-table
-       _%flags218728%_
+       _%flags221647%_
        __gc-table::t
-       _%fields218730%_
+       _%fields221649%_
        (cons object::t (cons t::t '()))
-       _%slot-vector218702%_
-       _%slot-table218726%_
-       _%properties218732%_
+       _%slot-vector221621%_
+       _%slot-table221645%_
+       _%properties221651%_
        '#f
        '#f
        '#f
        '#f
        '#f)))
   (define locked-hash-table::t
-    (let ((__tmp223522 (list))
-          (__tmp223521
+    (let ((__tmp226441 (list))
+          (__tmp226440
            (cons (cons 'struct: '#t) (cons (cons 'final: '#t) '()))))
       (##fast-call
        make-class-type
        'locked-hash-table::t
        'locked-hash-table
-       __tmp223522
+       __tmp226441
        '(table lock)
-       __tmp223521
+       __tmp226440
        '#f)))
   (define locked-hash-table?
     (let () (##fast-call __make-class-predicate locked-hash-table::t)))
@@ -2933,25 +2933,25 @@
        locked-hash-table::t
        'lock)))
   (define @contract-make-locked-hash-table-table-1
-    (lambda (_%table218698%_)
-      (##structure-instance-of? _%table218698%_ 'Table::template::t)))
+    (lambda (_%table221617%_)
+      (##structure-instance-of? _%table221617%_ 'Table::template::t)))
   (define __make-locked-hash-table
-    (lambda (_%table218643%_ _%lock218644%_)
-      (let* ((_%table218653%_ _%table218643%_) (_%lock218658%_ _%lock218644%_))
-        (##structure locked-hash-table::t _%table218653%_ _%lock218658%_))))
+    (lambda (_%table221562%_ _%lock221563%_)
+      (let* ((_%table221572%_ _%table221562%_) (_%lock221577%_ _%lock221563%_))
+        (##structure locked-hash-table::t _%table221572%_ _%lock221577%_))))
   (define make-locked-hash-table
-    (lambda (_%table218590%_ _%lock218591%_)
-      (if (##structure-instance-of? _%table218590%_ 'Table::template::t)
-          (let ((_%lock218601%_
-                 (let ((_g223417_ _%lock218591%_))
-                   (if (##structure-direct-instance-of? _g223417_ 'Locker::t)
-                       _g223417_
+    (lambda (_%table221509%_ _%lock221510%_)
+      (if (##structure-instance-of? _%table221509%_ 'Table::template::t)
+          (let ((_%lock221520%_
+                 (let ((_g226336_ _%lock221510%_))
+                   (if (##structure-direct-instance-of? _g226336_ 'Locker::t)
+                       _g226336_
                        (let ()
                          (##fast-call
                           cast-adapt
                           Locker::interface
-                          _g223417_))))))
-            (__make-locked-hash-table _%table218590%_ _%lock218601%_))
+                          _g226336_))))))
+            (__make-locked-hash-table _%table221509%_ _%lock221520%_))
           (begin
             (let ()
               (declare (not safe))
@@ -2962,29 +2962,29 @@
                'contract:
                'Table::instance?
                'value:
-               _%table218590%_))
+               _%table221509%_))
             '#!void))))
   (define @contract-locked-hash-table-table-set!-table-1
-    (lambda (_%$obj218582%_ _%table218583%_)
-      (let ((_%$obj218585%_ _%$obj218582%_))
-        (##structure-instance-of? _%table218583%_ 'Table::template::t))))
+    (lambda (_%$obj221501%_ _%table221502%_)
+      (let ((_%$obj221504%_ _%$obj221501%_))
+        (##structure-instance-of? _%table221502%_ 'Table::template::t))))
   (define __locked-hash-table-table-set!
-    (lambda (_%$obj218527%_ _%table218528%_)
-      (let* ((_%$obj218537%_ _%$obj218527%_) (_%table218542%_ _%table218528%_))
+    (lambda (_%$obj221446%_ _%table221447%_)
+      (let* ((_%$obj221456%_ _%$obj221446%_) (_%table221461%_ _%table221447%_))
         (##unchecked-structure-set!
-         _%$obj218537%_
-         _%table218542%_
+         _%$obj221456%_
+         _%table221461%_
          '1
          '#f
          '#f))))
   (define locked-hash-table-table-set!
-    (lambda (_%$obj218470%_ _%table218471%_)
-      (let ((_%$obj218484%_
-             (let ((_%val218481%_ _%$obj218470%_))
+    (lambda (_%$obj221389%_ _%table221390%_)
+      (let ((_%$obj221403%_
+             (let ((_%val221400%_ _%$obj221389%_))
                (if (##structure-direct-instance-of?
-                    _%val218481%_
+                    _%val221400%_
                     'locked-hash-table::t)
-                   _%val218481%_
+                   _%val221400%_
                    (begin
                      (let ()
                        (declare (not safe))
@@ -2995,10 +2995,10 @@
                         'contract:
                         '(locked-hash-table? val)
                         'value:
-                        _%val218481%_))
+                        _%val221400%_))
                      '#!void)))))
-        (if (##structure-instance-of? _%table218471%_ 'Table::template::t)
-            (__locked-hash-table-table-set! _%$obj218484%_ _%table218471%_)
+        (if (##structure-instance-of? _%table221390%_ 'Table::template::t)
+            (__locked-hash-table-table-set! _%$obj221403%_ _%table221390%_)
             (begin
               (let ()
                 (declare (not safe))
@@ -3009,25 +3009,25 @@
                  'contract:
                  'Table::instance?
                  'value:
-                 _%table218471%_))
+                 _%table221390%_))
               '#!void)))))
   (define __locked-hash-table-lock-set!
-    (lambda (_%$obj218445%_ _%lock218446%_)
-      (let* ((_%$obj218455%_ _%$obj218445%_) (_%lock218460%_ _%lock218446%_))
+    (lambda (_%$obj221364%_ _%lock221365%_)
+      (let* ((_%$obj221374%_ _%$obj221364%_) (_%lock221379%_ _%lock221365%_))
         (##unchecked-structure-set!
-         _%$obj218455%_
-         _%lock218460%_
+         _%$obj221374%_
+         _%lock221379%_
          '2
          '#f
          '#f))))
   (define locked-hash-table-lock-set!
-    (lambda (_%$obj218415%_ _%lock218417%_)
-      (let* ((_%$obj218430%_
-              (let ((_%val218427%_ _%$obj218415%_))
+    (lambda (_%$obj221334%_ _%lock221336%_)
+      (let* ((_%$obj221349%_
+              (let ((_%val221346%_ _%$obj221334%_))
                 (if (##structure-direct-instance-of?
-                     _%val218427%_
+                     _%val221346%_
                      'locked-hash-table::t)
-                    _%val218427%_
+                    _%val221346%_
                     (begin
                       (let ()
                         (declare (not safe))
@@ -3038,630 +3038,630 @@
                          'contract:
                          '(locked-hash-table? val)
                          'value:
-                         _%val218427%_))
+                         _%val221346%_))
                       '#!void))))
-             (_%lock218435%_
-              (let ((_g223418_ _%lock218417%_))
-                (if (##structure-direct-instance-of? _g223418_ 'Locker::t)
-                    _g223418_
+             (_%lock221354%_
+              (let ((_g226337_ _%lock221336%_))
+                (if (##structure-direct-instance-of? _g226337_ 'Locker::t)
+                    _g226337_
                     (let ()
-                      (##fast-call cast-adapt Locker::interface _g223418_))))))
-        (__locked-hash-table-lock-set! _%$obj218430%_ _%lock218435%_))))
+                      (##fast-call cast-adapt Locker::interface _g226337_))))))
+        (__locked-hash-table-lock-set! _%$obj221349%_ _%lock221354%_))))
   (define eq-hash-table::t
-    (let ((__tmp223524 (list hash-table::t))
-          (__tmp223523 (cons (cons 'struct: '#t) '())))
+    (let ((__tmp226443 (list hash-table::t))
+          (__tmp226442 (cons (cons 'struct: '#t) '())))
       (##fast-call
        make-class-type
        'eq-hash-table::t
        'eq-hash-table
-       __tmp223524
+       __tmp226443
        '()
-       __tmp223523
+       __tmp226442
        '#f)))
   (define eq-hash-table?
     (let () (##fast-call __make-class-predicate eq-hash-table::t)))
   (define make-eq-hash-table
-    (lambda _%$args218412%_
-      (##apply make-instance eq-hash-table::t _%$args218412%_)))
+    (lambda _%$args221331%_
+      (##apply make-instance eq-hash-table::t _%$args221331%_)))
   (define eqv-hash-table::t
-    (let ((__tmp223526 (list hash-table::t))
-          (__tmp223525 (cons (cons 'struct: '#t) '())))
+    (let ((__tmp226445 (list hash-table::t))
+          (__tmp226444 (cons (cons 'struct: '#t) '())))
       (##fast-call
        make-class-type
        'eqv-hash-table::t
        'eqv-hash-table
-       __tmp223526
+       __tmp226445
        '()
-       __tmp223525
+       __tmp226444
        '#f)))
   (define eqv-hash-table?
     (let () (##fast-call __make-class-predicate eqv-hash-table::t)))
   (define make-eqv-hash-table
-    (lambda _%$args218409%_
-      (##apply make-instance eqv-hash-table::t _%$args218409%_)))
+    (lambda _%$args221328%_
+      (##apply make-instance eqv-hash-table::t _%$args221328%_)))
   (define symbol-hash-table::t
-    (let ((__tmp223528 (list hash-table::t))
-          (__tmp223527 (cons (cons 'struct: '#t) '())))
+    (let ((__tmp226447 (list hash-table::t))
+          (__tmp226446 (cons (cons 'struct: '#t) '())))
       (##fast-call
        make-class-type
        'symbol-hash-table::t
        'symbol-hash-table
-       __tmp223528
+       __tmp226447
        '()
-       __tmp223527
+       __tmp226446
        '#f)))
   (define symbol-hash-table?
     (let () (##fast-call __make-class-predicate symbol-hash-table::t)))
   (define make-symbol-hash-table
-    (lambda _%$args218406%_
-      (##apply make-instance symbol-hash-table::t _%$args218406%_)))
+    (lambda _%$args221325%_
+      (##apply make-instance symbol-hash-table::t _%$args221325%_)))
   (define string-hash-table::t
-    (let ((__tmp223530 (list hash-table::t))
-          (__tmp223529 (cons (cons 'struct: '#t) '())))
+    (let ((__tmp226449 (list hash-table::t))
+          (__tmp226448 (cons (cons 'struct: '#t) '())))
       (##fast-call
        make-class-type
        'string-hash-table::t
        'string-hash-table
-       __tmp223530
+       __tmp226449
        '()
-       __tmp223529
+       __tmp226448
        '#f)))
   (define string-hash-table?
     (let () (##fast-call __make-class-predicate string-hash-table::t)))
   (define make-string-hash-table
-    (lambda _%$args218403%_
-      (##apply make-instance string-hash-table::t _%$args218403%_)))
+    (lambda _%$args221322%_
+      (##apply make-instance string-hash-table::t _%$args221322%_)))
   (define immediate-hash-table::t
-    (let ((__tmp223532 (list hash-table::t))
-          (__tmp223531 (cons (cons 'struct: '#t) '())))
+    (let ((__tmp226451 (list hash-table::t))
+          (__tmp226450 (cons (cons 'struct: '#t) '())))
       (##fast-call
        make-class-type
        'immediate-hash-table::t
        'immediate-hash-table
-       __tmp223532
+       __tmp226451
        '()
-       __tmp223531
+       __tmp226450
        '#f)))
   (define immediate-hash-table?
     (let () (##fast-call __make-class-predicate immediate-hash-table::t)))
   (define make-immediate-hash-table
-    (lambda _%$args218400%_
-      (##apply make-instance immediate-hash-table::t _%$args218400%_)))
-  (let* ((_%klass218369%_ hash-table::t)
-         (_%id218372%_ 'Table::template::ref)
-         (_%proc218375%_ raw-table-ref)
-         (_%rebind?218378%_ '#f)
-         (_%id218385%_ (let ((_%val218382%_ _%id218372%_)) _%val218382%_))
-         (_%proc218396%_ (let ((_%val218393%_ _%proc218375%_)) _%val218393%_)))
+    (lambda _%$args221319%_
+      (##apply make-instance immediate-hash-table::t _%$args221319%_)))
+  (let* ((_%klass221288%_ hash-table::t)
+         (_%id221291%_ 'Table::template::ref)
+         (_%proc221294%_ raw-table-ref)
+         (_%rebind?221297%_ '#f)
+         (_%id221304%_ (let ((_%val221301%_ _%id221291%_)) _%val221301%_))
+         (_%proc221315%_ (let ((_%val221312%_ _%proc221294%_)) _%val221312%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218369%_
-     _%id218385%_
-     _%proc218396%_
-     _%rebind?218378%_))
-  (let* ((_%klass218338%_ hash-table::t)
-         (_%id218341%_ 'Table::template::set!)
-         (_%proc218344%_ raw-table-set!)
-         (_%rebind?218347%_ '#f)
-         (_%id218354%_ (let ((_%val218351%_ _%id218341%_)) _%val218351%_))
-         (_%proc218365%_ (let ((_%val218362%_ _%proc218344%_)) _%val218362%_)))
+     _%klass221288%_
+     _%id221304%_
+     _%proc221315%_
+     _%rebind?221297%_))
+  (let* ((_%klass221257%_ hash-table::t)
+         (_%id221260%_ 'Table::template::set!)
+         (_%proc221263%_ raw-table-set!)
+         (_%rebind?221266%_ '#f)
+         (_%id221273%_ (let ((_%val221270%_ _%id221260%_)) _%val221270%_))
+         (_%proc221284%_ (let ((_%val221281%_ _%proc221263%_)) _%val221281%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218338%_
-     _%id218354%_
-     _%proc218365%_
-     _%rebind?218347%_))
-  (let* ((_%klass218307%_ hash-table::t)
-         (_%id218310%_ 'Table::template::update!)
-         (_%proc218313%_ raw-table-update!)
-         (_%rebind?218316%_ '#f)
-         (_%id218323%_ (let ((_%val218320%_ _%id218310%_)) _%val218320%_))
-         (_%proc218334%_ (let ((_%val218331%_ _%proc218313%_)) _%val218331%_)))
+     _%klass221257%_
+     _%id221273%_
+     _%proc221284%_
+     _%rebind?221266%_))
+  (let* ((_%klass221226%_ hash-table::t)
+         (_%id221229%_ 'Table::template::update!)
+         (_%proc221232%_ raw-table-update!)
+         (_%rebind?221235%_ '#f)
+         (_%id221242%_ (let ((_%val221239%_ _%id221229%_)) _%val221239%_))
+         (_%proc221253%_ (let ((_%val221250%_ _%proc221232%_)) _%val221250%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218307%_
-     _%id218323%_
-     _%proc218334%_
-     _%rebind?218316%_))
-  (let* ((_%klass218276%_ hash-table::t)
-         (_%id218279%_ 'Table::template::delete!)
-         (_%proc218282%_ raw-table-delete!)
-         (_%rebind?218285%_ '#f)
-         (_%id218292%_ (let ((_%val218289%_ _%id218279%_)) _%val218289%_))
-         (_%proc218303%_ (let ((_%val218300%_ _%proc218282%_)) _%val218300%_)))
+     _%klass221226%_
+     _%id221242%_
+     _%proc221253%_
+     _%rebind?221235%_))
+  (let* ((_%klass221195%_ hash-table::t)
+         (_%id221198%_ 'Table::template::delete!)
+         (_%proc221201%_ raw-table-delete!)
+         (_%rebind?221204%_ '#f)
+         (_%id221211%_ (let ((_%val221208%_ _%id221198%_)) _%val221208%_))
+         (_%proc221222%_ (let ((_%val221219%_ _%proc221201%_)) _%val221219%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218276%_
-     _%id218292%_
-     _%proc218303%_
-     _%rebind?218285%_))
-  (let* ((_%klass218245%_ hash-table::t)
-         (_%id218248%_ 'Table::template::for-each)
-         (_%proc218251%_ raw-table-for-each)
-         (_%rebind?218254%_ '#f)
-         (_%id218261%_ (let ((_%val218258%_ _%id218248%_)) _%val218258%_))
-         (_%proc218272%_ (let ((_%val218269%_ _%proc218251%_)) _%val218269%_)))
+     _%klass221195%_
+     _%id221211%_
+     _%proc221222%_
+     _%rebind?221204%_))
+  (let* ((_%klass221164%_ hash-table::t)
+         (_%id221167%_ 'Table::template::for-each)
+         (_%proc221170%_ raw-table-for-each)
+         (_%rebind?221173%_ '#f)
+         (_%id221180%_ (let ((_%val221177%_ _%id221167%_)) _%val221177%_))
+         (_%proc221191%_ (let ((_%val221188%_ _%proc221170%_)) _%val221188%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218245%_
-     _%id218261%_
-     _%proc218272%_
-     _%rebind?218254%_))
-  (let* ((_%klass218214%_ hash-table::t)
-         (_%id218217%_ 'Table::template::length)
-         (_%proc218220%_ &raw-table-count)
-         (_%rebind?218223%_ '#f)
-         (_%id218230%_ (let ((_%val218227%_ _%id218217%_)) _%val218227%_))
-         (_%proc218241%_ (let ((_%val218238%_ _%proc218220%_)) _%val218238%_)))
+     _%klass221164%_
+     _%id221180%_
+     _%proc221191%_
+     _%rebind?221173%_))
+  (let* ((_%klass221133%_ hash-table::t)
+         (_%id221136%_ 'Table::template::length)
+         (_%proc221139%_ &raw-table-count)
+         (_%rebind?221142%_ '#f)
+         (_%id221149%_ (let ((_%val221146%_ _%id221136%_)) _%val221146%_))
+         (_%proc221160%_ (let ((_%val221157%_ _%proc221139%_)) _%val221157%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218214%_
-     _%id218230%_
-     _%proc218241%_
-     _%rebind?218223%_))
-  (let* ((_%klass218183%_ hash-table::t)
-         (_%id218186%_ 'Table::template::copy)
-         (_%proc218189%_ raw-table-copy)
-         (_%rebind?218192%_ '#f)
-         (_%id218199%_ (let ((_%val218196%_ _%id218186%_)) _%val218196%_))
-         (_%proc218210%_ (let ((_%val218207%_ _%proc218189%_)) _%val218207%_)))
+     _%klass221133%_
+     _%id221149%_
+     _%proc221160%_
+     _%rebind?221142%_))
+  (let* ((_%klass221102%_ hash-table::t)
+         (_%id221105%_ 'Table::template::copy)
+         (_%proc221108%_ raw-table-copy)
+         (_%rebind?221111%_ '#f)
+         (_%id221118%_ (let ((_%val221115%_ _%id221105%_)) _%val221115%_))
+         (_%proc221129%_ (let ((_%val221126%_ _%proc221108%_)) _%val221126%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218183%_
-     _%id218199%_
-     _%proc218210%_
-     _%rebind?218192%_))
-  (let* ((_%klass218152%_ hash-table::t)
-         (_%id218155%_ 'Table::template::new)
-         (_%proc218158%_ raw-table-new)
-         (_%rebind?218161%_ '#f)
-         (_%id218168%_ (let ((_%val218165%_ _%id218155%_)) _%val218165%_))
-         (_%proc218179%_ (let ((_%val218176%_ _%proc218158%_)) _%val218176%_)))
+     _%klass221102%_
+     _%id221118%_
+     _%proc221129%_
+     _%rebind?221111%_))
+  (let* ((_%klass221071%_ hash-table::t)
+         (_%id221074%_ 'Table::template::new)
+         (_%proc221077%_ raw-table-new)
+         (_%rebind?221080%_ '#f)
+         (_%id221087%_ (let ((_%val221084%_ _%id221074%_)) _%val221084%_))
+         (_%proc221098%_ (let ((_%val221095%_ _%proc221077%_)) _%val221095%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218152%_
-     _%id218168%_
-     _%proc218179%_
-     _%rebind?218161%_))
-  (let* ((_%klass218121%_ hash-table::t)
-         (_%id218124%_ 'Table::template::clear!)
-         (_%proc218127%_ raw-table-clear!)
-         (_%rebind?218130%_ '#f)
-         (_%id218137%_ (let ((_%val218134%_ _%id218124%_)) _%val218134%_))
-         (_%proc218148%_ (let ((_%val218145%_ _%proc218127%_)) _%val218145%_)))
+     _%klass221071%_
+     _%id221087%_
+     _%proc221098%_
+     _%rebind?221080%_))
+  (let* ((_%klass221040%_ hash-table::t)
+         (_%id221043%_ 'Table::template::clear!)
+         (_%proc221046%_ raw-table-clear!)
+         (_%rebind?221049%_ '#f)
+         (_%id221056%_ (let ((_%val221053%_ _%id221043%_)) _%val221053%_))
+         (_%proc221067%_ (let ((_%val221064%_ _%proc221046%_)) _%val221064%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218121%_
-     _%id218137%_
-     _%proc218148%_
-     _%rebind?218130%_))
-  (let* ((_%klass218090%_ eq-hash-table::t)
-         (_%id218093%_ 'Table::template::ref)
-         (_%proc218096%_ eq-table-ref)
-         (_%rebind?218099%_ '#f)
-         (_%id218106%_ (let ((_%val218103%_ _%id218093%_)) _%val218103%_))
-         (_%proc218117%_ (let ((_%val218114%_ _%proc218096%_)) _%val218114%_)))
+     _%klass221040%_
+     _%id221056%_
+     _%proc221067%_
+     _%rebind?221049%_))
+  (let* ((_%klass221009%_ eq-hash-table::t)
+         (_%id221012%_ 'Table::template::ref)
+         (_%proc221015%_ eq-table-ref)
+         (_%rebind?221018%_ '#f)
+         (_%id221025%_ (let ((_%val221022%_ _%id221012%_)) _%val221022%_))
+         (_%proc221036%_ (let ((_%val221033%_ _%proc221015%_)) _%val221033%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218090%_
-     _%id218106%_
-     _%proc218117%_
-     _%rebind?218099%_))
-  (let* ((_%klass218059%_ eq-hash-table::t)
-         (_%id218062%_ 'Table::template::set!)
-         (_%proc218065%_ eq-table-set!)
-         (_%rebind?218068%_ '#f)
-         (_%id218075%_ (let ((_%val218072%_ _%id218062%_)) _%val218072%_))
-         (_%proc218086%_ (let ((_%val218083%_ _%proc218065%_)) _%val218083%_)))
+     _%klass221009%_
+     _%id221025%_
+     _%proc221036%_
+     _%rebind?221018%_))
+  (let* ((_%klass220978%_ eq-hash-table::t)
+         (_%id220981%_ 'Table::template::set!)
+         (_%proc220984%_ eq-table-set!)
+         (_%rebind?220987%_ '#f)
+         (_%id220994%_ (let ((_%val220991%_ _%id220981%_)) _%val220991%_))
+         (_%proc221005%_ (let ((_%val221002%_ _%proc220984%_)) _%val221002%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218059%_
-     _%id218075%_
-     _%proc218086%_
-     _%rebind?218068%_))
-  (let* ((_%klass218028%_ eq-hash-table::t)
-         (_%id218031%_ 'Table::template::update!)
-         (_%proc218034%_ eq-table-update!)
-         (_%rebind?218037%_ '#f)
-         (_%id218044%_ (let ((_%val218041%_ _%id218031%_)) _%val218041%_))
-         (_%proc218055%_ (let ((_%val218052%_ _%proc218034%_)) _%val218052%_)))
+     _%klass220978%_
+     _%id220994%_
+     _%proc221005%_
+     _%rebind?220987%_))
+  (let* ((_%klass220947%_ eq-hash-table::t)
+         (_%id220950%_ 'Table::template::update!)
+         (_%proc220953%_ eq-table-update!)
+         (_%rebind?220956%_ '#f)
+         (_%id220963%_ (let ((_%val220960%_ _%id220950%_)) _%val220960%_))
+         (_%proc220974%_ (let ((_%val220971%_ _%proc220953%_)) _%val220971%_)))
     (##fast-call
      __bind-method!__%
-     _%klass218028%_
-     _%id218044%_
-     _%proc218055%_
-     _%rebind?218037%_))
-  (let* ((_%klass217997%_ eq-hash-table::t)
-         (_%id218000%_ 'Table::template::delete!)
-         (_%proc218003%_ eq-table-delete!)
-         (_%rebind?218006%_ '#f)
-         (_%id218013%_ (let ((_%val218010%_ _%id218000%_)) _%val218010%_))
-         (_%proc218024%_ (let ((_%val218021%_ _%proc218003%_)) _%val218021%_)))
+     _%klass220947%_
+     _%id220963%_
+     _%proc220974%_
+     _%rebind?220956%_))
+  (let* ((_%klass220916%_ eq-hash-table::t)
+         (_%id220919%_ 'Table::template::delete!)
+         (_%proc220922%_ eq-table-delete!)
+         (_%rebind?220925%_ '#f)
+         (_%id220932%_ (let ((_%val220929%_ _%id220919%_)) _%val220929%_))
+         (_%proc220943%_ (let ((_%val220940%_ _%proc220922%_)) _%val220940%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217997%_
-     _%id218013%_
-     _%proc218024%_
-     _%rebind?218006%_))
-  (let* ((_%klass217966%_ eqv-hash-table::t)
-         (_%id217969%_ 'Table::template::ref)
-         (_%proc217972%_ eqv-table-ref)
-         (_%rebind?217975%_ '#f)
-         (_%id217982%_ (let ((_%val217979%_ _%id217969%_)) _%val217979%_))
-         (_%proc217993%_ (let ((_%val217990%_ _%proc217972%_)) _%val217990%_)))
+     _%klass220916%_
+     _%id220932%_
+     _%proc220943%_
+     _%rebind?220925%_))
+  (let* ((_%klass220885%_ eqv-hash-table::t)
+         (_%id220888%_ 'Table::template::ref)
+         (_%proc220891%_ eqv-table-ref)
+         (_%rebind?220894%_ '#f)
+         (_%id220901%_ (let ((_%val220898%_ _%id220888%_)) _%val220898%_))
+         (_%proc220912%_ (let ((_%val220909%_ _%proc220891%_)) _%val220909%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217966%_
-     _%id217982%_
-     _%proc217993%_
-     _%rebind?217975%_))
-  (let* ((_%klass217935%_ eqv-hash-table::t)
-         (_%id217938%_ 'Table::template::set!)
-         (_%proc217941%_ eqv-table-set!)
-         (_%rebind?217944%_ '#f)
-         (_%id217951%_ (let ((_%val217948%_ _%id217938%_)) _%val217948%_))
-         (_%proc217962%_ (let ((_%val217959%_ _%proc217941%_)) _%val217959%_)))
+     _%klass220885%_
+     _%id220901%_
+     _%proc220912%_
+     _%rebind?220894%_))
+  (let* ((_%klass220854%_ eqv-hash-table::t)
+         (_%id220857%_ 'Table::template::set!)
+         (_%proc220860%_ eqv-table-set!)
+         (_%rebind?220863%_ '#f)
+         (_%id220870%_ (let ((_%val220867%_ _%id220857%_)) _%val220867%_))
+         (_%proc220881%_ (let ((_%val220878%_ _%proc220860%_)) _%val220878%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217935%_
-     _%id217951%_
-     _%proc217962%_
-     _%rebind?217944%_))
-  (let* ((_%klass217904%_ eqv-hash-table::t)
-         (_%id217907%_ 'Table::template::update!)
-         (_%proc217910%_ eqv-table-update!)
-         (_%rebind?217913%_ '#f)
-         (_%id217920%_ (let ((_%val217917%_ _%id217907%_)) _%val217917%_))
-         (_%proc217931%_ (let ((_%val217928%_ _%proc217910%_)) _%val217928%_)))
+     _%klass220854%_
+     _%id220870%_
+     _%proc220881%_
+     _%rebind?220863%_))
+  (let* ((_%klass220823%_ eqv-hash-table::t)
+         (_%id220826%_ 'Table::template::update!)
+         (_%proc220829%_ eqv-table-update!)
+         (_%rebind?220832%_ '#f)
+         (_%id220839%_ (let ((_%val220836%_ _%id220826%_)) _%val220836%_))
+         (_%proc220850%_ (let ((_%val220847%_ _%proc220829%_)) _%val220847%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217904%_
-     _%id217920%_
-     _%proc217931%_
-     _%rebind?217913%_))
-  (let* ((_%klass217873%_ eqv-hash-table::t)
-         (_%id217876%_ 'Table::template::delete!)
-         (_%proc217879%_ eqv-table-delete!)
-         (_%rebind?217882%_ '#f)
-         (_%id217889%_ (let ((_%val217886%_ _%id217876%_)) _%val217886%_))
-         (_%proc217900%_ (let ((_%val217897%_ _%proc217879%_)) _%val217897%_)))
+     _%klass220823%_
+     _%id220839%_
+     _%proc220850%_
+     _%rebind?220832%_))
+  (let* ((_%klass220792%_ eqv-hash-table::t)
+         (_%id220795%_ 'Table::template::delete!)
+         (_%proc220798%_ eqv-table-delete!)
+         (_%rebind?220801%_ '#f)
+         (_%id220808%_ (let ((_%val220805%_ _%id220795%_)) _%val220805%_))
+         (_%proc220819%_ (let ((_%val220816%_ _%proc220798%_)) _%val220816%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217873%_
-     _%id217889%_
-     _%proc217900%_
-     _%rebind?217882%_))
-  (let* ((_%klass217842%_ symbol-hash-table::t)
-         (_%id217845%_ 'Table::template::ref)
-         (_%proc217848%_ symbolic-table-ref)
-         (_%rebind?217851%_ '#f)
-         (_%id217858%_ (let ((_%val217855%_ _%id217845%_)) _%val217855%_))
-         (_%proc217869%_ (let ((_%val217866%_ _%proc217848%_)) _%val217866%_)))
+     _%klass220792%_
+     _%id220808%_
+     _%proc220819%_
+     _%rebind?220801%_))
+  (let* ((_%klass220761%_ symbol-hash-table::t)
+         (_%id220764%_ 'Table::template::ref)
+         (_%proc220767%_ symbolic-table-ref)
+         (_%rebind?220770%_ '#f)
+         (_%id220777%_ (let ((_%val220774%_ _%id220764%_)) _%val220774%_))
+         (_%proc220788%_ (let ((_%val220785%_ _%proc220767%_)) _%val220785%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217842%_
-     _%id217858%_
-     _%proc217869%_
-     _%rebind?217851%_))
-  (let* ((_%klass217811%_ symbol-hash-table::t)
-         (_%id217814%_ 'Table::template::set!)
-         (_%proc217817%_ symbolic-table-set!)
-         (_%rebind?217820%_ '#f)
-         (_%id217827%_ (let ((_%val217824%_ _%id217814%_)) _%val217824%_))
-         (_%proc217838%_ (let ((_%val217835%_ _%proc217817%_)) _%val217835%_)))
+     _%klass220761%_
+     _%id220777%_
+     _%proc220788%_
+     _%rebind?220770%_))
+  (let* ((_%klass220730%_ symbol-hash-table::t)
+         (_%id220733%_ 'Table::template::set!)
+         (_%proc220736%_ symbolic-table-set!)
+         (_%rebind?220739%_ '#f)
+         (_%id220746%_ (let ((_%val220743%_ _%id220733%_)) _%val220743%_))
+         (_%proc220757%_ (let ((_%val220754%_ _%proc220736%_)) _%val220754%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217811%_
-     _%id217827%_
-     _%proc217838%_
-     _%rebind?217820%_))
-  (let* ((_%klass217780%_ symbol-hash-table::t)
-         (_%id217783%_ 'Table::template::update!)
-         (_%proc217786%_ symbolic-table-update!)
-         (_%rebind?217789%_ '#f)
-         (_%id217796%_ (let ((_%val217793%_ _%id217783%_)) _%val217793%_))
-         (_%proc217807%_ (let ((_%val217804%_ _%proc217786%_)) _%val217804%_)))
+     _%klass220730%_
+     _%id220746%_
+     _%proc220757%_
+     _%rebind?220739%_))
+  (let* ((_%klass220699%_ symbol-hash-table::t)
+         (_%id220702%_ 'Table::template::update!)
+         (_%proc220705%_ symbolic-table-update!)
+         (_%rebind?220708%_ '#f)
+         (_%id220715%_ (let ((_%val220712%_ _%id220702%_)) _%val220712%_))
+         (_%proc220726%_ (let ((_%val220723%_ _%proc220705%_)) _%val220723%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217780%_
-     _%id217796%_
-     _%proc217807%_
-     _%rebind?217789%_))
-  (let* ((_%klass217749%_ symbol-hash-table::t)
-         (_%id217752%_ 'Table::template::delete!)
-         (_%proc217755%_ symbolic-table-delete!)
-         (_%rebind?217758%_ '#f)
-         (_%id217765%_ (let ((_%val217762%_ _%id217752%_)) _%val217762%_))
-         (_%proc217776%_ (let ((_%val217773%_ _%proc217755%_)) _%val217773%_)))
+     _%klass220699%_
+     _%id220715%_
+     _%proc220726%_
+     _%rebind?220708%_))
+  (let* ((_%klass220668%_ symbol-hash-table::t)
+         (_%id220671%_ 'Table::template::delete!)
+         (_%proc220674%_ symbolic-table-delete!)
+         (_%rebind?220677%_ '#f)
+         (_%id220684%_ (let ((_%val220681%_ _%id220671%_)) _%val220681%_))
+         (_%proc220695%_ (let ((_%val220692%_ _%proc220674%_)) _%val220692%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217749%_
-     _%id217765%_
-     _%proc217776%_
-     _%rebind?217758%_))
-  (let* ((_%klass217718%_ string-hash-table::t)
-         (_%id217721%_ 'Table::template::ref)
-         (_%proc217724%_ string-table-ref)
-         (_%rebind?217727%_ '#f)
-         (_%id217734%_ (let ((_%val217731%_ _%id217721%_)) _%val217731%_))
-         (_%proc217745%_ (let ((_%val217742%_ _%proc217724%_)) _%val217742%_)))
+     _%klass220668%_
+     _%id220684%_
+     _%proc220695%_
+     _%rebind?220677%_))
+  (let* ((_%klass220637%_ string-hash-table::t)
+         (_%id220640%_ 'Table::template::ref)
+         (_%proc220643%_ string-table-ref)
+         (_%rebind?220646%_ '#f)
+         (_%id220653%_ (let ((_%val220650%_ _%id220640%_)) _%val220650%_))
+         (_%proc220664%_ (let ((_%val220661%_ _%proc220643%_)) _%val220661%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217718%_
-     _%id217734%_
-     _%proc217745%_
-     _%rebind?217727%_))
-  (let* ((_%klass217687%_ string-hash-table::t)
-         (_%id217690%_ 'Table::template::set!)
-         (_%proc217693%_ string-table-set!)
-         (_%rebind?217696%_ '#f)
-         (_%id217703%_ (let ((_%val217700%_ _%id217690%_)) _%val217700%_))
-         (_%proc217714%_ (let ((_%val217711%_ _%proc217693%_)) _%val217711%_)))
+     _%klass220637%_
+     _%id220653%_
+     _%proc220664%_
+     _%rebind?220646%_))
+  (let* ((_%klass220606%_ string-hash-table::t)
+         (_%id220609%_ 'Table::template::set!)
+         (_%proc220612%_ string-table-set!)
+         (_%rebind?220615%_ '#f)
+         (_%id220622%_ (let ((_%val220619%_ _%id220609%_)) _%val220619%_))
+         (_%proc220633%_ (let ((_%val220630%_ _%proc220612%_)) _%val220630%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217687%_
-     _%id217703%_
-     _%proc217714%_
-     _%rebind?217696%_))
-  (let* ((_%klass217656%_ string-hash-table::t)
-         (_%id217659%_ 'Table::template::update!)
-         (_%proc217662%_ string-table-update!)
-         (_%rebind?217665%_ '#f)
-         (_%id217672%_ (let ((_%val217669%_ _%id217659%_)) _%val217669%_))
-         (_%proc217683%_ (let ((_%val217680%_ _%proc217662%_)) _%val217680%_)))
+     _%klass220606%_
+     _%id220622%_
+     _%proc220633%_
+     _%rebind?220615%_))
+  (let* ((_%klass220575%_ string-hash-table::t)
+         (_%id220578%_ 'Table::template::update!)
+         (_%proc220581%_ string-table-update!)
+         (_%rebind?220584%_ '#f)
+         (_%id220591%_ (let ((_%val220588%_ _%id220578%_)) _%val220588%_))
+         (_%proc220602%_ (let ((_%val220599%_ _%proc220581%_)) _%val220599%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217656%_
-     _%id217672%_
-     _%proc217683%_
-     _%rebind?217665%_))
-  (let* ((_%klass217625%_ string-hash-table::t)
-         (_%id217628%_ 'Table::template::delete!)
-         (_%proc217631%_ string-table-delete!)
-         (_%rebind?217634%_ '#f)
-         (_%id217641%_ (let ((_%val217638%_ _%id217628%_)) _%val217638%_))
-         (_%proc217652%_ (let ((_%val217649%_ _%proc217631%_)) _%val217649%_)))
+     _%klass220575%_
+     _%id220591%_
+     _%proc220602%_
+     _%rebind?220584%_))
+  (let* ((_%klass220544%_ string-hash-table::t)
+         (_%id220547%_ 'Table::template::delete!)
+         (_%proc220550%_ string-table-delete!)
+         (_%rebind?220553%_ '#f)
+         (_%id220560%_ (let ((_%val220557%_ _%id220547%_)) _%val220557%_))
+         (_%proc220571%_ (let ((_%val220568%_ _%proc220550%_)) _%val220568%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217625%_
-     _%id217641%_
-     _%proc217652%_
-     _%rebind?217634%_))
-  (let* ((_%klass217594%_ immediate-hash-table::t)
-         (_%id217597%_ 'Table::template::ref)
-         (_%proc217600%_ immediate-table-ref)
-         (_%rebind?217603%_ '#f)
-         (_%id217610%_ (let ((_%val217607%_ _%id217597%_)) _%val217607%_))
-         (_%proc217621%_ (let ((_%val217618%_ _%proc217600%_)) _%val217618%_)))
+     _%klass220544%_
+     _%id220560%_
+     _%proc220571%_
+     _%rebind?220553%_))
+  (let* ((_%klass220513%_ immediate-hash-table::t)
+         (_%id220516%_ 'Table::template::ref)
+         (_%proc220519%_ immediate-table-ref)
+         (_%rebind?220522%_ '#f)
+         (_%id220529%_ (let ((_%val220526%_ _%id220516%_)) _%val220526%_))
+         (_%proc220540%_ (let ((_%val220537%_ _%proc220519%_)) _%val220537%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217594%_
-     _%id217610%_
-     _%proc217621%_
-     _%rebind?217603%_))
-  (let* ((_%klass217563%_ immediate-hash-table::t)
-         (_%id217566%_ 'Table::template::set!)
-         (_%proc217569%_ immediate-table-set!)
-         (_%rebind?217572%_ '#f)
-         (_%id217579%_ (let ((_%val217576%_ _%id217566%_)) _%val217576%_))
-         (_%proc217590%_ (let ((_%val217587%_ _%proc217569%_)) _%val217587%_)))
+     _%klass220513%_
+     _%id220529%_
+     _%proc220540%_
+     _%rebind?220522%_))
+  (let* ((_%klass220482%_ immediate-hash-table::t)
+         (_%id220485%_ 'Table::template::set!)
+         (_%proc220488%_ immediate-table-set!)
+         (_%rebind?220491%_ '#f)
+         (_%id220498%_ (let ((_%val220495%_ _%id220485%_)) _%val220495%_))
+         (_%proc220509%_ (let ((_%val220506%_ _%proc220488%_)) _%val220506%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217563%_
-     _%id217579%_
-     _%proc217590%_
-     _%rebind?217572%_))
-  (let* ((_%klass217532%_ immediate-hash-table::t)
-         (_%id217535%_ 'Table::template::update!)
-         (_%proc217538%_ immediate-table-update!)
-         (_%rebind?217541%_ '#f)
-         (_%id217548%_ (let ((_%val217545%_ _%id217535%_)) _%val217545%_))
-         (_%proc217559%_ (let ((_%val217556%_ _%proc217538%_)) _%val217556%_)))
+     _%klass220482%_
+     _%id220498%_
+     _%proc220509%_
+     _%rebind?220491%_))
+  (let* ((_%klass220451%_ immediate-hash-table::t)
+         (_%id220454%_ 'Table::template::update!)
+         (_%proc220457%_ immediate-table-update!)
+         (_%rebind?220460%_ '#f)
+         (_%id220467%_ (let ((_%val220464%_ _%id220454%_)) _%val220464%_))
+         (_%proc220478%_ (let ((_%val220475%_ _%proc220457%_)) _%val220475%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217532%_
-     _%id217548%_
-     _%proc217559%_
-     _%rebind?217541%_))
-  (let* ((_%klass217501%_ immediate-hash-table::t)
-         (_%id217504%_ 'Table::template::delete!)
-         (_%proc217507%_ immediate-table-delete!)
-         (_%rebind?217510%_ '#f)
-         (_%id217517%_ (let ((_%val217514%_ _%id217504%_)) _%val217514%_))
-         (_%proc217528%_ (let ((_%val217525%_ _%proc217507%_)) _%val217525%_)))
+     _%klass220451%_
+     _%id220467%_
+     _%proc220478%_
+     _%rebind?220460%_))
+  (let* ((_%klass220420%_ immediate-hash-table::t)
+         (_%id220423%_ 'Table::template::delete!)
+         (_%proc220426%_ immediate-table-delete!)
+         (_%rebind?220429%_ '#f)
+         (_%id220436%_ (let ((_%val220433%_ _%id220423%_)) _%val220433%_))
+         (_%proc220447%_ (let ((_%val220444%_ _%proc220426%_)) _%val220444%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217501%_
-     _%id217517%_
-     _%proc217528%_
-     _%rebind?217510%_))
-  (let* ((_%klass217470%_ gc-hash-table::t)
-         (_%id217473%_ 'Table::template::ref)
-         (_%proc217476%_ gc-table-ref)
-         (_%rebind?217479%_ '#f)
-         (_%id217486%_ (let ((_%val217483%_ _%id217473%_)) _%val217483%_))
-         (_%proc217497%_ (let ((_%val217494%_ _%proc217476%_)) _%val217494%_)))
+     _%klass220420%_
+     _%id220436%_
+     _%proc220447%_
+     _%rebind?220429%_))
+  (let* ((_%klass220389%_ gc-hash-table::t)
+         (_%id220392%_ 'Table::template::ref)
+         (_%proc220395%_ gc-table-ref)
+         (_%rebind?220398%_ '#f)
+         (_%id220405%_ (let ((_%val220402%_ _%id220392%_)) _%val220402%_))
+         (_%proc220416%_ (let ((_%val220413%_ _%proc220395%_)) _%val220413%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217470%_
-     _%id217486%_
-     _%proc217497%_
-     _%rebind?217479%_))
-  (let* ((_%klass217439%_ gc-hash-table::t)
-         (_%id217442%_ 'Table::template::set!)
-         (_%proc217445%_ gc-table-set!)
-         (_%rebind?217448%_ '#f)
-         (_%id217455%_ (let ((_%val217452%_ _%id217442%_)) _%val217452%_))
-         (_%proc217466%_ (let ((_%val217463%_ _%proc217445%_)) _%val217463%_)))
+     _%klass220389%_
+     _%id220405%_
+     _%proc220416%_
+     _%rebind?220398%_))
+  (let* ((_%klass220358%_ gc-hash-table::t)
+         (_%id220361%_ 'Table::template::set!)
+         (_%proc220364%_ gc-table-set!)
+         (_%rebind?220367%_ '#f)
+         (_%id220374%_ (let ((_%val220371%_ _%id220361%_)) _%val220371%_))
+         (_%proc220385%_ (let ((_%val220382%_ _%proc220364%_)) _%val220382%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217439%_
-     _%id217455%_
-     _%proc217466%_
-     _%rebind?217448%_))
-  (let* ((_%klass217408%_ gc-hash-table::t)
-         (_%id217411%_ 'Table::template::update!)
-         (_%proc217414%_ gc-table-update!)
-         (_%rebind?217417%_ '#f)
-         (_%id217424%_ (let ((_%val217421%_ _%id217411%_)) _%val217421%_))
-         (_%proc217435%_ (let ((_%val217432%_ _%proc217414%_)) _%val217432%_)))
+     _%klass220358%_
+     _%id220374%_
+     _%proc220385%_
+     _%rebind?220367%_))
+  (let* ((_%klass220327%_ gc-hash-table::t)
+         (_%id220330%_ 'Table::template::update!)
+         (_%proc220333%_ gc-table-update!)
+         (_%rebind?220336%_ '#f)
+         (_%id220343%_ (let ((_%val220340%_ _%id220330%_)) _%val220340%_))
+         (_%proc220354%_ (let ((_%val220351%_ _%proc220333%_)) _%val220351%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217408%_
-     _%id217424%_
-     _%proc217435%_
-     _%rebind?217417%_))
-  (let* ((_%klass217377%_ gc-hash-table::t)
-         (_%id217380%_ 'Table::template::delete!)
-         (_%proc217383%_ gc-table-delete!)
-         (_%rebind?217386%_ '#f)
-         (_%id217393%_ (let ((_%val217390%_ _%id217380%_)) _%val217390%_))
-         (_%proc217404%_ (let ((_%val217401%_ _%proc217383%_)) _%val217401%_)))
+     _%klass220327%_
+     _%id220343%_
+     _%proc220354%_
+     _%rebind?220336%_))
+  (let* ((_%klass220296%_ gc-hash-table::t)
+         (_%id220299%_ 'Table::template::delete!)
+         (_%proc220302%_ gc-table-delete!)
+         (_%rebind?220305%_ '#f)
+         (_%id220312%_ (let ((_%val220309%_ _%id220299%_)) _%val220309%_))
+         (_%proc220323%_ (let ((_%val220320%_ _%proc220302%_)) _%val220320%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217377%_
-     _%id217393%_
-     _%proc217404%_
-     _%rebind?217386%_))
-  (let* ((_%klass217346%_ gc-hash-table::t)
-         (_%id217349%_ 'Table::template::for-each)
-         (_%proc217352%_ gc-table-for-each)
-         (_%rebind?217355%_ '#f)
-         (_%id217362%_ (let ((_%val217359%_ _%id217349%_)) _%val217359%_))
-         (_%proc217373%_ (let ((_%val217370%_ _%proc217352%_)) _%val217370%_)))
+     _%klass220296%_
+     _%id220312%_
+     _%proc220323%_
+     _%rebind?220305%_))
+  (let* ((_%klass220265%_ gc-hash-table::t)
+         (_%id220268%_ 'Table::template::for-each)
+         (_%proc220271%_ gc-table-for-each)
+         (_%rebind?220274%_ '#f)
+         (_%id220281%_ (let ((_%val220278%_ _%id220268%_)) _%val220278%_))
+         (_%proc220292%_ (let ((_%val220289%_ _%proc220271%_)) _%val220289%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217346%_
-     _%id217362%_
-     _%proc217373%_
-     _%rebind?217355%_))
-  (let* ((_%klass217315%_ gc-hash-table::t)
-         (_%id217318%_ 'Table::template::length)
-         (_%proc217321%_ gc-table-length)
-         (_%rebind?217324%_ '#f)
-         (_%id217331%_ (let ((_%val217328%_ _%id217318%_)) _%val217328%_))
-         (_%proc217342%_ (let ((_%val217339%_ _%proc217321%_)) _%val217339%_)))
+     _%klass220265%_
+     _%id220281%_
+     _%proc220292%_
+     _%rebind?220274%_))
+  (let* ((_%klass220234%_ gc-hash-table::t)
+         (_%id220237%_ 'Table::template::length)
+         (_%proc220240%_ gc-table-length)
+         (_%rebind?220243%_ '#f)
+         (_%id220250%_ (let ((_%val220247%_ _%id220237%_)) _%val220247%_))
+         (_%proc220261%_ (let ((_%val220258%_ _%proc220240%_)) _%val220258%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217315%_
-     _%id217331%_
-     _%proc217342%_
-     _%rebind?217324%_))
-  (let* ((_%klass217284%_ gc-hash-table::t)
-         (_%id217287%_ 'Table::template::copy)
-         (_%proc217290%_ gc-table-copy)
-         (_%rebind?217293%_ '#f)
-         (_%id217300%_ (let ((_%val217297%_ _%id217287%_)) _%val217297%_))
-         (_%proc217311%_ (let ((_%val217308%_ _%proc217290%_)) _%val217308%_)))
+     _%klass220234%_
+     _%id220250%_
+     _%proc220261%_
+     _%rebind?220243%_))
+  (let* ((_%klass220203%_ gc-hash-table::t)
+         (_%id220206%_ 'Table::template::copy)
+         (_%proc220209%_ gc-table-copy)
+         (_%rebind?220212%_ '#f)
+         (_%id220219%_ (let ((_%val220216%_ _%id220206%_)) _%val220216%_))
+         (_%proc220230%_ (let ((_%val220227%_ _%proc220209%_)) _%val220227%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217284%_
-     _%id217300%_
-     _%proc217311%_
-     _%rebind?217293%_))
-  (let* ((_%klass217253%_ gc-hash-table::t)
-         (_%id217256%_ 'Table::template::new)
-         (_%proc217259%_ gc-table-new)
-         (_%rebind?217262%_ '#f)
-         (_%id217269%_ (let ((_%val217266%_ _%id217256%_)) _%val217266%_))
-         (_%proc217280%_ (let ((_%val217277%_ _%proc217259%_)) _%val217277%_)))
+     _%klass220203%_
+     _%id220219%_
+     _%proc220230%_
+     _%rebind?220212%_))
+  (let* ((_%klass220172%_ gc-hash-table::t)
+         (_%id220175%_ 'Table::template::new)
+         (_%proc220178%_ gc-table-new)
+         (_%rebind?220181%_ '#f)
+         (_%id220188%_ (let ((_%val220185%_ _%id220175%_)) _%val220185%_))
+         (_%proc220199%_ (let ((_%val220196%_ _%proc220178%_)) _%val220196%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217253%_
-     _%id217269%_
-     _%proc217280%_
-     _%rebind?217262%_))
-  (let* ((_%klass217222%_ gc-hash-table::t)
-         (_%id217225%_ 'Table::template::clear!)
-         (_%proc217228%_ gc-table-clear!)
-         (_%rebind?217231%_ '#f)
-         (_%id217238%_ (let ((_%val217235%_ _%id217225%_)) _%val217235%_))
-         (_%proc217249%_ (let ((_%val217246%_ _%proc217228%_)) _%val217246%_)))
+     _%klass220172%_
+     _%id220188%_
+     _%proc220199%_
+     _%rebind?220181%_))
+  (let* ((_%klass220141%_ gc-hash-table::t)
+         (_%id220144%_ 'Table::template::clear!)
+         (_%proc220147%_ gc-table-clear!)
+         (_%rebind?220150%_ '#f)
+         (_%id220157%_ (let ((_%val220154%_ _%id220144%_)) _%val220154%_))
+         (_%proc220168%_ (let ((_%val220165%_ _%proc220147%_)) _%val220165%_)))
     (##fast-call
      __bind-method!__%
-     _%klass217222%_
-     _%id217238%_
-     _%proc217249%_
-     _%rebind?217231%_))
+     _%klass220141%_
+     _%id220157%_
+     _%proc220168%_
+     _%rebind?220150%_))
   (define hash-table? Table::instance?)
   (define is-hash-table?
-    (lambda (_%obj217217%_)
-      (let ((_%$e217219%_
-             (##structure-instance-of? _%obj217217%_ 'Table::template::t)))
-        (if _%$e217219%_
-            _%$e217219%_
+    (lambda (_%obj220136%_)
+      (let ((_%$e220138%_
+             (##structure-instance-of? _%obj220136%_ 'Table::template::t)))
+        (if _%$e220138%_
+            _%$e220138%_
             (let ()
               (declare (not safe))
-              (is-Table::template? _%obj217217%_))))))
+              (is-Table::template? _%obj220136%_))))))
   (define __locked-table-ref
-    (lambda (_%self217139%_ _%key217140%_ _%default217141%_)
-      (let* ((_%self217151%_ _%self217139%_)
-             (_%key217156%_ _%key217140%_)
-             (_%default217159%_ _%default217141%_)
-             (_%lock217170%_
-              (##unchecked-structure-ref _%self217151%_ '2 '#f '#f)))
+    (lambda (_%self220058%_ _%key220059%_ _%default220060%_)
+      (let* ((_%self220070%_ _%self220058%_)
+             (_%key220075%_ _%key220059%_)
+             (_%default220078%_ _%default220060%_)
+             (_%lock220089%_
+              (##unchecked-structure-ref _%self220070%_ '2 '#f '#f)))
         (##dynamic-wind
          (lambda ()
-           (let ((_%$%self206927217176%_ _%lock217170%_))
+           (let ((_%$%self209846220095%_ _%lock220089%_))
              (declare (not safe))
-             (let ((_%object217179217184%_
+             (let ((_%object220098220103%_
                     (##unchecked-structure-ref
-                     _%$%self206927217176%_
+                     _%$%self209846220095%_
                      '1
                      '#f
                      'read-lock!))
-                   (_%method217180217185%_
+                   (_%method220099220104%_
                     (##unchecked-structure-ref
-                     _%$%self206927217176%_
+                     _%$%self209846220095%_
                      '2
                      '#f
                      'read-lock!)))
-               (_%method217180217185%_ _%object217179217184%_))))
+               (_%method220099220104%_ _%object220098220103%_))))
          (lambda ()
-           (let* ((_%$%self206419217188%_
-                   (##unchecked-structure-ref _%self217151%_ '1 '#f '#f))
-                  (_%key217191%_ _%key217156%_)
-                  (_%default217194%_ _%default217159%_))
+           (let* ((_%$%self209338220107%_
+                   (##unchecked-structure-ref _%self220070%_ '1 '#f '#f))
+                  (_%key220110%_ _%key220075%_)
+                  (_%default220113%_ _%default220078%_))
              (declare (not safe))
-             (let ((_%object217197217202%_
+             (let ((_%object220116220121%_
                     (##unchecked-structure-ref
-                     _%$%self206419217188%_
+                     _%$%self209338220107%_
                      '1
                      '#f
                      'ref))
-                   (_%method217198217203%_
+                   (_%method220117220122%_
                     (##unchecked-structure-ref
-                     _%$%self206419217188%_
+                     _%$%self209338220107%_
                      '8
                      '#f
                      'ref)))
-               (_%method217198217203%_
-                _%object217197217202%_
-                _%key217191%_
-                _%default217194%_))))
+               (_%method220117220122%_
+                _%object220116220121%_
+                _%key220110%_
+                _%default220113%_))))
          (lambda ()
-           (let ((_%$%self206932217206%_ _%lock217170%_))
+           (let ((_%$%self209851220125%_ _%lock220089%_))
              (declare (not safe))
-             (let ((_%object217209217214%_
+             (let ((_%object220128220133%_
                     (##unchecked-structure-ref
-                     _%$%self206932217206%_
+                     _%$%self209851220125%_
                      '1
                      '#f
                      'read-unlock!))
-                   (_%method217210217215%_
+                   (_%method220129220134%_
                     (##unchecked-structure-ref
-                     _%$%self206932217206%_
+                     _%$%self209851220125%_
                      '3
                      '#f
                      'read-unlock!)))
-               (_%method217210217215%_ _%object217209217214%_))))))))
+               (_%method220129220134%_ _%object220128220133%_))))))))
   (define locked-table-ref
-    (lambda (_%self217105%_ _%key217106%_ _%default217107%_)
-      (let* ((_%self217117%_ _%self217105%_)
-             (_%key217122%_ _%key217106%_)
-             (_%default217125%_ _%default217107%_))
+    (lambda (_%self220024%_ _%key220025%_ _%default220026%_)
+      (let* ((_%self220036%_ _%self220024%_)
+             (_%key220041%_ _%key220025%_)
+             (_%default220044%_ _%default220026%_))
         (declare (not safe))
-        (__locked-table-ref _%self217117%_ _%key217122%_ _%default217125%_))))
+        (__locked-table-ref _%self220036%_ _%key220041%_ _%default220044%_))))
   (define locked-hash-table::Table::template::ref locked-table-ref)
   (let ()
     (##fast-call
@@ -3670,378 +3670,378 @@
      'Table::template::ref
      locked-hash-table::Table::template::ref
      '#f))
-  (define _%locked-hash-table::Table::template::set!207183%_
-    (lambda (_%self216900%_ _%key216901%_ _%value216902%_)
-      (let* ((_%self216912%_ _%self216900%_)
-             (_%key216917%_ _%key216901%_)
-             (_%value216920%_ _%value216902%_)
-             (_%lock216931%_
-              (##unchecked-structure-ref _%self216912%_ '2 '#f '#f)))
+  (define _%locked-hash-table::Table::template::set!210102%_
+    (lambda (_%self219819%_ _%key219820%_ _%value219821%_)
+      (let* ((_%self219831%_ _%self219819%_)
+             (_%key219836%_ _%key219820%_)
+             (_%value219839%_ _%value219821%_)
+             (_%lock219850%_
+              (##unchecked-structure-ref _%self219831%_ '2 '#f '#f)))
         (##dynamic-wind
          (lambda ()
-           (let ((_%$%self206937216938%_ _%lock216931%_))
+           (let ((_%$%self209856219857%_ _%lock219850%_))
              (declare (not safe))
-             (let ((_%object216941216946%_
+             (let ((_%object219860219865%_
                     (##unchecked-structure-ref
-                     _%$%self206937216938%_
+                     _%$%self209856219857%_
                      '1
                      '#f
                      'write-lock!))
-                   (_%method216942216947%_
+                   (_%method219861219866%_
                     (##unchecked-structure-ref
-                     _%$%self206937216938%_
+                     _%$%self209856219857%_
                      '4
                      '#f
                      'write-lock!)))
-               (_%method216942216947%_ _%object216941216946%_))))
+               (_%method219861219866%_ _%object219860219865%_))))
          (lambda ()
-           (let* ((_%$%self206424216950%_
-                   (##unchecked-structure-ref _%self216912%_ '1 '#f '#f))
-                  (_%key216953%_ _%key216917%_)
-                  (_%value216956%_ _%value216920%_))
+           (let* ((_%$%self209343219869%_
+                   (##unchecked-structure-ref _%self219831%_ '1 '#f '#f))
+                  (_%key219872%_ _%key219836%_)
+                  (_%value219875%_ _%value219839%_))
              (declare (not safe))
-             (let ((_%object216959216964%_
+             (let ((_%object219878219883%_
                     (##unchecked-structure-ref
-                     _%$%self206424216950%_
+                     _%$%self209343219869%_
                      '1
                      '#f
                      'set!))
-                   (_%method216960216965%_
+                   (_%method219879219884%_
                     (##unchecked-structure-ref
-                     _%$%self206424216950%_
+                     _%$%self209343219869%_
                      '9
                      '#f
                      'set!)))
-               (_%method216960216965%_
-                _%object216959216964%_
-                _%key216953%_
-                _%value216956%_)))
+               (_%method219879219884%_
+                _%object219878219883%_
+                _%key219872%_
+                _%value219875%_)))
            '#!void)
          (lambda ()
-           (let ((_%$%self206942216968%_ _%lock216931%_))
+           (let ((_%$%self209861219887%_ _%lock219850%_))
              (declare (not safe))
-             (let ((_%object216971216976%_
+             (let ((_%object219890219895%_
                     (##unchecked-structure-ref
-                     _%$%self206942216968%_
+                     _%$%self209861219887%_
                      '1
                      '#f
                      'write-unlock!))
-                   (_%method216972216977%_
+                   (_%method219891219896%_
                     (##unchecked-structure-ref
-                     _%$%self206942216968%_
+                     _%$%self209861219887%_
                      '5
                      '#f
                      'write-unlock!)))
-               (_%method216972216977%_ _%object216971216976%_))))))))
+               (_%method219891219896%_ _%object219890219895%_))))))))
   (let ()
     (##fast-call
      bind-method!__%
      locked-hash-table::t
      'Table::template::set!
-     _%locked-hash-table::Table::template::set!207183%_
+     _%locked-hash-table::Table::template::set!210102%_
      '#f))
-  (define _%locked-hash-table::Table::template::update!207185%_
-    (lambda (_%self216691%_ _%key216692%_ _%update216693%_ _%default216694%_)
-      (let* ((_%self216704%_ _%self216691%_)
-             (_%key216709%_ _%key216692%_)
-             (_%update216712%_ _%update216693%_)
-             (_%default216715%_ _%default216694%_)
-             (_%lock216726%_
-              (##unchecked-structure-ref _%self216704%_ '2 '#f '#f)))
+  (define _%locked-hash-table::Table::template::update!210104%_
+    (lambda (_%self219610%_ _%key219611%_ _%update219612%_ _%default219613%_)
+      (let* ((_%self219623%_ _%self219610%_)
+             (_%key219628%_ _%key219611%_)
+             (_%update219631%_ _%update219612%_)
+             (_%default219634%_ _%default219613%_)
+             (_%lock219645%_
+              (##unchecked-structure-ref _%self219623%_ '2 '#f '#f)))
         (##dynamic-wind
          (lambda ()
-           (let ((_%$%self206937216733%_ _%lock216726%_))
+           (let ((_%$%self209856219652%_ _%lock219645%_))
              (declare (not safe))
-             (let ((_%object216736216741%_
+             (let ((_%object219655219660%_
                     (##unchecked-structure-ref
-                     _%$%self206937216733%_
+                     _%$%self209856219652%_
                      '1
                      '#f
                      'write-lock!))
-                   (_%method216737216742%_
+                   (_%method219656219661%_
                     (##unchecked-structure-ref
-                     _%$%self206937216733%_
+                     _%$%self209856219652%_
                      '4
                      '#f
                      'write-lock!)))
-               (_%method216737216742%_ _%object216736216741%_))))
+               (_%method219656219661%_ _%object219655219660%_))))
          (lambda ()
-           (let* ((_%$%self206429216745%_
-                   (##unchecked-structure-ref _%self216704%_ '1 '#f '#f))
-                  (_%key216748%_ _%key216709%_)
-                  (_%proc216751%_ _%update216712%_)
-                  (_%default216754%_ _%default216715%_))
+           (let* ((_%$%self209348219664%_
+                   (##unchecked-structure-ref _%self219623%_ '1 '#f '#f))
+                  (_%key219667%_ _%key219628%_)
+                  (_%proc219670%_ _%update219631%_)
+                  (_%default219673%_ _%default219634%_))
              (declare (not safe))
-             (let ((_%object216757216762%_
+             (let ((_%object219676219681%_
                     (##unchecked-structure-ref
-                     _%$%self206429216745%_
+                     _%$%self209348219664%_
                      '1
                      '#f
                      'update!))
-                   (_%method216758216763%_
+                   (_%method219677219682%_
                     (##unchecked-structure-ref
-                     _%$%self206429216745%_
+                     _%$%self209348219664%_
                      '10
                      '#f
                      'update!)))
-               (_%method216758216763%_
-                _%object216757216762%_
-                _%key216748%_
-                _%proc216751%_
-                _%default216754%_)))
+               (_%method219677219682%_
+                _%object219676219681%_
+                _%key219667%_
+                _%proc219670%_
+                _%default219673%_)))
            '#!void)
          (lambda ()
-           (let ((_%$%self206942216766%_ _%lock216726%_))
+           (let ((_%$%self209861219685%_ _%lock219645%_))
              (declare (not safe))
-             (let ((_%object216769216774%_
+             (let ((_%object219688219693%_
                     (##unchecked-structure-ref
-                     _%$%self206942216766%_
+                     _%$%self209861219685%_
                      '1
                      '#f
                      'write-unlock!))
-                   (_%method216770216775%_
+                   (_%method219689219694%_
                     (##unchecked-structure-ref
-                     _%$%self206942216766%_
+                     _%$%self209861219685%_
                      '5
                      '#f
                      'write-unlock!)))
-               (_%method216770216775%_ _%object216769216774%_))))))))
+               (_%method219689219694%_ _%object219688219693%_))))))))
   (let ()
     (##fast-call
      bind-method!__%
      locked-hash-table::t
      'Table::template::update!
-     _%locked-hash-table::Table::template::update!207185%_
+     _%locked-hash-table::Table::template::update!210104%_
      '#f))
-  (define _%locked-hash-table::Table::template::delete!207187%_
-    (lambda (_%self216496%_ _%key216497%_)
-      (let* ((_%self216507%_ _%self216496%_)
-             (_%key216512%_ _%key216497%_)
-             (_%lock216523%_
-              (##unchecked-structure-ref _%self216507%_ '2 '#f '#f)))
+  (define _%locked-hash-table::Table::template::delete!210106%_
+    (lambda (_%self219415%_ _%key219416%_)
+      (let* ((_%self219426%_ _%self219415%_)
+             (_%key219431%_ _%key219416%_)
+             (_%lock219442%_
+              (##unchecked-structure-ref _%self219426%_ '2 '#f '#f)))
         (##dynamic-wind
          (lambda ()
-           (let ((_%$%self206937216530%_ _%lock216523%_))
+           (let ((_%$%self209856219449%_ _%lock219442%_))
              (declare (not safe))
-             (let ((_%object216533216538%_
+             (let ((_%object219452219457%_
                     (##unchecked-structure-ref
-                     _%$%self206937216530%_
+                     _%$%self209856219449%_
                      '1
                      '#f
                      'write-lock!))
-                   (_%method216534216539%_
+                   (_%method219453219458%_
                     (##unchecked-structure-ref
-                     _%$%self206937216530%_
+                     _%$%self209856219449%_
                      '4
                      '#f
                      'write-lock!)))
-               (_%method216534216539%_ _%object216533216538%_))))
+               (_%method219453219458%_ _%object219452219457%_))))
          (lambda ()
-           (let* ((_%$%self206399216542%_
-                   (##unchecked-structure-ref _%self216507%_ '1 '#f '#f))
-                  (_%key216545%_ _%key216512%_))
+           (let* ((_%$%self209318219461%_
+                   (##unchecked-structure-ref _%self219426%_ '1 '#f '#f))
+                  (_%key219464%_ _%key219431%_))
              (declare (not safe))
-             (let ((_%object216548216553%_
+             (let ((_%object219467219472%_
                     (##unchecked-structure-ref
-                     _%$%self206399216542%_
+                     _%$%self209318219461%_
                      '1
                      '#f
                      'delete!))
-                   (_%method216549216554%_
+                   (_%method219468219473%_
                     (##unchecked-structure-ref
-                     _%$%self206399216542%_
+                     _%$%self209318219461%_
                      '4
                      '#f
                      'delete!)))
-               (_%method216549216554%_ _%object216548216553%_ _%key216545%_)))
+               (_%method219468219473%_ _%object219467219472%_ _%key219464%_)))
            '#!void)
          (lambda ()
-           (let ((_%$%self206942216557%_ _%lock216523%_))
+           (let ((_%$%self209861219476%_ _%lock219442%_))
              (declare (not safe))
-             (let ((_%object216560216565%_
+             (let ((_%object219479219484%_
                     (##unchecked-structure-ref
-                     _%$%self206942216557%_
+                     _%$%self209861219476%_
                      '1
                      '#f
                      'write-unlock!))
-                   (_%method216561216566%_
+                   (_%method219480219485%_
                     (##unchecked-structure-ref
-                     _%$%self206942216557%_
+                     _%$%self209861219476%_
                      '5
                      '#f
                      'write-unlock!)))
-               (_%method216561216566%_ _%object216560216565%_))))))))
+               (_%method219480219485%_ _%object219479219484%_))))))))
   (let ()
     (##fast-call
      bind-method!__%
      locked-hash-table::t
      'Table::template::delete!
-     _%locked-hash-table::Table::template::delete!207187%_
+     _%locked-hash-table::Table::template::delete!210106%_
      '#f))
-  (define _%locked-hash-table::Table::template::for-each207189%_
-    (lambda (_%self216301%_ _%proc216302%_)
-      (let* ((_%self216312%_ _%self216301%_)
-             (_%proc216317%_ _%proc216302%_)
-             (_%lock216328%_
-              (##unchecked-structure-ref _%self216312%_ '2 '#f '#f)))
+  (define _%locked-hash-table::Table::template::for-each210108%_
+    (lambda (_%self219220%_ _%proc219221%_)
+      (let* ((_%self219231%_ _%self219220%_)
+             (_%proc219236%_ _%proc219221%_)
+             (_%lock219247%_
+              (##unchecked-structure-ref _%self219231%_ '2 '#f '#f)))
         (##dynamic-wind
          (lambda ()
-           (let ((_%$%self206927216335%_ _%lock216328%_))
+           (let ((_%$%self209846219254%_ _%lock219247%_))
              (declare (not safe))
-             (let ((_%object216338216343%_
+             (let ((_%object219257219262%_
                     (##unchecked-structure-ref
-                     _%$%self206927216335%_
+                     _%$%self209846219254%_
                      '1
                      '#f
                      'read-lock!))
-                   (_%method216339216344%_
+                   (_%method219258219263%_
                     (##unchecked-structure-ref
-                     _%$%self206927216335%_
+                     _%$%self209846219254%_
                      '2
                      '#f
                      'read-lock!)))
-               (_%method216339216344%_ _%object216338216343%_))))
+               (_%method219258219263%_ _%object219257219262%_))))
          (lambda ()
-           (let* ((_%$%self206404216347%_
-                   (##unchecked-structure-ref _%self216312%_ '1 '#f '#f))
-                  (_%proc216350%_ _%proc216317%_))
+           (let* ((_%$%self209323219266%_
+                   (##unchecked-structure-ref _%self219231%_ '1 '#f '#f))
+                  (_%proc219269%_ _%proc219236%_))
              (declare (not safe))
-             (let ((_%object216353216358%_
+             (let ((_%object219272219277%_
                     (##unchecked-structure-ref
-                     _%$%self206404216347%_
+                     _%$%self209323219266%_
                      '1
                      '#f
                      'for-each))
-                   (_%method216354216359%_
+                   (_%method219273219278%_
                     (##unchecked-structure-ref
-                     _%$%self206404216347%_
+                     _%$%self209323219266%_
                      '5
                      '#f
                      'for-each)))
-               (_%method216354216359%_ _%object216353216358%_ _%proc216350%_)))
+               (_%method219273219278%_ _%object219272219277%_ _%proc219269%_)))
            '#!void)
          (lambda ()
-           (let ((_%$%self206932216362%_ _%lock216328%_))
+           (let ((_%$%self209851219281%_ _%lock219247%_))
              (declare (not safe))
-             (let ((_%object216365216370%_
+             (let ((_%object219284219289%_
                     (##unchecked-structure-ref
-                     _%$%self206932216362%_
+                     _%$%self209851219281%_
                      '1
                      '#f
                      'read-unlock!))
-                   (_%method216366216371%_
+                   (_%method219285219290%_
                     (##unchecked-structure-ref
-                     _%$%self206932216362%_
+                     _%$%self209851219281%_
                      '3
                      '#f
                      'read-unlock!)))
-               (_%method216366216371%_ _%object216365216370%_))))))))
+               (_%method219285219290%_ _%object219284219289%_))))))))
   (let ()
     (##fast-call
      bind-method!__%
      locked-hash-table::t
      'Table::template::for-each
-     _%locked-hash-table::Table::template::for-each207189%_
+     _%locked-hash-table::Table::template::for-each210108%_
      '#f))
-  (define _%locked-hash-table::Table::template::length207191%_
-    (lambda (_%self216113%_)
-      (let* ((_%self216123%_ _%self216113%_)
-             (_%lock216136%_
-              (##unchecked-structure-ref _%self216123%_ '2 '#f '#f)))
+  (define _%locked-hash-table::Table::template::length210110%_
+    (lambda (_%self219032%_)
+      (let* ((_%self219042%_ _%self219032%_)
+             (_%lock219055%_
+              (##unchecked-structure-ref _%self219042%_ '2 '#f '#f)))
         (##dynamic-wind
          (lambda ()
-           (let ((_%$%self206927216143%_ _%lock216136%_))
+           (let ((_%$%self209846219062%_ _%lock219055%_))
              (declare (not safe))
-             (let ((_%object216146216151%_
+             (let ((_%object219065219070%_
                     (##unchecked-structure-ref
-                     _%$%self206927216143%_
+                     _%$%self209846219062%_
                      '1
                      '#f
                      'read-lock!))
-                   (_%method216147216152%_
+                   (_%method219066219071%_
                     (##unchecked-structure-ref
-                     _%$%self206927216143%_
+                     _%$%self209846219062%_
                      '2
                      '#f
                      'read-lock!)))
-               (_%method216147216152%_ _%object216146216151%_))))
+               (_%method219066219071%_ _%object219065219070%_))))
          (lambda ()
-           (let ((_%$%self206409216155%_
-                  (##unchecked-structure-ref _%self216123%_ '1 '#f '#f)))
+           (let ((_%$%self209328219074%_
+                  (##unchecked-structure-ref _%self219042%_ '1 '#f '#f)))
              (declare (not safe))
-             (let ((_%object216158216163%_
+             (let ((_%object219077219082%_
                     (##unchecked-structure-ref
-                     _%$%self206409216155%_
+                     _%$%self209328219074%_
                      '1
                      '#f
                      'length))
-                   (_%method216159216164%_
+                   (_%method219078219083%_
                     (##unchecked-structure-ref
-                     _%$%self206409216155%_
+                     _%$%self209328219074%_
                      '6
                      '#f
                      'length)))
-               (_%method216159216164%_ _%object216158216163%_))))
+               (_%method219078219083%_ _%object219077219082%_))))
          (lambda ()
-           (let ((_%$%self206932216167%_ _%lock216136%_))
+           (let ((_%$%self209851219086%_ _%lock219055%_))
              (declare (not safe))
-             (let ((_%object216170216175%_
+             (let ((_%object219089219094%_
                     (##unchecked-structure-ref
-                     _%$%self206932216167%_
+                     _%$%self209851219086%_
                      '1
                      '#f
                      'read-unlock!))
-                   (_%method216171216176%_
+                   (_%method219090219095%_
                     (##unchecked-structure-ref
-                     _%$%self206932216167%_
+                     _%$%self209851219086%_
                      '3
                      '#f
                      'read-unlock!)))
-               (_%method216171216176%_ _%object216170216175%_))))))))
+               (_%method219090219095%_ _%object219089219094%_))))))))
   (let ()
     (##fast-call
      bind-method!__%
      locked-hash-table::t
      'Table::template::length
-     _%locked-hash-table::Table::template::length207191%_
+     _%locked-hash-table::Table::template::length210110%_
      '#f))
-  (define _%locked-hash-table::Table::template::copy207193%_
-    (lambda (_%self215919%_)
-      (let* ((_%self215929%_ _%self215919%_)
-             (_%lock215942%_
-              (##unchecked-structure-ref _%self215929%_ '2 '#f '#f)))
+  (define _%locked-hash-table::Table::template::copy210112%_
+    (lambda (_%self218838%_)
+      (let* ((_%self218848%_ _%self218838%_)
+             (_%lock218861%_
+              (##unchecked-structure-ref _%self218848%_ '2 '#f '#f)))
         (##dynamic-wind
          (lambda ()
-           (let ((_%$%self206927215949%_ _%lock215942%_))
+           (let ((_%$%self209846218868%_ _%lock218861%_))
              (declare (not safe))
-             (let ((_%object215952215957%_
+             (let ((_%object218871218876%_
                     (##unchecked-structure-ref
-                     _%$%self206927215949%_
+                     _%$%self209846218868%_
                      '1
                      '#f
                      'read-lock!))
-                   (_%method215953215958%_
+                   (_%method218872218877%_
                     (##unchecked-structure-ref
-                     _%$%self206927215949%_
+                     _%$%self209846218868%_
                      '2
                      '#f
                      'read-lock!)))
-               (_%method215953215958%_ _%object215952215957%_))))
+               (_%method218872218877%_ _%object218871218876%_))))
          (lambda ()
-           (let* ((_%table215961%_
-                   (let ((__tmp223533
+           (let* ((_%table218880%_
+                   (let ((__tmp226452
                           (##unchecked-structure-ref
-                           _%self215929%_
+                           _%self218848%_
                            '1
                            '#f
                            '#f)))
                      (declare (not safe))
-                     (__hash-copy __tmp223533)))
-                  (_%lock215964%_
-                   (##unchecked-structure-ref _%self215929%_ '2 '#f '#f)))
-             (if (##structure-instance-of? _%table215961%_ 'Table::template::t)
-                 (let ((_%lock215969%_ _%lock215964%_))
-                   (__make-locked-hash-table _%table215961%_ _%lock215969%_))
+                     (__hash-copy __tmp226452)))
+                  (_%lock218883%_
+                   (##unchecked-structure-ref _%self218848%_ '2 '#f '#f)))
+             (if (##structure-instance-of? _%table218880%_ 'Table::template::t)
+                 (let ((_%lock218888%_ _%lock218883%_))
+                   (__make-locked-hash-table _%table218880%_ _%lock218888%_))
                  (begin
                    (let ()
                      (declare (not safe))
@@ -4052,92 +4052,92 @@
                       'contract:
                       'Table::instance?
                       'value:
-                      _%table215961%_))
+                      _%table218880%_))
                    '#!void))))
          (lambda ()
-           (let ((_%$%self206932215979%_ _%lock215942%_))
+           (let ((_%$%self209851218898%_ _%lock218861%_))
              (declare (not safe))
-             (let ((_%object215982215987%_
+             (let ((_%object218901218906%_
                     (##unchecked-structure-ref
-                     _%$%self206932215979%_
+                     _%$%self209851218898%_
                      '1
                      '#f
                      'read-unlock!))
-                   (_%method215983215988%_
+                   (_%method218902218907%_
                     (##unchecked-structure-ref
-                     _%$%self206932215979%_
+                     _%$%self209851218898%_
                      '3
                      '#f
                      'read-unlock!)))
-               (_%method215983215988%_ _%object215982215987%_))))))))
+               (_%method218902218907%_ _%object218901218906%_))))))))
   (let ()
     (##fast-call
      bind-method!__%
      locked-hash-table::t
      'Table::template::copy
-     _%locked-hash-table::Table::template::copy207193%_
+     _%locked-hash-table::Table::template::copy210112%_
      '#f))
-  (define _%locked-hash-table::Table::template::new207195%_
-    (lambda (_%self215690%_ _%size-hint215691%_)
-      (let* ((_%self215701%_ _%self215690%_)
-             (_%size-hint215706%_ _%size-hint215691%_)
-             (_%lock215717%_
-              (##unchecked-structure-ref _%self215701%_ '2 '#f '#f)))
+  (define _%locked-hash-table::Table::template::new210114%_
+    (lambda (_%self218609%_ _%size-hint218610%_)
+      (let* ((_%self218620%_ _%self218609%_)
+             (_%size-hint218625%_ _%size-hint218610%_)
+             (_%lock218636%_
+              (##unchecked-structure-ref _%self218620%_ '2 '#f '#f)))
         (##dynamic-wind
          (lambda ()
-           (let ((_%$%self206927215724%_ _%lock215717%_))
+           (let ((_%$%self209846218643%_ _%lock218636%_))
              (declare (not safe))
-             (let ((_%object215727215732%_
+             (let ((_%object218646218651%_
                     (##unchecked-structure-ref
-                     _%$%self206927215724%_
+                     _%$%self209846218643%_
                      '1
                      '#f
                      'read-lock!))
-                   (_%method215728215733%_
+                   (_%method218647218652%_
                     (##unchecked-structure-ref
-                     _%$%self206927215724%_
+                     _%$%self209846218643%_
                      '2
                      '#f
                      'read-lock!)))
-               (_%method215728215733%_ _%object215727215732%_))))
+               (_%method218647218652%_ _%object218646218651%_))))
          (lambda ()
-           (let* ((_%table215768%_
-                   (let* ((_%exemplar215736%_
+           (let* ((_%table218687%_
+                   (let* ((_%exemplar218655%_
                            (##unchecked-structure-ref
-                            _%self215701%_
+                            _%self218620%_
                             '1
                             '#f
                             '#f))
-                          (_%obj215753%_
-                           (let* ((_%$%self206414215739%_
+                          (_%obj218672%_
+                           (let* ((_%$%self209333218658%_
                                    (##unchecked-structure-ref
-                                    _%self215701%_
+                                    _%self218620%_
                                     '1
                                     '#f
                                     '#f))
-                                  (_%size-hint215742%_ _%size-hint215706%_))
+                                  (_%size-hint218661%_ _%size-hint218625%_))
                              (declare (not safe))
-                             (let ((_%object215745215750%_
+                             (let ((_%object218664218669%_
                                     (##unchecked-structure-ref
-                                     _%$%self206414215739%_
+                                     _%$%self209333218658%_
                                      '1
                                      '#f
                                      'new))
-                                   (_%method215746215751%_
+                                   (_%method218665218670%_
                                     (##unchecked-structure-ref
-                                     _%$%self206414215739%_
+                                     _%$%self209333218658%_
                                      '7
                                      '#f
                                      'new)))
-                               (_%method215746215751%_
-                                _%object215745215750%_
-                                _%size-hint215742%_))))
-                          (_%exemplar215760%_
-                           (let ((_%val215757%_ _%exemplar215736%_))
+                               (_%method218665218670%_
+                                _%object218664218669%_
+                                _%size-hint218661%_))))
+                          (_%exemplar218679%_
+                           (let ((_%val218676%_ _%exemplar218655%_))
                              (if (##structure-instance-of?
-                                  _%val215757%_
+                                  _%val218676%_
                                   'interface-instance::t)
-                                 _%val215757%_
+                                 _%val218676%_
                                  (begin
                                    (let ()
                                      (declare (not safe))
@@ -4148,14 +4148,14 @@
                                       'contract:
                                       '(interface-instance? val)
                                       'value:
-                                      _%val215757%_))
+                                      _%val218676%_))
                                    '#!void)))))
-                     (##fast-call __cast-to _%exemplar215760%_ _%obj215753%_)))
-                  (_%lock215771%_
-                   (##unchecked-structure-ref _%self215701%_ '2 '#f '#f)))
-             (if (##structure-instance-of? _%table215768%_ 'Table::template::t)
-                 (let ((_%lock215776%_ _%lock215771%_))
-                   (__make-locked-hash-table _%table215768%_ _%lock215776%_))
+                     (##fast-call __cast-to _%exemplar218679%_ _%obj218672%_)))
+                  (_%lock218690%_
+                   (##unchecked-structure-ref _%self218620%_ '2 '#f '#f)))
+             (if (##structure-instance-of? _%table218687%_ 'Table::template::t)
+                 (let ((_%lock218695%_ _%lock218690%_))
+                   (__make-locked-hash-table _%table218687%_ _%lock218695%_))
                  (begin
                    (let ()
                      (declare (not safe))
@@ -4166,432 +4166,432 @@
                       'contract:
                       'Table::instance?
                       'value:
-                      _%table215768%_))
+                      _%table218687%_))
                    '#!void))))
          (lambda ()
-           (let ((_%$%self206932215785%_ _%lock215717%_))
+           (let ((_%$%self209851218704%_ _%lock218636%_))
              (declare (not safe))
-             (let ((_%object215788215793%_
+             (let ((_%object218707218712%_
                     (##unchecked-structure-ref
-                     _%$%self206932215785%_
+                     _%$%self209851218704%_
                      '1
                      '#f
                      'read-unlock!))
-                   (_%method215789215794%_
+                   (_%method218708218713%_
                     (##unchecked-structure-ref
-                     _%$%self206932215785%_
+                     _%$%self209851218704%_
                      '3
                      '#f
                      'read-unlock!)))
-               (_%method215789215794%_ _%object215788215793%_))))))))
+               (_%method218708218713%_ _%object218707218712%_))))))))
   (let ()
     (##fast-call
      bind-method!__%
      locked-hash-table::t
      'Table::template::new
-     _%locked-hash-table::Table::template::new207195%_
+     _%locked-hash-table::Table::template::new210114%_
      '#f))
-  (define _%locked-hash-table::Table::template::clear!207197%_
-    (lambda (_%self215502%_)
-      (let* ((_%self215512%_ _%self215502%_)
-             (_%lock215525%_
-              (##unchecked-structure-ref _%self215512%_ '2 '#f '#f)))
+  (define _%locked-hash-table::Table::template::clear!210116%_
+    (lambda (_%self218421%_)
+      (let* ((_%self218431%_ _%self218421%_)
+             (_%lock218444%_
+              (##unchecked-structure-ref _%self218431%_ '2 '#f '#f)))
         (##dynamic-wind
          (lambda ()
-           (let ((_%$%self206937215532%_ _%lock215525%_))
+           (let ((_%$%self209856218451%_ _%lock218444%_))
              (declare (not safe))
-             (let ((_%object215535215540%_
+             (let ((_%object218454218459%_
                     (##unchecked-structure-ref
-                     _%$%self206937215532%_
+                     _%$%self209856218451%_
                      '1
                      '#f
                      'write-lock!))
-                   (_%method215536215541%_
+                   (_%method218455218460%_
                     (##unchecked-structure-ref
-                     _%$%self206937215532%_
+                     _%$%self209856218451%_
                      '4
                      '#f
                      'write-lock!)))
-               (_%method215536215541%_ _%object215535215540%_))))
+               (_%method218455218460%_ _%object218454218459%_))))
          (lambda ()
-           (let ((_%$%self206389215544%_
-                  (##unchecked-structure-ref _%self215512%_ '1 '#f '#f)))
+           (let ((_%$%self209308218463%_
+                  (##unchecked-structure-ref _%self218431%_ '1 '#f '#f)))
              (declare (not safe))
-             (let ((_%object215547215552%_
+             (let ((_%object218466218471%_
                     (##unchecked-structure-ref
-                     _%$%self206389215544%_
+                     _%$%self209308218463%_
                      '1
                      '#f
                      'clear!))
-                   (_%method215548215553%_
+                   (_%method218467218472%_
                     (##unchecked-structure-ref
-                     _%$%self206389215544%_
+                     _%$%self209308218463%_
                      '2
                      '#f
                      'clear!)))
-               (_%method215548215553%_ _%object215547215552%_)))
+               (_%method218467218472%_ _%object218466218471%_)))
            '#!void)
          (lambda ()
-           (let ((_%$%self206942215556%_ _%lock215525%_))
+           (let ((_%$%self209861218475%_ _%lock218444%_))
              (declare (not safe))
-             (let ((_%object215559215564%_
+             (let ((_%object218478218483%_
                     (##unchecked-structure-ref
-                     _%$%self206942215556%_
+                     _%$%self209861218475%_
                      '1
                      '#f
                      'write-unlock!))
-                   (_%method215560215565%_
+                   (_%method218479218484%_
                     (##unchecked-structure-ref
-                     _%$%self206942215556%_
+                     _%$%self209861218475%_
                      '5
                      '#f
                      'write-unlock!)))
-               (_%method215560215565%_ _%object215559215564%_))))))))
+               (_%method218479218484%_ _%object218478218483%_))))))))
   (let ()
     (##fast-call
      bind-method!__%
      locked-hash-table::t
      'Table::template::clear!
-     _%locked-hash-table::Table::template::clear!207197%_
+     _%locked-hash-table::Table::template::clear!210116%_
      '#f))
-  (let* ((_%klass215348%_ (macro-type-mutex))
-         (_%id215351%_ 'Locker::read-lock!)
-         (_%proc215354%_ mutex-lock!)
-         (_%rebind?215357%_ '#f)
-         (_%id215364%_ (let ((_%val215361%_ _%id215351%_)) _%val215361%_))
-         (_%proc215375%_ (let ((_%val215372%_ _%proc215354%_)) _%val215372%_)))
+  (let* ((_%klass218267%_ (macro-type-mutex))
+         (_%id218270%_ 'Locker::read-lock!)
+         (_%proc218273%_ mutex-lock!)
+         (_%rebind?218276%_ '#f)
+         (_%id218283%_ (let ((_%val218280%_ _%id218270%_)) _%val218280%_))
+         (_%proc218294%_ (let ((_%val218291%_ _%proc218273%_)) _%val218291%_)))
     (##fast-call
      __bind-method!__%
-     _%klass215348%_
-     _%id215364%_
-     _%proc215375%_
-     _%rebind?215357%_))
-  (let* ((_%klass215317%_ (macro-type-mutex))
-         (_%id215320%_ 'Locker::read-unlock!)
-         (_%proc215323%_ mutex-unlock!)
-         (_%rebind?215326%_ '#f)
-         (_%id215333%_ (let ((_%val215330%_ _%id215320%_)) _%val215330%_))
-         (_%proc215344%_ (let ((_%val215341%_ _%proc215323%_)) _%val215341%_)))
+     _%klass218267%_
+     _%id218283%_
+     _%proc218294%_
+     _%rebind?218276%_))
+  (let* ((_%klass218236%_ (macro-type-mutex))
+         (_%id218239%_ 'Locker::read-unlock!)
+         (_%proc218242%_ mutex-unlock!)
+         (_%rebind?218245%_ '#f)
+         (_%id218252%_ (let ((_%val218249%_ _%id218239%_)) _%val218249%_))
+         (_%proc218263%_ (let ((_%val218260%_ _%proc218242%_)) _%val218260%_)))
     (##fast-call
      __bind-method!__%
-     _%klass215317%_
-     _%id215333%_
-     _%proc215344%_
-     _%rebind?215326%_))
-  (let* ((_%klass215286%_ (macro-type-mutex))
-         (_%id215289%_ 'Locker::write-lock!)
-         (_%proc215292%_ mutex-lock!)
-         (_%rebind?215295%_ '#f)
-         (_%id215302%_ (let ((_%val215299%_ _%id215289%_)) _%val215299%_))
-         (_%proc215313%_ (let ((_%val215310%_ _%proc215292%_)) _%val215310%_)))
+     _%klass218236%_
+     _%id218252%_
+     _%proc218263%_
+     _%rebind?218245%_))
+  (let* ((_%klass218205%_ (macro-type-mutex))
+         (_%id218208%_ 'Locker::write-lock!)
+         (_%proc218211%_ mutex-lock!)
+         (_%rebind?218214%_ '#f)
+         (_%id218221%_ (let ((_%val218218%_ _%id218208%_)) _%val218218%_))
+         (_%proc218232%_ (let ((_%val218229%_ _%proc218211%_)) _%val218229%_)))
     (##fast-call
      __bind-method!__%
-     _%klass215286%_
-     _%id215302%_
-     _%proc215313%_
-     _%rebind?215295%_))
-  (let* ((_%klass215255%_ (macro-type-mutex))
-         (_%id215258%_ 'Locker::write-unlock!)
-         (_%proc215261%_ mutex-unlock!)
-         (_%rebind?215264%_ '#f)
-         (_%id215271%_ (let ((_%val215268%_ _%id215258%_)) _%val215268%_))
-         (_%proc215282%_ (let ((_%val215279%_ _%proc215261%_)) _%val215279%_)))
+     _%klass218205%_
+     _%id218221%_
+     _%proc218232%_
+     _%rebind?218214%_))
+  (let* ((_%klass218174%_ (macro-type-mutex))
+         (_%id218177%_ 'Locker::write-unlock!)
+         (_%proc218180%_ mutex-unlock!)
+         (_%rebind?218183%_ '#f)
+         (_%id218190%_ (let ((_%val218187%_ _%id218177%_)) _%val218187%_))
+         (_%proc218201%_ (let ((_%val218198%_ _%proc218180%_)) _%val218198%_)))
     (##fast-call
      __bind-method!__%
-     _%klass215255%_
-     _%id215271%_
-     _%proc215282%_
-     _%rebind?215264%_))
+     _%klass218174%_
+     _%id218190%_
+     _%proc218201%_
+     _%rebind?218183%_))
   (define make-generic-hash-table__%
-    (lambda (_%table215227%_
-             _%count215228%_
-             _%free215229%_
-             _%hash215230%_
-             _%test215231%_
-             _%seed215232%_
-             _%lock215233%_)
+    (lambda (_%table218146%_
+             _%count218147%_
+             _%free218148%_
+             _%hash218149%_
+             _%test218150%_
+             _%seed218151%_
+             _%lock218152%_)
       (##structure
        hash-table::t
-       _%table215227%_
-       _%count215228%_
-       _%free215229%_
-       _%hash215230%_
-       _%test215231%_
-       _%seed215232%_
-       (let () (##fast-call ensure-lock _%lock215233%_)))))
+       _%table218146%_
+       _%count218147%_
+       _%free218148%_
+       _%hash218149%_
+       _%test218150%_
+       _%seed218151%_
+       (let () (##fast-call ensure-lock _%lock218152%_)))))
   (define make-generic-hash-table__0
-    (lambda (_%table215238%_
-             _%count215239%_
-             _%free215240%_
-             _%hash215241%_
-             _%test215242%_
-             _%seed215243%_)
-      (let ((_%lock215245%_ '#f))
+    (lambda (_%table218157%_
+             _%count218158%_
+             _%free218159%_
+             _%hash218160%_
+             _%test218161%_
+             _%seed218162%_)
+      (let ((_%lock218164%_ '#f))
         (make-generic-hash-table__%
-         _%table215238%_
-         _%count215239%_
-         _%free215240%_
-         _%hash215241%_
-         _%test215242%_
-         _%seed215243%_
-         _%lock215245%_))))
+         _%table218157%_
+         _%count218158%_
+         _%free218159%_
+         _%hash218160%_
+         _%test218161%_
+         _%seed218162%_
+         _%lock218164%_))))
   (define make-generic-hash-table
-    (lambda (_g223534_
-             _g223535_
-             _g223536_
-             _g223537_
-             _g223538_
-             _g223539_
+    (lambda (_g226453_
+             _g226454_
+             _g226455_
+             _g226456_
+             _g226457_
+             _g226458_
              #!optional
-             (_g223540_ '#!missing-argument))
-      (cond ((##eq? _g223540_ '#!missing-argument)
+             (_g226459_ '#!missing-argument))
+      (cond ((##eq? _g226459_ '#!missing-argument)
              (make-generic-hash-table__0
-              _g223534_
-              _g223535_
-              _g223536_
-              _g223537_
-              _g223538_
-              _g223539_))
+              _g226453_
+              _g226454_
+              _g226455_
+              _g226456_
+              _g226457_
+              _g226458_))
             (else
              (make-generic-hash-table__%
-              _g223534_
-              _g223535_
-              _g223536_
-              _g223537_
-              _g223538_
-              _g223539_
-              _g223540_)))))
+              _g226453_
+              _g226454_
+              _g226455_
+              _g226456_
+              _g226457_
+              _g226458_
+              _g226459_)))))
   (define make-hash-storage__%
-    (lambda (_%@@keywords215061%_
-             _%$%size-hint215052215062%_
-             _%$%seed215053215063%_
-             _%$%test215054215064%_
-             _%$%hash215055215065%_
-             _%$%lock215056215066%_
-             _%$%weak-keys215057215067%_
-             _%$%weak-values215058215068%_)
-      (let* ((_%size-hint215070%_
-              (if (eq? _%$%size-hint215052215062%_ absent-value)
+    (lambda (_%@@keywords217980%_
+             _%$%size-hint217971217981%_
+             _%$%seed217972217982%_
+             _%$%test217973217983%_
+             _%$%hash217974217984%_
+             _%$%lock217975217985%_
+             _%$%weak-keys217976217986%_
+             _%$%weak-values217977217987%_)
+      (let* ((_%size-hint217989%_
+              (if (eq? _%$%size-hint217971217981%_ absent-value)
                   '#f
-                  _%$%size-hint215052215062%_))
-             (_%seed215072%_
-              (if (eq? _%$%seed215053215063%_ absent-value)
+                  _%$%size-hint217971217981%_))
+             (_%seed217991%_
+              (if (eq? _%$%seed217972217982%_ absent-value)
                   '#f
-                  _%$%seed215053215063%_))
-             (_%test215074%_
-              (if (eq? _%$%test215054215064%_ absent-value)
+                  _%$%seed217972217982%_))
+             (_%test217993%_
+              (if (eq? _%$%test217973217983%_ absent-value)
                   equal?
-                  _%$%test215054215064%_))
-             (_%hash215076%_
-              (if (eq? _%$%hash215055215065%_ absent-value)
+                  _%$%test217973217983%_))
+             (_%hash217995%_
+              (if (eq? _%$%hash217974217984%_ absent-value)
                   '#f
-                  _%$%hash215055215065%_))
-             (_%lock215078%_
-              (if (eq? _%$%lock215056215066%_ absent-value)
+                  _%$%hash217974217984%_))
+             (_%lock217997%_
+              (if (eq? _%$%lock217975217985%_ absent-value)
                   '#f
-                  _%$%lock215056215066%_))
-             (_%weak-keys215080%_
-              (if (eq? _%$%weak-keys215057215067%_ absent-value)
+                  _%$%lock217975217985%_))
+             (_%weak-keys217999%_
+              (if (eq? _%$%weak-keys217976217986%_ absent-value)
                   '#f
-                  _%$%weak-keys215057215067%_))
-             (_%weak-values215082%_
-              (if (eq? _%$%weak-values215058215068%_ absent-value)
+                  _%$%weak-keys217976217986%_))
+             (_%weak-values218001%_
+              (if (eq? _%$%weak-values217977217987%_ absent-value)
                   '#f
-                  _%$%weak-values215058215068%_)))
-        (letrec ((_%table-seed215084%_
+                  _%$%weak-values217977217987%_)))
+        (letrec ((_%table-seed218003%_
                   (lambda ()
-                    (if (fixnum? _%seed215072%_)
-                        _%seed215072%_
+                    (if (fixnum? _%seed217991%_)
+                        _%seed217991%_
                         (random-integer (macro-max-fixnum32)))))
-                 (_%finish215085%_
-                  (lambda (_%raw215184%_)
-                    (if _%lock215078%_
-                        (let* ((_%table215186%_
-                                (let ((_g223419_ _%raw215184%_))
+                 (_%finish218004%_
+                  (lambda (_%raw218103%_)
+                    (if _%lock217997%_
+                        (let* ((_%table218105%_
+                                (let ((_g226338_ _%raw218103%_))
                                   (if (##structure-direct-instance-of?
-                                       _g223419_
+                                       _g226338_
                                        'HashTable::t)
-                                      _g223419_
+                                      _g226338_
                                       (let ()
                                         (##fast-call
                                          cast-adapt
                                          HashTable::interface
-                                         _g223419_)))))
-                               (_%lock215189%_ _%lock215078%_)
-                               (_%lock215194%_
-                                (let ((_g223420_ _%lock215189%_))
+                                         _g226338_)))))
+                               (_%lock218108%_ _%lock217997%_)
+                               (_%lock218113%_
+                                (let ((_g226339_ _%lock218108%_))
                                   (if (##structure-direct-instance-of?
-                                       _g223420_
+                                       _g226339_
                                        'Locker::t)
-                                      _g223420_
+                                      _g226339_
                                       (let ()
                                         (##fast-call
                                          cast-adapt
                                          Locker::interface
-                                         _g223420_))))))
+                                         _g226339_))))))
                           (__make-locked-hash-table
-                           _%table215186%_
-                           _%lock215194%_))
-                        _%raw215184%_)))
-                 (_%make215086%_
-                  (lambda (_%kons215175%_ _%hash215176%_ _%test215177%_)
-                    (let* ((_%size215179%_
+                           _%table218105%_
+                           _%lock218113%_))
+                        _%raw218103%_)))
+                 (_%make218005%_
+                  (lambda (_%kons218094%_ _%hash218095%_ _%test218096%_)
+                    (let* ((_%size218098%_
                             (let ()
                               (##fast-call
                                raw-table-size-hint->size
-                               _%size-hint215070%_)))
-                           (_%table215181%_
-                            (##make-vector _%size215179%_ (macro-unused-obj)))
-                           (__tmp223541
-                            (_%kons215175%_
-                             _%table215181%_
+                               _%size-hint217989%_)))
+                           (_%table218100%_
+                            (##make-vector _%size218098%_ (macro-unused-obj)))
+                           (__tmp226460
+                            (_%kons218094%_
+                             _%table218100%_
                              '0
-                             (##fxquotient _%size215179%_ '2)
-                             _%hash215176%_
-                             _%test215177%_
+                             (##fxquotient _%size218098%_ '2)
+                             _%hash218095%_
+                             _%test218096%_
                              (let ()
                                (declare (not safe))
-                               (_%table-seed215084%_))
+                               (_%table-seed218003%_))
                              '#f)))
                       (declare (not safe))
-                      (_%finish215085%_ __tmp223541))))
-                 (_%make-gc-hash-table215087%_
+                      (_%finish218004%_ __tmp226460))))
+                 (_%make-gc-hash-table218006%_
                   (lambda ()
-                    (let ((__tmp223542
+                    (let ((__tmp226461
                            (let ()
                              (##fast-call
                               make-gc-table__1
-                              _%size-hint215070%_
+                              _%size-hint217989%_
                               gc-hash-table::t))))
                       (declare (not safe))
-                      (_%finish215085%_ __tmp223542))))
-                 (_%make-gambit-table215088%_
+                      (_%finish218004%_ __tmp226461))))
+                 (_%make-gambit-table218007%_
                   (lambda ()
-                    (let* ((_%size215156%_
-                            (let ((_%$e215153%_ _%size-hint215070%_))
-                              (if _%$e215153%_
-                                  _%$e215153%_
+                    (let* ((_%size218075%_
+                            (let ((_%$e218072%_ _%size-hint217989%_))
+                              (if _%$e218072%_
+                                  _%$e218072%_
                                   (macro-absent-obj))))
-                           (_%test215161%_
-                            (let ((_%$e215158%_ _%test215074%_))
-                              (if _%$e215158%_ _%$e215158%_ equal?)))
-                           (_%hash215169%_
-                            (let ((_%$e215163%_ _%hash215076%_))
-                              (if _%$e215163%_
-                                  _%$e215163%_
-                                  (if (eq? _%test215161%_ eq?)
+                           (_%test218080%_
+                            (let ((_%$e218077%_ _%test217993%_))
+                              (if _%$e218077%_ _%$e218077%_ equal?)))
+                           (_%hash218088%_
+                            (let ((_%$e218082%_ _%hash217995%_))
+                              (if _%$e218082%_
+                                  _%$e218082%_
+                                  (if (eq? _%test218080%_ eq?)
                                       eq?-hash
-                                      (if (eq? _%test215161%_ eqv?)
+                                      (if (eq? _%test218080%_ eqv?)
                                           eqv?-hash
                                           equal?-hash)))))
-                           (_%ht215171%_
+                           (_%ht218090%_
                             (make-table
                              'size:
-                             _%size215156%_
+                             _%size218075%_
                              'test:
-                             _%test215161%_
+                             _%test218080%_
                              'hash:
-                             _%hash215169%_
+                             _%hash218088%_
                              'weak-keys:
-                             _%weak-keys215080%_
+                             _%weak-keys217999%_
                              'weak-values:
-                             _%weak-values215082%_)))
+                             _%weak-values218001%_)))
                       (declare (not safe))
-                      (_%finish215085%_ _%ht215171%_)))))
-          (if (or _%weak-keys215080%_ _%weak-values215082%_)
-              (let () (declare (not safe)) (_%make-gambit-table215088%_))
-              (if (and (or (eq? _%test215074%_ eq?) (eq? _%test215074%_ ##eq?))
-                       (or (not _%hash215076%_)
-                           (eq? _%hash215076%_ eq?-hash)
-                           (eq? _%hash215076%_ eq-hash))
-                       (not _%seed215072%_))
-                  (let () (declare (not safe)) (_%make-gc-hash-table215087%_))
-                  (if (and (or (eq? _%test215074%_ eq?)
-                               (eq? _%test215074%_ ##eq?))
-                           (or (not _%hash215076%_)
-                               (eq? _%hash215076%_ eq?-hash)
-                               (eq? _%hash215076%_ eq-hash)))
+                      (_%finish218004%_ _%ht218090%_)))))
+          (if (or _%weak-keys217999%_ _%weak-values218001%_)
+              (let () (declare (not safe)) (_%make-gambit-table218007%_))
+              (if (and (or (eq? _%test217993%_ eq?) (eq? _%test217993%_ ##eq?))
+                       (or (not _%hash217995%_)
+                           (eq? _%hash217995%_ eq?-hash)
+                           (eq? _%hash217995%_ eq-hash))
+                       (not _%seed217991%_))
+                  (let () (declare (not safe)) (_%make-gc-hash-table218006%_))
+                  (if (and (or (eq? _%test217993%_ eq?)
+                               (eq? _%test217993%_ ##eq?))
+                           (or (not _%hash217995%_)
+                               (eq? _%hash217995%_ eq?-hash)
+                               (eq? _%hash217995%_ eq-hash)))
                       (let ()
                         (declare (not safe))
-                        (_%make215086%_ make-eq-hash-table eq-hash eq?))
-                      (if (and (or (eq? _%test215074%_ eqv?)
-                                   (eq? _%test215074%_ ##eqv?))
-                               (or (not _%hash215076%_)
-                                   (eq? _%hash215076%_ eqv?-hash)
-                                   (eq? _%hash215076%_ eqv-hash)))
+                        (_%make218005%_ make-eq-hash-table eq-hash eq?))
+                      (if (and (or (eq? _%test217993%_ eqv?)
+                                   (eq? _%test217993%_ ##eqv?))
+                               (or (not _%hash217995%_)
+                                   (eq? _%hash217995%_ eqv?-hash)
+                                   (eq? _%hash217995%_ eqv-hash)))
                           (let ()
                             (declare (not safe))
-                            (_%make215086%_ make-eqv-hash-table eqv-hash eqv?))
-                          (if (and (or (eq? _%test215074%_ eq?)
-                                       (eq? _%test215074%_ ##eq?))
-                                   (or (eq? _%hash215076%_ symbolic-hash)
-                                       (eq? _%hash215076%_ ##symbol-hash)))
+                            (_%make218005%_ make-eqv-hash-table eqv-hash eqv?))
+                          (if (and (or (eq? _%test217993%_ eq?)
+                                       (eq? _%test217993%_ ##eq?))
+                                   (or (eq? _%hash217995%_ symbolic-hash)
+                                       (eq? _%hash217995%_ ##symbol-hash)))
                               (let ()
                                 (declare (not safe))
-                                (_%make215086%_
+                                (_%make218005%_
                                  make-symbol-hash-table
                                  symbolic-hash
                                  eq?))
-                              (if (and (or (eq? _%test215074%_ eq?)
-                                           (eq? _%test215074%_ ##eq?))
-                                       (eq? _%hash215076%_ immediate-hash))
+                              (if (and (or (eq? _%test217993%_ eq?)
+                                           (eq? _%test217993%_ ##eq?))
+                                       (eq? _%hash217995%_ immediate-hash))
                                   (let ()
                                     (declare (not safe))
-                                    (_%make215086%_
+                                    (_%make218005%_
                                      make-immediate-hash-table
                                      immediate-hash
                                      eq?))
-                                  (if (and (or (eq? _%test215074%_ equal?)
-                                               (eq? _%test215074%_ ##equal?)
-                                               (eq? _%test215074%_ string=?)
-                                               (eq? _%test215074%_ ##string=?))
-                                           (or (eq? _%hash215076%_ string-hash)
-                                               (eq? _%hash215076%_
+                                  (if (and (or (eq? _%test217993%_ equal?)
+                                               (eq? _%test217993%_ ##equal?)
+                                               (eq? _%test217993%_ string=?)
+                                               (eq? _%test217993%_ ##string=?))
+                                           (or (eq? _%hash217995%_ string-hash)
+                                               (eq? _%hash217995%_
                                                     ##string=?-hash)))
                                       (let ()
                                         (declare (not safe))
-                                        (_%make215086%_
+                                        (_%make218005%_
                                          make-string-hash-table
                                          string-hash
                                          ##string=?))
-                                      (if (and (eq? _%test215074%_ equal?)
-                                               (not _%hash215076%_))
+                                      (if (and (eq? _%test217993%_ equal?)
+                                               (not _%hash217995%_))
                                           (let ()
                                             (declare (not safe))
-                                            (_%make215086%_
+                                            (_%make218005%_
                                              make-generic-hash-table
                                              equal?-hash
                                              equal?))
-                                          (if (procedure? _%test215074%_)
-                                              (if (procedure? _%hash215076%_)
+                                          (if (procedure? _%test217993%_)
+                                              (if (procedure? _%hash217995%_)
                                                   (let ()
                                                     (declare (not safe))
-                                                    (_%make215086%_
+                                                    (_%make218005%_
                                                      make-generic-hash-table
-                                                     _%hash215076%_
-                                                     _%test215074%_))
+                                                     _%hash217995%_
+                                                     _%test217993%_))
                                                   (let ()
                                                     (let ()
                                                       (declare (not safe))
                                                       (error '"bad hash table hash function; expected procedure"
-                                                             _%hash215076%_))
+                                                             _%hash217995%_))
                                                     '#!void))
                                               (let ()
                                                 (let ()
                                                   (declare (not safe))
                                                   (error '"bad hash table test function; expected procedure"
-                                                         _%test215074%_))
+                                                         _%test217993%_))
                                                 '#!void))))))))))))))
   (define make-hash-storage__@
-    (letrec ((_g223550_
-              (lambda (_g223551_
+    (letrec ((_g226469_
+              (lambda (_g226470_
                        #!optional
-                       (_g223553_ '#!missing-argument)
+                       (_g226472_ '#!missing-argument)
                        #!rest
-                       _g223552_)
-                (if (##vector? _g223551_)
-                    (let _g223554_ ((_g223556_ _g223553_) (_g223557_ #f))
-                      (cond ((##not (##pair? _g223556_))
+                       _g226471_)
+                (if (##vector? _g226470_)
+                    (let _g226473_ ((_g226475_ _g226472_) (_g226476_ #f))
+                      (cond ((##not (##pair? _g226475_))
                              (##apply make-hash-storage__%
                                       #f
                                       absent-value
@@ -4601,164 +4601,164 @@
                                       absent-value
                                       absent-value
                                       absent-value
-                                      _g223553_))
-                            ((##keyword? (##car _g223556_))
-                             (let _g223555_ ((_g223556_ _g223556_)
-                                             (_g223543_ absent-value)
-                                             (_g223544_ absent-value)
-                                             (_g223545_ absent-value)
-                                             (_g223546_ absent-value)
-                                             (_g223547_ absent-value)
-                                             (_g223548_ absent-value)
-                                             (_g223549_ absent-value))
-                               (if (##pair? _g223556_)
-                                   (let ((_g223558_ (##car _g223556_))
-                                         (_g223559_ (##cdr _g223556_)))
-                                     (cond ((##not (##pair? _g223559_))
+                                      _g226472_))
+                            ((##keyword? (##car _g226475_))
+                             (let _g226474_ ((_g226475_ _g226475_)
+                                             (_g226462_ absent-value)
+                                             (_g226463_ absent-value)
+                                             (_g226464_ absent-value)
+                                             (_g226465_ absent-value)
+                                             (_g226466_ absent-value)
+                                             (_g226467_ absent-value)
+                                             (_g226468_ absent-value))
+                               (if (##pair? _g226475_)
+                                   (let ((_g226477_ (##car _g226475_))
+                                         (_g226478_ (##cdr _g226475_)))
+                                     (cond ((##not (##pair? _g226478_))
                                             (##apply keyword-dispatch
-                                                     _g223551_
-                                                     _g223550_
-                                                     _g223553_))
-                                           ((and (##eq? _g223558_ 'size:)
-                                                 (##eq? _g223543_
+                                                     _g226470_
+                                                     _g226469_
+                                                     _g226472_))
+                                           ((and (##eq? _g226477_ 'size:)
+                                                 (##eq? _g226462_
                                                         absent-value))
-                                            (_g223555_
-                                             (##cdr _g223559_)
-                                             (##car _g223559_)
-                                             _g223544_
-                                             _g223545_
-                                             _g223546_
-                                             _g223547_
-                                             _g223548_
-                                             _g223549_))
-                                           ((and (##eq? _g223558_ 'seed:)
-                                                 (##eq? _g223544_
+                                            (_g226474_
+                                             (##cdr _g226478_)
+                                             (##car _g226478_)
+                                             _g226463_
+                                             _g226464_
+                                             _g226465_
+                                             _g226466_
+                                             _g226467_
+                                             _g226468_))
+                                           ((and (##eq? _g226477_ 'seed:)
+                                                 (##eq? _g226463_
                                                         absent-value))
-                                            (_g223555_
-                                             (##cdr _g223559_)
-                                             _g223543_
-                                             (##car _g223559_)
-                                             _g223545_
-                                             _g223546_
-                                             _g223547_
-                                             _g223548_
-                                             _g223549_))
-                                           ((and (##eq? _g223558_ 'test:)
-                                                 (##eq? _g223545_
+                                            (_g226474_
+                                             (##cdr _g226478_)
+                                             _g226462_
+                                             (##car _g226478_)
+                                             _g226464_
+                                             _g226465_
+                                             _g226466_
+                                             _g226467_
+                                             _g226468_))
+                                           ((and (##eq? _g226477_ 'test:)
+                                                 (##eq? _g226464_
                                                         absent-value))
-                                            (_g223555_
-                                             (##cdr _g223559_)
-                                             _g223543_
-                                             _g223544_
-                                             (##car _g223559_)
-                                             _g223546_
-                                             _g223547_
-                                             _g223548_
-                                             _g223549_))
-                                           ((and (##eq? _g223558_ 'hash:)
-                                                 (##eq? _g223546_
+                                            (_g226474_
+                                             (##cdr _g226478_)
+                                             _g226462_
+                                             _g226463_
+                                             (##car _g226478_)
+                                             _g226465_
+                                             _g226466_
+                                             _g226467_
+                                             _g226468_))
+                                           ((and (##eq? _g226477_ 'hash:)
+                                                 (##eq? _g226465_
                                                         absent-value))
-                                            (_g223555_
-                                             (##cdr _g223559_)
-                                             _g223543_
-                                             _g223544_
-                                             _g223545_
-                                             (##car _g223559_)
-                                             _g223547_
-                                             _g223548_
-                                             _g223549_))
-                                           ((and (##eq? _g223558_ 'lock:)
-                                                 (##eq? _g223547_
+                                            (_g226474_
+                                             (##cdr _g226478_)
+                                             _g226462_
+                                             _g226463_
+                                             _g226464_
+                                             (##car _g226478_)
+                                             _g226466_
+                                             _g226467_
+                                             _g226468_))
+                                           ((and (##eq? _g226477_ 'lock:)
+                                                 (##eq? _g226466_
                                                         absent-value))
-                                            (_g223555_
-                                             (##cdr _g223559_)
-                                             _g223543_
-                                             _g223544_
-                                             _g223545_
-                                             _g223546_
-                                             (##car _g223559_)
-                                             _g223548_
-                                             _g223549_))
-                                           ((and (##eq? _g223558_ 'weak-keys:)
-                                                 (##eq? _g223548_
+                                            (_g226474_
+                                             (##cdr _g226478_)
+                                             _g226462_
+                                             _g226463_
+                                             _g226464_
+                                             _g226465_
+                                             (##car _g226478_)
+                                             _g226467_
+                                             _g226468_))
+                                           ((and (##eq? _g226477_ 'weak-keys:)
+                                                 (##eq? _g226467_
                                                         absent-value))
-                                            (_g223555_
-                                             (##cdr _g223559_)
-                                             _g223543_
-                                             _g223544_
-                                             _g223545_
-                                             _g223546_
-                                             _g223547_
-                                             (##car _g223559_)
-                                             _g223549_))
-                                           ((and (##eq? _g223558_
+                                            (_g226474_
+                                             (##cdr _g226478_)
+                                             _g226462_
+                                             _g226463_
+                                             _g226464_
+                                             _g226465_
+                                             _g226466_
+                                             (##car _g226478_)
+                                             _g226468_))
+                                           ((and (##eq? _g226477_
                                                         'weak-values:)
-                                                 (##eq? _g223549_
+                                                 (##eq? _g226468_
                                                         absent-value))
-                                            (_g223555_
-                                             (##cdr _g223559_)
-                                             _g223543_
-                                             _g223544_
-                                             _g223545_
-                                             _g223546_
-                                             _g223547_
-                                             _g223548_
-                                             (##car _g223559_)))
+                                            (_g226474_
+                                             (##cdr _g226478_)
+                                             _g226462_
+                                             _g226463_
+                                             _g226464_
+                                             _g226465_
+                                             _g226466_
+                                             _g226467_
+                                             (##car _g226478_)))
                                            (else
                                             (##apply keyword-dispatch
-                                                     _g223551_
-                                                     _g223550_
-                                                     _g223553_))))
-                                   (if _g223557_
+                                                     _g226470_
+                                                     _g226469_
+                                                     _g226472_))))
+                                   (if _g226476_
                                        (begin
-                                         (##set-cdr! _g223557_ '())
+                                         (##set-cdr! _g226476_ '())
                                          (##apply make-hash-storage__%
                                                   #f
-                                                  _g223543_
-                                                  _g223544_
-                                                  _g223545_
-                                                  _g223546_
-                                                  _g223547_
-                                                  _g223548_
-                                                  _g223549_
-                                                  _g223553_))
+                                                  _g226462_
+                                                  _g226463_
+                                                  _g226464_
+                                                  _g226465_
+                                                  _g226466_
+                                                  _g226467_
+                                                  _g226468_
+                                                  _g226472_))
                                        (make-hash-storage__%
                                         #f
-                                        _g223543_
-                                        _g223544_
-                                        _g223545_
-                                        _g223546_
-                                        _g223547_
-                                        _g223548_
-                                        _g223549_)))))
-                            ((or (##eq? (##car _g223556_) '#!key)
-                                 (##eq? (##car _g223556_) '#!rest))
+                                        _g226462_
+                                        _g226463_
+                                        _g226464_
+                                        _g226465_
+                                        _g226466_
+                                        _g226467_
+                                        _g226468_)))))
+                            ((or (##eq? (##car _g226475_) '#!key)
+                                 (##eq? (##car _g226475_) '#!rest))
                              (##apply keyword-dispatch
-                                      _g223551_
-                                      _g223550_
-                                      _g223553_))
-                            (else (_g223554_ (##cdr _g223556_) _g223556_))))
+                                      _g226470_
+                                      _g226469_
+                                      _g226472_))
+                            (else (_g226473_ (##cdr _g226475_) _g226475_))))
                     (##apply make-hash-storage__%
-                             _g223551_
-                             (symbolic-table-ref _g223551_ 'size: absent-value)
-                             (symbolic-table-ref _g223551_ 'seed: absent-value)
-                             (symbolic-table-ref _g223551_ 'test: absent-value)
-                             (symbolic-table-ref _g223551_ 'hash: absent-value)
-                             (symbolic-table-ref _g223551_ 'lock: absent-value)
+                             _g226470_
+                             (symbolic-table-ref _g226470_ 'size: absent-value)
+                             (symbolic-table-ref _g226470_ 'seed: absent-value)
+                             (symbolic-table-ref _g226470_ 'test: absent-value)
+                             (symbolic-table-ref _g226470_ 'hash: absent-value)
+                             (symbolic-table-ref _g226470_ 'lock: absent-value)
                              (symbolic-table-ref
-                              _g223551_
+                              _g226470_
                               'weak-keys:
                               absent-value)
                              (symbolic-table-ref
-                              _g223551_
+                              _g226470_
                               'weak-values:
                               absent-value)
-                             (if (##eq? _g223553_ '#!missing-argument)
-                                 _g223552_
-                                 (##cons _g223553_ _g223552_)))))))
-      _g223550_))
+                             (if (##eq? _g226472_ '#!missing-argument)
+                                 _g226471_
+                                 (##cons _g226472_ _g226471_)))))))
+      _g226469_))
   (define make-hash-storage
-    (lambda _%$%args215059215223%_
+    (lambda _%$%args217978218142%_
       (make-hash-storage__@
        '#(weak-values:
           #f
@@ -4782,83 +4782,83 @@
           #f
           size:
           #f)
-       _%$%args215059215223%_)))
+       _%$%args217978218142%_)))
   (define __make-hash-table::construct
-    (lambda (_%make215028%_
-             _%size215030%_
-             _%seed215031%_
-             _%test215032%_
-             _%hash215033%_
-             _%lock215034%_
-             _%weak-keys215035%_
-             _%weak-values215036%_)
-      (_%make215028%_
+    (lambda (_%make217947%_
+             _%size217949%_
+             _%seed217950%_
+             _%test217951%_
+             _%hash217952%_
+             _%lock217953%_
+             _%weak-keys217954%_
+             _%weak-values217955%_)
+      (_%make217947%_
        (make-hash-storage__%
         '#f
-        _%size215030%_
-        _%seed215031%_
-        _%test215032%_
-        _%hash215033%_
-        _%lock215034%_
-        _%weak-keys215035%_
-        _%weak-values215036%_))))
+        _%size217949%_
+        _%seed217950%_
+        _%test217951%_
+        _%hash217952%_
+        _%lock217953%_
+        _%weak-keys217954%_
+        _%weak-values217955%_))))
   (define make-hash-table__%
-    (lambda (_%@@keywords214973%_
-             _%$%size214964214974%_
-             _%$%seed214965214976%_
-             _%$%test214966214978%_
-             _%$%hash214967214980%_
-             _%$%lock214968214982%_
-             _%$%weak-keys214969214984%_
-             _%$%weak-values214970214986%_)
-      (let* ((_%size214989%_
-              (if (eq? _%$%size214964214974%_ absent-value)
+    (lambda (_%@@keywords217892%_
+             _%$%size217883217893%_
+             _%$%seed217884217895%_
+             _%$%test217885217897%_
+             _%$%hash217886217899%_
+             _%$%lock217887217901%_
+             _%$%weak-keys217888217903%_
+             _%$%weak-values217889217905%_)
+      (let* ((_%size217908%_
+              (if (eq? _%$%size217883217893%_ absent-value)
                   '#f
-                  _%$%size214964214974%_))
-             (_%seed214992%_
-              (if (eq? _%$%seed214965214976%_ absent-value)
+                  _%$%size217883217893%_))
+             (_%seed217911%_
+              (if (eq? _%$%seed217884217895%_ absent-value)
                   '#f
-                  _%$%seed214965214976%_))
-             (_%test214995%_
-              (if (eq? _%$%test214966214978%_ absent-value)
+                  _%$%seed217884217895%_))
+             (_%test217914%_
+              (if (eq? _%$%test217885217897%_ absent-value)
                   equal?
-                  _%$%test214966214978%_))
-             (_%hash214998%_
-              (if (eq? _%$%hash214967214980%_ absent-value)
+                  _%$%test217885217897%_))
+             (_%hash217917%_
+              (if (eq? _%$%hash217886217899%_ absent-value)
                   '#f
-                  _%$%hash214967214980%_))
-             (_%lock215001%_
-              (if (eq? _%$%lock214968214982%_ absent-value)
+                  _%$%hash217886217899%_))
+             (_%lock217920%_
+              (if (eq? _%$%lock217887217901%_ absent-value)
                   '#f
-                  _%$%lock214968214982%_))
-             (_%weak-keys215004%_
-              (if (eq? _%$%weak-keys214969214984%_ absent-value)
+                  _%$%lock217887217901%_))
+             (_%weak-keys217923%_
+              (if (eq? _%$%weak-keys217888217903%_ absent-value)
                   '#f
-                  _%$%weak-keys214969214984%_))
-             (_%weak-values215007%_
-              (if (eq? _%$%weak-values214970214986%_ absent-value)
+                  _%$%weak-keys217888217903%_))
+             (_%weak-values217926%_
+              (if (eq? _%$%weak-values217889217905%_ absent-value)
                   '#f
-                  _%$%weak-values214970214986%_)))
+                  _%$%weak-values217889217905%_)))
         (declare (not safe))
         (__make-hash-table::construct
          make-HashTable
-         _%size214989%_
-         _%seed214992%_
-         _%test214995%_
-         _%hash214998%_
-         _%lock215001%_
-         _%weak-keys215004%_
-         _%weak-values215007%_))))
+         _%size217908%_
+         _%seed217911%_
+         _%test217914%_
+         _%hash217917%_
+         _%lock217920%_
+         _%weak-keys217923%_
+         _%weak-values217926%_))))
   (define make-hash-table__@
-    (letrec ((_g223567_
-              (lambda (_g223568_
+    (letrec ((_g226486_
+              (lambda (_g226487_
                        #!optional
-                       (_g223570_ '#!missing-argument)
+                       (_g226489_ '#!missing-argument)
                        #!rest
-                       _g223569_)
-                (if (##vector? _g223568_)
-                    (let _g223571_ ((_g223573_ _g223570_) (_g223574_ #f))
-                      (cond ((##not (##pair? _g223573_))
+                       _g226488_)
+                (if (##vector? _g226487_)
+                    (let _g226490_ ((_g226492_ _g226489_) (_g226493_ #f))
+                      (cond ((##not (##pair? _g226492_))
                              (##apply make-hash-table__%
                                       #f
                                       absent-value
@@ -4868,164 +4868,164 @@
                                       absent-value
                                       absent-value
                                       absent-value
-                                      _g223570_))
-                            ((##keyword? (##car _g223573_))
-                             (let _g223572_ ((_g223573_ _g223573_)
-                                             (_g223560_ absent-value)
-                                             (_g223561_ absent-value)
-                                             (_g223562_ absent-value)
-                                             (_g223563_ absent-value)
-                                             (_g223564_ absent-value)
-                                             (_g223565_ absent-value)
-                                             (_g223566_ absent-value))
-                               (if (##pair? _g223573_)
-                                   (let ((_g223575_ (##car _g223573_))
-                                         (_g223576_ (##cdr _g223573_)))
-                                     (cond ((##not (##pair? _g223576_))
+                                      _g226489_))
+                            ((##keyword? (##car _g226492_))
+                             (let _g226491_ ((_g226492_ _g226492_)
+                                             (_g226479_ absent-value)
+                                             (_g226480_ absent-value)
+                                             (_g226481_ absent-value)
+                                             (_g226482_ absent-value)
+                                             (_g226483_ absent-value)
+                                             (_g226484_ absent-value)
+                                             (_g226485_ absent-value))
+                               (if (##pair? _g226492_)
+                                   (let ((_g226494_ (##car _g226492_))
+                                         (_g226495_ (##cdr _g226492_)))
+                                     (cond ((##not (##pair? _g226495_))
                                             (##apply keyword-dispatch
-                                                     _g223568_
-                                                     _g223567_
-                                                     _g223570_))
-                                           ((and (##eq? _g223575_ 'size:)
-                                                 (##eq? _g223560_
+                                                     _g226487_
+                                                     _g226486_
+                                                     _g226489_))
+                                           ((and (##eq? _g226494_ 'size:)
+                                                 (##eq? _g226479_
                                                         absent-value))
-                                            (_g223572_
-                                             (##cdr _g223576_)
-                                             (##car _g223576_)
-                                             _g223561_
-                                             _g223562_
-                                             _g223563_
-                                             _g223564_
-                                             _g223565_
-                                             _g223566_))
-                                           ((and (##eq? _g223575_ 'seed:)
-                                                 (##eq? _g223561_
+                                            (_g226491_
+                                             (##cdr _g226495_)
+                                             (##car _g226495_)
+                                             _g226480_
+                                             _g226481_
+                                             _g226482_
+                                             _g226483_
+                                             _g226484_
+                                             _g226485_))
+                                           ((and (##eq? _g226494_ 'seed:)
+                                                 (##eq? _g226480_
                                                         absent-value))
-                                            (_g223572_
-                                             (##cdr _g223576_)
-                                             _g223560_
-                                             (##car _g223576_)
-                                             _g223562_
-                                             _g223563_
-                                             _g223564_
-                                             _g223565_
-                                             _g223566_))
-                                           ((and (##eq? _g223575_ 'test:)
-                                                 (##eq? _g223562_
+                                            (_g226491_
+                                             (##cdr _g226495_)
+                                             _g226479_
+                                             (##car _g226495_)
+                                             _g226481_
+                                             _g226482_
+                                             _g226483_
+                                             _g226484_
+                                             _g226485_))
+                                           ((and (##eq? _g226494_ 'test:)
+                                                 (##eq? _g226481_
                                                         absent-value))
-                                            (_g223572_
-                                             (##cdr _g223576_)
-                                             _g223560_
-                                             _g223561_
-                                             (##car _g223576_)
-                                             _g223563_
-                                             _g223564_
-                                             _g223565_
-                                             _g223566_))
-                                           ((and (##eq? _g223575_ 'hash:)
-                                                 (##eq? _g223563_
+                                            (_g226491_
+                                             (##cdr _g226495_)
+                                             _g226479_
+                                             _g226480_
+                                             (##car _g226495_)
+                                             _g226482_
+                                             _g226483_
+                                             _g226484_
+                                             _g226485_))
+                                           ((and (##eq? _g226494_ 'hash:)
+                                                 (##eq? _g226482_
                                                         absent-value))
-                                            (_g223572_
-                                             (##cdr _g223576_)
-                                             _g223560_
-                                             _g223561_
-                                             _g223562_
-                                             (##car _g223576_)
-                                             _g223564_
-                                             _g223565_
-                                             _g223566_))
-                                           ((and (##eq? _g223575_ 'lock:)
-                                                 (##eq? _g223564_
+                                            (_g226491_
+                                             (##cdr _g226495_)
+                                             _g226479_
+                                             _g226480_
+                                             _g226481_
+                                             (##car _g226495_)
+                                             _g226483_
+                                             _g226484_
+                                             _g226485_))
+                                           ((and (##eq? _g226494_ 'lock:)
+                                                 (##eq? _g226483_
                                                         absent-value))
-                                            (_g223572_
-                                             (##cdr _g223576_)
-                                             _g223560_
-                                             _g223561_
-                                             _g223562_
-                                             _g223563_
-                                             (##car _g223576_)
-                                             _g223565_
-                                             _g223566_))
-                                           ((and (##eq? _g223575_ 'weak-keys:)
-                                                 (##eq? _g223565_
+                                            (_g226491_
+                                             (##cdr _g226495_)
+                                             _g226479_
+                                             _g226480_
+                                             _g226481_
+                                             _g226482_
+                                             (##car _g226495_)
+                                             _g226484_
+                                             _g226485_))
+                                           ((and (##eq? _g226494_ 'weak-keys:)
+                                                 (##eq? _g226484_
                                                         absent-value))
-                                            (_g223572_
-                                             (##cdr _g223576_)
-                                             _g223560_
-                                             _g223561_
-                                             _g223562_
-                                             _g223563_
-                                             _g223564_
-                                             (##car _g223576_)
-                                             _g223566_))
-                                           ((and (##eq? _g223575_
+                                            (_g226491_
+                                             (##cdr _g226495_)
+                                             _g226479_
+                                             _g226480_
+                                             _g226481_
+                                             _g226482_
+                                             _g226483_
+                                             (##car _g226495_)
+                                             _g226485_))
+                                           ((and (##eq? _g226494_
                                                         'weak-values:)
-                                                 (##eq? _g223566_
+                                                 (##eq? _g226485_
                                                         absent-value))
-                                            (_g223572_
-                                             (##cdr _g223576_)
-                                             _g223560_
-                                             _g223561_
-                                             _g223562_
-                                             _g223563_
-                                             _g223564_
-                                             _g223565_
-                                             (##car _g223576_)))
+                                            (_g226491_
+                                             (##cdr _g226495_)
+                                             _g226479_
+                                             _g226480_
+                                             _g226481_
+                                             _g226482_
+                                             _g226483_
+                                             _g226484_
+                                             (##car _g226495_)))
                                            (else
                                             (##apply keyword-dispatch
-                                                     _g223568_
-                                                     _g223567_
-                                                     _g223570_))))
-                                   (if _g223574_
+                                                     _g226487_
+                                                     _g226486_
+                                                     _g226489_))))
+                                   (if _g226493_
                                        (begin
-                                         (##set-cdr! _g223574_ '())
+                                         (##set-cdr! _g226493_ '())
                                          (##apply make-hash-table__%
                                                   #f
-                                                  _g223560_
-                                                  _g223561_
-                                                  _g223562_
-                                                  _g223563_
-                                                  _g223564_
-                                                  _g223565_
-                                                  _g223566_
-                                                  _g223570_))
+                                                  _g226479_
+                                                  _g226480_
+                                                  _g226481_
+                                                  _g226482_
+                                                  _g226483_
+                                                  _g226484_
+                                                  _g226485_
+                                                  _g226489_))
                                        (make-hash-table__%
                                         #f
-                                        _g223560_
-                                        _g223561_
-                                        _g223562_
-                                        _g223563_
-                                        _g223564_
-                                        _g223565_
-                                        _g223566_)))))
-                            ((or (##eq? (##car _g223573_) '#!key)
-                                 (##eq? (##car _g223573_) '#!rest))
+                                        _g226479_
+                                        _g226480_
+                                        _g226481_
+                                        _g226482_
+                                        _g226483_
+                                        _g226484_
+                                        _g226485_)))))
+                            ((or (##eq? (##car _g226492_) '#!key)
+                                 (##eq? (##car _g226492_) '#!rest))
                              (##apply keyword-dispatch
-                                      _g223568_
-                                      _g223567_
-                                      _g223570_))
-                            (else (_g223571_ (##cdr _g223573_) _g223573_))))
+                                      _g226487_
+                                      _g226486_
+                                      _g226489_))
+                            (else (_g226490_ (##cdr _g226492_) _g226492_))))
                     (##apply make-hash-table__%
-                             _g223568_
-                             (symbolic-table-ref _g223568_ 'size: absent-value)
-                             (symbolic-table-ref _g223568_ 'seed: absent-value)
-                             (symbolic-table-ref _g223568_ 'test: absent-value)
-                             (symbolic-table-ref _g223568_ 'hash: absent-value)
-                             (symbolic-table-ref _g223568_ 'lock: absent-value)
+                             _g226487_
+                             (symbolic-table-ref _g226487_ 'size: absent-value)
+                             (symbolic-table-ref _g226487_ 'seed: absent-value)
+                             (symbolic-table-ref _g226487_ 'test: absent-value)
+                             (symbolic-table-ref _g226487_ 'hash: absent-value)
+                             (symbolic-table-ref _g226487_ 'lock: absent-value)
                              (symbolic-table-ref
-                              _g223568_
+                              _g226487_
                               'weak-keys:
                               absent-value)
                              (symbolic-table-ref
-                              _g223568_
+                              _g226487_
                               'weak-values:
                               absent-value)
-                             (if (##eq? _g223570_ '#!missing-argument)
-                                 _g223569_
-                                 (##cons _g223570_ _g223569_)))))))
-      _g223567_))
+                             (if (##eq? _g226489_ '#!missing-argument)
+                                 _g226488_
+                                 (##cons _g226489_ _g226488_)))))))
+      _g226486_))
   (define make-hash-table
-    (lambda _%$%args214971215021%_
+    (lambda _%$%args217890217940%_
       (make-hash-table__@
        '#(weak-values:
           #f
@@ -5049,222 +5049,222 @@
           #f
           size:
           #f)
-       _%$%args214971215021%_)))
+       _%$%args217890217940%_)))
   (define __make-hash-table-eq::construct
-    (lambda (_%make214945%_ _%args214947%_)
-      (_%make214945%_
-       (let ((_g223421_ make-hash-storage)
-             (_g223422_ 'test:)
-             (_g223423_ eq?)
-             (_g223424_ _%args214947%_))
-         (if (list? _g223424_)
-             (##apply _g223421_ _g223422_ _g223423_ _g223424_)
-             (apply _g223421_ _g223422_ _g223423_ _g223424_))))))
+    (lambda (_%make217864%_ _%args217866%_)
+      (_%make217864%_
+       (let ((_g226340_ make-hash-storage)
+             (_g226341_ 'test:)
+             (_g226342_ eq?)
+             (_g226343_ _%args217866%_))
+         (if (list? _g226343_)
+             (##apply _g226340_ _g226341_ _g226342_ _g226343_)
+             (apply _g226340_ _g226341_ _g226342_ _g226343_))))))
   (define make-hash-table-eq
-    (lambda _%args214936%_
+    (lambda _%args217855%_
       (let ()
         (declare (not safe))
-        (__make-hash-table-eq::construct make-HashTable _%args214936%_))))
+        (__make-hash-table-eq::construct make-HashTable _%args217855%_))))
   (define __make-hash-table-eqv::construct
-    (lambda (_%make214918%_ _%args214920%_)
-      (_%make214918%_
-       (let ((_g223425_ make-hash-storage)
-             (_g223426_ 'test:)
-             (_g223427_ eqv?)
-             (_g223428_ _%args214920%_))
-         (if (list? _g223428_)
-             (##apply _g223425_ _g223426_ _g223427_ _g223428_)
-             (apply _g223425_ _g223426_ _g223427_ _g223428_))))))
+    (lambda (_%make217837%_ _%args217839%_)
+      (_%make217837%_
+       (let ((_g226344_ make-hash-storage)
+             (_g226345_ 'test:)
+             (_g226346_ eqv?)
+             (_g226347_ _%args217839%_))
+         (if (list? _g226347_)
+             (##apply _g226344_ _g226345_ _g226346_ _g226347_)
+             (apply _g226344_ _g226345_ _g226346_ _g226347_))))))
   (define make-hash-table-eqv
-    (lambda _%args214909%_
+    (lambda _%args217828%_
       (let ()
         (declare (not safe))
-        (__make-hash-table-eqv::construct make-HashTable _%args214909%_))))
+        (__make-hash-table-eqv::construct make-HashTable _%args217828%_))))
   (define __make-hash-table-immediate::construct
-    (lambda (_%make214891%_ _%args214893%_)
-      (_%make214891%_
-       (let ((_g223429_ make-hash-storage)
-             (_g223430_ 'test:)
-             (_g223431_ eq?)
-             (_g223432_ 'hash:)
-             (_g223433_ immediate-hash)
-             (_g223434_ _%args214893%_))
-         (if (list? _g223434_)
-             (##apply _g223429_
-                      _g223430_
-                      _g223431_
-                      _g223432_
-                      _g223433_
-                      _g223434_)
-             (apply _g223429_
-                    _g223430_
-                    _g223431_
-                    _g223432_
-                    _g223433_
-                    _g223434_))))))
+    (lambda (_%make217810%_ _%args217812%_)
+      (_%make217810%_
+       (let ((_g226348_ make-hash-storage)
+             (_g226349_ 'test:)
+             (_g226350_ eq?)
+             (_g226351_ 'hash:)
+             (_g226352_ immediate-hash)
+             (_g226353_ _%args217812%_))
+         (if (list? _g226353_)
+             (##apply _g226348_
+                      _g226349_
+                      _g226350_
+                      _g226351_
+                      _g226352_
+                      _g226353_)
+             (apply _g226348_
+                    _g226349_
+                    _g226350_
+                    _g226351_
+                    _g226352_
+                    _g226353_))))))
   (define make-hash-table-immediate
-    (lambda _%args214882%_
+    (lambda _%args217801%_
       (let ()
         (declare (not safe))
         (__make-hash-table-immediate::construct
          make-HashTable
-         _%args214882%_))))
+         _%args217801%_))))
   (define __make-hash-table-symbolic::construct
-    (lambda (_%make214864%_ _%args214866%_)
-      (_%make214864%_
-       (let ((_g223435_ make-hash-storage)
-             (_g223436_ 'test:)
-             (_g223437_ eq?)
-             (_g223438_ 'hash:)
-             (_g223439_ symbolic-hash)
-             (_g223440_ _%args214866%_))
-         (if (list? _g223440_)
-             (##apply _g223435_
-                      _g223436_
-                      _g223437_
-                      _g223438_
-                      _g223439_
-                      _g223440_)
-             (apply _g223435_
-                    _g223436_
-                    _g223437_
-                    _g223438_
-                    _g223439_
-                    _g223440_))))))
+    (lambda (_%make217783%_ _%args217785%_)
+      (_%make217783%_
+       (let ((_g226354_ make-hash-storage)
+             (_g226355_ 'test:)
+             (_g226356_ eq?)
+             (_g226357_ 'hash:)
+             (_g226358_ symbolic-hash)
+             (_g226359_ _%args217785%_))
+         (if (list? _g226359_)
+             (##apply _g226354_
+                      _g226355_
+                      _g226356_
+                      _g226357_
+                      _g226358_
+                      _g226359_)
+             (apply _g226354_
+                    _g226355_
+                    _g226356_
+                    _g226357_
+                    _g226358_
+                    _g226359_))))))
   (define make-hash-table-symbolic
-    (lambda _%args214856%_
+    (lambda _%args217775%_
       (let ()
         (declare (not safe))
         (__make-hash-table-symbolic::construct
          make-SymbolicTable
-         _%args214856%_))))
+         _%args217775%_))))
   (define __make-hash-table-string::construct
-    (lambda (_%make214838%_ _%args214840%_)
-      (_%make214838%_
-       (let ((_g223441_ make-hash-storage)
-             (_g223442_ 'test:)
-             (_g223443_ string=?)
-             (_g223444_ 'hash:)
-             (_g223445_ string-hash)
-             (_g223446_ _%args214840%_))
-         (if (list? _g223446_)
-             (##apply _g223441_
-                      _g223442_
-                      _g223443_
-                      _g223444_
-                      _g223445_
-                      _g223446_)
-             (apply _g223441_
-                    _g223442_
-                    _g223443_
-                    _g223444_
-                    _g223445_
-                    _g223446_))))))
+    (lambda (_%make217757%_ _%args217759%_)
+      (_%make217757%_
+       (let ((_g226360_ make-hash-storage)
+             (_g226361_ 'test:)
+             (_g226362_ string=?)
+             (_g226363_ 'hash:)
+             (_g226364_ string-hash)
+             (_g226365_ _%args217759%_))
+         (if (list? _g226365_)
+             (##apply _g226360_
+                      _g226361_
+                      _g226362_
+                      _g226363_
+                      _g226364_
+                      _g226365_)
+             (apply _g226360_
+                    _g226361_
+                    _g226362_
+                    _g226363_
+                    _g226364_
+                    _g226365_))))))
   (define make-hash-table-string
-    (lambda _%args214830%_
+    (lambda _%args217749%_
       (let ()
         (declare (not safe))
         (__make-hash-table-string::construct
          make-StringTable
-         _%args214830%_))))
+         _%args217749%_))))
   (define __list->hash-table!
-    (lambda (_%lst214718%_ _%h214719%_)
-      (let ((_%h214729%_ _%h214719%_))
+    (lambda (_%lst217637%_ _%h217638%_)
+      (let ((_%h217648%_ _%h217638%_))
         (for-each
-         (lambda (_%el214742%_)
-           (let* ((_%$%el214744214751%_ _%el214742%_)
-                  (_%$%E214746214755%_
+         (lambda (_%el217661%_)
+           (let* ((_%$%el217663217670%_ _%el217661%_)
+                  (_%$%E217665217674%_
                    (lambda ()
                      (let ()
                        (declare (not safe))
                        (error '"No clause matching"
-                              _%$%el214744214751%_
+                              _%$%el217663217670%_
                               '([k . v])))
                      '#!void))
-                  (_%$%K214747214818%_
-                   (lambda (_%v214758%_ _%k214759%_)
-                     (let* ((_%$%instance214760214762%_ _%h214729%_)
-                            (_%key214765%_ _%k214759%_)
-                            (_%value214768%_ _%v214758%_)
-                            (_%key214780%_
-                             (let ((_%owner214772%_ _%$%instance214760214762%_)
-                                   (_%candidate214774%_ _%key214765%_))
-                               ((let* ((_%obj214777%_ _%owner214772%_)
-                                       (__method223447
+                  (_%$%K217666217737%_
+                   (lambda (_%v217677%_ _%k217678%_)
+                     (let* ((_%$%instance217679217681%_ _%h217648%_)
+                            (_%key217684%_ _%k217678%_)
+                            (_%value217687%_ _%v217677%_)
+                            (_%key217699%_
+                             (let ((_%owner217691%_ _%$%instance217679217681%_)
+                                   (_%candidate217693%_ _%key217684%_))
+                               ((let* ((_%obj217696%_ _%owner217691%_)
+                                       (__method226366
                                         (let ()
                                           (##fast-call
                                            method-ref
-                                           _%obj214777%_
+                                           _%obj217696%_
                                            '|[:0:]#Table::check-argument-0|))))
-                                  (if __method223447
+                                  (if __method226366
                                       (let ()
                                         (declare (not safe))
-                                        (__method223447 _%obj214777%_))
+                                        (__method226366 _%obj217696%_))
                                       (begin
                                         (let ()
                                           (declare (not safe))
                                           (error '"Missing method"
-                                                 _%obj214777%_
+                                                 _%obj217696%_
                                                  '|[:0:]#Table::check-argument-0|))
                                         '#!void)))
-                                _%candidate214774%_)))
-                            (_%key214782%_ _%key214780%_)
-                            (_%value214804%_
-                             (let ((_%owner214796%_ _%$%instance214760214762%_)
-                                   (_%candidate214798%_ _%value214768%_))
-                               ((let* ((_%obj214801%_ _%owner214796%_)
-                                       (__method223448
+                                _%candidate217693%_)))
+                            (_%key217701%_ _%key217699%_)
+                            (_%value217723%_
+                             (let ((_%owner217715%_ _%$%instance217679217681%_)
+                                   (_%candidate217717%_ _%value217687%_))
+                               ((let* ((_%obj217720%_ _%owner217715%_)
+                                       (__method226367
                                         (let ()
                                           (##fast-call
                                            method-ref
-                                           _%obj214801%_
+                                           _%obj217720%_
                                            '|[:0:]#Table::check-argument-1|))))
-                                  (if __method223448
+                                  (if __method226367
                                       (let ()
                                         (declare (not safe))
-                                        (__method223448 _%obj214801%_))
+                                        (__method226367 _%obj217720%_))
                                       (begin
                                         (let ()
                                           (declare (not safe))
                                           (error '"Missing method"
-                                                 _%obj214801%_
+                                                 _%obj217720%_
                                                  '|[:0:]#Table::check-argument-1|))
                                         '#!void)))
-                                _%candidate214798%_)))
-                            (_%value214806%_ _%value214804%_))
+                                _%candidate217717%_)))
+                            (_%value217725%_ _%value217723%_))
                        (declare (not safe))
-                       (let ((_%object214810214815%_
+                       (let ((_%object217729217734%_
                               (##unchecked-structure-ref
-                               _%$%instance214760214762%_
+                               _%$%instance217679217681%_
                                '1
                                '#f
                                'set!))
-                             (_%method214811214816%_
+                             (_%method217730217735%_
                               (##unchecked-structure-ref
-                               _%$%instance214760214762%_
+                               _%$%instance217679217681%_
                                '9
                                '#f
                                'set!)))
-                         (_%method214811214816%_
-                          _%object214810214815%_
-                          _%key214782%_
-                          _%value214806%_))))))
-             (if (pair? _%$%el214744214751%_)
-                 (let ((_%$%hd214748214821%_ (##car _%$%el214744214751%_))
-                       (_%$%tl214749214823%_ (##cdr _%$%el214744214751%_)))
-                   (let* ((_%k214826%_ _%$%hd214748214821%_)
-                          (_%v214828%_ _%$%tl214749214823%_))
+                         (_%method217730217735%_
+                          _%object217729217734%_
+                          _%key217701%_
+                          _%value217725%_))))))
+             (if (pair? _%$%el217663217670%_)
+                 (let ((_%$%hd217667217740%_ (##car _%$%el217663217670%_))
+                       (_%$%tl217668217742%_ (##cdr _%$%el217663217670%_)))
+                   (let* ((_%k217745%_ _%$%hd217667217740%_)
+                          (_%v217747%_ _%$%tl217668217742%_))
                      (declare (not safe))
-                     (_%$%K214747214818%_ _%v214828%_ _%k214826%_)))
-                 (let () (declare (not safe)) (_%$%E214746214755%_)))))
-         _%lst214718%_)
-        _%h214729%_)))
+                     (_%$%K217666217737%_ _%v217747%_ _%k217745%_)))
+                 (let () (declare (not safe)) (_%$%E217665217674%_)))))
+         _%lst217637%_)
+        _%h217648%_)))
   (define list->hash-table!
-    (lambda (_%lst214691%_ _%h214692%_)
-      (if (##structure-instance-of? _%h214692%_ 'Table::template::t)
+    (lambda (_%lst217610%_ _%h217611%_)
+      (if (##structure-instance-of? _%h217611%_ 'Table::template::t)
           (let ()
             (declare (not safe))
-            (__list->hash-table! _%lst214691%_ _%h214692%_))
+            (__list->hash-table! _%lst217610%_ _%h217611%_))
           (begin
             (let ()
               (declare (not safe))
@@ -5275,177 +5275,177 @@
                'contract:
                '(Table::template? h)
                'value:
-               _%h214692%_))
+               _%h217611%_))
             '#!void))))
-  (define _%__$%fill-typed-alist!208273208290%_
-    (lambda (_%lst214608%_ _%h214609%_)
-      (let* ((_%lst214619%_ _%lst214608%_) (_%h214624%_ _%h214609%_))
+  (define _%__$%fill-typed-alist!211192211209%_
+    (lambda (_%lst217527%_ _%h217528%_)
+      (let* ((_%lst217538%_ _%lst217527%_) (_%h217543%_ _%h217528%_))
         (for-each
-         (lambda (_%el214635%_)
-           (let* ((_%$%el214642214649%_ _%el214635%_)
-                  (_%$%E214644214653%_
+         (lambda (_%el217554%_)
+           (let* ((_%$%el217561217568%_ _%el217554%_)
+                  (_%$%E217563217572%_
                    (lambda ()
                      (let ()
                        (declare (not safe))
                        (error '"No clause matching"
-                              _%$%el214642214649%_
+                              _%$%el217561217568%_
                               '([k . v])))
                      '#!void))
-                  (_%$%K214645214676%_
-                   (lambda (_%v214656%_ _%k214657%_)
-                     (let* ((_%$%self206424214659%_ _%h214624%_)
-                            (_%key214662%_ _%k214657%_)
-                            (_%value214665%_ _%v214656%_))
+                  (_%$%K217564217595%_
+                   (lambda (_%v217575%_ _%k217576%_)
+                     (let* ((_%$%self209343217578%_ _%h217543%_)
+                            (_%key217581%_ _%k217576%_)
+                            (_%value217584%_ _%v217575%_))
                        (declare (not safe))
-                       (let ((_%object214668214673%_
+                       (let ((_%object217587217592%_
                               (##unchecked-structure-ref
-                               _%$%self206424214659%_
+                               _%$%self209343217578%_
                                '1
                                '#f
                                'set!))
-                             (_%method214669214674%_
+                             (_%method217588217593%_
                               (##unchecked-structure-ref
-                               _%$%self206424214659%_
+                               _%$%self209343217578%_
                                '9
                                '#f
                                'set!)))
-                         (_%method214669214674%_
-                          _%object214668214673%_
-                          _%key214662%_
-                          _%value214665%_))))))
-             (let ((_%$%hd214646214679%_ (##car _%$%el214642214649%_))
-                   (_%$%tl214647214681%_ (##cdr _%$%el214642214649%_)))
-               (let* ((_%k214684%_ _%$%hd214646214679%_)
-                      (_%v214686%_ _%$%tl214647214681%_))
+                         (_%method217588217593%_
+                          _%object217587217592%_
+                          _%key217581%_
+                          _%value217584%_))))))
+             (let ((_%$%hd217565217598%_ (##car _%$%el217561217568%_))
+                   (_%$%tl217566217600%_ (##cdr _%$%el217561217568%_)))
+               (let* ((_%k217603%_ _%$%hd217565217598%_)
+                      (_%v217605%_ _%$%tl217566217600%_))
                  (declare (not safe))
-                 (_%$%K214645214676%_ _%v214686%_ _%k214684%_)))))
-         _%lst214619%_)
-        _%h214624%_)))
-  (define _%$%fill-typed-alist!208273208292%_
-    (lambda (_%lst214579%_ _%h214580%_)
-      (let* ((_%lst214590%_ _%lst214579%_) (_%h214595%_ _%h214580%_))
+                 (_%$%K217564217595%_ _%v217605%_ _%k217603%_)))))
+         _%lst217538%_)
+        _%h217543%_)))
+  (define _%$%fill-typed-alist!211192211211%_
+    (lambda (_%lst217498%_ _%h217499%_)
+      (let* ((_%lst217509%_ _%lst217498%_) (_%h217514%_ _%h217499%_))
         (declare (not safe))
-        (_%__$%fill-typed-alist!208273208290%_ _%lst214590%_ _%h214595%_))))
+        (_%__$%fill-typed-alist!211192211209%_ _%lst217509%_ _%h217514%_))))
   (define __plist->hash-table!
-    (lambda (_%lst214433%_ _%h214434%_)
-      (let ((_%h214444%_ _%h214434%_))
-        (let _%loop214457%_ ((_%rest214460%_ _%lst214433%_))
-          (let* ((_%$%rest214462214474%_ _%rest214460%_)
-                 (_%$%else214465214482%_
+    (lambda (_%lst217352%_ _%h217353%_)
+      (let ((_%h217363%_ _%h217353%_))
+        (let _%loop217376%_ ((_%rest217379%_ _%lst217352%_))
+          (let* ((_%$%rest217381217393%_ _%rest217379%_)
+                 (_%$%else217384217401%_
                   (lambda ()
                     (let ()
                       (declare (not safe))
                       (error '"bad property list -- uneven list"
-                             _%lst214433%_)))))
-            (let ((_%$%K214468214557%_
-                   (lambda (_%rest214493%_ _%v214494%_ _%k214495%_)
-                     (let* ((_%$%instance214496214498%_ _%h214444%_)
-                            (_%key214501%_ _%k214495%_)
-                            (_%value214504%_ _%v214494%_)
-                            (_%key214516%_
-                             (let ((_%owner214508%_ _%$%instance214496214498%_)
-                                   (_%candidate214510%_ _%key214501%_))
-                               ((let* ((_%obj214513%_ _%owner214508%_)
-                                       (__method223449
+                             _%lst217352%_)))))
+            (let ((_%$%K217387217476%_
+                   (lambda (_%rest217412%_ _%v217413%_ _%k217414%_)
+                     (let* ((_%$%instance217415217417%_ _%h217363%_)
+                            (_%key217420%_ _%k217414%_)
+                            (_%value217423%_ _%v217413%_)
+                            (_%key217435%_
+                             (let ((_%owner217427%_ _%$%instance217415217417%_)
+                                   (_%candidate217429%_ _%key217420%_))
+                               ((let* ((_%obj217432%_ _%owner217427%_)
+                                       (__method226368
                                         (let ()
                                           (##fast-call
                                            method-ref
-                                           _%obj214513%_
+                                           _%obj217432%_
                                            '|[:0:]#Table::check-argument-0|))))
-                                  (if __method223449
+                                  (if __method226368
                                       (let ()
                                         (declare (not safe))
-                                        (__method223449 _%obj214513%_))
+                                        (__method226368 _%obj217432%_))
                                       (begin
                                         (let ()
                                           (declare (not safe))
                                           (error '"Missing method"
-                                                 _%obj214513%_
+                                                 _%obj217432%_
                                                  '|[:0:]#Table::check-argument-0|))
                                         '#!void)))
-                                _%candidate214510%_)))
-                            (_%key214518%_ _%key214516%_)
-                            (_%value214543%_
-                             (let ((_%owner214535%_ _%$%instance214496214498%_)
-                                   (_%candidate214537%_ _%value214504%_))
-                               ((let* ((_%obj214540%_ _%owner214535%_)
-                                       (__method223450
+                                _%candidate217429%_)))
+                            (_%key217437%_ _%key217435%_)
+                            (_%value217462%_
+                             (let ((_%owner217454%_ _%$%instance217415217417%_)
+                                   (_%candidate217456%_ _%value217423%_))
+                               ((let* ((_%obj217459%_ _%owner217454%_)
+                                       (__method226369
                                         (let ()
                                           (##fast-call
                                            method-ref
-                                           _%obj214540%_
+                                           _%obj217459%_
                                            '|[:0:]#Table::check-argument-1|))))
-                                  (if __method223450
+                                  (if __method226369
                                       (let ()
                                         (declare (not safe))
-                                        (__method223450 _%obj214540%_))
+                                        (__method226369 _%obj217459%_))
                                       (begin
                                         (let ()
                                           (declare (not safe))
                                           (error '"Missing method"
-                                                 _%obj214540%_
+                                                 _%obj217459%_
                                                  '|[:0:]#Table::check-argument-1|))
                                         '#!void)))
-                                _%candidate214537%_)))
-                            (_%value214545%_ _%value214543%_))
+                                _%candidate217456%_)))
+                            (_%value217464%_ _%value217462%_))
                        (declare (not safe))
-                       (let ((_%object214549214554%_
+                       (let ((_%object217468217473%_
                               (##unchecked-structure-ref
-                               _%$%instance214496214498%_
+                               _%$%instance217415217417%_
                                '1
                                '#f
                                'set!))
-                             (_%method214550214555%_
+                             (_%method217469217474%_
                               (##unchecked-structure-ref
-                               _%$%instance214496214498%_
+                               _%$%instance217415217417%_
                                '9
                                '#f
                                'set!)))
-                         (_%method214550214555%_
-                          _%object214549214554%_
-                          _%key214518%_
-                          _%value214545%_)))
+                         (_%method217469217474%_
+                          _%object217468217473%_
+                          _%key217437%_
+                          _%value217464%_)))
                      (let ()
                        (declare (not safe))
-                       (_%loop214457%_ _%rest214493%_))))
-                  (_%$%K214467214487%_ (lambda () _%h214444%_)))
-              (let ((_%$%try-match214464214490%_
+                       (_%loop217376%_ _%rest217412%_))))
+                  (_%$%K217386217406%_ (lambda () _%h217363%_)))
+              (let ((_%$%try-match217383217409%_
                      (lambda ()
-                       (if (null? _%$%rest214462214474%_)
-                           (let () (declare (not safe)) (_%$%K214467214487%_))
+                       (if (null? _%$%rest217381217393%_)
+                           (let () (declare (not safe)) (_%$%K217386217406%_))
                            (let ()
                              (declare (not safe))
-                             (_%$%else214465214482%_))))))
-                (if (pair? _%$%rest214462214474%_)
-                    (let ((_%$%tl214470214562%_ (##cdr _%$%rest214462214474%_))
-                          (_%$%hd214469214560%_
-                           (##car _%$%rest214462214474%_)))
-                      (if (pair? _%$%tl214470214562%_)
-                          (let ((_%$%tl214472214569%_
-                                 (##cdr _%$%tl214470214562%_))
-                                (_%$%hd214471214567%_
-                                 (##car _%$%tl214470214562%_)))
-                            (let ((_%k214565%_ _%$%hd214469214560%_)
-                                  (_%v214572%_ _%$%hd214471214567%_)
-                                  (_%rest214574%_ _%$%tl214472214569%_))
+                             (_%$%else217384217401%_))))))
+                (if (pair? _%$%rest217381217393%_)
+                    (let ((_%$%tl217389217481%_ (##cdr _%$%rest217381217393%_))
+                          (_%$%hd217388217479%_
+                           (##car _%$%rest217381217393%_)))
+                      (if (pair? _%$%tl217389217481%_)
+                          (let ((_%$%tl217391217488%_
+                                 (##cdr _%$%tl217389217481%_))
+                                (_%$%hd217390217486%_
+                                 (##car _%$%tl217389217481%_)))
+                            (let ((_%k217484%_ _%$%hd217388217479%_)
+                                  (_%v217491%_ _%$%hd217390217486%_)
+                                  (_%rest217493%_ _%$%tl217391217488%_))
                               (let ()
                                 (declare (not safe))
-                                (_%$%K214468214557%_
-                                 _%rest214574%_
-                                 _%v214572%_
-                                 _%k214565%_))))
+                                (_%$%K217387217476%_
+                                 _%rest217493%_
+                                 _%v217491%_
+                                 _%k217484%_))))
                           (let ()
                             (declare (not safe))
-                            (_%$%else214465214482%_))))
+                            (_%$%else217384217401%_))))
                     (let ()
                       (declare (not safe))
-                      (_%$%try-match214464214490%_))))))))))
+                      (_%$%try-match217383217409%_))))))))))
   (define plist->hash-table!
-    (lambda (_%lst214406%_ _%h214407%_)
-      (if (##structure-instance-of? _%h214407%_ 'Table::template::t)
+    (lambda (_%lst217325%_ _%h217326%_)
+      (if (##structure-instance-of? _%h217326%_ 'Table::template::t)
           (let ()
             (declare (not safe))
-            (__plist->hash-table! _%lst214406%_ _%h214407%_))
+            (__plist->hash-table! _%lst217325%_ _%h217326%_))
           (begin
             (let ()
               (declare (not safe))
@@ -5456,363 +5456,363 @@
                'contract:
                '(Table::template? h)
                'value:
-               _%h214407%_))
+               _%h217326%_))
             '#!void))))
-  (define _%__$%fill-typed-plist!208294208311%_
-    (lambda (_%lst214300%_ _%h214301%_)
-      (let* ((_%lst214311%_ _%lst214300%_) (_%h214316%_ _%h214301%_))
-        (let _%loop214327%_ ((_%rest214330%_ _%lst214311%_))
-          (let* ((_%$%rest214332214344%_ _%rest214330%_)
-                 (_%$%else214335214352%_
+  (define _%__$%fill-typed-plist!211213211230%_
+    (lambda (_%lst217219%_ _%h217220%_)
+      (let* ((_%lst217230%_ _%lst217219%_) (_%h217235%_ _%h217220%_))
+        (let _%loop217246%_ ((_%rest217249%_ _%lst217230%_))
+          (let* ((_%$%rest217251217263%_ _%rest217249%_)
+                 (_%$%else217254217271%_
                   (lambda ()
                     (let ()
                       (declare (not safe))
                       (error '"bad property list -- uneven list"
-                             _%lst214311%_)))))
-            (let ((_%$%K214338214384%_
-                   (lambda (_%rest214363%_ _%v214364%_ _%k214365%_)
-                     (let* ((_%$%self206424214367%_ _%h214316%_)
-                            (_%key214370%_ _%k214365%_)
-                            (_%value214373%_ _%v214364%_))
+                             _%lst217230%_)))))
+            (let ((_%$%K217257217303%_
+                   (lambda (_%rest217282%_ _%v217283%_ _%k217284%_)
+                     (let* ((_%$%self209343217286%_ _%h217235%_)
+                            (_%key217289%_ _%k217284%_)
+                            (_%value217292%_ _%v217283%_))
                        (declare (not safe))
-                       (let ((_%object214376214381%_
+                       (let ((_%object217295217300%_
                               (##unchecked-structure-ref
-                               _%$%self206424214367%_
+                               _%$%self209343217286%_
                                '1
                                '#f
                                'set!))
-                             (_%method214377214382%_
+                             (_%method217296217301%_
                               (##unchecked-structure-ref
-                               _%$%self206424214367%_
+                               _%$%self209343217286%_
                                '9
                                '#f
                                'set!)))
-                         (_%method214377214382%_
-                          _%object214376214381%_
-                          _%key214370%_
-                          _%value214373%_)))
+                         (_%method217296217301%_
+                          _%object217295217300%_
+                          _%key217289%_
+                          _%value217292%_)))
                      (let ()
                        (declare (not safe))
-                       (_%loop214327%_ _%rest214363%_))))
-                  (_%$%K214337214357%_ (lambda () _%h214316%_)))
-              (let ((_%$%try-match214334214360%_
+                       (_%loop217246%_ _%rest217282%_))))
+                  (_%$%K217256217276%_ (lambda () _%h217235%_)))
+              (let ((_%$%try-match217253217279%_
                      (lambda ()
-                       (if (null? _%$%rest214332214344%_)
-                           (let () (declare (not safe)) (_%$%K214337214357%_))
+                       (if (null? _%$%rest217251217263%_)
+                           (let () (declare (not safe)) (_%$%K217256217276%_))
                            (let ()
                              (declare (not safe))
-                             (_%$%else214335214352%_))))))
-                (if (pair? _%$%rest214332214344%_)
-                    (let ((_%$%tl214340214389%_ (##cdr _%$%rest214332214344%_))
-                          (_%$%hd214339214387%_
-                           (##car _%$%rest214332214344%_)))
-                      (if (pair? _%$%tl214340214389%_)
-                          (let ((_%$%tl214342214396%_
-                                 (##cdr _%$%tl214340214389%_))
-                                (_%$%hd214341214394%_
-                                 (##car _%$%tl214340214389%_)))
-                            (let ((_%k214392%_ _%$%hd214339214387%_)
-                                  (_%v214399%_ _%$%hd214341214394%_)
-                                  (_%rest214401%_ _%$%tl214342214396%_))
+                             (_%$%else217254217271%_))))))
+                (if (pair? _%$%rest217251217263%_)
+                    (let ((_%$%tl217259217308%_ (##cdr _%$%rest217251217263%_))
+                          (_%$%hd217258217306%_
+                           (##car _%$%rest217251217263%_)))
+                      (if (pair? _%$%tl217259217308%_)
+                          (let ((_%$%tl217261217315%_
+                                 (##cdr _%$%tl217259217308%_))
+                                (_%$%hd217260217313%_
+                                 (##car _%$%tl217259217308%_)))
+                            (let ((_%k217311%_ _%$%hd217258217306%_)
+                                  (_%v217318%_ _%$%hd217260217313%_)
+                                  (_%rest217320%_ _%$%tl217261217315%_))
                               (let ()
                                 (declare (not safe))
-                                (_%$%K214338214384%_
-                                 _%rest214401%_
-                                 _%v214399%_
-                                 _%k214392%_))))
+                                (_%$%K217257217303%_
+                                 _%rest217320%_
+                                 _%v217318%_
+                                 _%k217311%_))))
                           (let ()
                             (declare (not safe))
-                            (_%$%else214335214352%_))))
+                            (_%$%else217254217271%_))))
                     (let ()
                       (declare (not safe))
-                      (_%$%try-match214334214360%_))))))))))
-  (define _%$%fill-typed-plist!208294208313%_
-    (lambda (_%lst214271%_ _%h214272%_)
-      (let* ((_%lst214282%_ _%lst214271%_) (_%h214287%_ _%h214272%_))
+                      (_%$%try-match217253217279%_))))))))))
+  (define _%$%fill-typed-plist!211213211232%_
+    (lambda (_%lst217190%_ _%h217191%_)
+      (let* ((_%lst217201%_ _%lst217190%_) (_%h217206%_ _%h217191%_))
         (declare (not safe))
-        (_%__$%fill-typed-plist!208294208311%_ _%lst214282%_ _%h214287%_))))
+        (_%__$%fill-typed-plist!211213211230%_ _%lst217201%_ _%h217206%_))))
   (define __list->hash-table
-    (lambda (_%lst214221%_ . _%args214222%_)
-      (let ((_%h214241%_
-             (let ((_g223451_ (##apply make-hash-storage _%args214222%_)))
-               (if (##structure-direct-instance-of? _g223451_ 'HashTable::t)
-                   _g223451_
+    (lambda (_%lst217140%_ . _%args217141%_)
+      (let ((_%h217160%_
+             (let ((_g226370_ (##apply make-hash-storage _%args217141%_)))
+               (if (##structure-direct-instance-of? _g226370_ 'HashTable::t)
+                   _g226370_
                    (let ()
                      (##fast-call
                       cast-adapt
                       HashTable::interface
-                      _g223451_))))))
-        (let* ((_%lst214252%_ _%lst214221%_) (_%h214255%_ _%h214241%_))
+                      _g226370_))))))
+        (let* ((_%lst217171%_ _%lst217140%_) (_%h217174%_ _%h217160%_))
           (declare (not safe))
-          (__list->hash-table! _%lst214252%_ _%h214255%_))
-        _%h214241%_)))
+          (__list->hash-table! _%lst217171%_ _%h217174%_))
+        _%h217160%_)))
   (define list->hash-table
-    (lambda (_%lst214200%_ . _%args214202%_)
-      (##apply __list->hash-table _%lst214200%_ _%args214202%_)))
+    (lambda (_%lst217119%_ . _%args217121%_)
+      (##apply __list->hash-table _%lst217119%_ _%args217121%_)))
   (define __list->hash-table-eq
-    (lambda (_%lst214153%_ . _%args214154%_)
-      (let ((_%h214173%_
-             (let ((_g223452_
-                    (##apply make-hash-storage 'test: eq? _%args214154%_)))
-               (if (##structure-direct-instance-of? _g223452_ 'HashTable::t)
-                   _g223452_
+    (lambda (_%lst217072%_ . _%args217073%_)
+      (let ((_%h217092%_
+             (let ((_g226371_
+                    (##apply make-hash-storage 'test: eq? _%args217073%_)))
+               (if (##structure-direct-instance-of? _g226371_ 'HashTable::t)
+                   _g226371_
                    (let ()
                      (##fast-call
                       cast-adapt
                       HashTable::interface
-                      _g223452_))))))
-        (let* ((_%lst214184%_ _%lst214153%_) (_%h214187%_ _%h214173%_))
+                      _g226371_))))))
+        (let* ((_%lst217103%_ _%lst217072%_) (_%h217106%_ _%h217092%_))
           (declare (not safe))
-          (__list->hash-table! _%lst214184%_ _%h214187%_))
-        _%h214173%_)))
+          (__list->hash-table! _%lst217103%_ _%h217106%_))
+        _%h217092%_)))
   (define list->hash-table-eq
-    (lambda (_%lst214132%_ . _%args214134%_)
-      (##apply __list->hash-table-eq _%lst214132%_ _%args214134%_)))
+    (lambda (_%lst217051%_ . _%args217053%_)
+      (##apply __list->hash-table-eq _%lst217051%_ _%args217053%_)))
   (define __list->hash-table-eqv
-    (lambda (_%lst214085%_ . _%args214086%_)
-      (let ((_%h214105%_
-             (let ((_g223453_
-                    (##apply make-hash-storage 'test: eqv? _%args214086%_)))
-               (if (##structure-direct-instance-of? _g223453_ 'HashTable::t)
-                   _g223453_
+    (lambda (_%lst217004%_ . _%args217005%_)
+      (let ((_%h217024%_
+             (let ((_g226372_
+                    (##apply make-hash-storage 'test: eqv? _%args217005%_)))
+               (if (##structure-direct-instance-of? _g226372_ 'HashTable::t)
+                   _g226372_
                    (let ()
                      (##fast-call
                       cast-adapt
                       HashTable::interface
-                      _g223453_))))))
-        (let* ((_%lst214116%_ _%lst214085%_) (_%h214119%_ _%h214105%_))
+                      _g226372_))))))
+        (let* ((_%lst217035%_ _%lst217004%_) (_%h217038%_ _%h217024%_))
           (declare (not safe))
-          (__list->hash-table! _%lst214116%_ _%h214119%_))
-        _%h214105%_)))
+          (__list->hash-table! _%lst217035%_ _%h217038%_))
+        _%h217024%_)))
   (define list->hash-table-eqv
-    (lambda (_%lst214064%_ . _%args214066%_)
-      (##apply __list->hash-table-eqv _%lst214064%_ _%args214066%_)))
+    (lambda (_%lst216983%_ . _%args216985%_)
+      (##apply __list->hash-table-eqv _%lst216983%_ _%args216985%_)))
   (define __list->hash-table-symbolic
-    (lambda (_%lst214017%_ . _%args214018%_)
-      (let ((_%h214037%_
-             (let ((_g223454_
+    (lambda (_%lst216936%_ . _%args216937%_)
+      (let ((_%h216956%_
+             (let ((_g226373_
                     (##apply make-hash-storage
                              'test:
                              eq?
                              'hash:
                              symbolic-hash
-                             _%args214018%_)))
+                             _%args216937%_)))
                (if (##structure-direct-instance-of?
-                    _g223454_
+                    _g226373_
                     'SymbolicTable::t)
-                   _g223454_
+                   _g226373_
                    (let ()
                      (##fast-call
                       cast-adapt
                       SymbolicTable::interface
-                      _g223454_))))))
-        (let* ((_%lst214048%_ _%lst214017%_) (_%h214051%_ _%h214037%_))
+                      _g226373_))))))
+        (let* ((_%lst216967%_ _%lst216936%_) (_%h216970%_ _%h216956%_))
           (declare (not safe))
-          (__list->hash-table! _%lst214048%_ _%h214051%_))
-        _%h214037%_)))
+          (__list->hash-table! _%lst216967%_ _%h216970%_))
+        _%h216956%_)))
   (define list->hash-table-symbolic
-    (lambda (_%lst213996%_ . _%args213998%_)
-      (##apply __list->hash-table-symbolic _%lst213996%_ _%args213998%_)))
+    (lambda (_%lst216915%_ . _%args216917%_)
+      (##apply __list->hash-table-symbolic _%lst216915%_ _%args216917%_)))
   (define __list->hash-table-string
-    (lambda (_%lst213949%_ . _%args213950%_)
-      (let ((_%h213969%_
-             (let ((_g223455_
+    (lambda (_%lst216868%_ . _%args216869%_)
+      (let ((_%h216888%_
+             (let ((_g226374_
                     (##apply make-hash-storage
                              'test:
                              string=?
                              'hash:
                              string-hash
-                             _%args213950%_)))
-               (if (##structure-direct-instance-of? _g223455_ 'StringTable::t)
-                   _g223455_
+                             _%args216869%_)))
+               (if (##structure-direct-instance-of? _g226374_ 'StringTable::t)
+                   _g226374_
                    (let ()
                      (##fast-call
                       cast-adapt
                       StringTable::interface
-                      _g223455_))))))
-        (let* ((_%lst213980%_ _%lst213949%_) (_%h213983%_ _%h213969%_))
+                      _g226374_))))))
+        (let* ((_%lst216899%_ _%lst216868%_) (_%h216902%_ _%h216888%_))
           (declare (not safe))
-          (__list->hash-table! _%lst213980%_ _%h213983%_))
-        _%h213969%_)))
+          (__list->hash-table! _%lst216899%_ _%h216902%_))
+        _%h216888%_)))
   (define list->hash-table-string
-    (lambda (_%lst213928%_ . _%args213930%_)
-      (##apply __list->hash-table-string _%lst213928%_ _%args213930%_)))
+    (lambda (_%lst216847%_ . _%args216849%_)
+      (##apply __list->hash-table-string _%lst216847%_ _%args216849%_)))
   (define __list->hash-table-immediate
-    (lambda (_%lst213881%_ . _%args213882%_)
-      (let ((_%h213901%_
-             (let ((_g223456_
+    (lambda (_%lst216800%_ . _%args216801%_)
+      (let ((_%h216820%_
+             (let ((_g226375_
                     (##apply make-hash-storage
                              'test:
                              eq?
                              'hash:
                              immediate-hash
-                             _%args213882%_)))
-               (if (##structure-direct-instance-of? _g223456_ 'HashTable::t)
-                   _g223456_
+                             _%args216801%_)))
+               (if (##structure-direct-instance-of? _g226375_ 'HashTable::t)
+                   _g226375_
                    (let ()
                      (##fast-call
                       cast-adapt
                       HashTable::interface
-                      _g223456_))))))
-        (let* ((_%lst213912%_ _%lst213881%_) (_%h213915%_ _%h213901%_))
+                      _g226375_))))))
+        (let* ((_%lst216831%_ _%lst216800%_) (_%h216834%_ _%h216820%_))
           (declare (not safe))
-          (__list->hash-table! _%lst213912%_ _%h213915%_))
-        _%h213901%_)))
+          (__list->hash-table! _%lst216831%_ _%h216834%_))
+        _%h216820%_)))
   (define list->hash-table-immediate
-    (lambda (_%lst213860%_ . _%args213862%_)
-      (##apply __list->hash-table-immediate _%lst213860%_ _%args213862%_)))
+    (lambda (_%lst216779%_ . _%args216781%_)
+      (##apply __list->hash-table-immediate _%lst216779%_ _%args216781%_)))
   (define __plist->hash-table
-    (lambda (_%lst213813%_ . _%args213814%_)
-      (let ((_%h213833%_
-             (let ((_g223457_ (##apply make-hash-storage _%args213814%_)))
-               (if (##structure-direct-instance-of? _g223457_ 'HashTable::t)
-                   _g223457_
+    (lambda (_%lst216732%_ . _%args216733%_)
+      (let ((_%h216752%_
+             (let ((_g226376_ (##apply make-hash-storage _%args216733%_)))
+               (if (##structure-direct-instance-of? _g226376_ 'HashTable::t)
+                   _g226376_
                    (let ()
                      (##fast-call
                       cast-adapt
                       HashTable::interface
-                      _g223457_))))))
-        (let* ((_%lst213844%_ _%lst213813%_) (_%h213847%_ _%h213833%_))
+                      _g226376_))))))
+        (let* ((_%lst216763%_ _%lst216732%_) (_%h216766%_ _%h216752%_))
           (declare (not safe))
-          (__plist->hash-table! _%lst213844%_ _%h213847%_))
-        _%h213833%_)))
+          (__plist->hash-table! _%lst216763%_ _%h216766%_))
+        _%h216752%_)))
   (define plist->hash-table
-    (lambda (_%lst213792%_ . _%args213794%_)
-      (##apply __plist->hash-table _%lst213792%_ _%args213794%_)))
+    (lambda (_%lst216711%_ . _%args216713%_)
+      (##apply __plist->hash-table _%lst216711%_ _%args216713%_)))
   (define __plist->hash-table-eq
-    (lambda (_%lst213745%_ . _%args213746%_)
-      (let ((_%h213765%_
-             (let ((_g223458_
-                    (##apply make-hash-storage 'test: eq? _%args213746%_)))
-               (if (##structure-direct-instance-of? _g223458_ 'HashTable::t)
-                   _g223458_
+    (lambda (_%lst216664%_ . _%args216665%_)
+      (let ((_%h216684%_
+             (let ((_g226377_
+                    (##apply make-hash-storage 'test: eq? _%args216665%_)))
+               (if (##structure-direct-instance-of? _g226377_ 'HashTable::t)
+                   _g226377_
                    (let ()
                      (##fast-call
                       cast-adapt
                       HashTable::interface
-                      _g223458_))))))
-        (let* ((_%lst213776%_ _%lst213745%_) (_%h213779%_ _%h213765%_))
+                      _g226377_))))))
+        (let* ((_%lst216695%_ _%lst216664%_) (_%h216698%_ _%h216684%_))
           (declare (not safe))
-          (__plist->hash-table! _%lst213776%_ _%h213779%_))
-        _%h213765%_)))
+          (__plist->hash-table! _%lst216695%_ _%h216698%_))
+        _%h216684%_)))
   (define plist->hash-table-eq
-    (lambda (_%lst213724%_ . _%args213726%_)
-      (##apply __plist->hash-table-eq _%lst213724%_ _%args213726%_)))
+    (lambda (_%lst216643%_ . _%args216645%_)
+      (##apply __plist->hash-table-eq _%lst216643%_ _%args216645%_)))
   (define __plist->hash-table-eqv
-    (lambda (_%lst213677%_ . _%args213678%_)
-      (let ((_%h213697%_
-             (let ((_g223459_
-                    (##apply make-hash-storage 'test: eqv? _%args213678%_)))
-               (if (##structure-direct-instance-of? _g223459_ 'HashTable::t)
-                   _g223459_
+    (lambda (_%lst216596%_ . _%args216597%_)
+      (let ((_%h216616%_
+             (let ((_g226378_
+                    (##apply make-hash-storage 'test: eqv? _%args216597%_)))
+               (if (##structure-direct-instance-of? _g226378_ 'HashTable::t)
+                   _g226378_
                    (let ()
                      (##fast-call
                       cast-adapt
                       HashTable::interface
-                      _g223459_))))))
-        (let* ((_%lst213708%_ _%lst213677%_) (_%h213711%_ _%h213697%_))
+                      _g226378_))))))
+        (let* ((_%lst216627%_ _%lst216596%_) (_%h216630%_ _%h216616%_))
           (declare (not safe))
-          (__plist->hash-table! _%lst213708%_ _%h213711%_))
-        _%h213697%_)))
+          (__plist->hash-table! _%lst216627%_ _%h216630%_))
+        _%h216616%_)))
   (define plist->hash-table-eqv
-    (lambda (_%lst213656%_ . _%args213658%_)
-      (##apply __plist->hash-table-eqv _%lst213656%_ _%args213658%_)))
+    (lambda (_%lst216575%_ . _%args216577%_)
+      (##apply __plist->hash-table-eqv _%lst216575%_ _%args216577%_)))
   (define __plist->hash-table-symbolic
-    (lambda (_%lst213609%_ . _%args213610%_)
-      (let ((_%h213629%_
-             (let ((_g223460_
+    (lambda (_%lst216528%_ . _%args216529%_)
+      (let ((_%h216548%_
+             (let ((_g226379_
                     (##apply make-hash-storage
                              'test:
                              eq?
                              'hash:
                              symbolic-hash
-                             _%args213610%_)))
+                             _%args216529%_)))
                (if (##structure-direct-instance-of?
-                    _g223460_
+                    _g226379_
                     'SymbolicTable::t)
-                   _g223460_
+                   _g226379_
                    (let ()
                      (##fast-call
                       cast-adapt
                       SymbolicTable::interface
-                      _g223460_))))))
-        (let* ((_%lst213640%_ _%lst213609%_) (_%h213643%_ _%h213629%_))
+                      _g226379_))))))
+        (let* ((_%lst216559%_ _%lst216528%_) (_%h216562%_ _%h216548%_))
           (declare (not safe))
-          (__plist->hash-table! _%lst213640%_ _%h213643%_))
-        _%h213629%_)))
+          (__plist->hash-table! _%lst216559%_ _%h216562%_))
+        _%h216548%_)))
   (define plist->hash-table-symbolic
-    (lambda (_%lst213588%_ . _%args213590%_)
-      (##apply __plist->hash-table-symbolic _%lst213588%_ _%args213590%_)))
+    (lambda (_%lst216507%_ . _%args216509%_)
+      (##apply __plist->hash-table-symbolic _%lst216507%_ _%args216509%_)))
   (define __plist->hash-table-string
-    (lambda (_%lst213541%_ . _%args213542%_)
-      (let ((_%h213561%_
-             (let ((_g223461_
+    (lambda (_%lst216460%_ . _%args216461%_)
+      (let ((_%h216480%_
+             (let ((_g226380_
                     (##apply make-hash-storage
                              'test:
                              string=?
                              'hash:
                              string-hash
-                             _%args213542%_)))
-               (if (##structure-direct-instance-of? _g223461_ 'StringTable::t)
-                   _g223461_
+                             _%args216461%_)))
+               (if (##structure-direct-instance-of? _g226380_ 'StringTable::t)
+                   _g226380_
                    (let ()
                      (##fast-call
                       cast-adapt
                       StringTable::interface
-                      _g223461_))))))
-        (let* ((_%lst213572%_ _%lst213541%_) (_%h213575%_ _%h213561%_))
+                      _g226380_))))))
+        (let* ((_%lst216491%_ _%lst216460%_) (_%h216494%_ _%h216480%_))
           (declare (not safe))
-          (__plist->hash-table! _%lst213572%_ _%h213575%_))
-        _%h213561%_)))
+          (__plist->hash-table! _%lst216491%_ _%h216494%_))
+        _%h216480%_)))
   (define plist->hash-table-string
-    (lambda (_%lst213520%_ . _%args213522%_)
-      (##apply __plist->hash-table-string _%lst213520%_ _%args213522%_)))
+    (lambda (_%lst216439%_ . _%args216441%_)
+      (##apply __plist->hash-table-string _%lst216439%_ _%args216441%_)))
   (define __plist->hash-table-immediate
-    (lambda (_%lst213473%_ . _%args213474%_)
-      (let ((_%h213493%_
-             (let ((_g223462_
+    (lambda (_%lst216392%_ . _%args216393%_)
+      (let ((_%h216412%_
+             (let ((_g226381_
                     (##apply make-hash-storage
                              'test:
                              eq?
                              'hash:
                              immediate-hash
-                             _%args213474%_)))
-               (if (##structure-direct-instance-of? _g223462_ 'HashTable::t)
-                   _g223462_
+                             _%args216393%_)))
+               (if (##structure-direct-instance-of? _g226381_ 'HashTable::t)
+                   _g226381_
                    (let ()
                      (##fast-call
                       cast-adapt
                       HashTable::interface
-                      _g223462_))))))
-        (let* ((_%lst213504%_ _%lst213473%_) (_%h213507%_ _%h213493%_))
+                      _g226381_))))))
+        (let* ((_%lst216423%_ _%lst216392%_) (_%h216426%_ _%h216412%_))
           (declare (not safe))
-          (__plist->hash-table! _%lst213504%_ _%h213507%_))
-        _%h213493%_)))
+          (__plist->hash-table! _%lst216423%_ _%h216426%_))
+        _%h216412%_)))
   (define plist->hash-table-immediate
-    (lambda (_%lst213452%_ . _%args213454%_)
-      (##apply __plist->hash-table-immediate _%lst213452%_ _%args213454%_)))
+    (lambda (_%lst216371%_ . _%args216373%_)
+      (##apply __plist->hash-table-immediate _%lst216371%_ _%args216373%_)))
   (define __hash-length
-    (lambda (_%h213416%_)
-      (let* ((_%h213426%_ _%h213416%_)
-             (_%$%instance213438213440%_ _%h213426%_))
+    (lambda (_%h216335%_)
+      (let* ((_%h216345%_ _%h216335%_)
+             (_%$%instance216357216359%_ _%h216345%_))
         (declare (not safe))
-        (let ((_%object213444213449%_
+        (let ((_%object216363216368%_
                (##unchecked-structure-ref
-                _%$%instance213438213440%_
+                _%$%instance216357216359%_
                 '1
                 '#f
                 'length))
-              (_%method213445213450%_
+              (_%method216364216369%_
                (##unchecked-structure-ref
-                _%$%instance213438213440%_
+                _%$%instance216357216359%_
                 '6
                 '#f
                 'length)))
-          (_%method213445213450%_ _%object213444213449%_)))))
+          (_%method216364216369%_ _%object216363216368%_)))))
   (define hash-length
-    (lambda (_%h213390%_)
-      (if (##structure-instance-of? _%h213390%_ 'Table::template::t)
-          (let () (declare (not safe)) (__hash-length _%h213390%_))
+    (lambda (_%h216309%_)
+      (if (##structure-instance-of? _%h216309%_ 'Table::template::t)
+          (let () (declare (not safe)) (__hash-length _%h216309%_))
           (begin
             (let ()
               (declare (not safe))
@@ -5823,76 +5823,76 @@
                'contract:
                '(Table::template? h)
                'value:
-               _%h213390%_))
+               _%h216309%_))
             '#!void))))
   (define __hash-ref__case0
-    (lambda (_%h213315%_ _%key213316%_)
-      (let* ((_%h213326%_ _%h213315%_)
-             (_%key213331%_ _%key213316%_)
-             (_%result213384%_
-              (let* ((_%$%instance213341213343%_ _%h213326%_)
-                     (_%key213346%_ _%key213331%_)
-                     (_%default213349%_ absent-obj)
-                     (_%key213361%_
-                      (let ((_%owner213353%_ _%$%instance213341213343%_)
-                            (_%candidate213355%_ _%key213346%_))
-                        _%candidate213355%_))
-                     (_%key213363%_ _%key213361%_)
-                     (_%default213373%_ _%default213349%_))
+    (lambda (_%h216234%_ _%key216235%_)
+      (let* ((_%h216245%_ _%h216234%_)
+             (_%key216250%_ _%key216235%_)
+             (_%result216303%_
+              (let* ((_%$%instance216260216262%_ _%h216245%_)
+                     (_%key216265%_ _%key216250%_)
+                     (_%default216268%_ absent-obj)
+                     (_%key216280%_
+                      (let ((_%owner216272%_ _%$%instance216260216262%_)
+                            (_%candidate216274%_ _%key216265%_))
+                        _%candidate216274%_))
+                     (_%key216282%_ _%key216280%_)
+                     (_%default216292%_ _%default216268%_))
                 (declare (not safe))
-                (let ((_%object213376213381%_
+                (let ((_%object216295216300%_
                        (##unchecked-structure-ref
-                        _%$%instance213341213343%_
+                        _%$%instance216260216262%_
                         '1
                         '#f
                         'ref))
-                      (_%method213377213382%_
+                      (_%method216296216301%_
                        (##unchecked-structure-ref
-                        _%$%instance213341213343%_
+                        _%$%instance216260216262%_
                         '8
                         '#f
                         'ref)))
-                  (_%method213377213382%_
-                   _%object213376213381%_
-                   _%key213363%_
-                   _%default213373%_)))))
-        (if (eq? _%result213384%_ (macro-absent-obj))
+                  (_%method216296216301%_
+                   _%object216295216300%_
+                   _%key216282%_
+                   _%default216292%_)))))
+        (if (eq? _%result216303%_ (macro-absent-obj))
             (raise-unbound-key-error
              'hash-ref
              '"unknown hash key"
              'hash:
-             _%h213326%_
+             _%h216245%_
              'key:
-             _%key213331%_)
-            _%result213384%_))))
+             _%key216250%_)
+            _%result216303%_))))
   (define hash-ref__case0
-    (lambda (_%h213273%_ _%key213274%_)
-      (if (##structure-instance-of? _%h213273%_ 'Table::template::t)
-          (let* ((_%key213290%_ _%key213274%_)
-                 (_%key213302%_
-                  (let ((_%owner213294%_ _%h213273%_)
-                        (_%candidate213296%_ _%key213290%_))
-                    ((let* ((_%obj213299%_ _%owner213294%_)
-                            (__method223463
+    (lambda (_%h216192%_ _%key216193%_)
+      (if (##structure-instance-of? _%h216192%_ 'Table::template::t)
+          (let* ((_%key216209%_ _%key216193%_)
+                 (_%key216221%_
+                  (let ((_%owner216213%_ _%h216192%_)
+                        (_%candidate216215%_ _%key216209%_))
+                    ((let* ((_%obj216218%_ _%owner216213%_)
+                            (__method226382
                              (let ()
                                (##fast-call
                                 method-ref
-                                _%obj213299%_
+                                _%obj216218%_
                                 '|[:0:]#Table::check-argument-0|))))
-                       (if __method223463
+                       (if __method226382
                            (let ()
                              (declare (not safe))
-                             (__method223463 _%obj213299%_))
+                             (__method226382 _%obj216218%_))
                            (begin
                              (let ()
                                (declare (not safe))
                                (error '"Missing method"
-                                      _%obj213299%_
+                                      _%obj216218%_
                                       '|[:0:]#Table::check-argument-0|))
                              '#!void)))
-                     _%candidate213296%_))))
+                     _%candidate216215%_))))
             (declare (not safe))
-            (__hash-ref__case0 _%h213273%_ _%key213302%_))
+            (__hash-ref__case0 _%h216192%_ _%key216221%_))
           (begin
             (let ()
               (declare (not safe))
@@ -5903,78 +5903,78 @@
                'contract:
                '(Table::template? h)
                'value:
-               _%h213273%_))
+               _%h216192%_))
             '#!void))))
   (define __hash-ref__case1
-    (lambda (_%h213193%_ _%key213194%_ _%default213195%_)
-      (let* ((_%h213205%_ _%h213193%_)
-             (_%key213210%_ _%key213194%_)
-             (_%default213213%_ _%default213195%_)
-             (_%value213266%_
-              (let* ((_%$%instance213223213225%_ _%h213205%_)
-                     (_%key213228%_ _%key213210%_)
-                     (_%default213231%_ _%default213213%_)
-                     (_%key213243%_
-                      (let ((_%owner213235%_ _%$%instance213223213225%_)
-                            (_%candidate213237%_ _%key213228%_))
-                        _%candidate213237%_))
-                     (_%key213245%_ _%key213243%_)
-                     (_%default213255%_ _%default213231%_))
+    (lambda (_%h216112%_ _%key216113%_ _%default216114%_)
+      (let* ((_%h216124%_ _%h216112%_)
+             (_%key216129%_ _%key216113%_)
+             (_%default216132%_ _%default216114%_)
+             (_%value216185%_
+              (let* ((_%$%instance216142216144%_ _%h216124%_)
+                     (_%key216147%_ _%key216129%_)
+                     (_%default216150%_ _%default216132%_)
+                     (_%key216162%_
+                      (let ((_%owner216154%_ _%$%instance216142216144%_)
+                            (_%candidate216156%_ _%key216147%_))
+                        _%candidate216156%_))
+                     (_%key216164%_ _%key216162%_)
+                     (_%default216174%_ _%default216150%_))
                 (declare (not safe))
-                (let ((_%object213258213263%_
+                (let ((_%object216177216182%_
                        (##unchecked-structure-ref
-                        _%$%instance213223213225%_
+                        _%$%instance216142216144%_
                         '1
                         '#f
                         'ref))
-                      (_%method213259213264%_
+                      (_%method216178216183%_
                        (##unchecked-structure-ref
-                        _%$%instance213223213225%_
+                        _%$%instance216142216144%_
                         '8
                         '#f
                         'ref)))
-                  (_%method213259213264%_
-                   _%object213258213263%_
-                   _%key213245%_
-                   _%default213255%_)))))
-        (if (eq? _%value213266%_ (macro-absent-obj))
+                  (_%method216178216183%_
+                   _%object216177216182%_
+                   _%key216164%_
+                   _%default216174%_)))))
+        (if (eq? _%value216185%_ (macro-absent-obj))
             (raise-unbound-key-error
              'hash-ref
              '"unknown hash key"
              'hash:
-             _%h213205%_
+             _%h216124%_
              'key:
-             _%key213210%_)
-            _%value213266%_))))
+             _%key216129%_)
+            _%value216185%_))))
   (define hash-ref__case1
-    (lambda (_%h213147%_ _%key213148%_ _%default213149%_)
-      (if (##structure-instance-of? _%h213147%_ 'Table::template::t)
-          (let* ((_%key213165%_ _%key213148%_)
-                 (_%default213168%_ _%default213149%_)
-                 (_%key213180%_
-                  (let ((_%owner213172%_ _%h213147%_)
-                        (_%candidate213174%_ _%key213165%_))
-                    ((let* ((_%obj213177%_ _%owner213172%_)
-                            (__method223464
+    (lambda (_%h216066%_ _%key216067%_ _%default216068%_)
+      (if (##structure-instance-of? _%h216066%_ 'Table::template::t)
+          (let* ((_%key216084%_ _%key216067%_)
+                 (_%default216087%_ _%default216068%_)
+                 (_%key216099%_
+                  (let ((_%owner216091%_ _%h216066%_)
+                        (_%candidate216093%_ _%key216084%_))
+                    ((let* ((_%obj216096%_ _%owner216091%_)
+                            (__method226383
                              (let ()
                                (##fast-call
                                 method-ref
-                                _%obj213177%_
+                                _%obj216096%_
                                 '|[:0:]#Table::check-argument-0|))))
-                       (if __method223464
+                       (if __method226383
                            (let ()
                              (declare (not safe))
-                             (__method223464 _%obj213177%_))
+                             (__method226383 _%obj216096%_))
                            (begin
                              (let ()
                                (declare (not safe))
                                (error '"Missing method"
-                                      _%obj213177%_
+                                      _%obj216096%_
                                       '|[:0:]#Table::check-argument-0|))
                              '#!void)))
-                     _%candidate213174%_))))
+                     _%candidate216093%_))))
             (declare (not safe))
-            (__hash-ref__case1 _%h213147%_ _%key213180%_ _%default213168%_))
+            (__hash-ref__case1 _%h216066%_ _%key216099%_ _%default216087%_))
           (begin
             (let ()
               (declare (not safe))
@@ -5985,37 +5985,37 @@
                'contract:
                '(Table::template? h)
                'value:
-               _%h213147%_))
+               _%h216066%_))
             '#!void))))
   (define hash-ref__0
-    (lambda (_%$%arg209697213063%_ _%$%arg209698213064%_)
-      (let* ((_%h213075%_ _%$%arg209697213063%_)
-             (_%key213078%_ _%$%arg209698213064%_))
-        (if (##structure-instance-of? _%h213075%_ 'Table::template::t)
-            (let ((_%key213099%_
-                   (let ((_%owner213091%_ _%h213075%_)
-                         (_%candidate213093%_ _%key213078%_))
-                     ((let* ((_%obj213096%_ _%owner213091%_)
-                             (__method223465
+    (lambda (_%$%arg212616215982%_ _%$%arg212617215983%_)
+      (let* ((_%h215994%_ _%$%arg212616215982%_)
+             (_%key215997%_ _%$%arg212617215983%_))
+        (if (##structure-instance-of? _%h215994%_ 'Table::template::t)
+            (let ((_%key216018%_
+                   (let ((_%owner216010%_ _%h215994%_)
+                         (_%candidate216012%_ _%key215997%_))
+                     ((let* ((_%obj216015%_ _%owner216010%_)
+                             (__method226384
                               (let ()
                                 (##fast-call
                                  method-ref
-                                 _%obj213096%_
+                                 _%obj216015%_
                                  '|[:0:]#Table::check-argument-0|))))
-                        (if __method223465
+                        (if __method226384
                             (let ()
                               (declare (not safe))
-                              (__method223465 _%obj213096%_))
+                              (__method226384 _%obj216015%_))
                             (begin
                               (let ()
                                 (declare (not safe))
                                 (error '"Missing method"
-                                       _%obj213096%_
+                                       _%obj216015%_
                                        '|[:0:]#Table::check-argument-0|))
                               '#!void)))
-                      _%candidate213093%_))))
+                      _%candidate216012%_))))
               (declare (not safe))
-              (__hash-ref__case0 _%h213075%_ _%key213099%_))
+              (__hash-ref__case0 _%h215994%_ _%key216018%_))
             (begin
               (let ()
                 (declare (not safe))
@@ -6026,38 +6026,38 @@
                  'contract:
                  '(Table::template? h)
                  'value:
-                 _%h213075%_))
+                 _%h215994%_))
               '#!void)))))
   (define hash-ref__1
-    (lambda (_%$%arg209699213101%_ _%$%arg209700213102%_ _%$%arg209701213103%_)
-      (let* ((_%h213113%_ _%$%arg209699213101%_)
-             (_%key213116%_ _%$%arg209700213102%_)
-             (_%default213119%_ _%$%arg209701213103%_))
-        (if (##structure-instance-of? _%h213113%_ 'Table::template::t)
-            (let ((_%key213141%_
-                   (let ((_%owner213133%_ _%h213113%_)
-                         (_%candidate213135%_ _%key213116%_))
-                     ((let* ((_%obj213138%_ _%owner213133%_)
-                             (__method223466
+    (lambda (_%$%arg212618216020%_ _%$%arg212619216021%_ _%$%arg212620216022%_)
+      (let* ((_%h216032%_ _%$%arg212618216020%_)
+             (_%key216035%_ _%$%arg212619216021%_)
+             (_%default216038%_ _%$%arg212620216022%_))
+        (if (##structure-instance-of? _%h216032%_ 'Table::template::t)
+            (let ((_%key216060%_
+                   (let ((_%owner216052%_ _%h216032%_)
+                         (_%candidate216054%_ _%key216035%_))
+                     ((let* ((_%obj216057%_ _%owner216052%_)
+                             (__method226385
                               (let ()
                                 (##fast-call
                                  method-ref
-                                 _%obj213138%_
+                                 _%obj216057%_
                                  '|[:0:]#Table::check-argument-0|))))
-                        (if __method223466
+                        (if __method226385
                             (let ()
                               (declare (not safe))
-                              (__method223466 _%obj213138%_))
+                              (__method226385 _%obj216057%_))
                             (begin
                               (let ()
                                 (declare (not safe))
                                 (error '"Missing method"
-                                       _%obj213138%_
+                                       _%obj216057%_
                                        '|[:0:]#Table::check-argument-0|))
                               '#!void)))
-                      _%candidate213135%_))))
+                      _%candidate216054%_))))
               (declare (not safe))
-              (__hash-ref__case1 _%h213113%_ _%key213141%_ _%default213119%_))
+              (__hash-ref__case1 _%h216032%_ _%key216060%_ _%default216038%_))
             (begin
               (let ()
                 (declare (not safe))
@@ -6068,71 +6068,71 @@
                  'contract:
                  '(Table::template? h)
                  'value:
-                 _%h213113%_))
+                 _%h216032%_))
               '#!void)))))
   (define hash-ref
-    (lambda (_g223577_ _g223578_ #!optional (_g223579_ '#!missing-argument))
-      (cond ((##eq? _g223579_ '#!missing-argument)
-             (hash-ref__0 _g223577_ _g223578_))
-            (else (hash-ref__1 _g223577_ _g223578_ _g223579_)))))
+    (lambda (_g226496_ _g226497_ #!optional (_g226498_ '#!missing-argument))
+      (cond ((##eq? _g226498_ '#!missing-argument)
+             (hash-ref__0 _g226496_ _g226497_))
+            (else (hash-ref__1 _g226496_ _g226497_ _g226498_)))))
   (define __hash-get
-    (lambda (_%h212990%_ _%key212991%_)
-      (let* ((_%h213001%_ _%h212990%_)
-             (_%key213006%_ _%key212991%_)
-             (_%$%instance213016213018%_ _%h213001%_)
-             (_%key213021%_ _%key213006%_)
-             (_%default213024%_ '#f)
-             (_%key213036%_
-              (let ((_%owner213028%_ _%$%instance213016213018%_)
-                    (_%candidate213030%_ _%key213021%_))
-                _%candidate213030%_))
-             (_%key213038%_ _%key213036%_)
-             (_%default213048%_ _%default213024%_))
+    (lambda (_%h215909%_ _%key215910%_)
+      (let* ((_%h215920%_ _%h215909%_)
+             (_%key215925%_ _%key215910%_)
+             (_%$%instance215935215937%_ _%h215920%_)
+             (_%key215940%_ _%key215925%_)
+             (_%default215943%_ '#f)
+             (_%key215955%_
+              (let ((_%owner215947%_ _%$%instance215935215937%_)
+                    (_%candidate215949%_ _%key215940%_))
+                _%candidate215949%_))
+             (_%key215957%_ _%key215955%_)
+             (_%default215967%_ _%default215943%_))
         (declare (not safe))
-        (let ((_%object213051213056%_
+        (let ((_%object215970215975%_
                (##unchecked-structure-ref
-                _%$%instance213016213018%_
+                _%$%instance215935215937%_
                 '1
                 '#f
                 'ref))
-              (_%method213052213057%_
+              (_%method215971215976%_
                (##unchecked-structure-ref
-                _%$%instance213016213018%_
+                _%$%instance215935215937%_
                 '8
                 '#f
                 'ref)))
-          (_%method213052213057%_
-           _%object213051213056%_
-           _%key213038%_
-           _%default213048%_)))))
+          (_%method215971215976%_
+           _%object215970215975%_
+           _%key215957%_
+           _%default215967%_)))))
   (define hash-get
-    (lambda (_%h212949%_ _%key212950%_)
-      (if (##structure-instance-of? _%h212949%_ 'Table::template::t)
-          (let* ((_%key212966%_ _%key212950%_)
-                 (_%key212978%_
-                  (let ((_%owner212970%_ _%h212949%_)
-                        (_%candidate212972%_ _%key212966%_))
-                    ((let* ((_%obj212975%_ _%owner212970%_)
-                            (__method223467
+    (lambda (_%h215868%_ _%key215869%_)
+      (if (##structure-instance-of? _%h215868%_ 'Table::template::t)
+          (let* ((_%key215885%_ _%key215869%_)
+                 (_%key215897%_
+                  (let ((_%owner215889%_ _%h215868%_)
+                        (_%candidate215891%_ _%key215885%_))
+                    ((let* ((_%obj215894%_ _%owner215889%_)
+                            (__method226386
                              (let ()
                                (##fast-call
                                 method-ref
-                                _%obj212975%_
+                                _%obj215894%_
                                 '|[:0:]#Table::check-argument-0|))))
-                       (if __method223467
+                       (if __method226386
                            (let ()
                              (declare (not safe))
-                             (__method223467 _%obj212975%_))
+                             (__method226386 _%obj215894%_))
                            (begin
                              (let ()
                                (declare (not safe))
                                (error '"Missing method"
-                                      _%obj212975%_
+                                      _%obj215894%_
                                       '|[:0:]#Table::check-argument-0|))
                              '#!void)))
-                     _%candidate212972%_))))
+                     _%candidate215891%_))))
             (declare (not safe))
-            (__hash-get _%h212949%_ _%key212978%_))
+            (__hash-get _%h215868%_ _%key215897%_))
           (begin
             (let ()
               (declare (not safe))
@@ -6143,94 +6143,95 @@
                'contract:
                '(Table::template? h)
                'value:
-               _%h212949%_))
+               _%h215868%_))
             '#!void))))
   (define __hash-put!
-    (lambda (_%h212862%_ _%key212863%_ _%value212864%_)
-      (let* ((_%h212874%_ _%h212862%_)
-             (_%key212879%_ _%key212863%_)
-             (_%value212882%_ _%value212864%_)
-             (_%$%instance212892212894%_ _%h212874%_)
-             (_%key212897%_ _%key212879%_)
-             (_%value212900%_ _%value212882%_)
-             (_%key212912%_
-              (let ((_%owner212904%_ _%$%instance212892212894%_)
-                    (_%candidate212906%_ _%key212897%_))
-                _%candidate212906%_))
-             (_%key212914%_ _%key212912%_)
-             (_%value212932%_
-              (let ((_%owner212924%_ _%$%instance212892212894%_)
-                    (_%candidate212926%_ _%value212900%_))
-                _%candidate212926%_))
-             (_%value212934%_ _%value212932%_))
-        (declare (not safe))
-        (let ((_%object212938212943%_
-               (##unchecked-structure-ref
-                _%$%instance212892212894%_
-                '1
-                '#f
-                'set!))
-              (_%method212939212944%_
-               (##unchecked-structure-ref
-                _%$%instance212892212894%_
-                '9
-                '#f
-                'set!)))
-          (_%method212939212944%_
-           _%object212938212943%_
-           _%key212914%_
-           _%value212934%_)))))
+    (lambda (_%h215781%_ _%key215782%_ _%value215783%_)
+      (let* ((_%h215793%_ _%h215781%_)
+             (_%key215798%_ _%key215782%_)
+             (_%value215801%_ _%value215783%_))
+        (let* ((_%$%instance215811215813%_ _%h215793%_)
+               (_%key215816%_ _%key215798%_)
+               (_%value215819%_ _%value215801%_)
+               (_%key215831%_
+                (let ((_%owner215823%_ _%$%instance215811215813%_)
+                      (_%candidate215825%_ _%key215816%_))
+                  _%candidate215825%_))
+               (_%key215833%_ _%key215831%_)
+               (_%value215851%_
+                (let ((_%owner215843%_ _%$%instance215811215813%_)
+                      (_%candidate215845%_ _%value215819%_))
+                  _%candidate215845%_))
+               (_%value215853%_ _%value215851%_))
+          (declare (not safe))
+          (let ((_%object215857215862%_
+                 (##unchecked-structure-ref
+                  _%$%instance215811215813%_
+                  '1
+                  '#f
+                  'set!))
+                (_%method215858215863%_
+                 (##unchecked-structure-ref
+                  _%$%instance215811215813%_
+                  '9
+                  '#f
+                  'set!)))
+            (_%method215858215863%_
+             _%object215857215862%_
+             _%key215833%_
+             _%value215853%_)))
+        '#!void)))
   (define hash-put!
-    (lambda (_%h212806%_ _%key212807%_ _%value212808%_)
-      (if (##structure-instance-of? _%h212806%_ 'Table::template::t)
-          (let* ((_%key212824%_ _%key212807%_)
-                 (_%value212827%_ _%value212808%_)
-                 (_%key212839%_
-                  (let ((_%owner212831%_ _%h212806%_)
-                        (_%candidate212833%_ _%key212824%_))
-                    ((let* ((_%obj212836%_ _%owner212831%_)
-                            (__method223468
+    (lambda (_%h215725%_ _%key215726%_ _%value215727%_)
+      (if (##structure-instance-of? _%h215725%_ 'Table::template::t)
+          (let* ((_%key215743%_ _%key215726%_)
+                 (_%value215746%_ _%value215727%_)
+                 (_%key215758%_
+                  (let ((_%owner215750%_ _%h215725%_)
+                        (_%candidate215752%_ _%key215743%_))
+                    ((let* ((_%obj215755%_ _%owner215750%_)
+                            (__method226387
                              (let ()
                                (##fast-call
                                 method-ref
-                                _%obj212836%_
+                                _%obj215755%_
                                 '|[:0:]#Table::check-argument-0|))))
-                       (if __method223468
+                       (if __method226387
                            (let ()
                              (declare (not safe))
-                             (__method223468 _%obj212836%_))
+                             (__method226387 _%obj215755%_))
                            (begin
                              (let ()
                                (declare (not safe))
                                (error '"Missing method"
-                                      _%obj212836%_
+                                      _%obj215755%_
                                       '|[:0:]#Table::check-argument-0|))
                              '#!void)))
-                     _%candidate212833%_)))
-                 (_%value212849%_
-                  (let ((_%owner212841%_ _%h212806%_)
-                        (_%candidate212843%_ _%value212827%_))
-                    ((let* ((_%obj212846%_ _%owner212841%_)
-                            (__method223469
+                     _%candidate215752%_)))
+                 (_%value215768%_
+                  (let ((_%owner215760%_ _%h215725%_)
+                        (_%candidate215762%_ _%value215746%_))
+                    ((let* ((_%obj215765%_ _%owner215760%_)
+                            (__method226388
                              (let ()
                                (##fast-call
                                 method-ref
-                                _%obj212846%_
+                                _%obj215765%_
                                 '|[:0:]#Table::check-argument-1|))))
-                       (if __method223469
+                       (if __method226388
                            (let ()
                              (declare (not safe))
-                             (__method223469 _%obj212846%_))
+                             (__method226388 _%obj215765%_))
                            (begin
                              (let ()
                                (declare (not safe))
                                (error '"Missing method"
-                                      _%obj212846%_
+                                      _%obj215765%_
                                       '|[:0:]#Table::check-argument-1|))
                              '#!void)))
-                     _%candidate212843%_))))
+                     _%candidate215762%_))))
             (declare (not safe))
-            (__hash-put! _%h212806%_ _%key212839%_ _%value212849%_))
+            (__hash-put! _%h215725%_ _%key215758%_ _%value215768%_))
           (begin
             (let ()
               (declare (not safe))
@@ -6241,122 +6242,123 @@
                'contract:
                '(Table::template? h)
                'value:
-               _%h212806%_))
+               _%h215725%_))
             '#!void))))
   (define __hash-update!__case0
-    (lambda (_%h212701%_ _%key212702%_ _%update212703%_)
-      (let* ((_%h212714%_ _%h212701%_)
-             (_%key212719%_ _%key212702%_)
-             (_%update212722%_ _%update212703%_)
-             (_%$%instance212732212735%_ _%h212714%_)
-             (_%key212738%_ _%key212719%_)
-             (_%proc212741%_ _%update212722%_)
-             (_%default212744%_ '#!void)
-             (_%key212756%_
-              (let ((_%owner212748%_ _%$%instance212732212735%_)
-                    (_%candidate212750%_ _%key212738%_))
-                _%candidate212750%_))
-             (_%key212758%_ _%key212756%_)
-             (_%proc212786%_
-              (begin
-                (let ((_%val212769%_ _%proc212741%_)) _%val212769%_)
-                (let ((_%owner212772%_ _%$%instance212732212735%_)
-                      (_%candidate212774%_ _%proc212741%_))
-                  _%candidate212774%_)))
-             (_%proc212788%_ _%proc212786%_)
-             (_%default212792%_ _%default212744%_))
-        (declare (not safe))
-        (let ((_%object212795212800%_
-               (##unchecked-structure-ref
-                _%$%instance212732212735%_
-                '1
-                '#f
-                'update!))
-              (_%method212796212801%_
-               (##unchecked-structure-ref
-                _%$%instance212732212735%_
-                '10
-                '#f
-                'update!)))
-          (_%method212796212801%_
-           _%object212795212800%_
-           _%key212758%_
-           _%proc212788%_
-           _%default212792%_)))))
+    (lambda (_%h215620%_ _%key215621%_ _%update215622%_)
+      (let* ((_%h215633%_ _%h215620%_)
+             (_%key215638%_ _%key215621%_)
+             (_%update215641%_ _%update215622%_))
+        (let* ((_%$%instance215651215654%_ _%h215633%_)
+               (_%key215657%_ _%key215638%_)
+               (_%proc215660%_ _%update215641%_)
+               (_%default215663%_ '#!void)
+               (_%key215675%_
+                (let ((_%owner215667%_ _%$%instance215651215654%_)
+                      (_%candidate215669%_ _%key215657%_))
+                  _%candidate215669%_))
+               (_%key215677%_ _%key215675%_)
+               (_%proc215705%_
+                (begin
+                  (let ((_%val215688%_ _%proc215660%_)) _%val215688%_)
+                  (let ((_%owner215691%_ _%$%instance215651215654%_)
+                        (_%candidate215693%_ _%proc215660%_))
+                    _%candidate215693%_)))
+               (_%proc215707%_ _%proc215705%_)
+               (_%default215711%_ _%default215663%_))
+          (declare (not safe))
+          (let ((_%object215714215719%_
+                 (##unchecked-structure-ref
+                  _%$%instance215651215654%_
+                  '1
+                  '#f
+                  'update!))
+                (_%method215715215720%_
+                 (##unchecked-structure-ref
+                  _%$%instance215651215654%_
+                  '10
+                  '#f
+                  'update!)))
+            (_%method215715215720%_
+             _%object215714215719%_
+             _%key215677%_
+             _%proc215707%_
+             _%default215711%_)))
+        '#!void)))
   (define hash-update!__case0
-    (lambda (_%h212635%_ _%key212636%_ _%update212637%_)
-      (if (##structure-instance-of? _%h212635%_ 'Table::template::t)
-          (let ((_%key212654%_ _%key212636%_))
-            (if (procedure? _%update212637%_)
-                (let* ((_%update212658%_ _%update212637%_)
-                       (_%key212671%_
-                        (let ((_%owner212663%_ _%h212635%_)
-                              (_%candidate212665%_ _%key212654%_))
-                          ((let* ((_%obj212668%_ _%owner212663%_)
-                                  (__method223470
+    (lambda (_%h215554%_ _%key215555%_ _%update215556%_)
+      (if (##structure-instance-of? _%h215554%_ 'Table::template::t)
+          (let ((_%key215573%_ _%key215555%_))
+            (if (procedure? _%update215556%_)
+                (let* ((_%update215577%_ _%update215556%_)
+                       (_%key215590%_
+                        (let ((_%owner215582%_ _%h215554%_)
+                              (_%candidate215584%_ _%key215573%_))
+                          ((let* ((_%obj215587%_ _%owner215582%_)
+                                  (__method226389
                                    (let ()
                                      (##fast-call
                                       method-ref
-                                      _%obj212668%_
+                                      _%obj215587%_
                                       '|[:0:]#Table::check-argument-0|))))
-                             (if __method223470
+                             (if __method226389
                                  (let ()
                                    (declare (not safe))
-                                   (__method223470 _%obj212668%_))
+                                   (__method226389 _%obj215587%_))
                                  (begin
                                    (let ()
                                      (declare (not safe))
                                      (error '"Missing method"
-                                            _%obj212668%_
+                                            _%obj215587%_
                                             '|[:0:]#Table::check-argument-0|))
                                    '#!void)))
-                           _%candidate212665%_)))
-                       (_%update212687%_
-                        (let ((_%owner212673%_ _%h212635%_)
-                              (_%candidate212675%_ _%update212658%_))
-                          (let ((_%check212681%_
-                                 (let* ((_%obj212678%_ _%owner212673%_)
-                                        (__method223471
+                           _%candidate215584%_)))
+                       (_%update215606%_
+                        (let ((_%owner215592%_ _%h215554%_)
+                              (_%candidate215594%_ _%update215577%_))
+                          (let ((_%check215600%_
+                                 (let* ((_%obj215597%_ _%owner215592%_)
+                                        (__method226390
                                          (let ()
                                            (##fast-call
                                             method-ref
-                                            _%obj212678%_
+                                            _%obj215597%_
                                             '|[:0:]#Table::check-argument-1|))))
-                                   (if __method223471
+                                   (if __method226390
                                        (let ()
                                          (declare (not safe))
-                                         (__method223471 _%obj212678%_))
+                                         (__method226390 _%obj215597%_))
                                        (begin
                                          (let ()
                                            (declare (not safe))
                                            (error '"Missing method"
-                                                  _%obj212678%_
+                                                  _%obj215597%_
                                                   '|[:0:]#Table::check-argument-1|))
                                          '#!void)))))
-                            (if (eq? _%check212681%_ identity)
-                                _%candidate212675%_
-                                (lambda (_%$%arg212646212684%_)
-                                  (_%check212681%_
+                            (if (eq? _%check215600%_ identity)
+                                _%candidate215594%_
+                                (lambda (_%$%arg215565215603%_)
+                                  (_%check215600%_
                                    (let ()
                                      (declare (not safe))
-                                     (_%candidate212675%_
-                                      _%$%arg212646212684%_)))))))))
+                                     (_%candidate215594%_
+                                      _%$%arg215565215603%_)))))))))
                   (declare (not safe))
                   (__hash-update!__case0
-                   _%h212635%_
-                   _%key212671%_
-                   _%update212687%_))
+                   _%h215554%_
+                   _%key215590%_
+                   _%update215606%_))
                 (begin
                   (let ()
                     (declare (not safe))
                     (raise-contract-violation-error
                      '"contract violation"
                      'context:
-                     '"\"gerbil/runtime/hash.ss\"@497.34-497.40"
+                     '"\"gerbil/runtime/hash.ss\"@498.34-498.40"
                      'contract:
                      'procedure?
                      'value:
-                     _%update212637%_))
+                     _%update215556%_))
                   '#!void)))
           (begin
             (let ()
@@ -6364,129 +6366,130 @@
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@497.6-497.7"
+               '"\"gerbil/runtime/hash.ss\"@498.6-498.7"
                'contract:
                '(Table::template? h)
                'value:
-               _%h212635%_))
+               _%h215554%_))
             '#!void))))
   (define __hash-update!__case1
-    (lambda (_%h212525%_ _%key212526%_ _%update212527%_ _%default212528%_)
-      (let* ((_%h212539%_ _%h212525%_)
-             (_%key212544%_ _%key212526%_)
-             (_%update212547%_ _%update212527%_)
-             (_%default212550%_ _%default212528%_)
-             (_%$%instance212560212563%_ _%h212539%_)
-             (_%key212566%_ _%key212544%_)
-             (_%proc212569%_ _%update212547%_)
-             (_%default212572%_ _%default212550%_)
-             (_%key212584%_
-              (let ((_%owner212576%_ _%$%instance212560212563%_)
-                    (_%candidate212578%_ _%key212566%_))
-                _%candidate212578%_))
-             (_%key212586%_ _%key212584%_)
-             (_%proc212614%_
-              (begin
-                (let ((_%val212597%_ _%proc212569%_)) _%val212597%_)
-                (let ((_%owner212600%_ _%$%instance212560212563%_)
-                      (_%candidate212602%_ _%proc212569%_))
-                  _%candidate212602%_)))
-             (_%proc212616%_ _%proc212614%_)
-             (_%default212620%_ _%default212572%_))
-        (declare (not safe))
-        (let ((_%object212623212628%_
-               (##unchecked-structure-ref
-                _%$%instance212560212563%_
-                '1
-                '#f
-                'update!))
-              (_%method212624212629%_
-               (##unchecked-structure-ref
-                _%$%instance212560212563%_
-                '10
-                '#f
-                'update!)))
-          (_%method212624212629%_
-           _%object212623212628%_
-           _%key212586%_
-           _%proc212616%_
-           _%default212620%_)))))
+    (lambda (_%h215444%_ _%key215445%_ _%update215446%_ _%default215447%_)
+      (let* ((_%h215458%_ _%h215444%_)
+             (_%key215463%_ _%key215445%_)
+             (_%update215466%_ _%update215446%_)
+             (_%default215469%_ _%default215447%_))
+        (let* ((_%$%instance215479215482%_ _%h215458%_)
+               (_%key215485%_ _%key215463%_)
+               (_%proc215488%_ _%update215466%_)
+               (_%default215491%_ _%default215469%_)
+               (_%key215503%_
+                (let ((_%owner215495%_ _%$%instance215479215482%_)
+                      (_%candidate215497%_ _%key215485%_))
+                  _%candidate215497%_))
+               (_%key215505%_ _%key215503%_)
+               (_%proc215533%_
+                (begin
+                  (let ((_%val215516%_ _%proc215488%_)) _%val215516%_)
+                  (let ((_%owner215519%_ _%$%instance215479215482%_)
+                        (_%candidate215521%_ _%proc215488%_))
+                    _%candidate215521%_)))
+               (_%proc215535%_ _%proc215533%_)
+               (_%default215539%_ _%default215491%_))
+          (declare (not safe))
+          (let ((_%object215542215547%_
+                 (##unchecked-structure-ref
+                  _%$%instance215479215482%_
+                  '1
+                  '#f
+                  'update!))
+                (_%method215543215548%_
+                 (##unchecked-structure-ref
+                  _%$%instance215479215482%_
+                  '10
+                  '#f
+                  'update!)))
+            (_%method215543215548%_
+             _%object215542215547%_
+             _%key215505%_
+             _%proc215535%_
+             _%default215539%_)))
+        '#!void)))
   (define hash-update!__case1
-    (lambda (_%h212455%_ _%key212456%_ _%update212457%_ _%default212458%_)
-      (if (##structure-instance-of? _%h212455%_ 'Table::template::t)
-          (let ((_%key212475%_ _%key212456%_))
-            (if (procedure? _%update212457%_)
-                (let* ((_%update212479%_ _%update212457%_)
-                       (_%default212483%_ _%default212458%_)
-                       (_%key212495%_
-                        (let ((_%owner212487%_ _%h212455%_)
-                              (_%candidate212489%_ _%key212475%_))
-                          ((let* ((_%obj212492%_ _%owner212487%_)
-                                  (__method223472
+    (lambda (_%h215374%_ _%key215375%_ _%update215376%_ _%default215377%_)
+      (if (##structure-instance-of? _%h215374%_ 'Table::template::t)
+          (let ((_%key215394%_ _%key215375%_))
+            (if (procedure? _%update215376%_)
+                (let* ((_%update215398%_ _%update215376%_)
+                       (_%default215402%_ _%default215377%_)
+                       (_%key215414%_
+                        (let ((_%owner215406%_ _%h215374%_)
+                              (_%candidate215408%_ _%key215394%_))
+                          ((let* ((_%obj215411%_ _%owner215406%_)
+                                  (__method226391
                                    (let ()
                                      (##fast-call
                                       method-ref
-                                      _%obj212492%_
+                                      _%obj215411%_
                                       '|[:0:]#Table::check-argument-0|))))
-                             (if __method223472
+                             (if __method226391
                                  (let ()
                                    (declare (not safe))
-                                   (__method223472 _%obj212492%_))
+                                   (__method226391 _%obj215411%_))
                                  (begin
                                    (let ()
                                      (declare (not safe))
                                      (error '"Missing method"
-                                            _%obj212492%_
+                                            _%obj215411%_
                                             '|[:0:]#Table::check-argument-0|))
                                    '#!void)))
-                           _%candidate212489%_)))
-                       (_%update212511%_
-                        (let ((_%owner212497%_ _%h212455%_)
-                              (_%candidate212499%_ _%update212479%_))
-                          (let ((_%check212505%_
-                                 (let* ((_%obj212502%_ _%owner212497%_)
-                                        (__method223473
+                           _%candidate215408%_)))
+                       (_%update215430%_
+                        (let ((_%owner215416%_ _%h215374%_)
+                              (_%candidate215418%_ _%update215398%_))
+                          (let ((_%check215424%_
+                                 (let* ((_%obj215421%_ _%owner215416%_)
+                                        (__method226392
                                          (let ()
                                            (##fast-call
                                             method-ref
-                                            _%obj212502%_
+                                            _%obj215421%_
                                             '|[:0:]#Table::check-argument-1|))))
-                                   (if __method223473
+                                   (if __method226392
                                        (let ()
                                          (declare (not safe))
-                                         (__method223473 _%obj212502%_))
+                                         (__method226392 _%obj215421%_))
                                        (begin
                                          (let ()
                                            (declare (not safe))
                                            (error '"Missing method"
-                                                  _%obj212502%_
+                                                  _%obj215421%_
                                                   '|[:0:]#Table::check-argument-1|))
                                          '#!void)))))
-                            (if (eq? _%check212505%_ identity)
-                                _%candidate212499%_
-                                (lambda (_%$%arg212467212508%_)
-                                  (_%check212505%_
+                            (if (eq? _%check215424%_ identity)
+                                _%candidate215418%_
+                                (lambda (_%$%arg215386215427%_)
+                                  (_%check215424%_
                                    (let ()
                                      (declare (not safe))
-                                     (_%candidate212499%_
-                                      _%$%arg212467212508%_)))))))))
+                                     (_%candidate215418%_
+                                      _%$%arg215386215427%_)))))))))
                   (declare (not safe))
                   (__hash-update!__case1
-                   _%h212455%_
-                   _%key212495%_
-                   _%update212511%_
-                   _%default212483%_))
+                   _%h215374%_
+                   _%key215414%_
+                   _%update215430%_
+                   _%default215402%_))
                 (begin
                   (let ()
                     (declare (not safe))
                     (raise-contract-violation-error
                      '"contract violation"
                      'context:
-                     '"\"gerbil/runtime/hash.ss\"@500.34-500.40"
+                     '"\"gerbil/runtime/hash.ss\"@502.34-502.40"
                      'contract:
                      'procedure?
                      'value:
-                     _%update212457%_))
+                     _%update215376%_))
                   '#!void)))
           (begin
             (let ()
@@ -6494,76 +6497,76 @@
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@500.6-500.7"
+               '"\"gerbil/runtime/hash.ss\"@502.6-502.7"
                'contract:
                '(Table::template? h)
                'value:
-               _%h212455%_))
+               _%h215374%_))
             '#!void))))
   (define hash-update!__0
-    (lambda (_%$%arg209925212325%_ _%$%arg209926212326%_ _%$%arg209927212327%_)
-      (let* ((_%h212338%_ _%$%arg209925212325%_)
-             (_%key212341%_ _%$%arg209926212326%_)
-             (_%update212344%_ _%$%arg209927212327%_))
-        (if (##structure-instance-of? _%h212338%_ 'Table::template::t)
-            (if (procedure? _%update212344%_)
-                (let* ((_%key212368%_
-                        (let ((_%owner212360%_ _%h212338%_)
-                              (_%candidate212362%_ _%key212341%_))
-                          ((let* ((_%obj212365%_ _%owner212360%_)
-                                  (__method223474
+    (lambda (_%$%arg212844215244%_ _%$%arg212845215245%_ _%$%arg212846215246%_)
+      (let* ((_%h215257%_ _%$%arg212844215244%_)
+             (_%key215260%_ _%$%arg212845215245%_)
+             (_%update215263%_ _%$%arg212846215246%_))
+        (if (##structure-instance-of? _%h215257%_ 'Table::template::t)
+            (if (procedure? _%update215263%_)
+                (let* ((_%key215287%_
+                        (let ((_%owner215279%_ _%h215257%_)
+                              (_%candidate215281%_ _%key215260%_))
+                          ((let* ((_%obj215284%_ _%owner215279%_)
+                                  (__method226393
                                    (let ()
                                      (##fast-call
                                       method-ref
-                                      _%obj212365%_
+                                      _%obj215284%_
                                       '|[:0:]#Table::check-argument-0|))))
-                             (if __method223474
+                             (if __method226393
                                  (let ()
                                    (declare (not safe))
-                                   (__method223474 _%obj212365%_))
+                                   (__method226393 _%obj215284%_))
                                  (begin
                                    (let ()
                                      (declare (not safe))
                                      (error '"Missing method"
-                                            _%obj212365%_
+                                            _%obj215284%_
                                             '|[:0:]#Table::check-argument-0|))
                                    '#!void)))
-                           _%candidate212362%_)))
-                       (_%update212384%_
-                        (let ((_%owner212370%_ _%h212338%_)
-                              (_%candidate212372%_ _%update212344%_))
-                          (let ((_%check212378%_
-                                 (let* ((_%obj212375%_ _%owner212370%_)
-                                        (__method223475
+                           _%candidate215281%_)))
+                       (_%update215303%_
+                        (let ((_%owner215289%_ _%h215257%_)
+                              (_%candidate215291%_ _%update215263%_))
+                          (let ((_%check215297%_
+                                 (let* ((_%obj215294%_ _%owner215289%_)
+                                        (__method226394
                                          (let ()
                                            (##fast-call
                                             method-ref
-                                            _%obj212375%_
+                                            _%obj215294%_
                                             '|[:0:]#Table::check-argument-1|))))
-                                   (if __method223475
+                                   (if __method226394
                                        (let ()
                                          (declare (not safe))
-                                         (__method223475 _%obj212375%_))
+                                         (__method226394 _%obj215294%_))
                                        (begin
                                          (let ()
                                            (declare (not safe))
                                            (error '"Missing method"
-                                                  _%obj212375%_
+                                                  _%obj215294%_
                                                   '|[:0:]#Table::check-argument-1|))
                                          '#!void)))))
-                            (if (eq? _%check212378%_ identity)
-                                _%candidate212372%_
-                                (lambda (_%$%arg212347212381%_)
-                                  (_%check212378%_
+                            (if (eq? _%check215297%_ identity)
+                                _%candidate215291%_
+                                (lambda (_%$%arg215266215300%_)
+                                  (_%check215297%_
                                    (let ()
                                      (declare (not safe))
-                                     (_%candidate212372%_
-                                      _%$%arg212347212381%_)))))))))
+                                     (_%candidate215291%_
+                                      _%$%arg215266215300%_)))))))))
                   (declare (not safe))
                   (__hash-update!__case0
-                   _%h212338%_
-                   _%key212368%_
-                   _%update212384%_))
+                   _%h215257%_
+                   _%key215287%_
+                   _%update215303%_))
                 (begin
                   (let ()
                     (declare (not safe))
@@ -6574,7 +6577,7 @@
                      'contract:
                      'procedure?
                      'value:
-                     _%update212344%_))
+                     _%update215263%_))
                   '#!void))
             (begin
               (let ()
@@ -6586,77 +6589,77 @@
                  'contract:
                  '(Table::template? h)
                  'value:
-                 _%h212338%_))
+                 _%h215257%_))
               '#!void)))))
   (define hash-update!__1
-    (lambda (_%$%arg209928212386%_
-             _%$%arg209929212387%_
-             _%$%arg209930212388%_
-             _%$%arg209931212389%_)
-      (let* ((_%h212399%_ _%$%arg209928212386%_)
-             (_%key212402%_ _%$%arg209929212387%_)
-             (_%update212405%_ _%$%arg209930212388%_)
-             (_%default212408%_ _%$%arg209931212389%_))
-        (if (##structure-instance-of? _%h212399%_ 'Table::template::t)
-            (if (procedure? _%update212405%_)
-                (let* ((_%key212433%_
-                        (let ((_%owner212425%_ _%h212399%_)
-                              (_%candidate212427%_ _%key212402%_))
-                          ((let* ((_%obj212430%_ _%owner212425%_)
-                                  (__method223476
+    (lambda (_%$%arg212847215305%_
+             _%$%arg212848215306%_
+             _%$%arg212849215307%_
+             _%$%arg212850215308%_)
+      (let* ((_%h215318%_ _%$%arg212847215305%_)
+             (_%key215321%_ _%$%arg212848215306%_)
+             (_%update215324%_ _%$%arg212849215307%_)
+             (_%default215327%_ _%$%arg212850215308%_))
+        (if (##structure-instance-of? _%h215318%_ 'Table::template::t)
+            (if (procedure? _%update215324%_)
+                (let* ((_%key215352%_
+                        (let ((_%owner215344%_ _%h215318%_)
+                              (_%candidate215346%_ _%key215321%_))
+                          ((let* ((_%obj215349%_ _%owner215344%_)
+                                  (__method226395
                                    (let ()
                                      (##fast-call
                                       method-ref
-                                      _%obj212430%_
+                                      _%obj215349%_
                                       '|[:0:]#Table::check-argument-0|))))
-                             (if __method223476
+                             (if __method226395
                                  (let ()
                                    (declare (not safe))
-                                   (__method223476 _%obj212430%_))
+                                   (__method226395 _%obj215349%_))
                                  (begin
                                    (let ()
                                      (declare (not safe))
                                      (error '"Missing method"
-                                            _%obj212430%_
+                                            _%obj215349%_
                                             '|[:0:]#Table::check-argument-0|))
                                    '#!void)))
-                           _%candidate212427%_)))
-                       (_%update212449%_
-                        (let ((_%owner212435%_ _%h212399%_)
-                              (_%candidate212437%_ _%update212405%_))
-                          (let ((_%check212443%_
-                                 (let* ((_%obj212440%_ _%owner212435%_)
-                                        (__method223477
+                           _%candidate215346%_)))
+                       (_%update215368%_
+                        (let ((_%owner215354%_ _%h215318%_)
+                              (_%candidate215356%_ _%update215324%_))
+                          (let ((_%check215362%_
+                                 (let* ((_%obj215359%_ _%owner215354%_)
+                                        (__method226396
                                          (let ()
                                            (##fast-call
                                             method-ref
-                                            _%obj212440%_
+                                            _%obj215359%_
                                             '|[:0:]#Table::check-argument-1|))))
-                                   (if __method223477
+                                   (if __method226396
                                        (let ()
                                          (declare (not safe))
-                                         (__method223477 _%obj212440%_))
+                                         (__method226396 _%obj215359%_))
                                        (begin
                                          (let ()
                                            (declare (not safe))
                                            (error '"Missing method"
-                                                  _%obj212440%_
+                                                  _%obj215359%_
                                                   '|[:0:]#Table::check-argument-1|))
                                          '#!void)))))
-                            (if (eq? _%check212443%_ identity)
-                                _%candidate212437%_
-                                (lambda (_%$%arg212411212446%_)
-                                  (_%check212443%_
+                            (if (eq? _%check215362%_ identity)
+                                _%candidate215356%_
+                                (lambda (_%$%arg215330215365%_)
+                                  (_%check215362%_
                                    (let ()
                                      (declare (not safe))
-                                     (_%candidate212437%_
-                                      _%$%arg212411212446%_)))))))))
+                                     (_%candidate215356%_
+                                      _%$%arg215330215365%_)))))))))
                   (declare (not safe))
                   (__hash-update!__case1
-                   _%h212399%_
-                   _%key212433%_
-                   _%update212449%_
-                   _%default212408%_))
+                   _%h215318%_
+                   _%key215352%_
+                   _%update215368%_
+                   _%default215327%_))
                 (begin
                   (let ()
                     (declare (not safe))
@@ -6667,7 +6670,7 @@
                      'contract:
                      'procedure?
                      'value:
-                     _%update212405%_))
+                     _%update215324%_))
                   '#!void))
             (begin
               (let ()
@@ -6679,278 +6682,278 @@
                  'contract:
                  '(Table::template? h)
                  'value:
-                 _%h212399%_))
+                 _%h215318%_))
               '#!void)))))
   (define hash-update!
-    (lambda (_g223580_
-             _g223581_
-             _g223582_
+    (lambda (_g226499_
+             _g226500_
+             _g226501_
              #!optional
-             (_g223583_ '#!missing-argument))
-      (cond ((##eq? _g223583_ '#!missing-argument)
-             (hash-update!__0 _g223580_ _g223581_ _g223582_))
-            (else (hash-update!__1 _g223580_ _g223581_ _g223582_ _g223583_)))))
+             (_g226502_ '#!missing-argument))
+      (cond ((##eq? _g226502_ '#!missing-argument)
+             (hash-update!__0 _g226499_ _g226500_ _g226501_))
+            (else (hash-update!__1 _g226499_ _g226500_ _g226501_ _g226502_)))))
   (define __hash-remove!
-    (lambda (_%h212259%_ _%key212260%_)
-      (let* ((_%h212270%_ _%h212259%_)
-             (_%key212275%_ _%key212260%_)
-             (_%$%instance212285212287%_ _%h212270%_)
-             (_%key212290%_ _%key212275%_)
-             (_%key212302%_
-              (let ((_%owner212294%_ _%$%instance212285212287%_)
-                    (_%candidate212296%_ _%key212290%_))
-                _%candidate212296%_))
-             (_%key212304%_ _%key212302%_))
-        (declare (not safe))
-        (let ((_%object212313212318%_
-               (##unchecked-structure-ref
-                _%$%instance212285212287%_
-                '1
-                '#f
-                'delete!))
-              (_%method212314212319%_
-               (##unchecked-structure-ref
-                _%$%instance212285212287%_
-                '4
-                '#f
-                'delete!)))
-          (_%method212314212319%_ _%object212313212318%_ _%key212304%_)))))
+    (lambda (_%h215178%_ _%key215179%_)
+      (let* ((_%h215189%_ _%h215178%_) (_%key215194%_ _%key215179%_))
+        (let* ((_%$%instance215204215206%_ _%h215189%_)
+               (_%key215209%_ _%key215194%_)
+               (_%key215221%_
+                (let ((_%owner215213%_ _%$%instance215204215206%_)
+                      (_%candidate215215%_ _%key215209%_))
+                  _%candidate215215%_))
+               (_%key215223%_ _%key215221%_))
+          (declare (not safe))
+          (let ((_%object215232215237%_
+                 (##unchecked-structure-ref
+                  _%$%instance215204215206%_
+                  '1
+                  '#f
+                  'delete!))
+                (_%method215233215238%_
+                 (##unchecked-structure-ref
+                  _%$%instance215204215206%_
+                  '4
+                  '#f
+                  'delete!)))
+            (_%method215233215238%_ _%object215232215237%_ _%key215223%_)))
+        '#!void)))
   (define hash-remove!
-    (lambda (_%h212218%_ _%key212219%_)
-      (if (##structure-instance-of? _%h212218%_ 'Table::template::t)
-          (let* ((_%key212235%_ _%key212219%_)
-                 (_%key212247%_
-                  (let ((_%owner212239%_ _%h212218%_)
-                        (_%candidate212241%_ _%key212235%_))
-                    ((let* ((_%obj212244%_ _%owner212239%_)
-                            (__method223478
+    (lambda (_%h215137%_ _%key215138%_)
+      (if (##structure-instance-of? _%h215137%_ 'Table::template::t)
+          (let* ((_%key215154%_ _%key215138%_)
+                 (_%key215166%_
+                  (let ((_%owner215158%_ _%h215137%_)
+                        (_%candidate215160%_ _%key215154%_))
+                    ((let* ((_%obj215163%_ _%owner215158%_)
+                            (__method226397
                              (let ()
                                (##fast-call
                                 method-ref
-                                _%obj212244%_
+                                _%obj215163%_
                                 '|[:0:]#Table::check-argument-0|))))
-                       (if __method223478
+                       (if __method226397
                            (let ()
                              (declare (not safe))
-                             (__method223478 _%obj212244%_))
+                             (__method226397 _%obj215163%_))
                            (begin
                              (let ()
                                (declare (not safe))
                                (error '"Missing method"
-                                      _%obj212244%_
+                                      _%obj215163%_
                                       '|[:0:]#Table::check-argument-0|))
                              '#!void)))
-                     _%candidate212241%_))))
+                     _%candidate215160%_))))
             (declare (not safe))
-            (__hash-remove! _%h212218%_ _%key212247%_))
+            (__hash-remove! _%h215137%_ _%key215166%_))
           (begin
             (let ()
               (declare (not safe))
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@504.27-504.28"
+               '"\"gerbil/runtime/hash.ss\"@507.27-507.28"
                'contract:
                '(Table::template? h)
                'value:
-               _%h212218%_))
+               _%h215137%_))
             '#!void))))
   (define __hash-key?
-    (lambda (_%h212146%_ _%key212147%_)
-      (let* ((_%h212157%_ _%h212146%_) (_%key212162%_ _%key212147%_))
-        (not (eq? (let* ((_%$%instance212172212174%_ _%h212157%_)
-                         (_%key212177%_ _%key212162%_)
-                         (_%default212180%_ absent-value)
-                         (_%key212192%_
-                          (let ((_%owner212184%_ _%$%instance212172212174%_)
-                                (_%candidate212186%_ _%key212177%_))
-                            _%candidate212186%_))
-                         (_%key212194%_ _%key212192%_)
-                         (_%default212204%_ _%default212180%_))
+    (lambda (_%h215065%_ _%key215066%_)
+      (let* ((_%h215076%_ _%h215065%_) (_%key215081%_ _%key215066%_))
+        (not (eq? (let* ((_%$%instance215091215093%_ _%h215076%_)
+                         (_%key215096%_ _%key215081%_)
+                         (_%default215099%_ absent-value)
+                         (_%key215111%_
+                          (let ((_%owner215103%_ _%$%instance215091215093%_)
+                                (_%candidate215105%_ _%key215096%_))
+                            _%candidate215105%_))
+                         (_%key215113%_ _%key215111%_)
+                         (_%default215123%_ _%default215099%_))
                     (declare (not safe))
-                    (let ((_%object212207212212%_
+                    (let ((_%object215126215131%_
                            (##unchecked-structure-ref
-                            _%$%instance212172212174%_
+                            _%$%instance215091215093%_
                             '1
                             '#f
                             'ref))
-                          (_%method212208212213%_
+                          (_%method215127215132%_
                            (##unchecked-structure-ref
-                            _%$%instance212172212174%_
+                            _%$%instance215091215093%_
                             '8
                             '#f
                             'ref)))
-                      (_%method212208212213%_
-                       _%object212207212212%_
-                       _%key212194%_
-                       _%default212204%_)))
+                      (_%method215127215132%_
+                       _%object215126215131%_
+                       _%key215113%_
+                       _%default215123%_)))
                   absent-value)))))
   (define hash-key?
-    (lambda (_%h212105%_ _%key212106%_)
-      (if (##structure-instance-of? _%h212105%_ 'Table::template::t)
-          (let* ((_%key212122%_ _%key212106%_)
-                 (_%key212134%_
-                  (let ((_%owner212126%_ _%h212105%_)
-                        (_%candidate212128%_ _%key212122%_))
-                    ((let* ((_%obj212131%_ _%owner212126%_)
-                            (__method223479
+    (lambda (_%h215024%_ _%key215025%_)
+      (if (##structure-instance-of? _%h215024%_ 'Table::template::t)
+          (let* ((_%key215041%_ _%key215025%_)
+                 (_%key215053%_
+                  (let ((_%owner215045%_ _%h215024%_)
+                        (_%candidate215047%_ _%key215041%_))
+                    ((let* ((_%obj215050%_ _%owner215045%_)
+                            (__method226398
                              (let ()
                                (##fast-call
                                 method-ref
-                                _%obj212131%_
+                                _%obj215050%_
                                 '|[:0:]#Table::check-argument-0|))))
-                       (if __method223479
+                       (if __method226398
                            (let ()
                              (declare (not safe))
-                             (__method223479 _%obj212131%_))
+                             (__method226398 _%obj215050%_))
                            (begin
                              (let ()
                                (declare (not safe))
                                (error '"Missing method"
-                                      _%obj212131%_
+                                      _%obj215050%_
                                       '|[:0:]#Table::check-argument-0|))
                              '#!void)))
-                     _%candidate212128%_))))
+                     _%candidate215047%_))))
             (declare (not safe))
-            (__hash-key? _%h212105%_ _%key212134%_))
+            (__hash-key? _%h215024%_ _%key215053%_))
           (begin
             (let ()
               (declare (not safe))
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@508.24-508.25"
+               '"\"gerbil/runtime/hash.ss\"@512.24-512.25"
                'contract:
                '(Table::template? h)
                'value:
-               _%h212105%_))
+               _%h215024%_))
             '#!void))))
   (define __hash->list
-    (lambda (_%h212043%_)
-      (let* ((_%h212053%_ _%h212043%_) (_%lst212066%_ '()))
-        (let* ((_%$%instance212067212069%_ _%h212053%_)
-               (_%proc212075%_
-                (lambda (_%k212072%_ _%v212073%_)
-                  (set! _%lst212066%_
-                        (cons (cons _%k212072%_ _%v212073%_) _%lst212066%_))))
-               (_%proc212082%_
-                (let ((_%val212079%_ _%proc212075%_)) _%val212079%_))
-               (_%proc212084%_ _%proc212082%_))
+    (lambda (_%h214962%_)
+      (let* ((_%h214972%_ _%h214962%_) (_%lst214985%_ '()))
+        (let* ((_%$%instance214986214988%_ _%h214972%_)
+               (_%proc214994%_
+                (lambda (_%k214991%_ _%v214992%_)
+                  (set! _%lst214985%_
+                        (cons (cons _%k214991%_ _%v214992%_) _%lst214985%_))))
+               (_%proc215001%_
+                (let ((_%val214998%_ _%proc214994%_)) _%val214998%_))
+               (_%proc215003%_ _%proc215001%_))
           (declare (not safe))
-          (let ((_%object212094212099%_
+          (let ((_%object215013215018%_
                  (##unchecked-structure-ref
-                  _%$%instance212067212069%_
+                  _%$%instance214986214988%_
                   '1
                   '#f
                   'for-each))
-                (_%method212095212100%_
+                (_%method215014215019%_
                  (##unchecked-structure-ref
-                  _%$%instance212067212069%_
+                  _%$%instance214986214988%_
                   '5
                   '#f
                   'for-each)))
-            (_%method212095212100%_ _%object212094212099%_ _%proc212084%_)))
-        _%lst212066%_)))
+            (_%method215014215019%_ _%object215013215018%_ _%proc215003%_)))
+        _%lst214985%_)))
   (define hash->list
-    (lambda (_%h212017%_)
-      (if (##structure-instance-of? _%h212017%_ 'Table::template::t)
-          (let () (declare (not safe)) (__hash->list _%h212017%_))
+    (lambda (_%h214936%_)
+      (if (##structure-instance-of? _%h214936%_ 'Table::template::t)
+          (let () (declare (not safe)) (__hash->list _%h214936%_))
           (begin
             (let ()
               (declare (not safe))
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@512.25-512.26"
+               '"\"gerbil/runtime/hash.ss\"@516.25-516.26"
                'contract:
                '(Table::template? h)
                'value:
-               _%h212017%_))
+               _%h214936%_))
             '#!void))))
   (define __hash->plist
-    (lambda (_%h211955%_)
-      (let* ((_%h211965%_ _%h211955%_) (_%lst211978%_ '()))
-        (let* ((_%$%instance211979211981%_ _%h211965%_)
-               (_%proc211987%_
-                (lambda (_%k211984%_ _%v211985%_)
-                  (set! _%lst211978%_
-                        (cons _%k211984%_ (cons _%v211985%_ _%lst211978%_)))))
-               (_%proc211994%_
-                (let ((_%val211991%_ _%proc211987%_)) _%val211991%_))
-               (_%proc211996%_ _%proc211994%_))
+    (lambda (_%h214874%_)
+      (let* ((_%h214884%_ _%h214874%_) (_%lst214897%_ '()))
+        (let* ((_%$%instance214898214900%_ _%h214884%_)
+               (_%proc214906%_
+                (lambda (_%k214903%_ _%v214904%_)
+                  (set! _%lst214897%_
+                        (cons _%k214903%_ (cons _%v214904%_ _%lst214897%_)))))
+               (_%proc214913%_
+                (let ((_%val214910%_ _%proc214906%_)) _%val214910%_))
+               (_%proc214915%_ _%proc214913%_))
           (declare (not safe))
-          (let ((_%object212006212011%_
+          (let ((_%object214925214930%_
                  (##unchecked-structure-ref
-                  _%$%instance211979211981%_
+                  _%$%instance214898214900%_
                   '1
                   '#f
                   'for-each))
-                (_%method212007212012%_
+                (_%method214926214931%_
                  (##unchecked-structure-ref
-                  _%$%instance211979211981%_
+                  _%$%instance214898214900%_
                   '5
                   '#f
                   'for-each)))
-            (_%method212007212012%_ _%object212006212011%_ _%proc211996%_)))
-        _%lst211978%_)))
+            (_%method214926214931%_ _%object214925214930%_ _%proc214915%_)))
+        _%lst214897%_)))
   (define hash->plist
-    (lambda (_%h211929%_)
-      (if (##structure-instance-of? _%h211929%_ 'Table::template::t)
-          (let () (declare (not safe)) (__hash->plist _%h211929%_))
+    (lambda (_%h214848%_)
+      (if (##structure-instance-of? _%h214848%_ 'Table::template::t)
+          (let () (declare (not safe)) (__hash->plist _%h214848%_))
           (begin
             (let ()
               (declare (not safe))
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@518.26-518.27"
+               '"\"gerbil/runtime/hash.ss\"@522.26-522.27"
                'contract:
                '(Table::template? h)
                'value:
-               _%h211929%_))
+               _%h214848%_))
             '#!void))))
   (define __hash-for-each
-    (lambda (_%proc211869%_ _%h211870%_)
-      (let* ((_%proc211880%_ _%proc211869%_)
-             (_%h211885%_ _%h211870%_)
-             (_%$%instance211895211897%_ _%h211885%_)
-             (_%proc211900%_ _%proc211880%_)
-             (_%proc211907%_
-              (let ((_%val211904%_ _%proc211900%_)) _%val211904%_))
-             (_%proc211909%_ _%proc211907%_))
-        (declare (not safe))
-        (let ((_%object211918211923%_
-               (##unchecked-structure-ref
-                _%$%instance211895211897%_
-                '1
-                '#f
-                'for-each))
-              (_%method211919211924%_
-               (##unchecked-structure-ref
-                _%$%instance211895211897%_
-                '5
-                '#f
-                'for-each)))
-          (_%method211919211924%_ _%object211918211923%_ _%proc211909%_)))))
+    (lambda (_%proc214788%_ _%h214789%_)
+      (let* ((_%proc214799%_ _%proc214788%_) (_%h214804%_ _%h214789%_))
+        (let* ((_%$%instance214814214816%_ _%h214804%_)
+               (_%proc214819%_ _%proc214799%_)
+               (_%proc214826%_
+                (let ((_%val214823%_ _%proc214819%_)) _%val214823%_))
+               (_%proc214828%_ _%proc214826%_))
+          (declare (not safe))
+          (let ((_%object214837214842%_
+                 (##unchecked-structure-ref
+                  _%$%instance214814214816%_
+                  '1
+                  '#f
+                  'for-each))
+                (_%method214838214843%_
+                 (##unchecked-structure-ref
+                  _%$%instance214814214816%_
+                  '5
+                  '#f
+                  'for-each)))
+            (_%method214838214843%_ _%object214837214842%_ _%proc214828%_)))
+        '#!void)))
   (define hash-for-each
-    (lambda (_%proc211837%_ _%h211838%_)
-      (if (procedure? _%proc211837%_)
-          (let ((_%proc211849%_ _%proc211837%_))
-            (if (##structure-instance-of? _%h211838%_ 'Table::template::t)
+    (lambda (_%proc214756%_ _%h214757%_)
+      (if (procedure? _%proc214756%_)
+          (let ((_%proc214768%_ _%proc214756%_))
+            (if (##structure-instance-of? _%h214757%_ 'Table::template::t)
                 (let ()
                   (declare (not safe))
-                  (__hash-for-each _%proc211849%_ _%h211838%_))
+                  (__hash-for-each _%proc214768%_ _%h214757%_))
                 (begin
                   (let ()
                     (declare (not safe))
                     (raise-contract-violation-error
                      '"contract violation"
                      'context:
-                     '"\"gerbil/runtime/hash.ss\"@524.51-524.52"
+                     '"\"gerbil/runtime/hash.ss\"@528.51-528.52"
                      'contract:
                      '(Table::template? h)
                      'value:
-                     _%h211838%_))
+                     _%h214757%_))
                   '#!void)))
           (begin
             (let ()
@@ -6958,62 +6961,62 @@
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@524.28-524.32"
+               '"\"gerbil/runtime/hash.ss\"@528.28-528.32"
                'contract:
                'procedure?
                'value:
-               _%proc211837%_))
+               _%proc214756%_))
             '#!void))))
   (define __hash-map
-    (lambda (_%proc211771%_ _%h211772%_)
-      (let* ((_%proc211782%_ _%proc211771%_)
-             (_%h211787%_ _%h211772%_)
-             (_%result211798%_ '()))
-        (let* ((_%$%instance211799211801%_ _%h211787%_)
-               (_%proc211807%_
-                (lambda (_%k211804%_ _%v211805%_)
-                  (set! _%result211798%_
+    (lambda (_%proc214690%_ _%h214691%_)
+      (let* ((_%proc214701%_ _%proc214690%_)
+             (_%h214706%_ _%h214691%_)
+             (_%result214717%_ '()))
+        (let* ((_%$%instance214718214720%_ _%h214706%_)
+               (_%proc214726%_
+                (lambda (_%k214723%_ _%v214724%_)
+                  (set! _%result214717%_
                         (cons (let ()
                                 (declare (not safe))
-                                (_%proc211782%_ _%k211804%_ _%v211805%_))
-                              _%result211798%_))))
-               (_%proc211814%_
-                (let ((_%val211811%_ _%proc211807%_)) _%val211811%_))
-               (_%proc211816%_ _%proc211814%_))
+                                (_%proc214701%_ _%k214723%_ _%v214724%_))
+                              _%result214717%_))))
+               (_%proc214733%_
+                (let ((_%val214730%_ _%proc214726%_)) _%val214730%_))
+               (_%proc214735%_ _%proc214733%_))
           (declare (not safe))
-          (let ((_%object211826211831%_
+          (let ((_%object214745214750%_
                  (##unchecked-structure-ref
-                  _%$%instance211799211801%_
+                  _%$%instance214718214720%_
                   '1
                   '#f
                   'for-each))
-                (_%method211827211832%_
+                (_%method214746214751%_
                  (##unchecked-structure-ref
-                  _%$%instance211799211801%_
+                  _%$%instance214718214720%_
                   '5
                   '#f
                   'for-each)))
-            (_%method211827211832%_ _%object211826211831%_ _%proc211816%_)))
-        _%result211798%_)))
+            (_%method214746214751%_ _%object214745214750%_ _%proc214735%_)))
+        _%result214717%_)))
   (define hash-map
-    (lambda (_%proc211738%_ _%h211739%_)
-      (if (procedure? _%proc211738%_)
-          (let ((_%proc211750%_ _%proc211738%_))
-            (if (##structure-instance-of? _%h211739%_ 'Table::template::t)
+    (lambda (_%proc214657%_ _%h214658%_)
+      (if (procedure? _%proc214657%_)
+          (let ((_%proc214669%_ _%proc214657%_))
+            (if (##structure-instance-of? _%h214658%_ 'Table::template::t)
                 (let ()
                   (declare (not safe))
-                  (__hash-map _%proc211750%_ _%h211739%_))
+                  (__hash-map _%proc214669%_ _%h214658%_))
                 (begin
                   (let ()
                     (declare (not safe))
                     (raise-contract-violation-error
                      '"contract violation"
                      'context:
-                     '"\"gerbil/runtime/hash.ss\"@528.47-528.48"
+                     '"\"gerbil/runtime/hash.ss\"@533.47-533.48"
                      'contract:
                      '(Table::template? h)
                      'value:
-                     _%h211739%_))
+                     _%h214658%_))
                   '#!void)))
           (begin
             (let ()
@@ -7021,65 +7024,65 @@
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@528.25-528.29"
+               '"\"gerbil/runtime/hash.ss\"@533.25-533.29"
                'contract:
                'procedure?
                'value:
-               _%proc211738%_))
+               _%proc214657%_))
             '#!void))))
   (define __hash-fold
-    (lambda (_%proc211667%_ _%iv211668%_ _%h211669%_)
-      (let* ((_%proc211679%_ _%proc211667%_)
-             (_%iv211684%_ _%iv211668%_)
-             (_%h211687%_ _%h211669%_)
-             (_%result211698%_ _%iv211684%_))
-        (let* ((_%$%instance211702211704%_ _%h211687%_)
-               (_%proc211710%_
-                (lambda (_%k211707%_ _%v211708%_)
-                  (set! _%result211698%_
+    (lambda (_%proc214586%_ _%iv214587%_ _%h214588%_)
+      (let* ((_%proc214598%_ _%proc214586%_)
+             (_%iv214603%_ _%iv214587%_)
+             (_%h214606%_ _%h214588%_)
+             (_%result214617%_ _%iv214603%_))
+        (let* ((_%$%instance214621214623%_ _%h214606%_)
+               (_%proc214629%_
+                (lambda (_%k214626%_ _%v214627%_)
+                  (set! _%result214617%_
                         (let ()
                           (declare (not safe))
-                          (_%proc211679%_
-                           _%k211707%_
-                           _%v211708%_
-                           _%result211698%_)))))
-               (_%proc211717%_
-                (let ((_%val211714%_ _%proc211710%_)) _%val211714%_))
-               (_%proc211719%_ _%proc211717%_))
+                          (_%proc214598%_
+                           _%k214626%_
+                           _%v214627%_
+                           _%result214617%_)))))
+               (_%proc214636%_
+                (let ((_%val214633%_ _%proc214629%_)) _%val214633%_))
+               (_%proc214638%_ _%proc214636%_))
           (declare (not safe))
-          (let ((_%object211726211731%_
+          (let ((_%object214645214650%_
                  (##unchecked-structure-ref
-                  _%$%instance211702211704%_
+                  _%$%instance214621214623%_
                   '1
                   '#f
                   'for-each))
-                (_%method211727211732%_
+                (_%method214646214651%_
                  (##unchecked-structure-ref
-                  _%$%instance211702211704%_
+                  _%$%instance214621214623%_
                   '5
                   '#f
                   'for-each)))
-            (_%method211727211732%_ _%object211726211731%_ _%proc211719%_)))
-        _%result211698%_)))
+            (_%method214646214651%_ _%object214645214650%_ _%proc214638%_)))
+        _%result214617%_)))
   (define hash-fold
-    (lambda (_%proc211629%_ _%iv211630%_ _%h211631%_)
-      (if (procedure? _%proc211629%_)
-          (let* ((_%proc211642%_ _%proc211629%_) (_%iv211648%_ _%iv211630%_))
-            (if (##structure-instance-of? _%h211631%_ 'Table::template::t)
+    (lambda (_%proc214548%_ _%iv214549%_ _%h214550%_)
+      (if (procedure? _%proc214548%_)
+          (let* ((_%proc214561%_ _%proc214548%_) (_%iv214567%_ _%iv214549%_))
+            (if (##structure-instance-of? _%h214550%_ 'Table::template::t)
                 (let ()
                   (declare (not safe))
-                  (__hash-fold _%proc211642%_ _%iv211648%_ _%h211631%_))
+                  (__hash-fold _%proc214561%_ _%iv214567%_ _%h214550%_))
                 (begin
                   (let ()
                     (declare (not safe))
                     (raise-contract-violation-error
                      '"contract violation"
                      'context:
-                     '"\"gerbil/runtime/hash.ss\"@534.67-534.68"
+                     '"\"gerbil/runtime/hash.ss\"@539.67-539.68"
                      'contract:
                      '(Table::template? h)
                      'value:
-                     _%h211631%_))
+                     _%h214550%_))
                   '#!void)))
           (begin
             (let ()
@@ -7087,43 +7090,43 @@
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@534.28-534.32"
+               '"\"gerbil/runtime/hash.ss\"@539.28-539.32"
                'contract:
                'procedure?
                'value:
-               _%proc211629%_))
+               _%proc214548%_))
             '#!void))))
   (define __hash-find__case0
-    (lambda (_%proc211564%_ _%h211565%_)
-      (let* ((_%proc211575%_ _%proc211564%_)
-             (_%h211580%_ _%h211565%_)
-             (_%proc211602%_ _%proc211575%_)
-             (_%h211605%_ _%h211580%_)
-             (_%default-value211608%_ '#f))
+    (lambda (_%proc214483%_ _%h214484%_)
+      (let* ((_%proc214494%_ _%proc214483%_)
+             (_%h214499%_ _%h214484%_)
+             (_%proc214521%_ _%proc214494%_)
+             (_%h214524%_ _%h214499%_)
+             (_%default-value214527%_ '#f))
         (declare (not safe))
         (__hash-find__case1
-         _%proc211602%_
-         _%h211605%_
-         _%default-value211608%_))))
+         _%proc214521%_
+         _%h214524%_
+         _%default-value214527%_))))
   (define hash-find__case0
-    (lambda (_%proc211530%_ _%h211531%_)
-      (if (procedure? _%proc211530%_)
-          (let ((_%proc211542%_ _%proc211530%_))
-            (if (##structure-instance-of? _%h211531%_ 'Table::template::t)
+    (lambda (_%proc214449%_ _%h214450%_)
+      (if (procedure? _%proc214449%_)
+          (let ((_%proc214461%_ _%proc214449%_))
+            (if (##structure-instance-of? _%h214450%_ 'Table::template::t)
                 (let ()
                   (declare (not safe))
-                  (__hash-find__case0 _%proc211542%_ _%h211531%_))
+                  (__hash-find__case0 _%proc214461%_ _%h214450%_))
                 (begin
                   (let ()
                     (declare (not safe))
                     (raise-contract-violation-error
                      '"contract violation"
                      'context:
-                     '"\"gerbil/runtime/hash.ss\"@541.28-541.29"
+                     '"\"gerbil/runtime/hash.ss\"@546.28-546.29"
                      'contract:
                      '(Table::template? h)
                      'value:
-                     _%h211531%_))
+                     _%h214450%_))
                   '#!void)))
           (begin
             (let ()
@@ -7131,69 +7134,69 @@
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@541.6-541.10"
+               '"\"gerbil/runtime/hash.ss\"@546.6-546.10"
                'contract:
                'procedure?
                'value:
-               _%proc211530%_))
+               _%proc214449%_))
             '#!void))))
   (define __hash-find__case1
-    (lambda (_%proc211455%_ _%h211456%_ _%default-value211457%_)
-      (let* ((_%proc211467%_ _%proc211455%_)
-             (_%h211472%_ _%h211456%_)
-             (_%default-value211475%_ _%default-value211457%_))
+    (lambda (_%proc214374%_ _%h214375%_ _%default-value214376%_)
+      (let* ((_%proc214386%_ _%proc214374%_)
+             (_%h214391%_ _%h214375%_)
+             (_%default-value214394%_ _%default-value214376%_))
         (##call-with-current-continuation
-         (lambda (_%return211486%_)
-           (let* ((_%$%instance211487211489%_ _%h211472%_)
-                  (_%proc211498%_
-                   (lambda (_%k211492%_ _%v211493%_)
-                     (let ((_%$e211495%_
+         (lambda (_%return214405%_)
+           (let* ((_%$%instance214406214408%_ _%h214391%_)
+                  (_%proc214417%_
+                   (lambda (_%k214411%_ _%v214412%_)
+                     (let ((_%$e214414%_
                             (let ()
                               (declare (not safe))
-                              (_%proc211467%_ _%k211492%_ _%v211493%_))))
-                       (if _%$e211495%_
-                           (_%return211486%_ _%$e211495%_)
+                              (_%proc214386%_ _%k214411%_ _%v214412%_))))
+                       (if _%$e214414%_
+                           (_%return214405%_ _%$e214414%_)
                            '#!void))))
-                  (_%proc211505%_
-                   (let ((_%val211502%_ _%proc211498%_)) _%val211502%_))
-                  (_%proc211507%_ _%proc211505%_))
+                  (_%proc214424%_
+                   (let ((_%val214421%_ _%proc214417%_)) _%val214421%_))
+                  (_%proc214426%_ _%proc214424%_))
              (declare (not safe))
-             (let ((_%object211517211522%_
+             (let ((_%object214436214441%_
                     (##unchecked-structure-ref
-                     _%$%instance211487211489%_
+                     _%$%instance214406214408%_
                      '1
                      '#f
                      'for-each))
-                   (_%method211518211523%_
+                   (_%method214437214442%_
                     (##unchecked-structure-ref
-                     _%$%instance211487211489%_
+                     _%$%instance214406214408%_
                      '5
                      '#f
                      'for-each)))
-               (_%method211518211523%_ _%object211517211522%_ _%proc211507%_)))
-           _%default-value211475%_)))))
+               (_%method214437214442%_ _%object214436214441%_ _%proc214426%_)))
+           _%default-value214394%_)))))
   (define hash-find__case1
-    (lambda (_%proc211417%_ _%h211418%_ _%default-value211419%_)
-      (if (procedure? _%proc211417%_)
-          (let ((_%proc211430%_ _%proc211417%_))
-            (if (##structure-instance-of? _%h211418%_ 'Table::template::t)
-                (let ((_%default-value211440%_ _%default-value211419%_))
+    (lambda (_%proc214336%_ _%h214337%_ _%default-value214338%_)
+      (if (procedure? _%proc214336%_)
+          (let ((_%proc214349%_ _%proc214336%_))
+            (if (##structure-instance-of? _%h214337%_ 'Table::template::t)
+                (let ((_%default-value214359%_ _%default-value214338%_))
                   (declare (not safe))
                   (__hash-find__case1
-                   _%proc211430%_
-                   _%h211418%_
-                   _%default-value211440%_))
+                   _%proc214349%_
+                   _%h214337%_
+                   _%default-value214359%_))
                 (begin
                   (let ()
                     (declare (not safe))
                     (raise-contract-violation-error
                      '"contract violation"
                      'context:
-                     '"\"gerbil/runtime/hash.ss\"@544.28-544.29"
+                     '"\"gerbil/runtime/hash.ss\"@549.28-549.29"
                      'contract:
                      '(Table::template? h)
                      'value:
-                     _%h211418%_))
+                     _%h214337%_))
                   '#!void)))
           (begin
             (let ()
@@ -7201,21 +7204,21 @@
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@544.6-544.10"
+               '"\"gerbil/runtime/hash.ss\"@549.6-549.10"
                'contract:
                'procedure?
                'value:
-               _%proc211417%_))
+               _%proc214336%_))
             '#!void))))
   (define hash-find__0
-    (lambda (_%$%arg210193211344%_ _%$%arg210194211345%_)
-      (let* ((_%proc211358%_ _%$%arg210193211344%_)
-             (_%h211361%_ _%$%arg210194211345%_))
-        (if (procedure? _%proc211358%_)
-            (if (##structure-instance-of? _%h211361%_ 'Table::template::t)
+    (lambda (_%$%arg213112214263%_ _%$%arg213113214264%_)
+      (let* ((_%proc214277%_ _%$%arg213112214263%_)
+             (_%h214280%_ _%$%arg213113214264%_))
+        (if (procedure? _%proc214277%_)
+            (if (##structure-instance-of? _%h214280%_ 'Table::template::t)
                 (let ()
                   (declare (not safe))
-                  (__hash-find__case0 _%proc211358%_ _%h211361%_))
+                  (__hash-find__case0 _%proc214277%_ _%h214280%_))
                 (begin
                   (let ()
                     (declare (not safe))
@@ -7226,7 +7229,7 @@
                      'contract:
                      '(Table::template? h)
                      'value:
-                     _%h211361%_))
+                     _%h214280%_))
                   '#!void))
             (begin
               (let ()
@@ -7238,21 +7241,21 @@
                  'contract:
                  'procedure?
                  'value:
-                 _%proc211358%_))
+                 _%proc214277%_))
               '#!void)))))
   (define hash-find__1
-    (lambda (_%$%arg210195211376%_ _%$%arg210196211377%_ _%$%arg210197211378%_)
-      (let* ((_%proc211390%_ _%$%arg210195211376%_)
-             (_%h211393%_ _%$%arg210196211377%_)
-             (_%default-value211396%_ _%$%arg210197211378%_))
-        (if (procedure? _%proc211390%_)
-            (if (##structure-instance-of? _%h211393%_ 'Table::template::t)
+    (lambda (_%$%arg213114214295%_ _%$%arg213115214296%_ _%$%arg213116214297%_)
+      (let* ((_%proc214309%_ _%$%arg213114214295%_)
+             (_%h214312%_ _%$%arg213115214296%_)
+             (_%default-value214315%_ _%$%arg213116214297%_))
+        (if (procedure? _%proc214309%_)
+            (if (##structure-instance-of? _%h214312%_ 'Table::template::t)
                 (let ()
                   (declare (not safe))
                   (__hash-find__case1
-                   _%proc211390%_
-                   _%h211393%_
-                   _%default-value211396%_))
+                   _%proc214309%_
+                   _%h214312%_
+                   _%default-value214315%_))
                 (begin
                   (let ()
                     (declare (not safe))
@@ -7263,7 +7266,7 @@
                      'contract:
                      '(Table::template? h)
                      'value:
-                     _%h211393%_))
+                     _%h214312%_))
                   '#!void))
             (begin
               (let ()
@@ -7275,367 +7278,368 @@
                  'contract:
                  'procedure?
                  'value:
-                 _%proc211390%_))
+                 _%proc214309%_))
               '#!void)))))
   (define hash-find
-    (lambda (_g223584_ _g223585_ #!optional (_g223586_ '#!missing-argument))
-      (cond ((##eq? _g223586_ '#!missing-argument)
-             (hash-find__0 _g223584_ _g223585_))
-            (else (hash-find__1 _g223584_ _g223585_ _g223586_)))))
+    (lambda (_g226503_ _g226504_ #!optional (_g226505_ '#!missing-argument))
+      (cond ((##eq? _g226505_ '#!missing-argument)
+             (hash-find__0 _g226503_ _g226504_))
+            (else (hash-find__1 _g226503_ _g226504_ _g226505_)))))
   (define __hash-keys
-    (lambda (_%h211280%_)
-      (let* ((_%h211290%_ _%h211280%_) (_%result211303%_ '()))
-        (let* ((_%$%instance211304211306%_ _%h211290%_)
-               (_%proc211312%_
-                (lambda (_%k211309%_ _%v211310%_)
-                  (set! _%result211303%_ (cons _%k211309%_ _%result211303%_))))
-               (_%proc211319%_
-                (let ((_%val211316%_ _%proc211312%_)) _%val211316%_))
-               (_%proc211321%_ _%proc211319%_))
+    (lambda (_%h214199%_)
+      (let* ((_%h214209%_ _%h214199%_) (_%result214222%_ '()))
+        (let* ((_%$%instance214223214225%_ _%h214209%_)
+               (_%proc214231%_
+                (lambda (_%k214228%_ _%v214229%_)
+                  (set! _%result214222%_ (cons _%k214228%_ _%result214222%_))))
+               (_%proc214238%_
+                (let ((_%val214235%_ _%proc214231%_)) _%val214235%_))
+               (_%proc214240%_ _%proc214238%_))
           (declare (not safe))
-          (let ((_%object211331211336%_
+          (let ((_%object214250214255%_
                  (##unchecked-structure-ref
-                  _%$%instance211304211306%_
+                  _%$%instance214223214225%_
                   '1
                   '#f
                   'for-each))
-                (_%method211332211337%_
+                (_%method214251214256%_
                  (##unchecked-structure-ref
-                  _%$%instance211304211306%_
+                  _%$%instance214223214225%_
                   '5
                   '#f
                   'for-each)))
-            (_%method211332211337%_ _%object211331211336%_ _%proc211321%_)))
-        _%result211303%_)))
+            (_%method214251214256%_ _%object214250214255%_ _%proc214240%_)))
+        _%result214222%_)))
   (define hash-keys
-    (lambda (_%h211254%_)
-      (if (##structure-instance-of? _%h211254%_ 'Table::template::t)
-          (let () (declare (not safe)) (__hash-keys _%h211254%_))
+    (lambda (_%h214173%_)
+      (if (##structure-instance-of? _%h214173%_ 'Table::template::t)
+          (let () (declare (not safe)) (__hash-keys _%h214173%_))
           (begin
             (let ()
               (declare (not safe))
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@550.24-550.25"
+               '"\"gerbil/runtime/hash.ss\"@555.24-555.25"
                'contract:
                '(Table::template? h)
                'value:
-               _%h211254%_))
+               _%h214173%_))
             '#!void))))
   (define __hash-values
-    (lambda (_%h211192%_)
-      (let* ((_%h211202%_ _%h211192%_) (_%result211215%_ '()))
-        (let* ((_%$%instance211216211218%_ _%h211202%_)
-               (_%proc211224%_
-                (lambda (_%k211221%_ _%v211222%_)
-                  (set! _%result211215%_ (cons _%v211222%_ _%result211215%_))))
-               (_%proc211231%_
-                (let ((_%val211228%_ _%proc211224%_)) _%val211228%_))
-               (_%proc211233%_ _%proc211231%_))
+    (lambda (_%h214111%_)
+      (let* ((_%h214121%_ _%h214111%_) (_%result214134%_ '()))
+        (let* ((_%$%instance214135214137%_ _%h214121%_)
+               (_%proc214143%_
+                (lambda (_%k214140%_ _%v214141%_)
+                  (set! _%result214134%_ (cons _%v214141%_ _%result214134%_))))
+               (_%proc214150%_
+                (let ((_%val214147%_ _%proc214143%_)) _%val214147%_))
+               (_%proc214152%_ _%proc214150%_))
           (declare (not safe))
-          (let ((_%object211243211248%_
+          (let ((_%object214162214167%_
                  (##unchecked-structure-ref
-                  _%$%instance211216211218%_
+                  _%$%instance214135214137%_
                   '1
                   '#f
                   'for-each))
-                (_%method211244211249%_
+                (_%method214163214168%_
                  (##unchecked-structure-ref
-                  _%$%instance211216211218%_
+                  _%$%instance214135214137%_
                   '5
                   '#f
                   'for-each)))
-            (_%method211244211249%_ _%object211243211248%_ _%proc211233%_)))
-        _%result211215%_)))
+            (_%method214163214168%_ _%object214162214167%_ _%proc214152%_)))
+        _%result214134%_)))
   (define hash-values
-    (lambda (_%h211166%_)
-      (if (##structure-instance-of? _%h211166%_ 'Table::template::t)
-          (let () (declare (not safe)) (__hash-values _%h211166%_))
+    (lambda (_%h214085%_)
+      (if (##structure-instance-of? _%h214085%_ 'Table::template::t)
+          (let () (declare (not safe)) (__hash-values _%h214085%_))
           (begin
             (let ()
               (declare (not safe))
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@556.26-556.27"
+               '"\"gerbil/runtime/hash.ss\"@561.26-561.27"
                'contract:
                '(Table::template? h)
                'value:
-               _%h211166%_))
+               _%h214085%_))
             '#!void))))
   (define @contract-hash-copy-h-1
-    (lambda (_%h211161%_)
-      (##structure-instance-of? _%h211161%_ 'Table::template::t)))
+    (lambda (_%h214080%_)
+      (##structure-instance-of? _%h214080%_ 'Table::template::t)))
   (define __hash-copy
-    (lambda (_%h211095%_)
-      (let* ((_%h211105%_ _%h211095%_)
-             (__tmp223587
-              (let ((_%$%self206394211148%_ _%h211105%_))
+    (lambda (_%h214014%_)
+      (let* ((_%h214024%_ _%h214014%_)
+             (__tmp226506
+              (let ((_%$%self209313214067%_ _%h214024%_))
                 (declare (not safe))
-                (let ((_%object211151211156%_
+                (let ((_%object214070214075%_
                        (##unchecked-structure-ref
-                        _%$%self206394211148%_
+                        _%$%self209313214067%_
                         '1
                         '#f
                         'copy))
-                      (_%method211152211157%_
+                      (_%method214071214076%_
                        (##unchecked-structure-ref
-                        _%$%self206394211148%_
+                        _%$%self209313214067%_
                         '3
                         '#f
                         'copy)))
-                  (_%method211152211157%_ _%object211151211156%_)))))
-        (##fast-call __cast-to _%h211105%_ __tmp223587))))
+                  (_%method214071214076%_ _%object214070214075%_)))))
+        (##fast-call __cast-to _%h214024%_ __tmp226506))))
   (define hash-copy
-    (lambda (_%h211040%_)
-      (if (##structure-instance-of? _%h211040%_ 'Table::template::t)
-          (let ((_%h211051%_ _%h211040%_))
+    (lambda (_%h213959%_)
+      (if (##structure-instance-of? _%h213959%_ 'Table::template::t)
+          (let ((_%h213970%_ _%h213959%_))
             (declare (not safe))
-            (__hash-copy _%h211051%_))
+            (__hash-copy _%h213970%_))
           (begin
             (let ()
               (declare (not safe))
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@563.22-563.23"
+               '"\"gerbil/runtime/hash.ss\"@576.22-576.23"
                'contract:
                'Table::instance?
                'value:
-               _%h211040%_))
+               _%h213959%_))
             '#!void))))
   (define @contract-hash-new-h-1
-    (lambda (_%h211036%_)
-      (##structure-instance-of? _%h211036%_ 'Table::template::t)))
+    (lambda (_%h213955%_)
+      (##structure-instance-of? _%h213955%_ 'Table::template::t)))
   (define __hash-new
-    (lambda (_%h210967%_)
-      (let* ((_%h210977%_ _%h210967%_)
-             (__tmp223588
-              (let* ((_%$%self206414211020%_ _%h210977%_)
-                     (_%size-hint211023%_ '#f))
+    (lambda (_%h213886%_)
+      (let* ((_%h213896%_ _%h213886%_)
+             (__tmp226507
+              (let* ((_%$%self209333213939%_ _%h213896%_)
+                     (_%size-hint213942%_ '#f))
                 (declare (not safe))
-                (let ((_%object211026211031%_
+                (let ((_%object213945213950%_
                        (##unchecked-structure-ref
-                        _%$%self206414211020%_
+                        _%$%self209333213939%_
                         '1
                         '#f
                         'new))
-                      (_%method211027211032%_
+                      (_%method213946213951%_
                        (##unchecked-structure-ref
-                        _%$%self206414211020%_
+                        _%$%self209333213939%_
                         '7
                         '#f
                         'new)))
-                  (_%method211027211032%_
-                   _%object211026211031%_
-                   _%size-hint211023%_)))))
-        (##fast-call __cast-to _%h210977%_ __tmp223588))))
+                  (_%method213946213951%_
+                   _%object213945213950%_
+                   _%size-hint213942%_)))))
+        (##fast-call __cast-to _%h213896%_ __tmp226507))))
   (define hash-new
-    (lambda (_%h210912%_)
-      (if (##structure-instance-of? _%h210912%_ 'Table::template::t)
-          (let ((_%h210923%_ _%h210912%_))
+    (lambda (_%h213831%_)
+      (if (##structure-instance-of? _%h213831%_ 'Table::template::t)
+          (let ((_%h213842%_ _%h213831%_))
             (declare (not safe))
-            (__hash-new _%h210923%_))
+            (__hash-new _%h213842%_))
           (begin
             (let ()
               (declare (not safe))
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@567.21-567.22"
+               '"\"gerbil/runtime/hash.ss\"@580.21-580.22"
                'contract:
                'Table::instance?
                'value:
-               _%h210912%_))
+               _%h213831%_))
             '#!void))))
   (define __hash-clear!
-    (lambda (_%h210874%_)
-      (let* ((_%h210884%_ _%h210874%_)
-             (_%$%instance210896210898%_ _%h210884%_))
-        (declare (not safe))
-        (let ((_%object210902210907%_
-               (##unchecked-structure-ref
-                _%$%instance210896210898%_
-                '1
-                '#f
-                'clear!))
-              (_%method210903210908%_
-               (##unchecked-structure-ref
-                _%$%instance210896210898%_
-                '2
-                '#f
-                'clear!)))
-          (_%method210903210908%_ _%object210902210907%_)))))
+    (lambda (_%h213793%_)
+      (let ((_%h213803%_ _%h213793%_))
+        (let ((_%$%instance213815213817%_ _%h213803%_))
+          (declare (not safe))
+          (let ((_%object213821213826%_
+                 (##unchecked-structure-ref
+                  _%$%instance213815213817%_
+                  '1
+                  '#f
+                  'clear!))
+                (_%method213822213827%_
+                 (##unchecked-structure-ref
+                  _%$%instance213815213817%_
+                  '2
+                  '#f
+                  'clear!)))
+            (_%method213822213827%_ _%object213821213826%_)))
+        '#!void)))
   (define hash-clear!
-    (lambda (_%h210848%_)
-      (if (##structure-instance-of? _%h210848%_ 'Table::template::t)
-          (let () (declare (not safe)) (__hash-clear! _%h210848%_))
+    (lambda (_%h213767%_)
+      (if (##structure-instance-of? _%h213767%_ 'Table::template::t)
+          (let () (declare (not safe)) (__hash-clear! _%h213767%_))
           (begin
             (let ()
               (declare (not safe))
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@571.26-571.27"
+               '"\"gerbil/runtime/hash.ss\"@584.26-584.27"
                'contract:
                '(Table::template? h)
                'value:
-               _%h210848%_))
+               _%h213767%_))
             '#!void))))
   (define __hash-merge
-    (lambda (_%h210816%_ . _%rest210817%_)
-      (let* ((_%h210827%_ _%h210816%_)
-             (_%copy210840%_
-              (let () (declare (not safe)) (__hash-copy _%h210827%_))))
-        (##apply hash-merge! _%copy210840%_ _%rest210817%_)
-        _%copy210840%_)))
+    (lambda (_%h213735%_ . _%rest213736%_)
+      (let* ((_%h213746%_ _%h213735%_)
+             (_%copy213759%_
+              (let () (declare (not safe)) (__hash-copy _%h213746%_))))
+        (##apply hash-merge! _%copy213759%_ _%rest213736%_)
+        _%copy213759%_)))
   (define hash-merge
-    (lambda (_%h210789%_ . _%rest210790%_)
-      (if (##structure-instance-of? _%h210789%_ 'Table::template::t)
-          (##apply __hash-merge _%h210789%_ _%rest210790%_)
+    (lambda (_%h213708%_ . _%rest213709%_)
+      (if (##structure-instance-of? _%h213708%_ 'Table::template::t)
+          (##apply __hash-merge _%h213708%_ _%rest213709%_)
           (begin
             (let ()
               (declare (not safe))
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@575.25-575.26"
+               '"\"gerbil/runtime/hash.ss\"@589.25-589.26"
                'contract:
                '(Table::template? h)
                'value:
-               _%h210789%_))
+               _%h213708%_))
             '#!void))))
   (define __hash-merge-right
-    (lambda (_%h210757%_ . _%rest210758%_)
-      (let* ((_%h210768%_ _%h210757%_)
-             (_%copy210781%_
-              (let () (declare (not safe)) (__hash-copy _%h210768%_))))
-        (##apply hash-merge-right! _%copy210781%_ _%rest210758%_)
-        _%copy210781%_)))
+    (lambda (_%h213676%_ . _%rest213677%_)
+      (let* ((_%h213687%_ _%h213676%_)
+             (_%copy213700%_
+              (let () (declare (not safe)) (__hash-copy _%h213687%_))))
+        (##apply hash-merge-right! _%copy213700%_ _%rest213677%_)
+        _%copy213700%_)))
   (define hash-merge-right
-    (lambda (_%h210730%_ . _%rest210731%_)
-      (if (##structure-instance-of? _%h210730%_ 'Table::template::t)
-          (##apply __hash-merge-right _%h210730%_ _%rest210731%_)
+    (lambda (_%h213649%_ . _%rest213650%_)
+      (if (##structure-instance-of? _%h213649%_ 'Table::template::t)
+          (##apply __hash-merge-right _%h213649%_ _%rest213650%_)
           (begin
             (let ()
               (declare (not safe))
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@581.31-581.32"
+               '"\"gerbil/runtime/hash.ss\"@595.31-595.32"
                'contract:
                '(Table::template? h)
                'value:
-               _%h210730%_))
+               _%h213649%_))
             '#!void))))
   (define __hash-merge!
-    (lambda (_%h210589%_ . _%rest210590%_)
-      (let ((_%h210600%_ _%h210589%_))
+    (lambda (_%h213508%_ . _%rest213509%_)
+      (let ((_%h213519%_ _%h213508%_))
         (for-each
-         (lambda (_%source210613%_)
-           (let* ((_%proc210710%_
-                   (lambda (_%k210623%_ _%v210624%_)
-                     (if (let* ((_%h210633%_ _%h210600%_)
-                                (_%key210636%_ _%k210623%_)
-                                (_%key210657%_
-                                 (let ((_%owner210649%_ _%h210633%_)
-                                       (_%candidate210651%_ _%key210636%_))
-                                   ((let* ((_%obj210654%_ _%owner210649%_)
-                                           (__method223480
+         (lambda (_%source213532%_)
+           (let* ((_%proc213629%_
+                   (lambda (_%k213542%_ _%v213543%_)
+                     (if (let* ((_%h213552%_ _%h213519%_)
+                                (_%key213555%_ _%k213542%_)
+                                (_%key213576%_
+                                 (let ((_%owner213568%_ _%h213552%_)
+                                       (_%candidate213570%_ _%key213555%_))
+                                   ((let* ((_%obj213573%_ _%owner213568%_)
+                                           (__method226399
                                             (let ()
                                               (##fast-call
                                                method-ref
-                                               _%obj210654%_
+                                               _%obj213573%_
                                                '|[:0:]#Table::check-argument-0|))))
-                                      (if __method223480
+                                      (if __method226399
                                           (let ()
                                             (declare (not safe))
-                                            (__method223480 _%obj210654%_))
+                                            (__method226399 _%obj213573%_))
                                           (begin
                                             (let ()
                                               (declare (not safe))
                                               (error '"Missing method"
-                                                     _%obj210654%_
+                                                     _%obj213573%_
                                                      '|[:0:]#Table::check-argument-0|))
                                             '#!void)))
-                                    _%candidate210651%_))))
+                                    _%candidate213570%_))))
                            (declare (not safe))
-                           (__hash-key? _%h210633%_ _%key210657%_))
+                           (__hash-key? _%h213552%_ _%key213576%_))
                          '#!void
-                         (let* ((_%$%instance210658210660%_ _%h210600%_)
-                                (_%key210663%_ _%k210623%_)
-                                (_%value210666%_ _%v210624%_)
-                                (_%key210678%_
-                                 (let ((_%owner210670%_
-                                        _%$%instance210658210660%_)
-                                       (_%candidate210672%_ _%key210663%_))
-                                   ((let* ((_%obj210675%_ _%owner210670%_)
-                                           (__method223481
+                         (let* ((_%$%instance213577213579%_ _%h213519%_)
+                                (_%key213582%_ _%k213542%_)
+                                (_%value213585%_ _%v213543%_)
+                                (_%key213597%_
+                                 (let ((_%owner213589%_
+                                        _%$%instance213577213579%_)
+                                       (_%candidate213591%_ _%key213582%_))
+                                   ((let* ((_%obj213594%_ _%owner213589%_)
+                                           (__method226400
                                             (let ()
                                               (##fast-call
                                                method-ref
-                                               _%obj210675%_
+                                               _%obj213594%_
                                                '|[:0:]#Table::check-argument-0|))))
-                                      (if __method223481
+                                      (if __method226400
                                           (let ()
                                             (declare (not safe))
-                                            (__method223481 _%obj210675%_))
+                                            (__method226400 _%obj213594%_))
                                           (begin
                                             (let ()
                                               (declare (not safe))
                                               (error '"Missing method"
-                                                     _%obj210675%_
+                                                     _%obj213594%_
                                                      '|[:0:]#Table::check-argument-0|))
                                             '#!void)))
-                                    _%candidate210672%_)))
-                                (_%key210680%_ _%key210678%_)
-                                (_%value210696%_
-                                 (let ((_%owner210688%_
-                                        _%$%instance210658210660%_)
-                                       (_%candidate210690%_ _%value210666%_))
-                                   ((let* ((_%obj210693%_ _%owner210688%_)
-                                           (__method223482
+                                    _%candidate213591%_)))
+                                (_%key213599%_ _%key213597%_)
+                                (_%value213615%_
+                                 (let ((_%owner213607%_
+                                        _%$%instance213577213579%_)
+                                       (_%candidate213609%_ _%value213585%_))
+                                   ((let* ((_%obj213612%_ _%owner213607%_)
+                                           (__method226401
                                             (let ()
                                               (##fast-call
                                                method-ref
-                                               _%obj210693%_
+                                               _%obj213612%_
                                                '|[:0:]#Table::check-argument-1|))))
-                                      (if __method223482
+                                      (if __method226401
                                           (let ()
                                             (declare (not safe))
-                                            (__method223482 _%obj210693%_))
+                                            (__method226401 _%obj213612%_))
                                           (begin
                                             (let ()
                                               (declare (not safe))
                                               (error '"Missing method"
-                                                     _%obj210693%_
+                                                     _%obj213612%_
                                                      '|[:0:]#Table::check-argument-1|))
                                             '#!void)))
-                                    _%candidate210690%_)))
-                                (_%value210698%_ _%value210696%_))
+                                    _%candidate213609%_)))
+                                (_%value213617%_ _%value213615%_))
                            (declare (not safe))
-                           (let ((_%object210702210707%_
+                           (let ((_%object213621213626%_
                                   (##unchecked-structure-ref
-                                   _%$%instance210658210660%_
+                                   _%$%instance213577213579%_
                                    '1
                                    '#f
                                    'set!))
-                                 (_%method210703210708%_
+                                 (_%method213622213627%_
                                   (##unchecked-structure-ref
-                                   _%$%instance210658210660%_
+                                   _%$%instance213577213579%_
                                    '9
                                    '#f
                                    'set!)))
-                             (_%method210703210708%_
-                              _%object210702210707%_
-                              _%key210680%_
-                              _%value210698%_))))))
-                  (_%h210713%_ _%source210613%_))
-             (if (##structure-instance-of? _%h210713%_ 'Table::template::t)
+                             (_%method213622213627%_
+                              _%object213621213626%_
+                              _%key213599%_
+                              _%value213617%_))))))
+                  (_%h213632%_ _%source213532%_))
+             (if (##structure-instance-of? _%h213632%_ 'Table::template::t)
                  (let ()
                    (declare (not safe))
-                   (__hash-for-each _%proc210710%_ _%h210713%_))
+                   (__hash-for-each _%proc213629%_ _%h213632%_))
                  (begin
                    (let ()
                      (declare (not safe))
@@ -7646,104 +7650,104 @@
                       'contract:
                       '(Table::template? h)
                       'value:
-                      _%h210713%_))
+                      _%h213632%_))
                    '#!void))))
-         _%rest210590%_)
-        _%h210600%_)))
+         _%rest213509%_)
+        _%h213519%_)))
   (define hash-merge!
-    (lambda (_%h210562%_ . _%rest210563%_)
-      (if (##structure-instance-of? _%h210562%_ 'Table::template::t)
-          (##apply __hash-merge! _%h210562%_ _%rest210563%_)
+    (lambda (_%h213481%_ . _%rest213482%_)
+      (if (##structure-instance-of? _%h213481%_ 'Table::template::t)
+          (##apply __hash-merge! _%h213481%_ _%rest213482%_)
           (begin
             (let ()
               (declare (not safe))
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@587.26-587.27"
+               '"\"gerbil/runtime/hash.ss\"@601.26-601.27"
                'contract:
                '(Table::template? h)
                'value:
-               _%h210562%_))
+               _%h213481%_))
             '#!void))))
   (define __hash-merge-right!
-    (lambda (_%h210452%_ . _%rest210453%_)
-      (let ((_%h210463%_ _%h210452%_))
+    (lambda (_%h213371%_ . _%rest213372%_)
+      (let ((_%h213382%_ _%h213371%_))
         (for-each
-         (lambda (_%source210476%_)
-           (let* ((_%proc210542%_
-                   (lambda (_%k210486%_ _%v210487%_)
-                     (let* ((_%$%instance210488210490%_ _%h210463%_)
-                            (_%key210493%_ _%k210486%_)
-                            (_%value210496%_ _%v210487%_)
-                            (_%key210508%_
-                             (let ((_%owner210500%_ _%$%instance210488210490%_)
-                                   (_%candidate210502%_ _%key210493%_))
-                               ((let* ((_%obj210505%_ _%owner210500%_)
-                                       (__method223483
+         (lambda (_%source213395%_)
+           (let* ((_%proc213461%_
+                   (lambda (_%k213405%_ _%v213406%_)
+                     (let* ((_%$%instance213407213409%_ _%h213382%_)
+                            (_%key213412%_ _%k213405%_)
+                            (_%value213415%_ _%v213406%_)
+                            (_%key213427%_
+                             (let ((_%owner213419%_ _%$%instance213407213409%_)
+                                   (_%candidate213421%_ _%key213412%_))
+                               ((let* ((_%obj213424%_ _%owner213419%_)
+                                       (__method226402
                                         (let ()
                                           (##fast-call
                                            method-ref
-                                           _%obj210505%_
+                                           _%obj213424%_
                                            '|[:0:]#Table::check-argument-0|))))
-                                  (if __method223483
+                                  (if __method226402
                                       (let ()
                                         (declare (not safe))
-                                        (__method223483 _%obj210505%_))
+                                        (__method226402 _%obj213424%_))
                                       (begin
                                         (let ()
                                           (declare (not safe))
                                           (error '"Missing method"
-                                                 _%obj210505%_
+                                                 _%obj213424%_
                                                  '|[:0:]#Table::check-argument-0|))
                                         '#!void)))
-                                _%candidate210502%_)))
-                            (_%key210510%_ _%key210508%_)
-                            (_%value210528%_
-                             (let ((_%owner210520%_ _%$%instance210488210490%_)
-                                   (_%candidate210522%_ _%value210496%_))
-                               ((let* ((_%obj210525%_ _%owner210520%_)
-                                       (__method223484
+                                _%candidate213421%_)))
+                            (_%key213429%_ _%key213427%_)
+                            (_%value213447%_
+                             (let ((_%owner213439%_ _%$%instance213407213409%_)
+                                   (_%candidate213441%_ _%value213415%_))
+                               ((let* ((_%obj213444%_ _%owner213439%_)
+                                       (__method226403
                                         (let ()
                                           (##fast-call
                                            method-ref
-                                           _%obj210525%_
+                                           _%obj213444%_
                                            '|[:0:]#Table::check-argument-1|))))
-                                  (if __method223484
+                                  (if __method226403
                                       (let ()
                                         (declare (not safe))
-                                        (__method223484 _%obj210525%_))
+                                        (__method226403 _%obj213444%_))
                                       (begin
                                         (let ()
                                           (declare (not safe))
                                           (error '"Missing method"
-                                                 _%obj210525%_
+                                                 _%obj213444%_
                                                  '|[:0:]#Table::check-argument-1|))
                                         '#!void)))
-                                _%candidate210522%_)))
-                            (_%value210530%_ _%value210528%_))
+                                _%candidate213441%_)))
+                            (_%value213449%_ _%value213447%_))
                        (declare (not safe))
-                       (let ((_%object210534210539%_
+                       (let ((_%object213453213458%_
                               (##unchecked-structure-ref
-                               _%$%instance210488210490%_
+                               _%$%instance213407213409%_
                                '1
                                '#f
                                'set!))
-                             (_%method210535210540%_
+                             (_%method213454213459%_
                               (##unchecked-structure-ref
-                               _%$%instance210488210490%_
+                               _%$%instance213407213409%_
                                '9
                                '#f
                                'set!)))
-                         (_%method210535210540%_
-                          _%object210534210539%_
-                          _%key210510%_
-                          _%value210530%_)))))
-                  (_%h210545%_ _%source210476%_))
-             (if (##structure-instance-of? _%h210545%_ 'Table::template::t)
+                         (_%method213454213459%_
+                          _%object213453213458%_
+                          _%key213429%_
+                          _%value213449%_)))))
+                  (_%h213464%_ _%source213395%_))
+             (if (##structure-instance-of? _%h213464%_ 'Table::template::t)
                  (let ()
                    (declare (not safe))
-                   (__hash-for-each _%proc210542%_ _%h210545%_))
+                   (__hash-for-each _%proc213461%_ _%h213464%_))
                  (begin
                    (let ()
                      (declare (not safe))
@@ -7754,23 +7758,23 @@
                       'contract:
                       '(Table::template? h)
                       'value:
-                      _%h210545%_))
+                      _%h213464%_))
                    '#!void))))
-         _%rest210453%_)
-        _%h210463%_)))
+         _%rest213372%_)
+        _%h213382%_)))
   (define hash-merge-right!
-    (lambda (_%h210425%_ . _%rest210426%_)
-      (if (##structure-instance-of? _%h210425%_ 'Table::template::t)
-          (##apply __hash-merge-right! _%h210425%_ _%rest210426%_)
+    (lambda (_%h213344%_ . _%rest213345%_)
+      (if (##structure-instance-of? _%h213344%_ 'Table::template::t)
+          (##apply __hash-merge-right! _%h213344%_ _%rest213345%_)
           (begin
             (let ()
               (declare (not safe))
               (raise-contract-violation-error
                '"contract violation"
                'context:
-               '"\"gerbil/runtime/hash.ss\"@598.32-598.33"
+               '"\"gerbil/runtime/hash.ss\"@612.32-612.33"
                'contract:
                '(Table::template? h)
                'value:
-               _%h210425%_))
+               _%h213344%_))
             '#!void)))))

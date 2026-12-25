@@ -132,6 +132,7 @@ Writes `djot->html-fragment` with `html->string`. Non-HTML raw nodes are omitted
 Returns the document as a list of HTML nodes (`:std/text/markup/html`): elements, unescaped text, and `HTMLRaw` for raw HTML. Custom attribute spelling and order are preserved, with names in ASCII lower case, as HTML parsers read them; U+0000 in text and attribute values becomes U+FFFD. The list can be inspected or transformed, then written with `write-html` from `:std/text/markup/html`. Nodes may be shared between renderings; do not mutate them.
 
 ```scheme
+> (import :std/text/markup/html/writer)
 > (html->string (djot->html-fragment (string->djot "Hello.")))
 "<p>Hello.</p>\n"
 ```

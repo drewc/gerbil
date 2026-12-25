@@ -174,7 +174,7 @@ Return `[host port database user password params]` or `#f` if the input does not
                          passwd: (passwd :? :string := #f)
                          db: (db :? :string := #f)
                          ssl: (ssl :~ (one-of #t #f maybe) := #f)
-                         ssl-context: (ssl-context :~ (? (not SSL_CTX?)) := #f)
+                         ssl-context: (ssl-context :~ (? (or not SSL_CTX?)) := #f)
                          timeout: (timeo : IOTimeout := !NoTimeout))
   => Driver)
 ```
@@ -184,3 +184,8 @@ named by `USER`, an empty password and a database named after the user.
 Supply a username explicitly if `USER` is unset. A supplied URL replaces
 the host, port, database, user and password arguments before applying
 defaults. The parsed query string is ignored. The caller owns the connection.
+
+`ssl: #t` requires TLS and fails when the server doesn't offer it; `ssl: 'maybe`
+uses TLS when the server offers it. `ssl-context:` is the client context for
+the handshake. Without one, `(default-client-ssl-context)` verifies the
+server's certificate against the system's trusted certificates.

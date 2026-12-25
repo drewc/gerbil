@@ -1,6 +1,6 @@
 (declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
 (begin
-  (define |gxc[1]#_g296321_|
+  (define |gxc[1]#_g300233_|
     (##structure
      gx#syntax-quote::t
      '::expression-subst
@@ -8,7 +8,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296322_|
+  (define |gxc[1]#_g300234_|
     (##structure
      gx#syntax-quote::t
      '::basic-xform-expression
@@ -16,7 +16,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296323_|
+  (define |gxc[1]#_g300235_|
     (##structure
      gx#syntax-quote::t
      '::expression-subst::t
@@ -24,7 +24,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296324_|
+  (define |gxc[1]#_g300236_|
     (##structure
      gx#syntax-quote::t
      'make-::expression-subst
@@ -32,7 +32,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296325_|
+  (define |gxc[1]#_g300237_|
     (##structure
      gx#syntax-quote::t
      '::expression-subst?
@@ -40,7 +40,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296326_|
+  (define |gxc[1]#_g300238_|
     (##structure
      gx#syntax-quote::t
      '::expression-subst-id
@@ -48,7 +48,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296327_|
+  (define |gxc[1]#_g300239_|
     (##structure
      gx#syntax-quote::t
      '::expression-subst-new-id
@@ -56,7 +56,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296328_|
+  (define |gxc[1]#_g300240_|
     (##structure
      gx#syntax-quote::t
      '::expression-subst-id-set!
@@ -64,7 +64,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296329_|
+  (define |gxc[1]#_g300241_|
     (##structure
      gx#syntax-quote::t
      '::expression-subst-new-id-set!
@@ -72,7 +72,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296330_|
+  (define |gxc[1]#_g300242_|
     (##structure
      gx#syntax-quote::t
      '&::expression-subst-id
@@ -80,7 +80,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296331_|
+  (define |gxc[1]#_g300243_|
     (##structure
      gx#syntax-quote::t
      '&::expression-subst-new-id
@@ -88,7 +88,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296332_|
+  (define |gxc[1]#_g300244_|
     (##structure
      gx#syntax-quote::t
      '&::expression-subst-id-set!
@@ -96,7 +96,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296333_|
+  (define |gxc[1]#_g300245_|
     (##structure
      gx#syntax-quote::t
      '&::expression-subst-new-id-set!
@@ -104,7 +104,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296334_|
+  (define |gxc[1]#_g300246_|
     (##structure
      gx#syntax-quote::t
      '::expression-subst*
@@ -112,7 +112,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296335_|
+  (define |gxc[1]#_g300247_|
     (##structure
      gx#syntax-quote::t
      '::expression-subst*::t
@@ -120,7 +120,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296336_|
+  (define |gxc[1]#_g300248_|
     (##structure
      gx#syntax-quote::t
      'make-::expression-subst*
@@ -128,7 +128,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296337_|
+  (define |gxc[1]#_g300249_|
     (##structure
      gx#syntax-quote::t
      '::expression-subst*?
@@ -136,7 +136,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296338_|
+  (define |gxc[1]#_g300250_|
     (##structure
      gx#syntax-quote::t
      '::expression-subst*-subst
@@ -144,7 +144,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296339_|
+  (define |gxc[1]#_g300251_|
     (##structure
      gx#syntax-quote::t
      '::expression-subst*-subst-set!
@@ -152,7 +152,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296340_|
+  (define |gxc[1]#_g300252_|
     (##structure
      gx#syntax-quote::t
      '&::expression-subst*-subst
@@ -160,7 +160,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296341_|
+  (define |gxc[1]#_g300253_|
     (##structure
      gx#syntax-quote::t
      '&::expression-subst*-subst-set!
@@ -168,7 +168,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296342_|
+  (define |gxc[1]#_g300254_|
     (##structure
      gx#syntax-quote::t
      '::inline-subst
@@ -176,7 +176,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296343_|
+  (define |gxc[1]#_g300255_|
     (##structure
      gx#syntax-quote::t
      '::inline-subst::t
@@ -184,7 +184,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296344_|
+  (define |gxc[1]#_g300256_|
     (##structure
      gx#syntax-quote::t
      'make-::inline-subst
@@ -192,7 +192,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296345_|
+  (define |gxc[1]#_g300257_|
     (##structure
      gx#syntax-quote::t
      '::inline-subst?
@@ -200,7 +200,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296346_|
+  (define |gxc[1]#_g300258_|
     (##structure
      gx#syntax-quote::t
      '::inline-subst-subst
@@ -208,7 +208,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296347_|
+  (define |gxc[1]#_g300259_|
     (##structure
      gx#syntax-quote::t
      '::inline-subst-subst-set!
@@ -216,7 +216,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296348_|
+  (define |gxc[1]#_g300260_|
     (##structure
      gx#syntax-quote::t
      '&::inline-subst-subst
@@ -224,7 +224,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296349_|
+  (define |gxc[1]#_g300261_|
     (##structure
      gx#syntax-quote::t
      '&::inline-subst-subst-set!
@@ -232,7 +232,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296350_|
+  (define |gxc[1]#_g300262_|
     (##structure
      gx#syntax-quote::t
      '::find-expression
@@ -240,7 +240,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296351_|
+  (define |gxc[1]#_g300263_|
     (##structure
      gx#syntax-quote::t
      '::false-expression
@@ -248,7 +248,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296352_|
+  (define |gxc[1]#_g300264_|
     (##structure
      gx#syntax-quote::t
      '::find-expression::t
@@ -256,7 +256,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296353_|
+  (define |gxc[1]#_g300265_|
     (##structure
      gx#syntax-quote::t
      'make-::find-expression
@@ -264,7 +264,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296354_|
+  (define |gxc[1]#_g300266_|
     (##structure
      gx#syntax-quote::t
      '::find-expression?
@@ -272,7 +272,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296355_|
+  (define |gxc[1]#_g300267_|
     (##structure
      gx#syntax-quote::t
      '::find-code
@@ -280,7 +280,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296356_|
+  (define |gxc[1]#_g300268_|
     (##structure
      gx#syntax-quote::t
      '::false-special-form
@@ -288,7 +288,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296357_|
+  (define |gxc[1]#_g300269_|
     (##structure
      gx#syntax-quote::t
      '::find-code::t
@@ -296,7 +296,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296358_|
+  (define |gxc[1]#_g300270_|
     (##structure
      gx#syntax-quote::t
      'make-::find-code
@@ -304,7 +304,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296359_|
+  (define |gxc[1]#_g300271_|
     (##structure
      gx#syntax-quote::t
      '::find-code?
@@ -312,7 +312,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296360_|
+  (define |gxc[1]#_g300272_|
     (##structure
      gx#syntax-quote::t
      '::find-var-refs
@@ -320,7 +320,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296361_|
+  (define |gxc[1]#_g300273_|
     (##structure
      gx#syntax-quote::t
      '::find-var-refs::t
@@ -328,7 +328,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296362_|
+  (define |gxc[1]#_g300274_|
     (##structure
      gx#syntax-quote::t
      'make-::find-var-refs
@@ -336,7 +336,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296363_|
+  (define |gxc[1]#_g300275_|
     (##structure
      gx#syntax-quote::t
      '::find-var-refs?
@@ -344,7 +344,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296364_|
+  (define |gxc[1]#_g300276_|
     (##structure
      gx#syntax-quote::t
      '::find-var-refs-ids
@@ -352,7 +352,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296365_|
+  (define |gxc[1]#_g300277_|
     (##structure
      gx#syntax-quote::t
      '::find-var-refs-ids-set!
@@ -360,7 +360,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296366_|
+  (define |gxc[1]#_g300278_|
     (##structure
      gx#syntax-quote::t
      '&::find-var-refs-ids
@@ -368,7 +368,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296367_|
+  (define |gxc[1]#_g300279_|
     (##structure
      gx#syntax-quote::t
      '&::find-var-refs-ids-set!
@@ -376,7 +376,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296368_|
+  (define |gxc[1]#_g300280_|
     (##structure
      gx#syntax-quote::t
      '::collect-runtime-refs
@@ -384,7 +384,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296369_|
+  (define |gxc[1]#_g300281_|
     (##structure
      gx#syntax-quote::t
      '::collect-expression-refs
@@ -392,7 +392,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296370_|
+  (define |gxc[1]#_g300282_|
     (##structure
      gx#syntax-quote::t
      '::collect-runtime-refs::t
@@ -400,7 +400,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296371_|
+  (define |gxc[1]#_g300283_|
     (##structure
      gx#syntax-quote::t
      'make-::collect-runtime-refs
@@ -408,7 +408,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296372_|
+  (define |gxc[1]#_g300284_|
     (##structure
      gx#syntax-quote::t
      '::collect-runtime-refs?
@@ -416,7 +416,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296373_|
+  (define |gxc[1]#_g300285_|
     (##structure
      gx#syntax-quote::t
      '::collect-runtime-refs-table
@@ -424,7 +424,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296374_|
+  (define |gxc[1]#_g300286_|
     (##structure
      gx#syntax-quote::t
      '::collect-runtime-refs-table-set!
@@ -432,7 +432,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296375_|
+  (define |gxc[1]#_g300287_|
     (##structure
      gx#syntax-quote::t
      '&::collect-runtime-refs-table
@@ -440,7 +440,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296376_|
+  (define |gxc[1]#_g300288_|
     (##structure
      gx#syntax-quote::t
      '&::collect-runtime-refs-unchecked-table-set!
@@ -448,7 +448,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g296377_|
+  (define |gxc[1]#_g300289_|
     (##structure
      gx#syntax-quote::t
      'HashTable
@@ -456,7 +456,7 @@
      (gx#import-module ':gerbil/compiler/compile)
      '()
      #f))
-  (define |gxc[1]#_g296378_|
+  (define |gxc[1]#_g300290_|
     (##structure
      gx#syntax-quote::t
      ':
@@ -464,61 +464,61 @@
      (gx#import-module ':gerbil/compiler/compile)
      '()
      #f))
-  (define |gxc[1]#_g296381_|
+  (define |gxc[1]#_g300293_|
     (gx#core-deserialize-mark
      '(0
-       ($obj . _%$obj295825%_)
-       ($%table295880 . _%$%table295880295885%_)
-       (table . _%table295827%_)
-       ($%table295923 . _%$%table295923295928%_))
+       (table . _%table299739%_)
+       ($%table299835 . _%$%table299835299840%_)
+       ($%table299792 . _%$%table299792299797%_)
+       ($obj . _%$obj299737%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions TypedMOP))))
-  (define |gxc[1]#_g296382_|
+  (define |gxc[1]#_g300294_|
     (##structure
      gx#syntax-quote::t
      'table
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g296381_|)
+     (list |gxc[1]#_g300293_|)
      #f))
-  (define |gxc[1]#_g296387_|
+  (define |gxc[1]#_g300299_|
     (##structure
      gx#syntax-quote::t
      '$obj
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g296381_|)
+     (list |gxc[1]#_g300293_|)
      #f))
-  (define |gxc[1]#_g296389_|
+  (define |gxc[1]#_g300301_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g296381_|)
+     (list |gxc[1]#_g300293_|)
      #f))
-  (define |gxc[1]#_g296395_|
+  (define |gxc[1]#_g300307_|
     (gx#core-deserialize-mark
-     '(0 (self . _%self295806%_) (stx . _%stx295727%_))
+     '(0 (self . _%self299718%_) (stx . _%stx299639%_))
      (gx#import-module ':gerbil/compiler/method)))
-  (define |gxc[1]#_g296396_|
+  (define |gxc[1]#_g300308_|
     (##structure
      gx#syntax-quote::t
      'stx
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g296395_|)
+     (list |gxc[1]#_g300307_|)
      #f))
-  (define |gxc[1]#_g296398_|
+  (define |gxc[1]#_g300310_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g296395_|)
+     (list |gxc[1]#_g300307_|)
      #f))
   (begin
     (define |gxc[:0:]#::expression-subst|
-      (let ((__obj296124
+      (let ((__obj300036
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -546,62 +546,62 @@
               '#f
               '#f)))
         (##unchecked-structure-set!
-         __obj296124
+         __obj300036
          'gxc#::expression-subst::t
          '2
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296124 '::expression-subst '3 '#f '#f)
-        (##unchecked-structure-set! __obj296124 |gxc[1]#_g296321_| '5 '#f '#f)
-        (##unchecked-structure-set! __obj296124 '(id new-id) '7 '#f '#f)
-        (##unchecked-structure-set! __obj296124 '(id new-id) '9 '#f '#f)
+        (##unchecked-structure-set! __obj300036 '::expression-subst '3 '#f '#f)
+        (##unchecked-structure-set! __obj300036 |gxc[1]#_g300233_| '5 '#f '#f)
+        (##unchecked-structure-set! __obj300036 '(id new-id) '7 '#f '#f)
+        (##unchecked-structure-set! __obj300036 '(id new-id) '9 '#f '#f)
         (##unchecked-structure-set!
-         __obj296124
-         (cons |gxc[1]#_g296322_| '())
+         __obj300036
+         (cons |gxc[1]#_g300234_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296124 '#f '10 '#f '#f)
-        (##unchecked-structure-set! __obj296124 '#t '11 '#f '#f)
-        (##unchecked-structure-set! __obj296124 '#f '13 '#f '#f)
-        (##unchecked-structure-set! __obj296124 '#f '14 '#f '#f)
-        (##unchecked-structure-set! __obj296124 |gxc[1]#_g296323_| '4 '#f '#f)
-        (##unchecked-structure-set! __obj296124 |gxc[1]#_g296324_| '15 '#f '#f)
-        (##unchecked-structure-set! __obj296124 |gxc[1]#_g296325_| '16 '#f '#f)
+        (##unchecked-structure-set! __obj300036 '#f '10 '#f '#f)
+        (##unchecked-structure-set! __obj300036 '#t '11 '#f '#f)
+        (##unchecked-structure-set! __obj300036 '#f '13 '#f '#f)
+        (##unchecked-structure-set! __obj300036 '#f '14 '#f '#f)
+        (##unchecked-structure-set! __obj300036 |gxc[1]#_g300235_| '4 '#f '#f)
+        (##unchecked-structure-set! __obj300036 |gxc[1]#_g300236_| '15 '#f '#f)
+        (##unchecked-structure-set! __obj300036 |gxc[1]#_g300237_| '16 '#f '#f)
         (##unchecked-structure-set!
-         __obj296124
-         (cons (cons 'id |gxc[1]#_g296326_|)
-               (cons (cons 'new-id |gxc[1]#_g296327_|) '()))
+         __obj300036
+         (cons (cons 'id |gxc[1]#_g300238_|)
+               (cons (cons 'new-id |gxc[1]#_g300239_|) '()))
          '17
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296124
-         (cons (cons 'id |gxc[1]#_g296328_|)
-               (cons (cons 'new-id |gxc[1]#_g296329_|) '()))
+         __obj300036
+         (cons (cons 'id |gxc[1]#_g300240_|)
+               (cons (cons 'new-id |gxc[1]#_g300241_|) '()))
          '18
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296124
-         (cons (cons 'id |gxc[1]#_g296330_|)
-               (cons (cons 'new-id |gxc[1]#_g296331_|) '()))
+         __obj300036
+         (cons (cons 'id |gxc[1]#_g300242_|)
+               (cons (cons 'new-id |gxc[1]#_g300243_|) '()))
          '19
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296124
-         (cons (cons 'id |gxc[1]#_g296332_|)
-               (cons (cons 'new-id |gxc[1]#_g296333_|) '()))
+         __obj300036
+         (cons (cons 'id |gxc[1]#_g300244_|)
+               (cons (cons 'new-id |gxc[1]#_g300245_|) '()))
          '20
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296124 '() '21 '#f '#f)
-        (##unchecked-structure-set! __obj296124 '() '23 '#f '#f)
-        (##unchecked-structure-set! __obj296124 '() '22 '#f '#f)
-        __obj296124))
+        (##unchecked-structure-set! __obj300036 '() '21 '#f '#f)
+        (##unchecked-structure-set! __obj300036 '() '23 '#f '#f)
+        (##unchecked-structure-set! __obj300036 '() '22 '#f '#f)
+        __obj300036))
     (define |gxc[:0:]#::expression-subst*|
-      (let ((__obj296126
+      (let ((__obj300038
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -629,63 +629,63 @@
               '#f
               '#f)))
         (##unchecked-structure-set!
-         __obj296126
+         __obj300038
          'gxc#::expression-subst*::t
          '2
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296126
+         __obj300038
          '::expression-subst*
          '3
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296126 |gxc[1]#_g296334_| '5 '#f '#f)
-        (##unchecked-structure-set! __obj296126 '(subst) '7 '#f '#f)
-        (##unchecked-structure-set! __obj296126 '(subst) '9 '#f '#f)
+        (##unchecked-structure-set! __obj300038 |gxc[1]#_g300246_| '5 '#f '#f)
+        (##unchecked-structure-set! __obj300038 '(subst) '7 '#f '#f)
+        (##unchecked-structure-set! __obj300038 '(subst) '9 '#f '#f)
         (##unchecked-structure-set!
-         __obj296126
-         (cons |gxc[1]#_g296322_| '())
+         __obj300038
+         (cons |gxc[1]#_g300234_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296126 '#f '10 '#f '#f)
-        (##unchecked-structure-set! __obj296126 '#t '11 '#f '#f)
-        (##unchecked-structure-set! __obj296126 '#f '13 '#f '#f)
-        (##unchecked-structure-set! __obj296126 '#f '14 '#f '#f)
-        (##unchecked-structure-set! __obj296126 |gxc[1]#_g296335_| '4 '#f '#f)
-        (##unchecked-structure-set! __obj296126 |gxc[1]#_g296336_| '15 '#f '#f)
-        (##unchecked-structure-set! __obj296126 |gxc[1]#_g296337_| '16 '#f '#f)
+        (##unchecked-structure-set! __obj300038 '#f '10 '#f '#f)
+        (##unchecked-structure-set! __obj300038 '#t '11 '#f '#f)
+        (##unchecked-structure-set! __obj300038 '#f '13 '#f '#f)
+        (##unchecked-structure-set! __obj300038 '#f '14 '#f '#f)
+        (##unchecked-structure-set! __obj300038 |gxc[1]#_g300247_| '4 '#f '#f)
+        (##unchecked-structure-set! __obj300038 |gxc[1]#_g300248_| '15 '#f '#f)
+        (##unchecked-structure-set! __obj300038 |gxc[1]#_g300249_| '16 '#f '#f)
         (##unchecked-structure-set!
-         __obj296126
-         (cons (cons 'subst |gxc[1]#_g296338_|) '())
+         __obj300038
+         (cons (cons 'subst |gxc[1]#_g300250_|) '())
          '17
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296126
-         (cons (cons 'subst |gxc[1]#_g296339_|) '())
+         __obj300038
+         (cons (cons 'subst |gxc[1]#_g300251_|) '())
          '18
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296126
-         (cons (cons 'subst |gxc[1]#_g296340_|) '())
+         __obj300038
+         (cons (cons 'subst |gxc[1]#_g300252_|) '())
          '19
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296126
-         (cons (cons 'subst |gxc[1]#_g296341_|) '())
+         __obj300038
+         (cons (cons 'subst |gxc[1]#_g300253_|) '())
          '20
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296126 '() '21 '#f '#f)
-        (##unchecked-structure-set! __obj296126 '() '23 '#f '#f)
-        (##unchecked-structure-set! __obj296126 '() '22 '#f '#f)
-        __obj296126))
+        (##unchecked-structure-set! __obj300038 '() '21 '#f '#f)
+        (##unchecked-structure-set! __obj300038 '() '23 '#f '#f)
+        (##unchecked-structure-set! __obj300038 '() '22 '#f '#f)
+        __obj300038))
     (define |gxc[:0:]#::inline-subst|
-      (let ((__obj296128
+      (let ((__obj300040
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -713,58 +713,58 @@
               '#f
               '#f)))
         (##unchecked-structure-set!
-         __obj296128
+         __obj300040
          'gxc#::inline-subst::t
          '2
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296128 '::inline-subst '3 '#f '#f)
-        (##unchecked-structure-set! __obj296128 |gxc[1]#_g296342_| '5 '#f '#f)
-        (##unchecked-structure-set! __obj296128 '(subst) '7 '#f '#f)
-        (##unchecked-structure-set! __obj296128 '(subst) '9 '#f '#f)
+        (##unchecked-structure-set! __obj300040 '::inline-subst '3 '#f '#f)
+        (##unchecked-structure-set! __obj300040 |gxc[1]#_g300254_| '5 '#f '#f)
+        (##unchecked-structure-set! __obj300040 '(subst) '7 '#f '#f)
+        (##unchecked-structure-set! __obj300040 '(subst) '9 '#f '#f)
         (##unchecked-structure-set!
-         __obj296128
-         (cons |gxc[1]#_g296322_| '())
+         __obj300040
+         (cons |gxc[1]#_g300234_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296128 '#f '10 '#f '#f)
-        (##unchecked-structure-set! __obj296128 '#t '11 '#f '#f)
-        (##unchecked-structure-set! __obj296128 '#f '13 '#f '#f)
-        (##unchecked-structure-set! __obj296128 '#f '14 '#f '#f)
-        (##unchecked-structure-set! __obj296128 |gxc[1]#_g296343_| '4 '#f '#f)
-        (##unchecked-structure-set! __obj296128 |gxc[1]#_g296344_| '15 '#f '#f)
-        (##unchecked-structure-set! __obj296128 |gxc[1]#_g296345_| '16 '#f '#f)
+        (##unchecked-structure-set! __obj300040 '#f '10 '#f '#f)
+        (##unchecked-structure-set! __obj300040 '#t '11 '#f '#f)
+        (##unchecked-structure-set! __obj300040 '#f '13 '#f '#f)
+        (##unchecked-structure-set! __obj300040 '#f '14 '#f '#f)
+        (##unchecked-structure-set! __obj300040 |gxc[1]#_g300255_| '4 '#f '#f)
+        (##unchecked-structure-set! __obj300040 |gxc[1]#_g300256_| '15 '#f '#f)
+        (##unchecked-structure-set! __obj300040 |gxc[1]#_g300257_| '16 '#f '#f)
         (##unchecked-structure-set!
-         __obj296128
-         (cons (cons 'subst |gxc[1]#_g296346_|) '())
+         __obj300040
+         (cons (cons 'subst |gxc[1]#_g300258_|) '())
          '17
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296128
-         (cons (cons 'subst |gxc[1]#_g296347_|) '())
+         __obj300040
+         (cons (cons 'subst |gxc[1]#_g300259_|) '())
          '18
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296128
-         (cons (cons 'subst |gxc[1]#_g296348_|) '())
+         __obj300040
+         (cons (cons 'subst |gxc[1]#_g300260_|) '())
          '19
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296128
-         (cons (cons 'subst |gxc[1]#_g296349_|) '())
+         __obj300040
+         (cons (cons 'subst |gxc[1]#_g300261_|) '())
          '20
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296128 '() '21 '#f '#f)
-        (##unchecked-structure-set! __obj296128 '() '23 '#f '#f)
-        (##unchecked-structure-set! __obj296128 '() '22 '#f '#f)
-        __obj296128))
+        (##unchecked-structure-set! __obj300040 '() '21 '#f '#f)
+        (##unchecked-structure-set! __obj300040 '() '23 '#f '#f)
+        (##unchecked-structure-set! __obj300040 '() '22 '#f '#f)
+        __obj300040))
     (define |gxc[:0:]#::find-expression|
-      (let ((__obj296130
+      (let ((__obj300042
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -792,38 +792,38 @@
               '#f
               '#f)))
         (##unchecked-structure-set!
-         __obj296130
+         __obj300042
          'gxc#::find-expression::t
          '2
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296130 '::find-expression '3 '#f '#f)
-        (##unchecked-structure-set! __obj296130 |gxc[1]#_g296350_| '5 '#f '#f)
-        (##unchecked-structure-set! __obj296130 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj296130 '() '9 '#f '#f)
+        (##unchecked-structure-set! __obj300042 '::find-expression '3 '#f '#f)
+        (##unchecked-structure-set! __obj300042 |gxc[1]#_g300262_| '5 '#f '#f)
+        (##unchecked-structure-set! __obj300042 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj300042 '() '9 '#f '#f)
         (##unchecked-structure-set!
-         __obj296130
-         (cons |gxc[1]#_g296351_| '())
+         __obj300042
+         (cons |gxc[1]#_g300263_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296130 '#f '10 '#f '#f)
-        (##unchecked-structure-set! __obj296130 '#f '11 '#f '#f)
-        (##unchecked-structure-set! __obj296130 '#f '13 '#f '#f)
-        (##unchecked-structure-set! __obj296130 '#f '14 '#f '#f)
-        (##unchecked-structure-set! __obj296130 |gxc[1]#_g296352_| '4 '#f '#f)
-        (##unchecked-structure-set! __obj296130 |gxc[1]#_g296353_| '15 '#f '#f)
-        (##unchecked-structure-set! __obj296130 |gxc[1]#_g296354_| '16 '#f '#f)
-        (##unchecked-structure-set! __obj296130 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj296130 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj296130 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj296130 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj296130 '() '21 '#f '#f)
-        (##unchecked-structure-set! __obj296130 '() '23 '#f '#f)
-        (##unchecked-structure-set! __obj296130 '() '22 '#f '#f)
-        __obj296130))
+        (##unchecked-structure-set! __obj300042 '#f '10 '#f '#f)
+        (##unchecked-structure-set! __obj300042 '#f '11 '#f '#f)
+        (##unchecked-structure-set! __obj300042 '#f '13 '#f '#f)
+        (##unchecked-structure-set! __obj300042 '#f '14 '#f '#f)
+        (##unchecked-structure-set! __obj300042 |gxc[1]#_g300264_| '4 '#f '#f)
+        (##unchecked-structure-set! __obj300042 |gxc[1]#_g300265_| '15 '#f '#f)
+        (##unchecked-structure-set! __obj300042 |gxc[1]#_g300266_| '16 '#f '#f)
+        (##unchecked-structure-set! __obj300042 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj300042 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj300042 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj300042 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj300042 '() '21 '#f '#f)
+        (##unchecked-structure-set! __obj300042 '() '23 '#f '#f)
+        (##unchecked-structure-set! __obj300042 '() '22 '#f '#f)
+        __obj300042))
     (define |gxc[:0:]#::find-code|
-      (let ((__obj296131
+      (let ((__obj300043
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -850,34 +850,34 @@
               '#f
               '#f
               '#f)))
-        (##unchecked-structure-set! __obj296131 'gxc#::find-code::t '2 '#f '#f)
-        (##unchecked-structure-set! __obj296131 '::find-code '3 '#f '#f)
-        (##unchecked-structure-set! __obj296131 |gxc[1]#_g296355_| '5 '#f '#f)
-        (##unchecked-structure-set! __obj296131 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj296131 '() '9 '#f '#f)
+        (##unchecked-structure-set! __obj300043 'gxc#::find-code::t '2 '#f '#f)
+        (##unchecked-structure-set! __obj300043 '::find-code '3 '#f '#f)
+        (##unchecked-structure-set! __obj300043 |gxc[1]#_g300267_| '5 '#f '#f)
+        (##unchecked-structure-set! __obj300043 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj300043 '() '9 '#f '#f)
         (##unchecked-structure-set!
-         __obj296131
-         (cons |gxc[1]#_g296350_| (cons |gxc[1]#_g296356_| '()))
+         __obj300043
+         (cons |gxc[1]#_g300262_| (cons |gxc[1]#_g300268_| '()))
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296131 '#f '10 '#f '#f)
-        (##unchecked-structure-set! __obj296131 '#f '11 '#f '#f)
-        (##unchecked-structure-set! __obj296131 '#f '13 '#f '#f)
-        (##unchecked-structure-set! __obj296131 '#f '14 '#f '#f)
-        (##unchecked-structure-set! __obj296131 |gxc[1]#_g296357_| '4 '#f '#f)
-        (##unchecked-structure-set! __obj296131 |gxc[1]#_g296358_| '15 '#f '#f)
-        (##unchecked-structure-set! __obj296131 |gxc[1]#_g296359_| '16 '#f '#f)
-        (##unchecked-structure-set! __obj296131 '() '17 '#f '#f)
-        (##unchecked-structure-set! __obj296131 '() '18 '#f '#f)
-        (##unchecked-structure-set! __obj296131 '() '19 '#f '#f)
-        (##unchecked-structure-set! __obj296131 '() '20 '#f '#f)
-        (##unchecked-structure-set! __obj296131 '() '21 '#f '#f)
-        (##unchecked-structure-set! __obj296131 '() '23 '#f '#f)
-        (##unchecked-structure-set! __obj296131 '() '22 '#f '#f)
-        __obj296131))
+        (##unchecked-structure-set! __obj300043 '#f '10 '#f '#f)
+        (##unchecked-structure-set! __obj300043 '#f '11 '#f '#f)
+        (##unchecked-structure-set! __obj300043 '#f '13 '#f '#f)
+        (##unchecked-structure-set! __obj300043 '#f '14 '#f '#f)
+        (##unchecked-structure-set! __obj300043 |gxc[1]#_g300269_| '4 '#f '#f)
+        (##unchecked-structure-set! __obj300043 |gxc[1]#_g300270_| '15 '#f '#f)
+        (##unchecked-structure-set! __obj300043 |gxc[1]#_g300271_| '16 '#f '#f)
+        (##unchecked-structure-set! __obj300043 '() '17 '#f '#f)
+        (##unchecked-structure-set! __obj300043 '() '18 '#f '#f)
+        (##unchecked-structure-set! __obj300043 '() '19 '#f '#f)
+        (##unchecked-structure-set! __obj300043 '() '20 '#f '#f)
+        (##unchecked-structure-set! __obj300043 '() '21 '#f '#f)
+        (##unchecked-structure-set! __obj300043 '() '23 '#f '#f)
+        (##unchecked-structure-set! __obj300043 '() '22 '#f '#f)
+        __obj300043))
     (define |gxc[:0:]#::find-var-refs|
-      (let ((__obj296132
+      (let ((__obj300044
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -905,58 +905,58 @@
               '#f
               '#f)))
         (##unchecked-structure-set!
-         __obj296132
+         __obj300044
          'gxc#::find-var-refs::t
          '2
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296132 '::find-var-refs '3 '#f '#f)
-        (##unchecked-structure-set! __obj296132 |gxc[1]#_g296360_| '5 '#f '#f)
-        (##unchecked-structure-set! __obj296132 '(ids) '7 '#f '#f)
-        (##unchecked-structure-set! __obj296132 '(ids) '9 '#f '#f)
+        (##unchecked-structure-set! __obj300044 '::find-var-refs '3 '#f '#f)
+        (##unchecked-structure-set! __obj300044 |gxc[1]#_g300272_| '5 '#f '#f)
+        (##unchecked-structure-set! __obj300044 '(ids) '7 '#f '#f)
+        (##unchecked-structure-set! __obj300044 '(ids) '9 '#f '#f)
         (##unchecked-structure-set!
-         __obj296132
-         (cons |gxc[1]#_g296355_| '())
+         __obj300044
+         (cons |gxc[1]#_g300267_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296132 '#f '10 '#f '#f)
-        (##unchecked-structure-set! __obj296132 '#t '11 '#f '#f)
-        (##unchecked-structure-set! __obj296132 '#f '13 '#f '#f)
-        (##unchecked-structure-set! __obj296132 '#f '14 '#f '#f)
-        (##unchecked-structure-set! __obj296132 |gxc[1]#_g296361_| '4 '#f '#f)
-        (##unchecked-structure-set! __obj296132 |gxc[1]#_g296362_| '15 '#f '#f)
-        (##unchecked-structure-set! __obj296132 |gxc[1]#_g296363_| '16 '#f '#f)
+        (##unchecked-structure-set! __obj300044 '#f '10 '#f '#f)
+        (##unchecked-structure-set! __obj300044 '#t '11 '#f '#f)
+        (##unchecked-structure-set! __obj300044 '#f '13 '#f '#f)
+        (##unchecked-structure-set! __obj300044 '#f '14 '#f '#f)
+        (##unchecked-structure-set! __obj300044 |gxc[1]#_g300273_| '4 '#f '#f)
+        (##unchecked-structure-set! __obj300044 |gxc[1]#_g300274_| '15 '#f '#f)
+        (##unchecked-structure-set! __obj300044 |gxc[1]#_g300275_| '16 '#f '#f)
         (##unchecked-structure-set!
-         __obj296132
-         (cons (cons 'ids |gxc[1]#_g296364_|) '())
+         __obj300044
+         (cons (cons 'ids |gxc[1]#_g300276_|) '())
          '17
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296132
-         (cons (cons 'ids |gxc[1]#_g296365_|) '())
+         __obj300044
+         (cons (cons 'ids |gxc[1]#_g300277_|) '())
          '18
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296132
-         (cons (cons 'ids |gxc[1]#_g296366_|) '())
+         __obj300044
+         (cons (cons 'ids |gxc[1]#_g300278_|) '())
          '19
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296132
-         (cons (cons 'ids |gxc[1]#_g296367_|) '())
+         __obj300044
+         (cons (cons 'ids |gxc[1]#_g300279_|) '())
          '20
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296132 '() '21 '#f '#f)
-        (##unchecked-structure-set! __obj296132 '() '23 '#f '#f)
-        (##unchecked-structure-set! __obj296132 '() '22 '#f '#f)
-        __obj296132))
+        (##unchecked-structure-set! __obj300044 '() '21 '#f '#f)
+        (##unchecked-structure-set! __obj300044 '() '23 '#f '#f)
+        (##unchecked-structure-set! __obj300044 '() '22 '#f '#f)
+        __obj300044))
     (define |gxc[:0:]#::collect-runtime-refs|
-      (let ((__obj296134
+      (let ((__obj300046
              (##structure
               gerbil/core/mop~MOP-2#class-type-info::t
               '#f
@@ -984,178 +984,178 @@
               '#f
               '#f)))
         (##unchecked-structure-set!
-         __obj296134
+         __obj300046
          'gxc#::collect-runtime-refs::t
          '2
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296134
+         __obj300046
          '::collect-runtime-refs
          '3
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296134 |gxc[1]#_g296368_| '5 '#f '#f)
-        (##unchecked-structure-set! __obj296134 '() '7 '#f '#f)
-        (##unchecked-structure-set! __obj296134 '(table) '9 '#f '#f)
+        (##unchecked-structure-set! __obj300046 |gxc[1]#_g300280_| '5 '#f '#f)
+        (##unchecked-structure-set! __obj300046 '() '7 '#f '#f)
+        (##unchecked-structure-set! __obj300046 '(table) '9 '#f '#f)
         (##unchecked-structure-set!
-         __obj296134
-         (cons |gxc[1]#_g296369_| '())
+         __obj300046
+         (cons |gxc[1]#_g300281_| '())
          '6
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296134 '#f '10 '#f '#f)
-        (##unchecked-structure-set! __obj296134 '#t '11 '#f '#f)
-        (##unchecked-structure-set! __obj296134 '#f '13 '#f '#f)
-        (##unchecked-structure-set! __obj296134 '#f '14 '#f '#f)
-        (##unchecked-structure-set! __obj296134 |gxc[1]#_g296370_| '4 '#f '#f)
-        (##unchecked-structure-set! __obj296134 |gxc[1]#_g296371_| '15 '#f '#f)
-        (##unchecked-structure-set! __obj296134 |gxc[1]#_g296372_| '16 '#f '#f)
+        (##unchecked-structure-set! __obj300046 '#f '10 '#f '#f)
+        (##unchecked-structure-set! __obj300046 '#t '11 '#f '#f)
+        (##unchecked-structure-set! __obj300046 '#f '13 '#f '#f)
+        (##unchecked-structure-set! __obj300046 '#f '14 '#f '#f)
+        (##unchecked-structure-set! __obj300046 |gxc[1]#_g300282_| '4 '#f '#f)
+        (##unchecked-structure-set! __obj300046 |gxc[1]#_g300283_| '15 '#f '#f)
+        (##unchecked-structure-set! __obj300046 |gxc[1]#_g300284_| '16 '#f '#f)
         (##unchecked-structure-set!
-         __obj296134
-         (cons (cons 'table |gxc[1]#_g296373_|) '())
+         __obj300046
+         (cons (cons 'table |gxc[1]#_g300285_|) '())
          '17
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296134
-         (cons (cons 'table |gxc[1]#_g296374_|) '())
+         __obj300046
+         (cons (cons 'table |gxc[1]#_g300286_|) '())
          '18
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296134
-         (cons (cons 'table |gxc[1]#_g296375_|) '())
+         __obj300046
+         (cons (cons 'table |gxc[1]#_g300287_|) '())
          '19
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296134
-         (cons (cons 'table |gxc[1]#_g296376_|) '())
+         __obj300046
+         (cons (cons 'table |gxc[1]#_g300288_|) '())
          '20
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296134
-         (cons (cons 'table |gxc[1]#_g296377_|) '())
+         __obj300046
+         (cons (cons 'table |gxc[1]#_g300289_|) '())
          '21
          '#f
          '#f)
         (##unchecked-structure-set!
-         __obj296134
-         (cons (cons 'table (list |gxc[1]#_g296378_| |gxc[1]#_g296377_|)) '())
+         __obj300046
+         (cons (cons 'table (list |gxc[1]#_g300290_| |gxc[1]#_g300289_|)) '())
          '23
          '#f
          '#f)
-        (##unchecked-structure-set! __obj296134 '() '22 '#f '#f)
-        __obj296134))
+        (##unchecked-structure-set! __obj300046 '() '22 '#f '#f)
+        __obj300046))
     (define |gxc[:0:]#@make-::collect-runtime-refs|
-      (let ((__tmp296384
+      (let ((__tmp300296
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'make-::collect-runtime-refs)))
-            (__tmp296383
+            (__tmp300295
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__make-::collect-runtime-refs)))
-            (__tmp296379
+            (__tmp300291
              (cons 'table:
-                   (cons (cons (let ((__tmp296380 |gxc[1]#_g296382_|))
+                   (cons (cons (let ((__tmp300292 |gxc[1]#_g300294_|))
                                  (declare (not safe))
                                  (gx#datum->syntax__%
-                                  __tmp296380
+                                  __tmp300292
                                   'table
                                   '#f
                                   '#f))
-                               (cons |gxc[1]#_g296378_|
-                                     (cons |gxc[1]#_g296377_| '())))
+                               (cons |gxc[1]#_g300290_|
+                                     (cons |gxc[1]#_g300289_| '())))
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp296384
-         __tmp296383
-         __tmp296379)))
+         __tmp300296
+         __tmp300295
+         __tmp300291)))
     (define |gxc[:0:]#@::collect-runtime-refs-table-set!|
-      (let ((__tmp296392
+      (let ((__tmp300304
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '::collect-runtime-refs-table-set!)))
-            (__tmp296391
+            (__tmp300303
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0
                 '#f
                 '&::collect-runtime-refs-unchecked-table-set!)))
-            (__tmp296385
-             (cons (cons (let ((__tmp296386 |gxc[1]#_g296387_|))
+            (__tmp300297
+             (cons (cons (let ((__tmp300298 |gxc[1]#_g300299_|))
                            (declare (not safe))
-                           (gx#datum->syntax__% __tmp296386 '$obj '#f '#f))
-                         (cons (let ((__tmp296388 |gxc[1]#_g296389_|))
+                           (gx#datum->syntax__% __tmp300298 '$obj '#f '#f))
+                         (cons (let ((__tmp300300 |gxc[1]#_g300301_|))
                                  (declare (not safe))
-                                 (gx#datum->syntax__% __tmp296388 ': '#f '#f))
+                                 (gx#datum->syntax__% __tmp300300 ': '#f '#f))
                                (cons (let ()
                                        (declare (not safe))
                                        (gx#datum->syntax__0
                                         '#f
                                         '::collect-runtime-refs))
                                      '())))
-                   (cons (cons (let ((__tmp296390 |gxc[1]#_g296382_|))
+                   (cons (cons (let ((__tmp300302 |gxc[1]#_g300294_|))
                                  (declare (not safe))
                                  (gx#datum->syntax__%
-                                  __tmp296390
+                                  __tmp300302
                                   'table
                                   '#f
                                   '#f))
-                               (cons |gxc[1]#_g296378_|
-                                     (cons |gxc[1]#_g296377_| '())))
+                               (cons |gxc[1]#_g300290_|
+                                     (cons |gxc[1]#_g300289_| '())))
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp296392
-         __tmp296391
-         __tmp296385)))
+         __tmp300304
+         __tmp300303
+         __tmp300297)))
     (define |gxc[:0:]#@apply-collect-runtime-refs|
-      (let ((__tmp296400
+      (let ((__tmp300312
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'apply-collect-runtime-refs)))
-            (__tmp296399
+            (__tmp300311
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__apply-collect-runtime-refs)))
-            (__tmp296393
-             (cons (let ((__tmp296394 |gxc[1]#_g296396_|))
+            (__tmp300305
+             (cons (let ((__tmp300306 |gxc[1]#_g300308_|))
                      (declare (not safe))
-                     (gx#datum->syntax__% __tmp296394 'stx '#f '#f))
+                     (gx#datum->syntax__% __tmp300306 'stx '#f '#f))
                    (cons 'table:
                          (cons (cons (let ()
                                        (declare (not safe))
                                        (gx#datum->syntax__0 '#f 'table))
-                                     (cons (let ((__tmp296397
-                                                  |gxc[1]#_g296398_|))
+                                     (cons (let ((__tmp300309
+                                                  |gxc[1]#_g300310_|))
                                              (declare (not safe))
                                              (gx#datum->syntax__%
-                                              __tmp296397
+                                              __tmp300309
                                               ':
                                               '#f
                                               '#f))
-                                           (cons |gxc[1]#_g296377_| '())))
+                                           (cons |gxc[1]#_g300289_| '())))
                                '())))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp296400
-         __tmp296399
-         __tmp296393)))
+         __tmp300312
+         __tmp300311
+         __tmp300305)))
     (define |gxc[:0:]#@expression-subst-ref%|
-      (let ((__tmp296403
+      (let ((__tmp300315
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'expression-subst-ref%)))
-            (__tmp296402
+            (__tmp300314
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__expression-subst-ref%)))
-            (__tmp296401
+            (__tmp300313
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -1174,19 +1174,19 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp296403
-         __tmp296402
-         __tmp296401)))
+         __tmp300315
+         __tmp300314
+         __tmp300313)))
     (define |gxc[:0:]#@expression-subst*-ref%|
-      (let ((__tmp296406
+      (let ((__tmp300318
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'expression-subst*-ref%)))
-            (__tmp296405
+            (__tmp300317
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__expression-subst*-ref%)))
-            (__tmp296404
+            (__tmp300316
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -1205,19 +1205,19 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp296406
-         __tmp296405
-         __tmp296404)))
+         __tmp300318
+         __tmp300317
+         __tmp300316)))
     (define |gxc[:0:]#@expression-subst-setq%|
-      (let ((__tmp296409
+      (let ((__tmp300321
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'expression-subst-setq%)))
-            (__tmp296408
+            (__tmp300320
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__expression-subst-setq%)))
-            (__tmp296407
+            (__tmp300319
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -1236,19 +1236,19 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp296409
-         __tmp296408
-         __tmp296407)))
+         __tmp300321
+         __tmp300320
+         __tmp300319)))
     (define |gxc[:0:]#@expression-subst*-setq%|
-      (let ((__tmp296412
+      (let ((__tmp300324
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'expression-subst*-setq%)))
-            (__tmp296411
+            (__tmp300323
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__expression-subst*-setq%)))
-            (__tmp296410
+            (__tmp300322
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -1267,19 +1267,19 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp296412
-         __tmp296411
-         __tmp296410)))
+         __tmp300324
+         __tmp300323
+         __tmp300322)))
     (define |gxc[:0:]#@inline-subst-ref%|
-      (let ((__tmp296415
+      (let ((__tmp300327
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'inline-subst-ref%)))
-            (__tmp296414
+            (__tmp300326
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__inline-subst-ref%)))
-            (__tmp296413
+            (__tmp300325
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -1298,19 +1298,19 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp296415
-         __tmp296414
-         __tmp296413)))
+         __tmp300327
+         __tmp300326
+         __tmp300325)))
     (define |gxc[:0:]#@inline-subst-setq%|
-      (let ((__tmp296418
+      (let ((__tmp300330
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'inline-subst-setq%)))
-            (__tmp296417
+            (__tmp300329
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__inline-subst-setq%)))
-            (__tmp296416
+            (__tmp300328
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -1329,19 +1329,19 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp296418
-         __tmp296417
-         __tmp296416)))
+         __tmp300330
+         __tmp300329
+         __tmp300328)))
     (define |gxc[:0:]#@collect-runtime-refs-ref%|
-      (let ((__tmp296421
+      (let ((__tmp300333
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'collect-runtime-refs-ref%)))
-            (__tmp296420
+            (__tmp300332
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__collect-runtime-refs-ref%)))
-            (__tmp296419
+            (__tmp300331
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -1360,19 +1360,19 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp296421
-         __tmp296420
-         __tmp296419)))
+         __tmp300333
+         __tmp300332
+         __tmp300331)))
     (define |gxc[:0:]#@collect-runtime-refs-setq%|
-      (let ((__tmp296424
+      (let ((__tmp300336
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'collect-runtime-refs-setq%)))
-            (__tmp296423
+            (__tmp300335
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__collect-runtime-refs-setq%)))
-            (__tmp296422
+            (__tmp300334
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -1391,19 +1391,19 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp296424
-         __tmp296423
-         __tmp296422)))
+         __tmp300336
+         __tmp300335
+         __tmp300334)))
     (define |gxc[:0:]#@find-var-refs-ref%|
-      (let ((__tmp296427
+      (let ((__tmp300339
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'find-var-refs-ref%)))
-            (__tmp296426
+            (__tmp300338
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__find-var-refs-ref%)))
-            (__tmp296425
+            (__tmp300337
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -1422,19 +1422,19 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp296427
-         __tmp296426
-         __tmp296425)))
+         __tmp300339
+         __tmp300338
+         __tmp300337)))
     (define |gxc[:0:]#@find-var-refs-setq%|
-      (let ((__tmp296430
+      (let ((__tmp300342
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f 'find-var-refs-setq%)))
-            (__tmp296429
+            (__tmp300341
              (let ()
                (declare (not safe))
                (gx#datum->syntax__0 '#f '__find-var-refs-setq%)))
-            (__tmp296428
+            (__tmp300340
              (cons (cons (let ()
                            (declare (not safe))
                            (gx#datum->syntax__0 '#f 'self))
@@ -1453,6 +1453,6 @@
                          '()))))
         (declare (not safe))
         (|gerbil/core/contract~TypedDefinitions[1]#make-typed-call-expander__0|
-         __tmp296430
-         __tmp296429
-         __tmp296428)))))
+         __tmp300342
+         __tmp300341
+         __tmp300340)))))

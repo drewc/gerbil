@@ -445,6 +445,7 @@ namespace: gxc
          (%#define-runtime
           generate-runtime-begin-foreign%
           gxc#generate-runtime-begin-foreign%)
+         (%#define-runtime backend-declarations gxc#backend-declarations)
          (%#define-runtime
           generate-runtime-begin-annotation%
           gxc#generate-runtime-begin-annotation%)
@@ -846,7 +847,9 @@ namespace: gxc
           gxc#make-meta-state
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax meta-state)))
+                  (%#quote-syntax meta-state))
+          type:
+          (%#ref gerbil/compiler/compile~0~types#make-meta-state))
          (%#define-runtime
           meta-state-src
           gxc#meta-state-src

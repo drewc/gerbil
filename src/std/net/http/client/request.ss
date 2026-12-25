@@ -106,9 +106,12 @@
              (raise-io-error http-request "redirect without location"))
            (unless (fxpositive? max-redirects)
              (raise-io-error http-request "too many redirects"))
-           (http-request (URL-relative location url)
+           (def target (URL-relative location url))
+           (http-request target
                          method: method
-                         headers: user-headers
+                         headers: (if (__same-origin? url target)
+                                    user-headers
+                                    (__without-credentials user-headers))
                          body: body
                          follow-redirects: #t
                          redirect-history: (cons url history)
@@ -162,6 +165,26 @@
    (else
     (tcp-connect (resolve->endpoint url.address)))))
 
+;; URL parsing supplies the default port. Compare host names without
+;; consulting DNS or the mutable resolver cache on the original address.
+(def (__same-origin? (a :- URL) (b :- URL))
+  => :boolean
+  (def (port (addr : Address))
+    => :fixnum
+    (if (DNSAddress? addr) (DNSAddress-port addr) (InetAddress-port addr)))
+  (and (string=? a.proto b.proto)
+       (or (eq? a.address b.address)
+           (and (fx= (port a.address) (port b.address))
+                (string-ci=? (resolve->host a.address) (resolve->host b.address))))))
+
+;; what a caller gave for one origin must not reach another through a redirect
+(def (__without-credentials (headers :- (AList :string :string)))
+  => (AList :string :string)
+  (filter (lambda (header)
+            (not (member (car header) '("Authorization" "Cookie" "Proxy-Authorization")
+                         string-ci=?)))
+          headers))
+
 (def __std-headers
   `(("User-Agent" . "Mozilla/5.0 (compatible; gerbil/1.0)")
     ("Connection" . "close")
@@ -180,7 +203,11 @@
   => :void
   (write-header! writer "Host" url.host)
   ;; Defaults are checked at module initialization and user fields at http-request.
-  (__write-headers! writer __std-headers)
+  (for-each
+   (lambda ((header :- (Pair :string :string)))
+     (unless (assoc (car header) user string-ci=?)
+       (__write-header! writer (car header) (cdr header))))
+   __std-headers)
   (when (fx> (u8vector-length body) 0)
     (write-header! writer "Content-Length" (number->string (u8vector-length body))))
   (__write-headers! writer user))

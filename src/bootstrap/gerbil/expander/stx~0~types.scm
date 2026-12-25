@@ -1,6 +1,6 @@
-(declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
+(declare (block) (standard-bindings) (extended-bindings))
 (begin
-  (define |gx[1]#_g232395_|
+  (define |gx[1]#_g235321_|
     (##structure
      gx#syntax-quote::t
      'identifier-wrap
@@ -8,7 +8,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gx[1]#_g232396_|
+  (define |gx[1]#_g235322_|
     (##structure
      gx#syntax-quote::t
      'syntax-wrap
@@ -16,7 +16,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gx[1]#_g232397_|
+  (define |gx[1]#_g235323_|
     (##structure
      gx#syntax-quote::t
      'syntax-quote
@@ -28,329 +28,329 @@
     (define gerbil/expander/stx~0~types#identifier-wrap?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232395_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235321_|)
        '#f
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#identifier-wrap-marks
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232395_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235321_|)
        'marks
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#identifier-wrap-e
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232395_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235321_|)
        'e
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#identifier-wrap-source
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232395_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235321_|)
        'source
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#identifier-wrap-marks-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232395_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235321_|)
        'marks
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#identifier-wrap-e-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232395_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235321_|)
        'e
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#identifier-wrap-source-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232395_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235321_|)
        'source
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#&identifier-wrap-marks
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232395_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235321_|)
        'marks
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&identifier-wrap-e
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232395_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235321_|)
        'e
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&identifier-wrap-source
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232395_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235321_|)
        'source
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&identifier-wrap-marks-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232395_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235321_|)
        'marks
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&identifier-wrap-e-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232395_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235321_|)
        'e
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&identifier-wrap-source-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232395_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235321_|)
        'source
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#syntax-wrap?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232396_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235322_|)
        '#f
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#syntax-wrap-mark
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232396_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235322_|)
        'mark
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-wrap-e
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232396_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235322_|)
        'e
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-wrap-source
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232396_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235322_|)
        'source
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-wrap-mark-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232396_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235322_|)
        'mark
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-wrap-e-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232396_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235322_|)
        'e
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-wrap-source-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232396_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235322_|)
        'source
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-wrap-mark
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232396_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235322_|)
        'mark
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-wrap-e
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232396_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235322_|)
        'e
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-wrap-source
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232396_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235322_|)
        'source
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-wrap-mark-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232396_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235322_|)
        'mark
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-wrap-e-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232396_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235322_|)
        'e
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-wrap-source-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232396_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235322_|)
        'source
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#syntax-quote?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        '#f
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#syntax-quote-context
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'context
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-quote-marks
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'marks
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-quote-binding
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'binding
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-quote-e
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'e
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-quote-source
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'source
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-quote-context-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'context
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-quote-marks-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'marks
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-quote-binding-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'binding
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-quote-e-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'e
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#syntax-quote-source-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'source
        '#t
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-quote-context
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'context
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-quote-marks
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'marks
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-quote-binding
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'binding
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-quote-e
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'e
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-quote-source
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'source
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-quote-context-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'context
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-quote-marks-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'marks
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-quote-binding-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'binding
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-quote-e-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'e
        '#f
        '#f))
     (define gerbil/expander/stx~0~types#&syntax-quote-source-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g232397_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gx[1]#_g235323_|)
        'source
        '#f
        '#f))

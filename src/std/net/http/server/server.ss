@@ -72,7 +72,8 @@
 
 (def (do-server-start! (self : http-server))
   => :void
-  ;; ssl-ctx: TLS, its handshake done in the connection's own thread
+  ;; ssl-ctx: TLS, its handshake done in the connection's own thread; a context, or a
+  ;; procedure that gives one
   (def (start-listener! (sock : ServerSocket) (ssl-ctx #f))
     (with-error (ignore-errors (sock.close))
       (let* ((address (sock.address))
@@ -106,6 +107,9 @@
         ((? string? str)
          (add-tcp-listener! (string->address str)))
         ([ssl: (? InetAddress? inaddr) (? SSL_CTX? ssl-ctx)]
+         (add-ssl-listener! inaddr ssl-ctx))
+        ;; the context for each handshake, asked as it begins: certificates can change
+        ([ssl: (? InetAddress? inaddr) (? procedure? ssl-ctx)]
          (add-ssl-listener! inaddr ssl-ctx))
         ([ssl: (? string? str) (? string? cert-path) (? string? key-path)]
          (add-ssl-listener! (string->address str)
@@ -280,10 +284,13 @@
   => :void
   (if ssl-ctx
     (let (tls (try
-               (ssl-server-upgrade cli ssl-ctx)
+               ;; Until the upgrade takes ownership, a failed lookup must close cli.
+               (let (context (if (procedure? ssl-ctx)
+                              (with-error (ignore-errors (cli.close)) (ssl-ctx))
+                              ssl-ctx))
+                 (ssl-server-upgrade cli context))
                (catch (e)
-                 ;; the client went, timed out or spoke no TLS: the upgrade
-                 ;; closed cli, and the log can't keep its slot taken
+                 ;; The socket is closed. Logging must not keep its slot taken.
                  (ignore-errors
                   (syslog.debug "TLS handshake failed"
                                 client: (ignore-errors (cli.peer-address))

@@ -1386,7 +1386,7 @@ Unlike `(def name (do-parsec ...))`, the parser can refer to itself and to those
 works because the parser is made when it runs for the first time.
 
 ::: tip Examples:
-```scheme def
+```scheme
 (def-parsec (parens p)
   (.between (.char #\() (.char #\)) p))
 
@@ -1416,7 +1416,7 @@ Write a rule as `name ::= clause ... last` or `(name arg ...) ::= clause ... las
 The same as a `def-parsec` for each rule. A rule ends where the next `name ::=` starts.
 
 ::: tip Examples:
-```scheme def
+```scheme
 (def-parsec-bnf
   PAIR ::=
     key <- NAME

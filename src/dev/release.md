@@ -68,30 +68,41 @@ Tag that commit and verify the tag before building artifacts.
 ## Package the sources
 
 A Git archive of the main repository alone omits the contents of
-`src/gambit`. Include the submodule at the revision recorded by the
-release tag. The following example uses a fresh temporary directory
-to assemble the two trees. Run it from the Gerbil repository with
-both revisions available locally.
+`src/gambit`, and so do the archives that Forgejo and GitHub offer for a
+tag: they can't be built. Make the source archive with
+`dist/source-tarball.sh`. It puts Gerbil at the release tag, Gambit at the
+revision recorded by the tag, and the `MANIFEST` in one tarball. Run it in
+a checkout with both revisions available locally.
 
 ```sh
-set -eu
-tag=v0.19
-name="gerbil-$tag"
-stage=$(mktemp -d)
-pin=$(git rev-parse "$tag:src/gambit")
-git archive --prefix="$name/" -o "$stage/gerbil.tar" "$tag"
-git -C src/gambit archive --prefix="$name/src/gambit/" -o "$stage/gambit.tar" "$pin"
-tar -xf "$stage/gerbil.tar" -C "$stage"
-tar -xf "$stage/gambit.tar" -C "$stage"
-test -f "$stage/$name/MANIFEST"
-test -f "$stage/$name/src/gambit/configure"
-tar -czf "$name.tar.gz" -C "$stage" "$name"
+dist/source-tarball.sh -o /tmp v0.19
+dist/check-source-tarball.sh /tmp/gerbil-v0.19.tar.gz 4
 ```
 
-Unpack the result outside any checkout and repeat the source build.
+The second command builds and installs the tarball in a container that
+has neither Git nor a network, with four jobs, then compiles a program
+with the result. It checks that `gerbil version` reports the stamps of
+the `MANIFEST`. To try a candidate before it is tagged, give
+`source-tarball.sh` its revision after the tag, for example `v0.19 HEAD`.
+
 When `configure` finds both `MANIFEST` and `src/gambit/configure`, it
-uses the recorded stamps and the bundled source. Check the version
-reported by the installed program against the release tag.
+uses the recorded stamps and the bundled source, and never runs Git.
+
+Publish that same file. The same revision gives the same tarball with
+the same `tar` and `gzip`, but others may give one with another checksum.
+
+## Build the packages
+
+Build the Linux packages from that same tarball, on a machine of each
+architecture. Each one is installed and tried in a clean container before it
+appears in `dist/container/out`.
+
+```sh
+make -C dist/container packages tarball=/tmp/gerbil-v0.19.tar.gz jobs=4
+```
+
+`dist/container/README.md` has the distributions and how to build for another
+release of one.
 
 ## Publish and follow up
 

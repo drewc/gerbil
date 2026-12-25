@@ -179,6 +179,9 @@ namespace: gxc
                             apply-check-return-type__0
                             gxc#apply-check-return-type__0)
                            (%#define-runtime
+                            apply-check-return-type__1
+                            gxc#apply-check-return-type__1)
+                           (%#define-runtime
                             apply-check-return-type
                             gxc#apply-check-return-type
                             type:
@@ -195,20 +198,40 @@ namespace: gxc
           type:
           (%#ref gerbil/compiler/optimize-call~0~types#::check-return-type-projections))
          (%#define-runtime
+          ::check-return-type-sources
+          gxc#::check-return-type-sources
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::check-return-type-sources))
+         (%#define-runtime
           ::check-return-type-unchecked-projections-set!
           gxc#::check-return-type-unchecked-projections-set!
           type:
           (%#ref gerbil/compiler/optimize-call~0~types#::check-return-type-unchecked-projections-set!))
+         (%#define-runtime
+          ::check-return-type-unchecked-sources-set!
+          gxc#::check-return-type-unchecked-sources-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::check-return-type-unchecked-sources-set!))
          (%#define-runtime
           &::check-return-type-projections
           gxc#&::check-return-type-projections
           type:
           (%#ref gerbil/compiler/optimize-call~0~types#&::check-return-type-projections))
          (%#define-runtime
+          &::check-return-type-sources
+          gxc#&::check-return-type-sources
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::check-return-type-sources))
+         (%#define-runtime
           &::check-return-type-unchecked-projections-set!
           gxc#&::check-return-type-unchecked-projections-set!
           type:
           (%#ref gerbil/compiler/optimize-call~0~types#&::check-return-type-unchecked-projections-set!))
+         (%#define-runtime
+          &::check-return-type-unchecked-sources-set!
+          gxc#&::check-return-type-unchecked-sources-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::check-return-type-unchecked-sources-set!))
          (%#define-syntax ::check-return-type |gxc[:0:]#::check-return-type|)
          (%#define-syntax
           @make-::check-return-type
@@ -250,6 +273,19 @@ namespace: gxc
           (%#ref gerbil/compiler/optimize-call~0~types#::check-return-type-projections-set!)
           macro:
           @::check-return-type-projections-set!)
+         (%#define-syntax
+          @::check-return-type-sources-set!
+          |gxc[:0:]#@::check-return-type-sources-set!|)
+         (%#define-runtime
+          __::check-return-type-sources-set!
+          gxc#__::check-return-type-sources-set!)
+         (%#define-runtime
+          ::check-return-type-sources-set!
+          gxc#::check-return-type-sources-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::check-return-type-sources-set!)
+          macro:
+          @::check-return-type-sources-set!)
          (%#define-runtime
           ::check-return-type-bind-methods!
           gxc#::check-return-type-bind-methods!)
@@ -758,6 +794,9 @@ namespace: gxc
                    !procedure::optimize-call::specialize
                    gxc#!procedure::optimize-call::specialize))
          (%#define-runtime
+          check-signature-argument!
+          gxc#check-signature-argument!)
+         (%#define-runtime
           !procedure::check-arguments
           gxc#!procedure::check-arguments)
          (%#define-syntax
@@ -789,9 +828,26 @@ namespace: gxc
          (%#define-runtime
           lookup-constructor-method
           gxc#lookup-constructor-method)
+         (%#define-syntax
+          @check-declared-call!
+          |gxc[:0:]#@check-declared-call!|)
+         (%#define-runtime __check-declared-call! gxc#__check-declared-call!)
          (%#define-runtime
-          !constructor::optimize-call
-          gxc#!constructor::optimize-call)
+          check-declared-call!
+          gxc#check-declared-call!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#check-declared-call!)
+          macro:
+          @check-declared-call!)
+         (%#define-runtime
+          !constructor::check-arguments
+          gxc#!constructor::check-arguments)
+         (%#begin (%#define-runtime
+                   !constructor::optimize-call
+                   gxc#!constructor::optimize-call)
+                  (%#define-runtime
+                   !constructor::optimize-call::specialize
+                   gxc#!constructor::optimize-call::specialize))
          (%#define-runtime
           !accessor::check-arguments
           gxc#!accessor::check-arguments)
@@ -1031,6 +1087,263 @@ namespace: gxc
           optimize-call-annotation%
           gxc#optimize-call-annotation%)
          (%#define-runtime verify-soft-return! gxc#verify-soft-return!)
+         (%#define-runtime ::initializer::t gxc#::initializer::t)
+         (%#define-runtime
+          ::initializer?
+          gxc#::initializer?
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::initializer?))
+         (%#define-runtime
+          make-::initializer
+          gxc#make-::initializer
+          constructor-result:
+          (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
+                  (%#quote-syntax ::initializer)))
+         (%#define-runtime
+          ::initializer-aliases
+          gxc#::initializer-aliases
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::initializer-aliases))
+         (%#define-runtime
+          ::initializer-state
+          gxc#::initializer-state
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::initializer-state))
+         (%#define-runtime
+          ::initializer-klass
+          gxc#::initializer-klass
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::initializer-klass))
+         (%#define-runtime
+          ::initializer-setters
+          gxc#::initializer-setters
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::initializer-setters))
+         (%#define-runtime
+          ::initializer-sources
+          gxc#::initializer-sources
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::initializer-sources))
+         (%#define-runtime
+          ::initializer-fuel
+          gxc#::initializer-fuel
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::initializer-fuel))
+         (%#define-runtime
+          ::initializer-aliases-set!
+          gxc#::initializer-aliases-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::initializer-aliases-set!))
+         (%#define-runtime
+          ::initializer-state-set!
+          gxc#::initializer-state-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::initializer-state-set!))
+         (%#define-runtime
+          ::initializer-klass-set!
+          gxc#::initializer-klass-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::initializer-klass-set!))
+         (%#define-runtime
+          ::initializer-setters-set!
+          gxc#::initializer-setters-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::initializer-setters-set!))
+         (%#define-runtime
+          ::initializer-sources-set!
+          gxc#::initializer-sources-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::initializer-sources-set!))
+         (%#define-runtime
+          ::initializer-fuel-set!
+          gxc#::initializer-fuel-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#::initializer-fuel-set!))
+         (%#define-runtime
+          &::initializer-aliases
+          gxc#&::initializer-aliases
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::initializer-aliases))
+         (%#define-runtime
+          &::initializer-state
+          gxc#&::initializer-state
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::initializer-state))
+         (%#define-runtime
+          &::initializer-klass
+          gxc#&::initializer-klass
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::initializer-klass))
+         (%#define-runtime
+          &::initializer-setters
+          gxc#&::initializer-setters
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::initializer-setters))
+         (%#define-runtime
+          &::initializer-sources
+          gxc#&::initializer-sources
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::initializer-sources))
+         (%#define-runtime
+          &::initializer-fuel
+          gxc#&::initializer-fuel
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::initializer-fuel))
+         (%#define-runtime
+          &::initializer-aliases-set!
+          gxc#&::initializer-aliases-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::initializer-aliases-set!))
+         (%#define-runtime
+          &::initializer-state-set!
+          gxc#&::initializer-state-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::initializer-state-set!))
+         (%#define-runtime
+          &::initializer-klass-set!
+          gxc#&::initializer-klass-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::initializer-klass-set!))
+         (%#define-runtime
+          &::initializer-setters-set!
+          gxc#&::initializer-setters-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::initializer-setters-set!))
+         (%#define-runtime
+          &::initializer-sources-set!
+          gxc#&::initializer-sources-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::initializer-sources-set!))
+         (%#define-runtime
+          &::initializer-fuel-set!
+          gxc#&::initializer-fuel-set!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#&::initializer-fuel-set!))
+         (%#define-syntax ::initializer |gxc[:0:]#::initializer|)
+         (%#define-runtime
+          ::initializer-bind-methods!
+          gxc#::initializer-bind-methods!)
+         (%#define-runtime initializer-slot-type gxc#initializer-slot-type)
+         (%#define-runtime
+          check-inherited-initializer!
+          gxc#check-inherited-initializer!)
+         (%#define-runtime check-initializer! gxc#check-initializer!)
+         (%#define-syntax
+          @initializer-unknown!
+          |gxc[:0:]#@initializer-unknown!|)
+         (%#define-runtime __initializer-unknown! gxc#__initializer-unknown!)
+         (%#define-runtime
+          initializer-unknown!
+          gxc#initializer-unknown!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#initializer-unknown!)
+          macro:
+          @initializer-unknown!)
+         (%#define-syntax @initializer-write! |gxc[:0:]#@initializer-write!|)
+         (%#define-runtime __initializer-write! gxc#__initializer-write!)
+         (%#define-runtime
+          initializer-write!
+          gxc#initializer-write!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#initializer-write!)
+          macro:
+          @initializer-write!)
+         (%#define-syntax @initializer-ref% |gxc[:0:]#@initializer-ref%|)
+         (%#define-runtime __initializer-ref% gxc#__initializer-ref%)
+         (%#define-runtime
+          initializer-ref%
+          gxc#initializer-ref%
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#initializer-ref%)
+          macro:
+          @initializer-ref%)
+         (%#define-syntax @initializer-escape% |gxc[:0:]#@initializer-escape%|)
+         (%#define-runtime __initializer-escape% gxc#__initializer-escape%)
+         (%#define-runtime
+          initializer-escape%
+          gxc#initializer-escape%
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#initializer-escape%)
+          macro:
+          @initializer-escape%)
+         (%#define-syntax @initializer-begin% |gxc[:0:]#@initializer-begin%|)
+         (%#define-runtime __initializer-begin% gxc#__initializer-begin%)
+         (%#define-runtime
+          initializer-begin%
+          gxc#initializer-begin%
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#initializer-begin%)
+          macro:
+          @initializer-begin%)
+         (%#define-syntax
+          @initializer-annotation%
+          |gxc[:0:]#@initializer-annotation%|)
+         (%#define-runtime
+          __initializer-annotation%
+          gxc#__initializer-annotation%)
+         (%#define-runtime
+          initializer-annotation%
+          gxc#initializer-annotation%
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#initializer-annotation%)
+          macro:
+          @initializer-annotation%)
+         (%#define-syntax @initializer-if% |gxc[:0:]#@initializer-if%|)
+         (%#define-runtime __initializer-if% gxc#__initializer-if%)
+         (%#define-runtime
+          initializer-if%
+          gxc#initializer-if%
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#initializer-if%)
+          macro:
+          @initializer-if%)
+         (%#define-syntax @initializer-let% |gxc[:0:]#@initializer-let%|)
+         (%#define-runtime __initializer-let% gxc#__initializer-let%)
+         (%#define-runtime
+          initializer-let%
+          gxc#initializer-let%
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#initializer-let%)
+          macro:
+          @initializer-let%)
+         (%#define-syntax @initializer-helper! |gxc[:0:]#@initializer-helper!|)
+         (%#define-runtime __initializer-helper! gxc#__initializer-helper!)
+         (%#define-runtime
+          initializer-helper!
+          gxc#initializer-helper!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#initializer-helper!)
+          macro:
+          @initializer-helper!)
+         (%#define-syntax @initializer-bulk! |gxc[:0:]#@initializer-bulk!|)
+         (%#define-runtime __initializer-bulk! gxc#__initializer-bulk!)
+         (%#define-runtime
+          initializer-bulk!
+          gxc#initializer-bulk!
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#initializer-bulk!)
+          macro:
+          @initializer-bulk!)
+         (%#define-syntax
+          @initializer-slot-name
+          |gxc[:0:]#@initializer-slot-name|)
+         (%#define-runtime __initializer-slot-name gxc#__initializer-slot-name)
+         (%#define-runtime
+          initializer-slot-name
+          gxc#initializer-slot-name
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#initializer-slot-name)
+          macro:
+          @initializer-slot-name)
+         (%#define-syntax @initializer-call% |gxc[:0:]#@initializer-call%|)
+         (%#define-runtime __initializer-call% gxc#__initializer-call%)
+         (%#define-runtime
+          initializer-call%
+          gxc#initializer-call%
+          type:
+          (%#ref gerbil/compiler/optimize-call~0~types#initializer-call%)
+          macro:
+          @initializer-call%)
          (%#define-syntax
           @apply-check-return-type-begin-annotation%
           |gxc[:0:]#@apply-check-return-type-begin-annotation%|)

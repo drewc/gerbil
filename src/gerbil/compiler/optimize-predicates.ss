@@ -798,6 +798,7 @@ namespace: gxc
    (writes : HashTable)
    (loops  []))
   final:
+  (%#declare collect-module-pragmas%)
   (%#begin-annotation collect-case-entries%)
   (%#set! collect-source-setq%)
   (%#if collect-source-if%)

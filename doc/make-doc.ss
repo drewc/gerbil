@@ -12,6 +12,8 @@
 ;;;   index.json    the pages in order: id, navigation path, title, source and headings
 ;;;   search.json   the text of each page, for searching
 (import "highlight"
+        (only-in "doc-index" classify scheme-info? def-info? heading-topic block-names definers)
+        (only-in :std/text/rx compile-rx rx-match?)
         :std/text/markup/md
         :std/text/markup/base/text
         :std/encoding/json
@@ -232,7 +234,8 @@
 ;;; Examples
 
 ;; Makes the code blocks that highlight.ss knows the HTML of their highlighted code.
-(def (highlight-examples! document)
+;; links maps the text of a signature block to the HTML of its source links.
+(def (highlight-examples! document (links (make-hash-table)))
   (def (visit node)
     (when (markup-container? node)
       (markup-container-children-set! node
@@ -241,11 +244,99 @@
                                (highlight-code (markup-code-block-language child)
                                                (markup-textual-text child))))
                  (if html
-                   (make-md-raw-block [] [] (markup-node-source child) html "html")
+                   (make-md-raw-block [] [] (markup-node-source child)
+                                      (string-append
+                                       html
+                                       (hash-ref links (markup-textual-text child) ""))
+                                      "html")
                    (begin (visit child) child))))
              (markup-container-children node)))))
   (visit document)
   (for-each (lambda (entry) (visit (cdr entry))) (markup-document-footnotes document)))
+
+;;; Source links
+
+;; The text of each ```scheme def block of a page, as the parser gives it, with the names
+;; that it documents. The parser keeps only the language of a fence, so match by text.
+(def (signature-blocks source)
+  (let* ((lines (split-lines (read-file-string source)))
+         (kinds (classify lines)))
+    (let loop ((lines lines) (kinds kinds) (topic "") (block #f) (result []))
+      (if (null? lines)
+        result
+        (let ((line (car lines)) (kind (car kinds)))
+          (cond
+           ((and (pair? kind) (eq? (car kind) 'heading))
+            (loop (cdr lines) (cdr kinds) (heading-topic line (cdr kind)) #f result))
+           ((and (pair? kind) (eq? (car kind) 'open))
+            (loop (cdr lines) (cdr kinds) topic
+                  (and (scheme-info? (cdr kind)) (def-info? (cdr kind)) [])
+                  result))
+           ((eq? kind 'close)
+            (loop (cdr lines) (cdr kinds) topic #f
+                  (if block
+                    (let (text (apply string-append
+                                 (map (cut string-append <> "\n") (reverse block))))
+                      (cons (cons text (block-names text topic)) result))
+                    result)))
+           (block (loop (cdr lines) (cdr kinds) topic (cons line block) result))
+           (else (loop (cdr lines) (cdr kinds) topic #f result))))))))
+
+;; text matched literally in an rx pattern: each ASCII punctuation character escaped
+(def (rx-quote text)
+  (call-with-output-string
+    (lambda (port)
+      (string-for-each
+       (lambda (c)
+         (when (and (char<? c #\x80) (not (char-alphabetic? c)) (not (char-numeric? c)))
+           (write-char #\\ port))
+         (write-char c port))
+       text))))
+
+;; The line of the form that defines name in the lines of a module, or #f.
+(def (definition-line lines name)
+  (let (rx (compile-rx
+            (string-append "^\\s*\\((?:" (string-join (map rx-quote definers) "|")
+                           ")\\s+(?:\\{[^}]*\\}\\s*)?[(\\[]?" (rx-quote name)
+                           "(?:[\\s)\\]]|$)")))
+    (let loop ((lines lines) (n 1))
+      (cond
+       ((null? lines) #f)
+       ((rx-match? rx (car lines)) n)
+       (else (loop (cdr lines) (fx+ n 1)))))))
+
+;; The HTML of the source links of each signature block of a page whose module sits
+;; beside it, src/std/format.md with src/std/format.ss, keyed by the text of the block.
+(def (source-links source)
+  (let ((links (make-hash-table))
+        (module (string-append (drop-suffix ".md" source) ".ss")))
+    (when (file-exists? module)
+      (let (lines (split-lines (read-file-string module)))
+        (for-each
+          (lambda (block)
+            (let (found (filter-map (lambda (name)
+                                      (let (n (definition-line lines name))
+                                        (and n (cons name n))))
+                                    (cdr block)))
+              (when (pair? found)
+                (hash-put! links (car block)
+                  (call-with-output-string
+                    (lambda (out)
+                      (write-string "<p class=\"source-link\">Source: " out)
+                      (for-each
+                        (lambda (entry first?)
+                          (unless first? (write-string ", " out))
+                          (fprintf out "<a href=\"%a%a#L%a\">%a</a>"
+                                   source-url module (cdr entry)
+                                   (escape-html
+                                    (if (null? (cdr found))
+                                      (format "%a:%a" (drop-prefix "src/" module) (cdr entry))
+                                      (car entry)))))
+                        found
+                        (cons #t (map (lambda (_) #f) (cdr found))))
+                      (write-string "</p>\n" out)))))))
+          (signature-blocks source))))
+    links))
 
 ;;; Pages
 
@@ -402,6 +493,7 @@ code { font-family: ui-monospace, monospace; font-size: 0.9em; }
 table { border-collapse: collapse; }
 td, th { border: 1px solid #ddd; padding: 0.25rem 0.5rem; }
 a { color: #2a6db0; }
+p.source-link { margin-top: -0.5rem; font-size: 0.8rem; text-align: right; }
 @media (prefers-color-scheme: dark) {
   html { color-scheme: dark; }
   body { background: #020617; color: #e2e8f0; }
@@ -471,7 +563,7 @@ END
                             (title (page-title id document headings))
                             (text (inline-string-content (markup-container-children document))))
                        (hash-put! links (nav-path id source) (cons id title))
-                       (highlight-examples! document)
+                       (highlight-examples! document (source-links source))
                        [id title source document (navigation-headings id headings) text])))
                  parsed)))
       (for-each (lambda (section)

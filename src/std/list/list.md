@@ -430,7 +430,7 @@ left to right into a list, that is returned.
 > (flatten [1 [] [2 [3 [] 4] 5]])
 (1 2 3 4 5)  ; ignores empty sublists
 
-> (flatten '((a 1 . b) (2 c . 3) d . 4)))
+> (flatten '((a 1 . b) (2 c . 3) d . 4))
 (a 1 b 2 c 3 d 4) ; improper list terminators are tree elements like others
 ```
 :::
@@ -482,6 +482,11 @@ Traversal stops at the first non-pair, so a dotted tail is skipped.
               ([x op y]
                (displayln (op x y))))
             exprs)
+2
+2
+0
+div by zero!
+0
 
 > (for-each! exprs
     (match <>
@@ -489,8 +494,6 @@ Traversal stops at the first non-pair, so a dotted tail is skipped.
        (displayln "div by zero!"))
       ([x op y]
        (displayln (op x y)))))
-
-;; both print:
 2
 2
 0

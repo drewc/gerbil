@@ -26,6 +26,84 @@
 
 (def gxpkg-test
   (test-suite "test gxpkg"
+    (test-case "numeric Gerbil bounds include from and exclude before"
+      (def range [from: "0.19" before: "0.20"])
+      (check (pkg-compatible? range "v0.19-dev-202-g6016102bb") => #t)
+      (check (pkg-compatible? range "v0.19.12") => #t)
+      (check (pkg-compatible? range "v0.9") => #f)
+      (check (pkg-compatible? range "0.20.0") => #f)
+      (check (pkg-compatible? [from: "0.19.1"] "0.19") => #f)
+      (check (pkg-compatible? [before: "1.0"] "v0.19") => #t)
+      (check (pkg-compatible? [] "local") => #t)
+      (for-each (lambda (bad)
+                  (check-exception (pkg-compatible? bad "v0.19") Error?))
+                [[from: "0.19" before: "0.19"] [from: "oops"] [until: "0.20"]
+                 [from: "0.19" from: "0.20"] [before:]]))
+    (test-case "community packages are opt-in and directory URLs are unique"
+      (def primary "https://git.cons.io/mighty-gerbils/gerbil-directory/raw/branch/main/package-list")
+      (def community "https://git.cons.io/gerbil-contrib/gerbil-directory/raw/branch/main/package-list")
+      (def extra "https://example.org/package-list")
+      (check (pkg-directory-urls #f []) => [primary])
+      (check (pkg-directory-urls #t []) => [primary community])
+      (check (pkg-directory-urls #t [community extra]) => [primary community extra])
+      (check (pkg-directory-urls #f [extra]) => [primary extra]))
+    (test-case "the directory recommends a compatible tag in declaration order"
+      (def entries
+        [["library" description: "My DB"
+          versions: [["stable" from: "0.19"]
+                     ["v2.0" from: "0.18" before: "0.19"]
+                     ["fallback" from: "0.18"]]]
+         ["legacy" description: "Old DB" gerbil: [before: "0.19"]]
+         ["plain" description: "unchanged"]])
+      (def (names version all? . keywords)
+        (map car (pkg-search-results entries keywords all? version)))
+      (check (names "v0.19" #f) => ["library@stable" "plain"])
+      (check (names "v0.18.1" #f "db") => ["library@v2.0" "legacy"])
+      (check (names "v0.17" #f) => ["legacy" "plain"])
+      (check (names "v0.19" #t "lib" "db")
+             => ["library@stable" "library@v2.0" "library@fallback"])
+      (check (names "v0.19" #t "old") => ["legacy"]))
+    (test-case "order all requested packages together"
+      (def (package name deps)
+        (let (dir (test-path (string-append "pkg/" name)))
+          (create-directory* dir)
+          (call-with-output-file (path-expand "gerbil.pkg" dir)
+            (cut write [depend: deps] <>))
+          (write-file-string (path-expand "build.ss" dir)
+            (string-append
+             "(call-with-output-file [path: (path-expand \"order\" (getenv \"GERBIL_PATH\")) append: #t]"
+             " (lambda (port) (display \"" name "\" port)))"))))
+      (def (check-order . args)
+        (write-file-string (test-path "order") "")
+        (apply main "build" "-g" args)
+        (check (read-file-string (test-path "order")) => "abc"))
+      (package "a" [])
+      (package "b" ["a"])
+      (package "c" ["a" "b"])
+      (check-order "c" "b" "a")
+      (check-order "-r" "a")
+      (check-order "-d" "c")
+      (check-order "-d" "-r" "b" "a")
+      (check-order "all"))
+    (test-case "incompatible packages fail before running their build scripts"
+      (def dir (test-path "pkg/incompatible"))
+      (create-directory* dir)
+      (write-file-string (path-expand "gerbil.pkg" dir) "(gerbil: (before: \"0.1\"))")
+      (write-file-string (path-expand "build.ss" dir) "(error \"unexpected build\")")
+      (check-exception (pkg-build "incompatible")
+        (lambda (e) (and (Error? e)
+                         (equal? (error-message e)
+                                 "Package incompatible with this Gerbil release"))))
+      (check (file-exists? (path-expand "manifest.ss" dir)) => #f)
+      ;; An already installed dependency matters even without build -d.
+      (let (client (test-path "pkg/client"))
+        (create-directory* client)
+        (write-file-string (path-expand "gerbil.pkg" client) "(depend: (\"incompatible@v1\"))")
+        (write-file-string (path-expand "build.ss" client) "(error \"unexpected build\")")
+        (check-exception (pkg-build "client")
+          (lambda (e) (and (Error? e)
+                           (equal? (error-message e)
+                                   "Package incompatible with this Gerbil release"))))))
     (test-case "package names stay in the package root"
       (check (valid-pkg-name? "github.com/user/repo") => #t)
       (check (valid-pkg-name? "repo") => #t)

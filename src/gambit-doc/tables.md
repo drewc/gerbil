@@ -41,7 +41,7 @@ is equivalent to the list `(serial-number->object n)`.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define z (list (lambda (x) (* x x)) (lambda (y) (/ 1 y))))
 > z
 (#<procedure #2> #<procedure #3>)
@@ -107,7 +107,7 @@ For example:
 
 ```scheme
 > (symbol-hash 'car)
-444471047
+74733793
 ```
 
 #### keyword-hash
@@ -125,7 +125,7 @@ For example:
 
 ```scheme
 > (keyword-hash car:)
-444471047
+74733793
 ```
 
 #### string=?-hash
@@ -142,7 +142,7 @@ For example:
 
 ```scheme
 > (string=?-hash "car")
-444471047
+74733793
 ```
 
 #### string-ci=?-hash
@@ -159,7 +159,7 @@ For example:
 
 ```scheme
 > (string-ci=?-hash "CaR")
-444471047
+74733793
 ```
 
 #### eq?-hash
@@ -195,7 +195,7 @@ For example:
 
 ```scheme
 > (eqv?-hash 1.5)
-496387656
+362620328
 ```
 
 #### equal?-hash
@@ -213,7 +213,7 @@ For example:
 
 ```scheme
 > (equal?-hash (list 1 2 3))
-442438567
+34653708
 ```
 
 ### Weak references
@@ -295,7 +295,7 @@ same testator object.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define a (list 123))
 > (set-cdr! a a) ; create a circular list
 > (define b (vector a))
@@ -612,8 +612,8 @@ For example:
 > (table-set! square 2 4)
 > (table-set! square 3 9)
 > (table-for-each (lambda (k v) (write (list k v)) (newline)) square)
-(2 4)
 (3 9)
+(2 4)
 ```
 
 #### table->list
@@ -635,7 +635,7 @@ For example:
 > (table-set! square 2 4)
 > (table-set! square 3 9)
 > (table->list square)
-((3 . 9) (2 . 4))
+((2 . 4) (3 . 9))
 ```
 
 #### list->table
@@ -660,7 +660,7 @@ For example:
 ```scheme
 > (define t (list->table '((b . 2) (a . 1) (c . 3) (a . 4))))
 > (table->list t)
-((a . 1) (b . 2) (c . 3))
+((c . 3) (b . 2) (a . 1))
 ```
 
 #### unbound-key-exception? unbound-key-exception-procedure unbound-key-exception-arguments
@@ -718,9 +718,9 @@ For example:
 > (define x (table-copy t))
 > (table-set! t 'b 99)
 > (table->list t)
-((a . 1) (b . 99) (c . 3))
+((c . 3) (b . 99) (a . 1))
 > (table->list x)
-((a . 1) (b . 2) (c . 3))
+((c . 3) (b . 2) (a . 1))
 ```
 
 #### table-merge!
@@ -744,11 +744,11 @@ For example:
 > (define t1 (list->table '((a . 1) (b . 2) (c . 3))))
 > (define t2 (list->table '((a . 4) (b . 5) (z . 6))))
 > (table->list (table-merge! t1 t2))
-((a . 1) (b . 2) (c . 3) (z . 6))
+((a . 1) (z . 6) (b . 2) (c . 3))
 > (define t1 (list->table '((a . 1) (b . 2) (c . 3))))
 > (define t2 (list->table '((a . 4) (b . 5) (z . 6))))
 > (table->list (table-merge! t1 t2 #t))
-((a . 4) (b . 5) (c . 3) (z . 6))
+((a . 4) (z . 6) (b . 5) (c . 3))
 ```
 
 #### table-merge
@@ -773,9 +773,9 @@ For example:
 > (define t1 (list->table '((a . 1) (b . 2) (c . 3))))
 > (define t2 (list->table '((a . 4) (b . 5) (z . 6))))
 > (table->list (table-merge t1 t2))
-((a . 1) (b . 2) (c . 3) (z . 6))
+((a . 1) (z . 6) (b . 2) (c . 3))
 > (table->list (table-merge t1 t2 #t))
-((a . 4) (b . 5) (c . 3) (z . 6))
+((a . 4) (z . 6) (b . 5) (c . 3))
 ```
 
 ---

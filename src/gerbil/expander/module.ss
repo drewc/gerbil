@@ -49,29 +49,48 @@ namespace: gx
 
 (defmethod {:init! module-context}
   (lambda (self id super ns path)
-    (struct-instance-init! self id (make-symbolic-table #f 0) super #f #f
-                           ns path [] [] #f #f [])))
+    (set! self.id id)
+    (set! self.table (make-symbolic-table #f 0))
+    (set! self.super super)
+    (set! self.up #f)
+    (set! self.down #f)
+    (set! self.ns ns)
+    (set! self.path path)
+    (set! self.import [])
+    (set! self.export [])
+    (set! self.e #f)
+    (set! self.code #f)
+    (set! self.submodules [])))
 
 (defmethod {:init! prelude-context}
   (lambda (self ctx (root #f))
     (let (super (or root (core-context-root) (make-root-context)))
+      (set! self.super super)
+      (set! self.up #f)
+      (set! self.down #f)
       (if ctx
         (let ((id   (expander-context-id ctx))
               (path (module-context-path ctx))
               (in   (map core-module-export->import
                          (module-context-export ctx)))
               (e    (delay-atomic (eval-module ctx))))
-          (struct-instance-init! self id (make-symbolic-table (length in) 0)
-                                 super #f #f
-                                 path in e)
+          (set! self.id id)
+          (set! self.table (make-symbolic-table (length in) 0))
+          (set! self.path path)
+          (set! self.import in)
+          (set! self.e e)
           (for-each (cut core-bind-weak-import! <> self) in))
-        (struct-instance-init! self #f (make-symbolic-table #f 0)
-                               super #f #f
-                               #f [] #f)))))
+        (begin
+          (set! self.id #f)
+          (set! self.table (make-symbolic-table #f 0))
+          (set! self.path #f)
+          (set! self.import [])
+          (set! self.e #f))))))
 
-(def (import-export-expander-init! self e)
-  (struct-instance-init! self
-                         e (current-expander-context) (fx1- (current-expander-phi))))
+(def (import-export-expander-init! (self :- user-expander) e)
+  (set! self.e e)
+  (set! self.context (current-expander-context))
+  (set! self.phi (fx1- (current-expander-phi))))
 
 (defmethod {:init! import-expander}
   import-export-expander-init!)

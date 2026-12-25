@@ -1,4 +1,4 @@
-(declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
+(declare (block) (standard-bindings) (extended-bindings))
 (begin
   (define gerbil/expander/top~0~types#core-bind-head-properties!
     (gerbil/core/contract~TypeInfo#restore-signature

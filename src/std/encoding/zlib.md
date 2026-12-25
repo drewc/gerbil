@@ -56,12 +56,13 @@ methods must return or raise without escaping through a continuation.
 | Binding | Purpose |
 | --- | --- |
 | [`DeflateWriter`](#deflatewriter) | Flush compressed output while keeping the stream open. |
-| [`compress`](#compress) | Compress a byte vector using zlib or gzip framing. |
+| [`compress`](#compress) | Compress a byte vector using zlib, gzip or no framing. |
 | [`compress-gz`](#compress-gz) | Compress a byte vector using gzip framing. |
+| [`crc32`](#crc32) | The CRC-32 of bytes or a string, as gzip and zip use it. |
 | [`open-deflate-gz-writer`](#open-deflate-gz-writer) | Write a gzip stream to an output sink. |
-| [`open-deflate-writer`](#open-deflate-writer) | Compress writes to a sink using zlib or gzip framing. |
-| [`open-inflate-reader`](#open-inflate-reader) | Read decompressed bytes from a zlib or gzip stream. |
-| [`uncompress`](#uncompress) | Decompress a zlib or gzip byte vector. |
+| [`open-deflate-writer`](#open-deflate-writer) | Compress writes to a sink using zlib, gzip or no framing. |
+| [`open-inflate-reader`](#open-inflate-reader) | Read decompressed bytes from a zlib, gzip or raw deflate stream. |
+| [`uncompress`](#uncompress) | Decompress a zlib, gzip or raw deflate byte vector. |
 
 ## Reference
 
@@ -93,11 +94,13 @@ implements [`Writer`](../io.md#writer) and `DeflateWriter`. Both implement
 ```scheme def
 (def (compress (data : :u8vector)
                gzip:        (gzip? : :boolean := #f)
+               raw:         (raw?  : :boolean := #f)
                compression: (compression : :fixnum := Z_DEFAULT_COMPRESSION))
   => :u8vector)
 ```
 
-Compresses a u8vector into a complete zlib stream, or gzip stream with `gzip: #t`.
+Compresses a u8vector into a complete zlib stream, a gzip stream with `gzip: #t`,
+or raw deflate data, with no header or trailer, with `raw: #t`.
 It finishes the compressor and returns an independently owned output u8vector.
 
 #### compress-gz
@@ -109,6 +112,22 @@ It finishes the compressor and returns an independently owned output u8vector.
 ```
 
 Equivalent to `compress` with `gzip: #t`.
+
+#### crc32
+
+```scheme def
+(def (crc32 data (crc 0) (start 0) (end #f)))
+```
+
+Returns the CRC-32 of `data`, a u8vector or a string, which is encoded in UTF-8,
+between `start` and `end`, the end of the data by default. It is the CRC of
+gzip, zip and PNG, between 0 and `#xffffffff`. To continue a CRC over more
+bytes, pass the result so far as `crc`:
+
+```scheme
+(crc32 "123456789")               ; => #xcbf43926
+(crc32 "6789" (crc32 "12345"))    ; => #xcbf43926
+```
 
 #### open-deflate-gz-writer
 
@@ -129,6 +148,7 @@ checked `DeflateWriter` cast.
 (def (open-deflate-writer (writer      : Writer)
                           (buffer-size : :fixnum := default-buffer-size)
                           gzip:        (gzip?       : :boolean := #f)
+                          raw:         (raw?        : :boolean := #f)
                           compression: (compression : :fixnum := Z_DEFAULT_COMPRESSION)
                           flush:       (flush?      : :boolean := #f))
   => Writer)
@@ -137,7 +157,8 @@ checked `DeflateWriter` cast.
 Accepts a `Writer`-compatible sink. `buffer-size` is a nonnegative fixnum
 that defaults to 32768. The buffer cache can round the size up, and the
 compressor reserves at least seven bytes for sync flushing. Use `gzip: #t`
-for gzip framing. The compression level defaults to -1 (zlib's default).
+for gzip framing, or `raw: #t` for raw deflate data with no header or
+trailer, as in a zip archive; giving both raises a bad argument error. The compression level defaults to -1 (zlib's default).
 Explicit levels range from 0 to 9.
 `flush:` selects automatic per-write sync flushing. Invalid native compression
 parameters raise a zlib error. The returned `Writer` is castable to `DeflateWriter`.
@@ -147,12 +168,14 @@ parameters raise a zlib error. The returned `Writer` is castable to `DeflateWrit
 ```scheme def
 (def (open-inflate-reader (reader : Reader)
                           (buffer-size : :fixnum := default-buffer-size)
-                          strict: (strict? : :boolean := #f))
+                          strict: (strict? : :boolean := #f)
+                          raw:    (raw?    : :boolean := #f))
   => Reader)
 ```
 
 Wraps a `Reader`-compatible source and automatically recognizes zlib or gzip
-framing. The default buffer size is 32768. Closing the wrapper closes the source
+framing. With `raw: #t` the source is raw deflate data, with no header or trailer;
+there is then no checksum to verify, and the stream ends with its last block. The default buffer size is 32768. Closing the wrapper closes the source
 and releases decompression state. Sync-flushed data can be read before the
 compressed stream is finished; a flush boundary is not a message framing API.
 
@@ -170,10 +193,11 @@ trailer. Premature source EOF then raises even when `need` is zero.
 #### uncompress
 
 ```scheme def
-(def (uncompress (data : :u8vector))
+(def (uncompress (data : :u8vector)
+                  raw: (raw? : :boolean := #f))
   => :u8vector)
 ```
 
-Decompresses zlib or gzip bytes into a u8vector. This reader-based convenience
+Decompresses zlib or gzip bytes, or raw deflate data with `raw: #t`, into a u8vector. This reader-based convenience
 operation can return the available data from a sync-flushed, unfinished stream;
 it is not a strict end-of-stream/trailer validation API.

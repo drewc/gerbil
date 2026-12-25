@@ -1,6 +1,6 @@
-(declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
+(declare (block) (standard-bindings) (extended-bindings))
 (begin
-  (define |[1]#_g187491_|
+  (define |[1]#_g190410_|
     (##structure
      gx#syntax-quote::t
      'List
@@ -8,7 +8,7 @@
      (gx#import-module '(:gerbil/core/contract TypeReference))
      '()
      #f))
-  (define |[1]#_g187492_|
+  (define |[1]#_g190411_|
     (##structure
      gx#syntax-quote::t
      ':t
@@ -16,7 +16,7 @@
      (gx#import-module '(:gerbil/core/mop MOP-system-classes))
      '()
      #f))
-  (define |[1]#_g187493_|
+  (define |[1]#_g190412_|
     (##structure
      gx#syntax-quote::t
      'Pair
@@ -24,7 +24,7 @@
      (gx#import-module '(:gerbil/core/contract TypeReference))
      '()
      #f))
-  (define |[1]#_g187494_|
+  (define |[1]#_g190413_|
     (##structure
      gx#syntax-quote::t
      ':pair
@@ -32,7 +32,7 @@
      (gx#import-module '(:gerbil/core/mop MOP-system-classes))
      '()
      #f))
-  (define |[1]#_g187495_|
+  (define |[1]#_g190414_|
     (##structure
      gx#syntax-quote::t
      ':string
@@ -40,19 +40,19 @@
      (gx#import-module '(:gerbil/core/mop MOP-system-classes))
      '()
      #f))
-  (define |[1]#_g187496_|
+  (define |[1]#_g190415_|
     (gx#core-deserialize-mark
-     '(0 (new-value . _%new-value187415%_))
+     '(0 (new-value . _%new-value190334%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions))))
-  (define |[1]#_g187497_|
+  (define |[1]#_g190416_|
     (##structure
      gx#syntax-quote::t
      'new-value
      #f
      (gx#current-expander-context)
-     (list |[1]#_g187496_|)
+     (list |[1]#_g190415_|)
      #f))
-  (define |[1]#_g187498_|
+  (define |[1]#_g190417_|
     (##structure
      gx#syntax-quote::t
      'required
@@ -60,36 +60,36 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |[1]#_g187499_|
+  (define |[1]#_g190418_|
     (gx#core-deserialize-mark
-     '(0 (new-value . _%new-value187126%_))
+     '(0 (new-value . _%new-value190045%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions))))
-  (define |[1]#_g187500_|
+  (define |[1]#_g190419_|
     (##structure
      gx#syntax-quote::t
      'new-value
      #f
      (gx#current-expander-context)
-     (list |[1]#_g187499_|)
+     (list |[1]#_g190418_|)
      #f))
   (begin
     (define gerbil/runtime/system~0~types#__build-manifest
       (gerbil/core/contract~TypeInfo#make-type-application-info
        '|gerbil/core/contract~TypeReference[:0:]#List|
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g187491_|)
-       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g187492_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g190410_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g190411_|)
        (list (gerbil/core/contract~TypeInfo#make-type-application-info
               '|gerbil/core/contract~TypeReference[:0:]#Pair|
-              (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g187493_|)
-              (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g187494_|)
+              (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g190412_|)
+              (gerbil/core/mop~MOP-2#declaration-type-value |[1]#_g190413_|)
               (list (gerbil/core/mop~MOP-2#declaration-type-value
-                     |[1]#_g187495_|)
+                     |[1]#_g190414_|)
                     (gerbil/core/mop~MOP-2#declaration-type-value
-                     |[1]#_g187495_|))))))
+                     |[1]#_g190414_|))))))
     (define gerbil/runtime/system~0~types#build-manifest-set!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g187497_| 'new-value)
-                               |[1]#_g187498_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g190416_| 'new-value)
+                               |[1]#_g190417_|
                                '#f
                                (gerbil/core/contract~TypeInfo#local-signature-syntax
                                 '(: (AList :string :string)))))
@@ -125,8 +125,8 @@
        'lambda))
     (define gerbil/runtime/system~0~types#gerbil-greeting-set!
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |[1]#_g187500_| 'new-value)
-                               |[1]#_g187498_|
+       (list (list (list (list (gx#datum->syntax |[1]#_g190419_| 'new-value)
+                               |[1]#_g190417_|
                                '#f
                                (gerbil/core/contract~TypeInfo#local-signature-syntax
                                 '(: :string))))

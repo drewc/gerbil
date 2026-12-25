@@ -59,7 +59,7 @@ offsets for each concrete layout and the compiler can exploit a known one.
 (defstruct Batch ((items : :vector) (used : :fixnum))
   constructor: :init!)
 (defmethod {:init! Batch}
-  (lambda (self capacity)
+  (lambda (self (capacity : :fixnum))
     (set! self.items (make-vector capacity #f))
     (set! self.used 0)))
 (Batch-used (Batch 8))              ; 0
@@ -68,6 +68,70 @@ offsets for each concrete layout and the compiler can exploit a known one.
 The initializer is responsible for establishing every slot invariant.
 The constructor returns the receiver. Calling the runtime allocator
 directly skips this initialization.
+
+When the class and its `:init!` method are in the same module, the
+method's signature, without `self`, becomes the constructor's. `gxc`
+checks calls to `Batch` and `make-Batch` against it, including calls
+from other modules and keyword arguments. A wrong argument count
+fails with `signature arity mismatch`. An argument that is provably
+the wrong type fails with `signature type mismatch`. Arguments of
+unknown type still go through the initializer's own checks at run time.
+
+### Constructor analysis
+
+A fresh instance starts with `#f` in every slot. At both `-O0` and
+`-O1`, `gxc` checks the method named by `constructor:` for writes to
+slots whose contracts exclude `#f`, including inherited slots. In
+`Batch` above, both `items` and `used` require a write. A slot declared
+`(label :? :string)` can retain its initial value.
+
+| Diagnostic | Meaning |
+| --- | --- |
+| `Uninitialized constructor slots` | The listed slots remain unwritten on every normal return. Compilation fails. |
+| `Cannot verify initialization of slots` (`-Wconstructor`) | The compiler cannot establish that every normal return initializes the listed slots. Check each path through the method. |
+
+`-Wconstructor` is enabled by default. With `-Werror`, an inconclusive
+check also stops compilation.
+
+For example, deleting `(set! self.used 0)` is an error. Making it
+conditional on a positive capacity gives a warning. A zero-capacity
+batch would then reach its caller with `#f` where a fixnum is expected.
+Initialize `used` unconditionally or reject the invalid input by raising
+an exception. Paths that raise need no completed object.
+
+If a subclass inherits the initializer and introduces a required slot,
+`gxc` warns at the subclass definition. For example, extending a
+`Batch` with a required label leaves the parent responsible for a slot
+it did not declare. The parent could initialize it through a method
+overridden by the subclass, so this case warrants a warning. Defining
+an initializer on the subclass lets the compiler check both the new
+and the inherited slots together.
+
+The analysis follows direct writes, local aliases and simple helper
+calls within the module. Both `(set! self.used 0)` and
+`(slot-set! self 'used 0)` establish a write to `used`. A slot name
+chosen at run time leaves the write uncertain. The compiler limits how
+far it follows calls and never executes a user predicate to test
+whether it accepts `#f`.
+An imported helper can also leave the result uncertain. Suppose
+`initialize-items!` comes from another module and always writes
+`items` before returning. After verifying that contract, you can
+suppress the warning for this initializer alone.
+
+```scheme
+(defmethod {:init! Batch}
+  (lambda (self (capacity : :fixnum))
+    ;; initialize-items! writes self.items on every return.
+    (declare (pragma -Wno-constructor))
+    (initialize-items! self capacity)
+    (set! self.used 0)))
+```
+
+The [warning pragma](core-expander-syntax.md#warning-pragmas) applies
+to the whole initializer, including any slots added later. Revisit
+the exception when changing the type. The command-line option
+`-Wno-constructor` suppresses the warning across a compilation.
+Neither form suppresses a proven omission.
 
 ### define-class and define-struct
 
@@ -94,9 +158,11 @@ representation consistent across separately compiled modules.
 ### defmethod
 
 `(defmethod {selector Class} procedure option ...)` installs a method
-whose first argument is the receiver. The expander supplies the receiver
-type to an inline lambda. A separately defined implementation keeps its
-own signature. A method can call an inherited implementation with
+whose first argument is the receiver. If the selector names the class's
+initializer, see [constructor analysis](#constructor-analysis).
+The expander supplies the receiver type to an inline lambda. A separately
+defined implementation keeps its own signature. A method can call an
+inherited implementation with
 `call-next-method` when continuing the current dispatch.
 
 ```scheme

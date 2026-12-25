@@ -39,7 +39,11 @@
 
 (defmethod {:init! LRUCacheOf::template}
   (lambda (self (cap :~ fx>1? :- :fixnum))
-    (struct-instance-init! self (:> NodeTable (make-hash-table)) #f #f 0 cap)))
+    (set! self.ht (:> NodeTable (make-hash-table)))
+    (set! self.hd #f)
+    (set! self.tl #f)
+    (set! self.size 0)
+    (set! self.cap cap)))
 
 (def (fx>1? cap)
   (and (fixnum? cap) (fx> cap 1)))
@@ -158,7 +162,10 @@
 (def {K V} (lru-cache-flush! (lru : (LRUCacheOf K V)))
   => :void
   (when (fx> lru.size 0)
-    (struct-instance-init! lru (:> NodeTable (make-hash-table)) #f #f 0)
+    (set! lru.ht (:> NodeTable (make-hash-table)))
+    (set! lru.hd #f)
+    (set! lru.tl #f)
+    (set! lru.size 0)
     (void)))
 
 (def {K V} (lru-cache-for-each (proc : (Fn (K V) :t))

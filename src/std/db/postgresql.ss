@@ -46,7 +46,7 @@
                          passwd: (passwd :? :string := #f)
                          db: (db :? :string := #f)
                          ssl: (ssl :~ (one-of #t #f maybe) := #f)
-                         ssl-context: (ssl-context :~ (? (not SSL_CTX?)) := #f)
+                         ssl-context: (ssl-context :~ (? (or not SSL_CTX?)) := #f)
                          timeout: (timeo : IOTimeout := !NoTimeout))
   => Driver
   (when url

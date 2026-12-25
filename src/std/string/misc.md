@@ -137,7 +137,7 @@ and returns true if once converted the first is `string<?` to the second.
 characters (`[a-zA-Z0-9_]`). Throws an error if `len` is not a fixnum.
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 > (random-string)
 "5CfMyYd2Ob"
 
@@ -156,7 +156,7 @@ characters (`[a-zA-Z0-9_]`). Throws an error if `len` is not a fixnum.
 Returns a random character among `[a-zA-Z0-9_]`.
 
 ::: tip Examples:
-```scheme
+```scheme nocheck
 > (random-word-char)
 #\B
 ```

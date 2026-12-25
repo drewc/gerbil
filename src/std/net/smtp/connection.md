@@ -43,7 +43,7 @@ See [`smtp-connection`](../smtp.md#smtp-connection) in the SMTP mail submission 
                    timeout: (timeo :~ timeout? := 5)
                    input-timeout: (itimeo :~ timeout? := #f)
                    domain: (domain : :string := (##host-name))
-                   tls: (tls :~ (lambda (x) (memq x '(#t #f maybe))) := 'maybe)
+                   tls: (tls :~ (lambda (x) (memq x '(#t #f maybe implicit))) := 'maybe)
                    ssl-context: (context :~ SSL_CTX? :- :foreign
                                          := (default-client-ssl-context)))
   => SMTP)

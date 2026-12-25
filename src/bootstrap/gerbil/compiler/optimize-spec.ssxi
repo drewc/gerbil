@@ -126,6 +126,7 @@
 (declare-inference-rule gxc#__collect-object-refs-call% (procedure-effect gxc#__collect-object-refs-call% write-vector))
 (declare-type gxc#collect-object-refs-call% (@lambda 2 #f signature: (return: void::t effect: #f arguments: (t::t #f) unchecked: gxc#__collect-object-refs-call% origin: gerbil/compiler/optimize-spec)) 2)
 (declare-inference-rule gxc#collect-object-refs-call% (procedure-effect gxc#collect-object-refs-call% write-vector))
+(declare-type gxc#subst-object-refs-begin-annotation% (@lambda 2 #f signature: (return: t::t effect: #f arguments: #f unchecked: #f origin: gerbil/compiler/optimize-spec)) 2)
 (declare-type gxc#__subst-object-refs-call% (@lambda 2 #f signature: (return: t::t effect: #f arguments: (t::t #f) unchecked: #f origin: gerbil/compiler/optimize-spec)) 2)
 (declare-inference-rule gxc#__subst-object-refs-call% (procedure-effect gxc#__subst-object-refs-call% write-vector))
 (declare-type gxc#subst-object-refs-call% (@lambda 2 #f signature: (return: t::t effect: #f arguments: (t::t #f) unchecked: gxc#__subst-object-refs-call% origin: gerbil/compiler/optimize-spec)) 2)

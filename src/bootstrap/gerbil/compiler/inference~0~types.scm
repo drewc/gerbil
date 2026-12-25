@@ -1,6 +1,6 @@
-(declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
+(declare (block) (standard-bindings) (extended-bindings))
 (begin
-  (define |gxc[1]#_g282827_|
+  (define |gxc[1]#_g286739_|
     (##structure
      gx#syntax-quote::t
      'inference-proof
@@ -8,7 +8,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g282828_|
+  (define |gxc[1]#_g286740_|
     (##structure
      gx#syntax-quote::t
      'inference-answer
@@ -16,22 +16,22 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g282829_|
+  (define |gxc[1]#_g286741_|
     (gx#core-deserialize-mark
      '(0
-       ($obj . _%$obj282578%_)
-       (status . _%status282642%_)
-       (proof . _%proof282580%_))
+       (status . _%status286554%_)
+       (proof . _%proof286492%_)
+       ($obj . _%$obj286490%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions TypedMOP))))
-  (define |gxc[1]#_g282830_|
+  (define |gxc[1]#_g286742_|
     (##structure
      gx#syntax-quote::t
      'status
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g282829_|)
+     (list |gxc[1]#_g286741_|)
      #f))
-  (define |gxc[1]#_g282831_|
+  (define |gxc[1]#_g286743_|
     (##structure
      gx#syntax-quote::t
      'required
@@ -39,31 +39,31 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g282832_|
+  (define |gxc[1]#_g286744_|
     (##structure
      gx#syntax-quote::t
      'proof
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g282829_|)
+     (list |gxc[1]#_g286741_|)
      #f))
-  (define |gxc[1]#_g282833_|
+  (define |gxc[1]#_g286745_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g282829_|)
+     (list |gxc[1]#_g286741_|)
      #f))
-  (define |gxc[1]#_g282834_|
+  (define |gxc[1]#_g286746_|
     (##structure
      gx#syntax-quote::t
      'Maybe
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g282829_|)
+     (list |gxc[1]#_g286741_|)
      #f))
-  (define |gxc[1]#_g282835_|
+  (define |gxc[1]#_g286747_|
     (##structure
      gx#syntax-quote::t
      'inference-guard
@@ -71,303 +71,303 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g282836_|
+  (define |gxc[1]#_g286748_|
     (gx#core-deserialize-mark
      '(0
-       ($obj . _%$obj282407%_)
-       (arity . _%arity282466%_)
-       (test . _%test282409%_))
+       (test . _%test286321%_)
+       (arity . _%arity286378%_)
+       ($obj . _%$obj286319%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions TypedMOP))))
-  (define |gxc[1]#_g282837_|
+  (define |gxc[1]#_g286749_|
     (##structure
      gx#syntax-quote::t
      'arity
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g282836_|)
+     (list |gxc[1]#_g286748_|)
      #f))
-  (define |gxc[1]#_g282838_|
+  (define |gxc[1]#_g286750_|
     (##structure
      gx#syntax-quote::t
      'test
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g282836_|)
+     (list |gxc[1]#_g286748_|)
      #f))
   (begin
     (define gerbil/compiler/inference~0~types#inference-proof?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282827_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286739_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#inference-proof-goal
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282827_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286739_|)
        'goal
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#inference-proof-source
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282827_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286739_|)
        'source
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#inference-proof-premises
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282827_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286739_|)
        'premises
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#inference-proof-goal-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282827_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286739_|)
        'goal
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#inference-proof-source-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282827_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286739_|)
        'source
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#inference-proof-premises-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282827_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286739_|)
        'premises
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-proof-goal
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282827_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286739_|)
        'goal
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-proof-source
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282827_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286739_|)
        'source
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-proof-premises
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282827_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286739_|)
        'premises
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-proof-goal-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282827_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286739_|)
        'goal
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-proof-source-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282827_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286739_|)
        'source
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-proof-premises-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282827_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286739_|)
        'premises
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#inference-answer?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282828_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286740_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#inference-answer-status
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282828_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286740_|)
        'status
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#inference-answer-proof
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282828_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286740_|)
        'proof
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#inference-answer-unchecked-status-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282828_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286740_|)
        'status
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#inference-answer-unchecked-proof-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282828_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286740_|)
        'proof
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-answer-status
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282828_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286740_|)
        'status
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-answer-proof
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282828_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286740_|)
        'proof
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-answer-unchecked-status-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282828_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286740_|)
        'status
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-answer-unchecked-proof-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282828_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286740_|)
        'proof
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#make-inference-answer
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |gxc[1]#_g282830_| 'status)
-                               |gxc[1]#_g282831_|
+       (list (list (list (list (gx#datum->syntax |gxc[1]#_g286742_| 'status)
+                               |gxc[1]#_g286743_|
                                '#f
                                (gerbil/core/contract~TypeInfo#local-signature-syntax
                                 '(: :symbol)))
-                         (list (gx#datum->syntax |gxc[1]#_g282832_| 'proof)
-                               |gxc[1]#_g282831_|
+                         (list (gx#datum->syntax |gxc[1]#_g286744_| 'proof)
+                               |gxc[1]#_g286743_|
                                '#f
-                               (list |gxc[1]#_g282833_|
-                                     (list |gxc[1]#_g282834_|
-                                           |gxc[1]#_g282827_|))))
-                   |gxc[1]#_g282828_|))
+                               (list |gxc[1]#_g286745_|
+                                     (list |gxc[1]#_g286746_|
+                                           |gxc[1]#_g286739_|))))
+                   |gxc[1]#_g286740_|))
        '#f
        'lambda))
     (define gerbil/compiler/inference~0~types#inference-answer-status-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282828_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286740_|)
        'status
        '#t
        '#t))
     (define gerbil/compiler/inference~0~types#inference-answer-proof-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282828_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286740_|)
        'proof
        '#t
        '#t))
     (define gerbil/compiler/inference~0~types#inference-guard?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282835_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286747_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#inference-guard-arity
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282835_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286747_|)
        'arity
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#inference-guard-test
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282835_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286747_|)
        'test
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#inference-guard-unchecked-arity-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282835_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286747_|)
        'arity
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#inference-guard-unchecked-test-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282835_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286747_|)
        'test
        '#t
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-guard-arity
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282835_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286747_|)
        'arity
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-guard-test
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282835_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286747_|)
        'test
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-guard-unchecked-arity-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282835_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286747_|)
        'arity
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#&inference-guard-unchecked-test-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282835_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286747_|)
        'test
        '#f
        '#f))
     (define gerbil/compiler/inference~0~types#make-inference-guard
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |gxc[1]#_g282837_| 'arity)
-                               |gxc[1]#_g282831_|
+       (list (list (list (list (gx#datum->syntax |gxc[1]#_g286749_| 'arity)
+                               |gxc[1]#_g286743_|
                                '#f
                                (gerbil/core/contract~TypeInfo#local-signature-syntax
                                 '(: :fixnum)))
-                         (list (gx#datum->syntax |gxc[1]#_g282838_| 'test)
-                               |gxc[1]#_g282831_|
+                         (list (gx#datum->syntax |gxc[1]#_g286750_| 'test)
+                               |gxc[1]#_g286743_|
                                '#f
                                (gerbil/core/contract~TypeInfo#local-signature-syntax
                                 '(: (Fn (List) :t)))))
-                   |gxc[1]#_g282835_|))
+                   |gxc[1]#_g286747_|))
        '#f
        'lambda))
     (define gerbil/compiler/inference~0~types#inference-guard-arity-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282835_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286747_|)
        'arity
        '#t
        '#t))
     (define gerbil/compiler/inference~0~types#inference-guard-test-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g282835_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g286747_|)
        'test
        '#t
        '#t))

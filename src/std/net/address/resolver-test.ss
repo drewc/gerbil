@@ -42,6 +42,15 @@
          (let (error (with-catch values (lambda () (resolve->endpoint address))))
            (check error ? ContractViolation?)
            (check (ResolverError? error) => #f))))
+    (test-case "resolution preserves address equality and table lookup"
+      (def address (DNSAddress "localhost" 80))
+      (def table (make-hash-table))
+      (hash-put! table address 'local)
+      (resolve->endpoint address)
+      (check address => (DNSAddress "localhost" 80))
+      (check (hash-get table (DNSAddress "localhost" 80)) => 'local)
+      (check (equal? address (DNSAddress "localhost" 81)) => #f)
+      (check (equal? address (DNSAddress "example.org" 80)) => #f))
     (test-case "fresh and cached lookups return endpoints from the same list"
       (let* ((address (DNSAddress "localhost" 1))
              (first (resolve->endpoint address))

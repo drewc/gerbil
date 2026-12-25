@@ -5,6 +5,7 @@
         :std/error
         :std/io
         ./interface
+        (only-in ./util load-class)
         ./scan
         ./serialize
         ./deserialize
@@ -23,6 +24,13 @@
 
 (def binary-serde-test
   (test-suite "binary serde"
+    (test-case "native records"
+      (check-exception (marshal (make-mutex)) ContractViolation?)
+      (check-exception (marshal [(make-condition-variable)]) ContractViolation?)
+      ;; The descriptor's id is interned, but has no corresponding global.
+      (let (klass (class-of (make-condition-variable)))
+        (check-exception (load-class (symbol->string (class-type-id klass)))
+                         ContractViolation?)))
     (test-case "numbers"
       (check-marshal-unmarshal 1234)
       (check-marshal-unmarshal 12345678901234567890)

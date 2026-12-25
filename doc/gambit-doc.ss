@@ -321,12 +321,20 @@
   (let* ((rows (map cells (markup-container-children node))) (columns (apply max (map length rows))))
     (string-join (cons* (line (make-list columns " ")) (line (make-list columns "---")) (map line rows)) "\n")))
 
+;; The pages where the manual's examples are sessions of the REPL on a machine: of its
+;; files and processes, and of the REPL itself. doc/check-examples.ss doesn't run them.
+(def unchecked-pages '("host-environment.md" "debugging.md"))
+
+;; The definitions whose examples use the network, with UDP. A correction marks one block.
+(def unchecked-definitions '("udp-read-u8vector" "udp-local-socket-info"))
+
 (def (code-block text)
   (let* ((text (string-trim-eol text))
          (first (if (string-empty? text) #\space (string-ref text 0)))
          (language (cond ((char=? first #\$) "sh")
-                         ((memv first '(#\> #\( #\; #\#)) "scheme")
-                         (else "text"))))
+                         ((not (memv first '(#\> #\( #\; #\#))) "text")
+                         ((member (current-file) unchecked-pages) "scheme nocheck")
+                         (else "scheme"))))
     (string-append "```" language "\n" text "\n```")))
 
 ;; (vector-copy vector [start [end]])
@@ -384,7 +392,13 @@
                   (signatures lines)
                   (string-append (signatures lines) "\n\n" (blocks body))))
        (string-append (heading level (definition-title lines)) "\n\n"
-                      (correct (txi-definition-line-name (car lines)) text (null? body)))))))
+                      (unchecked (txi-definition-line-name (car lines))
+                                 (correct (txi-definition-line-name (car lines)) text (null? body))))))))
+
+(def (unchecked name text)
+  (if (member name unchecked-definitions)
+    (string-subst text "```scheme\n" "```scheme nocheck\n")
+    text))
 
 (def generated
   "<!-- Made by doc/gambit-doc.ss. Don't edit it: edit the text in src/gerbil/runtime/gambit, and run that again. -->")

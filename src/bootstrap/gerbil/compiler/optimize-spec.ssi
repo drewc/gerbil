@@ -439,6 +439,9 @@ namespace: gxc
           (%#ref gerbil/compiler/optimize-spec~0~types#collect-object-refs-call%)
           macro:
           @collect-object-refs-call%)
+         (%#define-runtime
+          subst-object-refs-begin-annotation%
+          gxc#subst-object-refs-begin-annotation%)
          (%#define-syntax
           @subst-object-refs-call%
           |gxc[:0:]#@subst-object-refs-call%|)

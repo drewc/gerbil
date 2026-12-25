@@ -31,7 +31,7 @@ environment as a list of `NAME=value` strings. Gambit's UTF-8 FFI converts these
 lists and rejects embedded NUL. Error messages identify the executable or
 descriptor, without including argument or environment contents.
 
-```scheme
+```scheme nocheck
 (execve "/bin/sh" '("sh" "-c" "echo hello") '("PATH=/usr/bin:/bin"))
 ```
 

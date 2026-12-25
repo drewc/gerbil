@@ -43,6 +43,11 @@ and a REPL for running examples.
   examples, and writes a static page per id, `index.json` (the pages in order, with their
   headings) and `search.json` (their text, taken before highlighting). It reports shadowed
   sources and broken links; the broken links are mistakes in the docs.
+  Under each `scheme def` block whose page has its module beside it (`std/format.md` and
+  `std/format.ss`), it links each name to the line of the form that defines it, at
+  `source-url`. The parser keeps only the language of a fence, so the blocks are matched
+  by their text; a block inside a list, or a name made by a macro such as a struct
+  accessor, gets no link.
 - `nav.ss`: data that `make-doc.ss` reads. `exclude` skips paths such as `src/notes`.
   `ids` gives sources another id (the guide's README
   is `guide/installation`); `sections` gives the order of the sections and their pages. A

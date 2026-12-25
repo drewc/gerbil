@@ -396,6 +396,164 @@
                (expect-error (lambda () (with-client addr (lambda (smtp) (void)) mode)))))))
         '(#t maybe #f)))
 
+    (test-case "implicit TLS precedes the greeting"
+      (let (context (make-server-ssl-context test-certificate test-private-key))
+        (with-peer
+         (lambda (r w sock)
+           (let (secure (ssl-server-upgrade sock context))
+             (try
+              (StreamSocket-set-input-timeout! secure (IOTimeout 3))
+              (StreamSocket-set-output-timeout! secure (IOTimeout 3))
+              (let ((r (open-buffered-reader (StreamSocket-reader secure)))
+                    (w (open-buffered-writer (StreamSocket-writer secure))))
+                ;; An advertised STARTTLS is not used a second time.
+                (hello r w "250-local\r\n250-STARTTLS\r\n250 AUTH LOGIN PLAIN\r\n")
+                (expect-line r "AUTH PLAIN AHRpbQB0YW5zdGFhZnRhbnN0YWFm")
+                (reply w "235 welcome\r\n")
+                (transaction r w ["" "encrypted"])
+                (quit r w #f))
+              (finally (ignore-errors (StreamSocket-close secure))))))
+         (lambda (addr await)
+           (let (smtp (smtp-connect addr domain: "client.local" tls: 'implicit
+                                    timeout: 3 input-timeout: 3
+                                    ;; Only this explicit local test trusts the self-signed cert.
+                                    ssl-context: (insecure-client-ssl-context)))
+             (try
+              (expect (smtp-authenticate smtp "tim" "tanstaaftanstaaf") ["235 welcome"])
+              (expect (send-mail smtp "<sender>" "<one>" "encrypted") ["250 queued"])
+              (SMTP-QUIT smtp)
+              (finally (ignore-errors (SMTP-close smtp)))))))))
+
+    (test-case "implicit TLS refuses an untrusted certificate"
+      (let (context (make-server-ssl-context test-certificate test-private-key))
+        (with-peer
+         (lambda (r w sock)
+           (expect-error (lambda () (ssl-server-upgrade sock context)) true))
+         (lambda (addr await)
+           (expect-error (lambda ()
+                           (smtp-connect addr domain: "client.local" tls: 'implicit
+                                         timeout: 3 input-timeout: 3))
+                         true)))))
+
+    (test-case "authentication mechanisms"
+      (for-each
+        (match <>
+          ([offered mechanism . script]
+           (with-peer
+            (lambda (r w sock)
+              (hello r w (string-append "250-local\r\n250 " offered "\r\n"))
+              (for-each (match <> ([line . answer] (expect-line r line) (reply w answer "\r\n")))
+                        script)
+              (quit r w))
+            (lambda (addr await)
+              (with-client addr
+                           (lambda (smtp)
+                             (expect (smtp-authenticate smtp "tim" "tanstaaftanstaaf"
+                                                        mechanism: mechanism
+                                                        plaintext: #t)
+                                     ["235 welcome"])
+                             (SMTP-QUIT smtp)))))))
+        ;; The CRAM-MD5 exchange is the example of RFC 2195.
+        '(("AUTH PLAIN CRAM-MD5 LOGIN" #f
+           ("AUTH CRAM-MD5" . "334 PDE4OTYuNjk3MTcwOTUyQHBvc3RvZmZpY2UucmVzdG9uLm1jaS5uZXQ+")
+           ("dGltIGI5MTNhNjAyYzdlZGE3YTQ5NWI0ZTZlNzMzNGQzODkw" . "235 welcome"))
+          ("AUTH LOGIN PLAIN" #f
+           ("AUTH PLAIN AHRpbQB0YW5zdGFhZnRhbnN0YWFm" . "235 welcome"))
+          ("auth login gssapi" #f
+           ("AUTH LOGIN" . "334 VXNlcm5hbWU6")
+           ("dGlt" . "334 UGFzc3dvcmQ6")
+           ("dGFuc3RhYWZ0YW5zdGFhZg==" . "235 welcome"))
+          ("AUTH PLAIN CRAM-MD5 LOGIN" "login"
+           ("AUTH LOGIN" . "334 VXNlcm5hbWU6")
+           ("dGlt" . "334 UGFzc3dvcmQ6")
+           ("dGFuc3RhYWZ0YW5zdGFhZg==" . "235 welcome")))))
+
+    (test-case "a password is not sent without TLS, nor by an unknown mechanism"
+      (for-each
+        (lambda (offered)
+          (with-peer
+           (lambda (r w sock)
+             (hello r w (string-append "250-local\r\n250 " offered "\r\n"))
+             (quit r w))
+           (lambda (addr await)
+             (with-client addr
+                          (lambda (smtp)
+                            (expect-error (lambda () (smtp-authenticate smtp "tim" "secret")))
+                            (expect-error (lambda () (smtp-authenticate smtp "tim" "sec\0ret"
+                                                                        plaintext: #t))
+                                          contract-violation-error?)
+                            (SMTP-QUIT smtp))))))
+        ["AUTH PLAIN LOGIN" "AUTH GSSAPI" "SIZE 1000"]))
+
+    (test-case "cancel a malformed challenge before retrying on the same connection"
+      (with-peer
+       (lambda (r w sock)
+         (hello r w "250-local\r\n250 AUTH CRAM-MD5 LOGIN\r\n")
+         (expect-line r "AUTH CRAM-MD5") (reply w "334 !\r\n")
+         (expect-line r "*") (reply w "501 cancelled\r\n")
+         (expect-line r "AUTH LOGIN") (reply w "334 VXNlcm5hbWU6\r\n")
+         (expect-line r "dGlt") (reply w "334 UGFzc3dvcmQ6\r\n")
+         (expect-line r "c2VjcmV0") (reply w "235 welcome\r\n")
+         (quit r w))
+       (lambda (addr await)
+         (with-client addr
+                      (lambda (smtp)
+                        (expect-error (lambda () (smtp-authenticate smtp "tim" "secret")))
+                        (expect (smtp-authenticate smtp "tim" "secret" mechanism: "LOGIN"
+                                                   plaintext: #t)
+                                ["235 welcome"])
+                        (SMTP-QUIT smtp))))))
+
+    (test-case "LOGIN validates each prompt and refuses extra challenges"
+      (for-each
+       (lambda (script)
+         (with-peer
+          (lambda (r w sock)
+            (hello r w "250-local\r\n250 AUTH LOGIN\r\n")
+            (for-each (match <> ([line . answer] (expect-line r line) (reply w answer "\r\n")))
+                      script)
+            (expect-line r "*")
+            (reply w "501 cancelled\r\n")
+            (quit r w))
+          (lambda (addr await)
+            (with-client addr
+                         (lambda (smtp)
+                           (expect-error (lambda () (smtp-authenticate smtp "tim" "secret"
+                                                                       plaintext: #t)))
+                           (SMTP-QUIT smtp))))))
+       '((("AUTH LOGIN" . "334"))
+         (("AUTH LOGIN" . "334 VXNlcm5hbWU6 "))
+         (("AUTH LOGIN" . "334-VXNlcm5hbWU6\r\n334 UGFzc3dvcmQ6"))
+         (("AUTH LOGIN" . "334 VXNlcm5hbWU6") ("dGlt" . "334 AAA=BBB"))
+         (("AUTH LOGIN" . "334 ") ("dGlt" . "334 ") ("c2VjcmV0" . "334 ")))))
+
+    (test-case "close the session if the server keeps challenging after cancellation"
+      (with-peer
+       (lambda (r w sock)
+         (hello r w "250-local\r\n250 AUTH CRAM-MD5\r\n")
+         (expect-line r "AUTH CRAM-MD5") (reply w "334 !\r\n")
+         (expect-line r "*") (reply w "334 PDE+\r\n")
+         (expect-eof r))
+       (lambda (addr await)
+         (with-client addr
+                      (lambda (smtp)
+                        (expect-error (lambda () (smtp-authenticate smtp "tim" "secret")))
+                        (await))))))
+
+    (test-case "a rejected password ends the exchange without cancellation"
+      (with-peer
+       (lambda (r w sock)
+         (hello r w "250-local\r\n250 AUTH CRAM-MD5\r\n")
+         (expect-line r "AUTH CRAM-MD5") (reply w "334 PDE+\r\n")
+         (BufferedReader-read-line-utf8 r '(#\return #\newline) #t 8192)
+         (reply w "535 denied\r\n")
+         (quit r w))
+       (lambda (addr await)
+         (with-client addr
+                      (lambda (smtp)
+                        (expect-error (lambda () (smtp-authenticate smtp "tim" "secret")))
+                        (SMTP-QUIT smtp))))))
+
     (test-case "local STARTTLS upgrades in place and replaces EHLO keywords"
       (let (context (make-server-ssl-context test-certificate test-private-key))
         (for-each

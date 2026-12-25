@@ -74,7 +74,7 @@ Templates used to be parsed into SXML and printed by the SXML printer; now:
 
 Defines a procedure that writes the template, its statements evaluated, to `current-tal-output-port`. Arguments are as in `def`, optional ones `(arg default)` included, but no rest argument. A `file:` path is relative to the source file and read as UTF-8. Expressions in the template see the bindings of the defining module and nothing else: no TAL internals and no HTML module bindings.
 
-```scheme
+```scheme nocheck
 (define-TAL (items-list title items) #<<EOF
 <h1 tal:content="title">Title</h1>
 <ul tal:condition="(pair? items)">

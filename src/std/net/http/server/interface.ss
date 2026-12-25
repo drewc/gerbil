@@ -114,6 +114,8 @@
    ;; the server request log
    (log : LogSink)
    ;; TCP addresses or [ssl: address context] / [ssl: string cert-path key-path].
+   ;; The context may be a procedure of no arguments: called for each handshake, it
+   ;; gives the context to use, so a server can change its certificate as it runs.
    ;; The server checks each SSL specification when starting its listener.
    (listen : (List (U InetAddress :string :pair)))
    ;; Each socket option determines the type of its own value.

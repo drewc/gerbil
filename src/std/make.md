@@ -53,6 +53,10 @@ Each target specification can be:
     in the foreground, e.g. because it requires side-effects to the Gerbil compiler
     not available when invoking `gxc` but already done before calling `make`,
     such as having loaded `~~lib/_gambc#.scm` at syntax-expansion time.
+    The `"-ld-options"` among the options are also recorded in the module's
+    `.ldd` file under the library's `static` directory. An executable that
+    links the module, in this package or in another one that depends on it,
+    gets those options without repeating them.
 
   - A list of the form `(gsc: file (plist ...) opts ...)` or just `(gsc: file opts ...)`,
     which compiles a raw Gambit Scheme file directly with `gsc`.

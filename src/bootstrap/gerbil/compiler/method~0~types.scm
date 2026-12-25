@@ -1,6 +1,6 @@
-(declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
+(declare (block) (standard-bindings) (extended-bindings))
 (begin
-  (define |gxc[1]#_g262789_|
+  (define |gxc[1]#_g266575_|
     (##structure
      gx#syntax-quote::t
      '::void-expression
@@ -8,7 +8,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262790_|
+  (define |gxc[1]#_g266576_|
     (##structure
      gx#syntax-quote::t
      '::void-special-form
@@ -16,7 +16,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262791_|
+  (define |gxc[1]#_g266577_|
     (##structure
      gx#syntax-quote::t
      '::void
@@ -24,7 +24,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262792_|
+  (define |gxc[1]#_g266578_|
     (##structure
      gx#syntax-quote::t
      '::walk-expression
@@ -32,7 +32,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262793_|
+  (define |gxc[1]#_g266579_|
     (##structure
      gx#syntax-quote::t
      '::false-expression
@@ -40,7 +40,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262794_|
+  (define |gxc[1]#_g266580_|
     (##structure
      gx#syntax-quote::t
      '::false-special-form
@@ -48,7 +48,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262795_|
+  (define |gxc[1]#_g266581_|
     (##structure
      gx#syntax-quote::t
      '::false
@@ -56,7 +56,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262796_|
+  (define |gxc[1]#_g266582_|
     (##structure
      gx#syntax-quote::t
      '::identity-expression
@@ -64,7 +64,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262797_|
+  (define |gxc[1]#_g266583_|
     (##structure
      gx#syntax-quote::t
      '::identity-special-form
@@ -72,7 +72,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262798_|
+  (define |gxc[1]#_g266584_|
     (##structure
      gx#syntax-quote::t
      '::identity
@@ -80,7 +80,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262799_|
+  (define |gxc[1]#_g266585_|
     (##structure
      gx#syntax-quote::t
      '::module-proof-definitions
@@ -88,23 +88,23 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262800_|
+  (define |gxc[1]#_g266586_|
     (gx#core-deserialize-mark
      '(0
-       ($obj . _%$obj262143%_)
-       (visit . _%visit262145%_)
-       ($%visit262201 . _%$%visit262201262206%_)
-       ($%visit262247 . _%$%visit262247262252%_))
+       (visit . _%visit265931%_)
+       ($%visit265987 . _%$%visit265987265992%_)
+       ($%visit266033 . _%$%visit266033266038%_)
+       ($obj . _%$obj265929%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions TypedMOP))))
-  (define |gxc[1]#_g262801_|
+  (define |gxc[1]#_g266587_|
     (##structure
      gx#syntax-quote::t
      'visit
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g262800_|)
+     (list |gxc[1]#_g266586_|)
      #f))
-  (define |gxc[1]#_g262802_|
+  (define |gxc[1]#_g266588_|
     (##structure
      gx#syntax-quote::t
      'required
@@ -112,19 +112,19 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262803_|
+  (define |gxc[1]#_g266589_|
     (gx#core-deserialize-mark
-     '(0 (self . _%self262124%_) (stx . _%stx262039%_))
+     '(0 (self . _%self265910%_) (stx . _%stx265825%_))
      (gx#current-expander-context)))
-  (define |gxc[1]#_g262804_|
+  (define |gxc[1]#_g266590_|
     (##structure
      gx#syntax-quote::t
      'stx
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g262803_|)
+     (list |gxc[1]#_g266589_|)
      #f))
-  (define |gxc[1]#_g262805_|
+  (define |gxc[1]#_g266591_|
     (##structure
      gx#syntax-quote::t
      'visit
@@ -132,15 +132,15 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262806_|
+  (define |gxc[1]#_g266592_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g262803_|)
+     (list |gxc[1]#_g266589_|)
      #f))
-  (define |gxc[1]#_g262807_|
+  (define |gxc[1]#_g266593_|
     (##structure
      gx#syntax-quote::t
      '::collect-proof-bindings
@@ -148,43 +148,43 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262808_|
+  (define |gxc[1]#_g266594_|
     (gx#core-deserialize-mark
      '(0
-       ($obj . _%$obj261658%_)
-       ($%visit261762 . _%$%visit261762261767%_)
-       (visit . _%visit261660%_)
-       ($%visit261716 . _%$%visit261716261721%_))
+       ($%visit265502 . _%$%visit265502265507%_)
+       (visit . _%visit265446%_)
+       ($%visit265548 . _%$%visit265548265553%_)
+       ($obj . _%$obj265444%_))
      (gx#import-module '(:gerbil/core/contract TypedDefinitions TypedMOP))))
-  (define |gxc[1]#_g262809_|
+  (define |gxc[1]#_g266595_|
     (##structure
      gx#syntax-quote::t
      'visit
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g262808_|)
+     (list |gxc[1]#_g266594_|)
      #f))
-  (define |gxc[1]#_g262810_|
+  (define |gxc[1]#_g266596_|
     (gx#core-deserialize-mark
-     '(0 (self . _%self261639%_) (stx . _%stx261554%_))
+     '(0 (self . _%self265425%_) (stx . _%stx265340%_))
      (gx#current-expander-context)))
-  (define |gxc[1]#_g262811_|
+  (define |gxc[1]#_g266597_|
     (##structure
      gx#syntax-quote::t
      'stx
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g262810_|)
+     (list |gxc[1]#_g266596_|)
      #f))
-  (define |gxc[1]#_g262812_|
+  (define |gxc[1]#_g266598_|
     (##structure
      gx#syntax-quote::t
      ':
      #f
      (gx#current-expander-context)
-     (list |gxc[1]#_g262810_|)
+     (list |gxc[1]#_g266596_|)
      #f))
-  (define |gxc[1]#_g262813_|
+  (define |gxc[1]#_g266599_|
     (##structure
      gx#syntax-quote::t
      '::basic-xform-expression
@@ -192,7 +192,7 @@
      (gx#current-expander-context)
      '()
      #f))
-  (define |gxc[1]#_g262814_|
+  (define |gxc[1]#_g266600_|
     (##structure
      gx#syntax-quote::t
      '::basic-xform
@@ -210,135 +210,135 @@
     (define gerbil/compiler/method~0~types#::void-expression?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262789_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266575_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#::void-special-form?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262790_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266576_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#::void?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262791_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266577_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#::walk-expression?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262792_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266578_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#::false-expression?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262793_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266579_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#::false-special-form?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262794_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266580_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#::false?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262795_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266581_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#::identity-expression?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262796_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266582_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#::identity-special-form?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262797_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266583_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#::identity?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262798_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266584_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#::module-proof-definitions?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262799_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266585_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#::module-proof-definitions-visit
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262799_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266585_|)
        'visit
        '#t
        '#f))
     (define gerbil/compiler/method~0~types#::module-proof-definitions-unchecked-visit-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262799_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266585_|)
        'visit
        '#t
        '#f))
     (define gerbil/compiler/method~0~types#&::module-proof-definitions-visit
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262799_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266585_|)
        'visit
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#&::module-proof-definitions-unchecked-visit-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262799_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266585_|)
        'visit
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#make-::module-proof-definitions
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |gxc[1]#_g262801_| 'visit)
-                               |gxc[1]#_g262802_|
+       (list (list (list (list (gx#datum->syntax |gxc[1]#_g266587_| 'visit)
+                               |gxc[1]#_g266588_|
                                'visit:
                                (gerbil/core/contract~TypeInfo#local-signature-syntax
                                 '(: (Fn (:t :t) :t)))))
-                   |gxc[1]#_g262799_|))
+                   |gxc[1]#_g266585_|))
        '#f
        'lambda))
     (define gerbil/compiler/method~0~types#::module-proof-definitions-visit-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262799_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266585_|)
        'visit
        '#t
        '#t))
     (define gerbil/compiler/method~0~types#apply-module-proof-definitions
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |gxc[1]#_g262804_| 'stx)
-                               |gxc[1]#_g262802_|
+       (list (list (list (list (gx#datum->syntax |gxc[1]#_g266590_| 'stx)
+                               |gxc[1]#_g266588_|
                                '#f
                                '())
-                         (list |gxc[1]#_g262805_|
-                               |gxc[1]#_g262802_|
+                         (list |gxc[1]#_g266591_|
+                               |gxc[1]#_g266588_|
                                'visit:
-                               (list |gxc[1]#_g262806_|
+                               (list |gxc[1]#_g266592_|
                                      (gerbil/core/contract~TypeInfo#local-signature-syntax
                                       '(Fn (:t :t) :t)))))
                    '#f))
@@ -361,65 +361,65 @@
     (define gerbil/compiler/method~0~types#::collect-proof-bindings?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262807_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266593_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#::collect-proof-bindings-visit
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262807_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266593_|)
        'visit
        '#t
        '#f))
     (define gerbil/compiler/method~0~types#::collect-proof-bindings-unchecked-visit-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262807_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266593_|)
        'visit
        '#t
        '#f))
     (define gerbil/compiler/method~0~types#&::collect-proof-bindings-visit
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'accessor
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262807_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266593_|)
        'visit
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#&::collect-proof-bindings-unchecked-visit-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262807_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266593_|)
        'visit
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#make-::collect-proof-bindings
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |gxc[1]#_g262809_| 'visit)
-                               |gxc[1]#_g262802_|
+       (list (list (list (list (gx#datum->syntax |gxc[1]#_g266595_| 'visit)
+                               |gxc[1]#_g266588_|
                                'visit:
                                (gerbil/core/contract~TypeInfo#local-signature-syntax
                                 '(: (Fn (:t :t) :t)))))
-                   |gxc[1]#_g262807_|))
+                   |gxc[1]#_g266593_|))
        '#f
        'lambda))
     (define gerbil/compiler/method~0~types#::collect-proof-bindings-visit-set!
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'mutator
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262807_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266593_|)
        'visit
        '#t
        '#t))
     (define gerbil/compiler/method~0~types#apply-collect-proof-bindings
       (gerbil/core/contract~TypeInfo#restore-signature
-       (list (list (list (list (gx#datum->syntax |gxc[1]#_g262811_| 'stx)
-                               |gxc[1]#_g262802_|
+       (list (list (list (list (gx#datum->syntax |gxc[1]#_g266597_| 'stx)
+                               |gxc[1]#_g266588_|
                                '#f
                                '())
-                         (list |gxc[1]#_g262805_|
-                               |gxc[1]#_g262802_|
+                         (list |gxc[1]#_g266591_|
+                               |gxc[1]#_g266588_|
                                'visit:
-                               (list |gxc[1]#_g262812_|
+                               (list |gxc[1]#_g266598_|
                                      (gerbil/core/contract~TypeInfo#local-signature-syntax
                                       '(Fn (:t :t) :t)))))
                    '#f))
@@ -435,14 +435,14 @@
     (define gerbil/compiler/method~0~types#::basic-xform-expression?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262813_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266599_|)
        '#f
        '#f
        '#f))
     (define gerbil/compiler/method~0~types#::basic-xform?
       (gerbil/core/contract~TypeInfo#make-slot-operation
        'predicate
-       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g262814_|)
+       (gerbil/core/mop~MOP-2#declaration-type-value |gxc[1]#_g266600_|)
        '#f
        '#f
        '#f))

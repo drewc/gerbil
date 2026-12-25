@@ -1,4 +1,4 @@
-(declare (block) (standard-bindings) (extended-bindings) (inlining-limit 200))
+(declare (block) (standard-bindings) (extended-bindings))
 (begin
   (define gerbil/runtime/c3~0~types#c4-linearize
     (gerbil/core/contract~TypeInfo#restore-signature

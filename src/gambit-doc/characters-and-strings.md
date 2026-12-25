@@ -239,7 +239,7 @@ For example:
 > (integer->char 65)
 #\A
 > (integer->char (char->integer #\u1234))
-#\u1234
+#\ሴ
 > (integer->char #xd800)
 *** ERROR IN (console)@4.1 -- (Argument 1) Out of range
 (integer->char 55296)

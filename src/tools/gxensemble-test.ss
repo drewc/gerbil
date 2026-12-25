@@ -95,7 +95,7 @@
            (check (encoding op []) => 'none)
            (check (encoding op ["--encoding" "none"]) => 'none)
            (check (encoding op ["--encoding" "zlib"]) => 'zlib)
-           (check-exception (encoding op ["--encoding" "gzip"]) ContractViolation?))
+           (check-exception (encoding op ["--encoding" "gzip"]) getopt-error?))
          ["get" "put"]))
       (test-case "a remote sink name is independent of the selected profile"
         (let-values (((path options)
@@ -115,7 +115,7 @@
         (check (destination "site:2222") => ["site" "site" "2222"])
         (check (destination "build@[::1]:2222") => ["build@::1" "build@[::1]" "2222"])
         (check (destination "2001:db8::1") => ["2001:db8::1" "[2001:db8::1]" #f])
-        (for-each (lambda (target) (check-exception (destination target) ContractViolation?))
+        (for-each (lambda (target) (check-exception (destination target) getopt-error?))
                   '("host:" "host:abc" "host:65536" "host:0" "[::1]oops" "-p")))
       (test-case "sync reuses the profile SSH destination and keeps overrides local to the invocation"
         (call-with-temporary-directory "gxensemble-sync-"

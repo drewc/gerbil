@@ -495,3 +495,16 @@
   (let (klass (class-of obj))
     (@serialize! writer obj ctx
       (writer.write-object-raw obj klass ctx))))
+
+;; Gambit's own record types (exceptions, mutexes, condition variables)
+;; have only t as an ancestor.
+(defobject-writer :t (write-native-object writer obj ctx)
+  (let (klass (class-of obj))
+    (@serialize! writer obj ctx
+      (if (##structure? obj)
+        (writer.write-object-raw obj klass ctx)
+        (do-write (wr 0)
+          (ctx.methods.write-object-begin writer obj ctx)
+          (writer.write-object-type klass ctx)
+          (ctx.methods.write-object-end writer ctx)
+          wr)))))

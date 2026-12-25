@@ -1864,7 +1864,7 @@ parameter *n* must be a positive exact integer.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (random-integer 100)
 24
 > (random-integer 100)
@@ -1885,7 +1885,7 @@ including, 0 and 1.  The random source object in the global variable
 
 For example:
 
-```scheme
+```scheme nocheck
 > (random-real)
 .24230672079133753
 > (random-real)
@@ -1906,7 +1906,7 @@ exact integer.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (random-u8vector 10)
 #u8(200 53 29 202 3 85 208 187 73 219)
 ```
@@ -1925,7 +1925,7 @@ exact integer.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (random-f64vector 3)
 #f64(.7145854494613069 .47089632669147946 .5400124875182746)
 ```
@@ -1984,7 +1984,7 @@ be a vector returned from a call to the procedure
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define s (random-source-state-ref default-random-source))
 > (random-integer 10000000000000000000000000000000000000000)
 7583880188903074396261960585615270693321
@@ -2011,7 +2011,7 @@ the current state and the nonnegative exact integers *i* and
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define s (random-source-state-ref default-random-source))
 > (random-source-pseudo-randomize! default-random-source 5 99)
 > (random-integer 10000000000000000000000000000000000000000)
@@ -2075,7 +2075,7 @@ For example:
 > (define rs (make-random-source))
 > (define rr (random-source-make-reals rs))
 > (rr)
-.857402537562821
+.8574025375628211
 > (rr)
 .2876463473845367
 ```

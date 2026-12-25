@@ -59,6 +59,10 @@ namespace: gxc
          verbosity))))
 (def current-compile-optimize
   (make-parameter #f))
+;; Use ##fast-call for known fixed-arity procedures by default.
+;; Build workers inherit the explicit opt-out from the environment.
+(def current-compile-fast-call
+  (make-parameter (not (equal? (getenv "GERBIL_BUILD_NO_FAST_CALL" #f) "1"))))
 
 ;; The generated bootstrap is distributed as Scheme for both 32- and 64-bit
 ;; Gambit. A future cross target can supply its bounds at the same boundary.
@@ -117,9 +121,10 @@ namespace: gxc
 ;; theirs on demand.
 (defmethod {:init! symbol-table}
   (lambda (self)
-    (struct-instance-init! self
-      (make-hash-table-eq) (make-hash-table-eq)
-      (compile-make-resolution-table) (make-hash-table-eq))))
+    (set! self.gensyms (make-hash-table-eq))
+    (set! self.bindings (make-hash-table-eq))
+    (set! self.resolutions (compile-make-resolution-table))
+    (set! self.phase-resolutions (make-hash-table-eq))))
 
 (def (raise-compile-error message stx . details)
   (let (ctx (or (current-compile-context) '(compile)))
@@ -131,7 +136,7 @@ namespace: gxc
 ;; Most compilations use the defaults. The driver installs overrides once, with
 ;; the last explicit selection for a group first in the alist.
 (def compiler-warning-groups
-  '((specializer . #t) (traversal . #t) (fixpoint . #t) (inference . #t)))
+  '((specializer . #t) (traversal . #t) (constructor . #t) (fixpoint . #t) (inference . #t)))
 (def current-compile-warning-groups (make-parameter compiler-warning-groups))
 
 (def (compiler-warning-option flag)
@@ -142,12 +147,61 @@ namespace: gxc
       (error "Unknown compiler warning group" flag))
     (cons group (not disable?))))
 
+;; Source options are overlays. Module directives apply throughout their
+;; module, including definitions visited out of order by inference. Internal
+;; declarations have the lexical scope of their enclosing body.
+(def current-module-pragmas (make-parameter #f))
+(def current-body-pragmas (make-parameter []))
+
+(def (warning-setting group)
+  (cond
+   ((assq group (current-body-pragmas)) => cdr)
+   ((alet* ((modules (current-module-pragmas))
+            (settings (hash-get modules (current-expander-context))))
+      (assq group settings)) => cdr)
+   ((eq? group 'error) (current-compile-warnings-as-errors))
+   (else (agetq group (current-compile-warning-groups)))))
+
+(def (pragma-options stx declarations options)
+  (def (parse option)
+    (let (sym (stx-e option))
+      (case sym
+        ((-Werror) '(error . #t))
+        ((-Wno-error) '(error . #f))
+        (else
+         (let (flag (and (symbol? sym) (symbol->string sym)))
+           (unless (and flag (string-prefix? "-W" flag))
+             (raise-compile-error "Unknown compiler pragma" stx sym))
+           (compiler-warning-option flag))))))
+  (foldl (lambda (declaration options)
+           (ast-case declaration (pragma)
+             ((pragma)
+              (raise-compile-error "Missing compiler pragma option" stx))
+             ((pragma option ...)
+              (foldl (lambda (option rest) (cons (parse option) rest))
+                     options #'(option ...)))
+             (_ options)))
+         options declarations))
+
+;; The source binding pass visits declarations once before checking bodies.
+(def (collect-module-pragmas% self stx)
+  (alet (modules (current-module-pragmas))
+    (let* ((ctx (current-expander-context))
+           (old (or (hash-get modules ctx) []))
+           (new (pragma-options stx (stx-cdr stx) old)))
+      (unless (eq? old new) (hash-put! modules ctx new)))))
+
+(def (with-body-pragmas stx decls thunk)
+  (parameterize ((current-body-pragmas
+                  (pragma-options stx decls (current-body-pragmas))))
+    (thunk)))
+
 (def (compile-warning group message stx . details)
-  (when (agetq group (current-compile-warning-groups))
+  (when (warning-setting group)
     (apply report-compile-warning group message stx details)))
 
 (def (report-compile-warning group message stx . details)
-  (if (current-compile-warnings-as-errors)
+  (if (warning-setting 'error)
     (apply raise-compile-error (string-append message " [-W" (symbol->string group) "]") stx details)
     (let (line (call-with-output-string ""
                  (lambda (out)
@@ -182,7 +236,7 @@ namespace: gxc
 (def (warn-budget-exhausted group limit stx message . details)
   (let (budgets (current-compile-budgets) :- compile-budgets)
     (when (and (current-compile-context)
-               (agetq group (current-compile-warning-groups))
+               (warning-setting group)
                (not (memq group budgets.reported)))
       (set! budgets.reported (cons group budgets.reported))
       (let (site (or stx (match (current-compile-context)

@@ -1116,9 +1116,11 @@ exec \"$@\" \"$dir/lock\" /bin/sh -c 'echo locked; IFS= read -r line || :'"
             (config : settings))
   (match spec
     ((? string? modf)
+     (write-module-link-options modf #f config)
      (gxc-compile modf #f config #t))
     ([gxc: modf . opts]
      (for-each (cut build <> config) (spec-submodules spec))
+     (write-module-link-options modf opts config)
      (gxc-compile modf opts config #t))
     ([gsc: modf . opts]
      (gsc-compile modf opts config))
@@ -1151,6 +1153,42 @@ exec \"$@\" \"$dir/lock\" /bin/sh -c 'echo locked; IFS= read -r line || :'"
   (match opts
     ([[plist ...] . rest] (listify rest))
     (_ (listify opts))))
+
+;; An executable that links this module statically also needs its
+;; -ld-options, and a whole-program build that recompiles it needs its
+;; -cc-options. Record them next to the static Scheme file, where the
+;; executable linker collects them from every module it links: the
+;; linker arguments first, then the C flags if there are any.
+(def (write-module-link-options (mod : :string)
+                                (opts :? List)
+                                (config : settings))
+  (def (option-values key rest)
+    (match rest
+      ([(? (cut equal? <> key)) (? string? value) . rest]
+       (if (string-empty? value)
+         (option-values key rest)
+         (cons value (option-values key rest))))
+      ([_ . rest] (option-values key rest))
+      (else [])))
+  (when (eq? (settings-target config) 'C)
+    (let* ((path (path-force-extension (static-path mod config) ".ldd"))
+           (gsc-opts (if opts (gsc-compile-opts opts) []))
+           (options
+            (filter (lambda (opt) (not (string-empty? opt)))
+                    (append-map (cut string-split <> #\space)
+                                (option-values "-ld-options" gsc-opts))))
+           (cc (string-join (option-values "-cc-options" gsc-opts) " ")))
+      (cond
+       ((or (pair? options) (not (string-empty? cc)))
+        (create-directory* (path-directory path))
+        (call-with-output-file [path: path create: 'maybe truncate: #t]
+          (lambda (port)
+            (write options port)
+            (unless (string-empty? cc)
+              (newline port)
+              (write cc port)))))
+       ((file-exists? path)
+        (delete-file path))))))
 
 ;; TODO: split that (and more?) into many action. See :gerbil/compiler/driver
 (def (gxc-compile (mod : :string)

@@ -162,7 +162,9 @@ namespace: gx
           gx#make-phi-context
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax phi-context)))
+                  (%#quote-syntax phi-context))
+          type:
+          (%#ref gerbil/expander/core~0~types#make-phi-context))
          (%#define-runtime
           phi-context-super
           gx#phi-context-super
@@ -814,7 +816,9 @@ namespace: gx
           gx#make-local-context
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax local-context)))
+                  (%#quote-syntax local-context))
+          type:
+          (%#ref gerbil/expander/core~0~types#make-local-context))
          (%#define-runtime
           local-context-id
           gx#local-context-id
@@ -948,7 +952,9 @@ namespace: gx
           gx#make-binding
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax binding)))
+                  (%#quote-syntax binding))
+          type:
+          (%#ref gerbil/expander/core~0~types#make-binding))
          (%#define-runtime
           binding-id
           gx#binding-id
@@ -1501,7 +1507,9 @@ namespace: gx
           gx#make-module-binding
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax module-binding)))
+                  (%#quote-syntax module-binding))
+          type:
+          (%#ref gerbil/expander/core~0~types#make-module-binding))
          (%#define-runtime
           module-binding-context
           gx#module-binding-context
@@ -1832,7 +1840,9 @@ namespace: gx
           gx#make-syntax-binding
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax syntax-binding)))
+                  (%#quote-syntax syntax-binding))
+          type:
+          (%#ref gerbil/expander/core~0~types#make-syntax-binding))
          (%#define-runtime
           syntax-binding-e
           gx#syntax-binding-e
@@ -1945,7 +1955,9 @@ namespace: gx
           gx#make-import-binding
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax import-binding)))
+                  (%#quote-syntax import-binding))
+          type:
+          (%#ref gerbil/expander/core~0~types#make-import-binding))
          (%#define-runtime
           import-binding-e
           gx#import-binding-e
@@ -2098,7 +2110,9 @@ namespace: gx
           gx#make-alias-binding
           constructor-result:
           (%#call (%#ref gerbil/core/mop~MOP-2#declaration-type-value)
-                  (%#quote-syntax alias-binding)))
+                  (%#quote-syntax alias-binding))
+          type:
+          (%#ref gerbil/expander/core~0~types#make-alias-binding))
          (%#define-runtime
           alias-binding-e
           gx#alias-binding-e

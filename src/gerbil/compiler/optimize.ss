@@ -34,7 +34,8 @@ namespace: gxc
 ;; levels verify the source and can publish summaries. Only the optimizing path
 ;; replaces verified calls with faster entries.
 (def (optimize! ctx (rewrite? #t) (method-modules #f))
-  (parameterize ((current-compile-local-type (make-hash-table-eq)))
+  (parameterize ((current-compile-local-type (make-hash-table-eq))
+                 (current-module-pragmas (make-hash-table-eq)))
     ;; load builtins
     (optimizer-load-builtin-ssxi ctx)
     ;; load deps
@@ -307,7 +308,7 @@ namespace: gxc
       (emit-method decl)))
   ;; Verification walks rich arms in place. Lifting rewrites nested module contexts.
   (let* ((predicate-facts (infer-predicate-summaries! stx rules candidates))
-         (arithmetic (make-arithmetic-context rules predicate-facts))
+         (arithmetic (make-arithmetic-context rules predicate-facts sources))
          (stx (if generate-specializers?
                 (apply-lift-top-lambdas (apply-generate-method-specializers stx))
                 stx)))
@@ -325,7 +326,7 @@ namespace: gxc
         ;; The proof pass records live projection types on the checked tree.
         ;; Propagate them through local bindings before optimizing calls.
         (when (&::type-iteration-changed? pass) (refine-types! checked calls writes))
-        (apply-check-return-type guarded projections)
+        (apply-check-return-type guarded projections sources)
         (if generate-specializers?
           (optimize-arithmetic checked rules predicate-facts arithmetic)
           guarded)))))

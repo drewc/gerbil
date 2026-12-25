@@ -282,7 +282,7 @@ system call with operation `F_FULLFSYNC`.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define p (open-tcp-client "www.iro.umontreal.ca:80"))
 > (display "GET /\n" p)
 > (force-output p)
@@ -315,7 +315,7 @@ are drained before *port* is closed.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define p (open-tcp-client "www.iro.umontreal.ca:80"))
 > (display "GET /\n" p)
 > (close-output-port p)
@@ -372,7 +372,7 @@ immediately possible).
 The following example shows how to cause the REPL to terminate
 when the user does not enter an expression within the next 60 seconds.
 
-```scheme
+```scheme nocheck
 > (input-port-timeout-set! (repl-input-port) 60)
 >
 *** EOF again to exit
@@ -544,7 +544,7 @@ it is not specified, *include-separator?* defaults to `#f`.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define (split sep)
     (lambda (str)
       (call-with-input-string
@@ -592,7 +592,7 @@ current output-port respectively.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define s (make-string 10 #\x))
 > (read-substring s 2 5)123456789
 3
@@ -862,7 +862,7 @@ to the port buffering.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define v (make-u8vector 10))
 > (read-subu8vector v 2 5)123456789
 3
@@ -1141,7 +1141,7 @@ allowed in addition to the generic settings of byte-ports:
 
 For example:
 
-```scheme
+```scheme nocheck
 > (with-input-from-process "date" read-line)
 "Sun Jun 14 15:06:41 EDT 2009"
 > (define p (open-process (list path: "ls"
@@ -1169,7 +1169,7 @@ This procedure returns the PID (Process Identifier) of the process of
 
 For example:
 
-```scheme
+```scheme nocheck
 > (let ((p (open-process "sort")))
     (process-pid p))
 318
@@ -1343,7 +1343,7 @@ an HTTP server on port 8080 of the loopback interface (with IP address
 \127.0.0.1).  For the server-side code see the example for the
 procedure `open-tcp-server`.
 
-```scheme
+```scheme nocheck
 > (define p (open-tcp-client (list port-number: 8080
                                    eol-encoding: 'cr-lf)))
 > p
@@ -1448,7 +1448,7 @@ Below is an example of the server-side code that accepts connections
 on port 8080 of any network interface.  For the client-side code see
 the example for the procedure `open-tcp-client`.
 
-```scheme
+```scheme nocheck
 > (define s (open-tcp-server (list local-address: "*"
                                    local-port-number: 8080
                                    eol-encoding: 'cr-lf)))
@@ -1489,7 +1489,7 @@ registered).  The procedure `tcp-service-register!` implicitly
 calls `tcp-service-unregister!` before registering the new
 service thread.
 
-```scheme
+```scheme nocheck
 > (tcp-service-register!
    8000
    (lambda () (display "hello\n")))
@@ -1580,7 +1580,7 @@ further manipulated with custom OpenSSL bindings. The configuration options are:
 
 TCP Client example with TLS encryption.
 
-```scheme
+```scheme nocheck
 (define (https-get host document)
   (let* ((ctx (make-tls-context))
          (conn (open-tcp-client (list address: host
@@ -1771,14 +1771,14 @@ datagram's destination is the address initially supplied when
 Here is an example of sending a 3 byte datagram to port 5678 of the
 loopback interface (with IP address 127.0.0.1):
 
-```scheme
+```scheme nocheck
 > (define p (open-udp (list address: '#u8(127 0 0 1) port-number: 5678)))
 > (write '#u8(11 22 33) p)
 ```
 
 An alternative approach is to use `udp-destination-set!`:
 
-```scheme
+```scheme nocheck
 > (define p (open-udp))
 > (udp-destination-set! '#u8(127 0 0 1) 5678 p)
 > (write '#u8(11 22 33) p)
@@ -1786,7 +1786,7 @@ An alternative approach is to use `udp-destination-set!`:
 
 Another approach is to use `udp-write-subu8vector`:
 
-```scheme
+```scheme nocheck
 > (define p (open-udp))
 > (udp-destination-set! '#u8(127 0 0 1) 5678 p)
 > (define v '#u8(11 22 33))
@@ -1801,7 +1801,7 @@ network interface must be specified, for example `"*"` will
 select all interfaces.  The following example shows how to connect to
 a Time Protocol server to get the current time:
 
-```scheme
+```scheme nocheck
 > (define p (open-udp (list local-address: "*" address: "time.nist.gov:37")))
 > (write '#u8() p)
 > (read p)
@@ -1811,7 +1811,7 @@ a Time Protocol server to get the current time:
 Here is an example of receiving a 3 byte datagram on port 5678 of the
 loopback interface:
 
-```scheme
+```scheme nocheck
 > (define p (open-udp 5678))
 > (read p)
 #u8(11 22 33)
@@ -1819,7 +1819,7 @@ loopback interface:
 
 An alternative approach is to use `udp-read-subu8vector`:
 
-```scheme
+```scheme nocheck
 > (define p (open-udp 5678))
 > (define v (make-u8vector 10000))
 > (udp-read-subu8vector v 0 10000 p)
@@ -1850,7 +1850,7 @@ yet, `#f` is returned.
 
 For example:
 
-```scheme
+```scheme nocheck
 > (define p (open-udp (list local-address: "*" address: "time.nist.gov:37")))
 > (udp-local-socket-info p)
 #<socket-info #2 family: INET port-number: 64716 address: #f>
@@ -1910,7 +1910,7 @@ addition to the generic settings of object-ports:
 
 For example:
 
-```scheme
+```scheme nocheck
 > (let ((p (open-directory (list path: "../examples"
                                  ignore-hidden: #f))))
     (let loop ()

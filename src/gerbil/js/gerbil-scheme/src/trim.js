@@ -233,7 +233,9 @@ export function referencedNames(text) {
 /** The names that trim left out, from the gerbil.js that it made. */
 export function cutNames(gerbilJs) {
   // as trim wrote it, or minified again: a bundler can make the array `a,b,...`.split(",")
-  const m = gerbilJs.match(/trimmed\s*=\s*\{\s*cut\s*:\s*(?:(\[(?:\s*"(?:[^"\\]|\\.)*"\s*,?)*\s*\])|(["'`])((?:(?!\2)[^\\])*)\2\.split\((["'`]),\4\))/);
+  // and annotate that call, as Rolldown does: cut:/* @__PURE__ */ `a,b`.split(",")
+  const _ = String.raw`(?:\s|\/\*[\s\S]*?\*\/)*`;
+  const m = gerbilJs.match(new RegExp(String.raw`trimmed${_}=${_}\{${_}cut${_}:${_}(?:(\[(?:\s*"(?:[^"\\]|\\.)*"\s*,?)*\s*\])|(["'\x60])((?:(?!\2)[^\\])*)\2${_}\.split\(${_}(["'\x60]),\4${_}\))`));
   if (!m) throw new Error('trim-check: this gerbil.js isn\'t trimmed (no RTS.trimmed)');
   return new Set(m[1] !== undefined ? JSON.parse(m[1]) : m[3].split(','));
 }

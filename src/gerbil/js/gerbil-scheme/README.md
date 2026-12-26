@@ -108,12 +108,12 @@ export default { plugins: [gerbil({ trim: true })] };
 ```
 
 Then `gerbil.js` has only what the bundle's code names, and the rest is in a file of its own,
-`gerbil-rest.js`, which is only loaded if something asks for it: code given to `eval`, or a
-module that the `library` option fetches, that names a procedure left out. The build checks
+`gerbil-rest.js`, which is only loaded if something may need it: the first `eval`, or a
+module that the `library` option fetches that names a procedure left out. The build checks
 the bundle's compiled code, and fails if it names something left out, so the runtime doesn't
-search that code again. Code that makes a name at run time, as `(eval (string->symbol s))`,
-can still miss one; it is unbound then. For the ECM's bundle the runtime is 4.4 MB instead of
-7.1 MB, minified. Trimming needs `@swc/core`.
+search that code again. Without `gerbil-rest.js`, the bundle's own code still runs, and so
+does `eval` of code that needs nothing left out. For the ECM's bundle the runtime is 4.4 MB
+instead of 7.1 MB, minified. Trimming needs `@swc/core`.
 
 Without a bundler, `trim.mjs` does it for given code, and `trim-check.mjs` checks it:
 

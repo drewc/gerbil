@@ -108,12 +108,12 @@ export default { plugins: [gerbil({ trim: true })] };
 ```
 
 Then `gerbil.js` has only what the bundle's code names, and the rest is in a file of its own,
-`gerbil-rest.js`, which is only loaded if something asks for it: code given to `eval`, or a
-module that the `library` option fetches, that names a procedure left out. The build checks
+`gerbil-rest.js`, which is only loaded if something may need it: the first `eval`, or a
+module that the `library` option fetches that names a procedure left out. The build checks
 the bundle's compiled code, and fails if it names something left out, so the runtime doesn't
-search that code again. Code that makes a name at run time, as `(eval (string->symbol s))`,
-can still miss one; it is unbound then. For the ECM's bundle the runtime is 4.4 MB instead of
-7.1 MB, minified. Trimming needs `@swc/core`.
+search that code again. Without `gerbil-rest.js`, the bundle's own code still runs, and so
+does `eval` of code that needs nothing left out. For the ECM's bundle the runtime is 4.4 MB
+instead of 7.1 MB, minified. Trimming needs `@swc/core`.
 
 The modules of `:std` in the bundle can be trimmed the same way:
 
@@ -123,9 +123,9 @@ export default { plugins: [gerbil({ trim: { modules: true } })] };
 
 A module then keeps its initialization, which also binds its methods and classes, and the
 procedures that the bundle or other kept code names; the rest of it goes to `std-rest.js`,
-which loads with `gerbil-rest.js`. Before `eval` or a module from `library` runs, the runtime
-looks for the names left out there also without their namespace, as `scan-xml-document` for
-`std/text/markup/xml/scanner#scan-xml-document`, since Scheme code names them so. For a page
+which loads with `gerbil-rest.js`, also for the first `eval`. Before a module from `library`
+runs, the runtime looks for the names left out there also without their namespace, as
+`scan-xml-document` for `std/text/markup/xml/scanner#scan-xml-document`. For a page
 that writes a workbook with `:std/encoding/xlsx`, its modules of `:std` are 6.3 MB instead of
 9.1 MB, minified (0.82 MB instead of 1.29 MB with gzip).
 

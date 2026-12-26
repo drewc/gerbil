@@ -222,6 +222,9 @@ import { gerbil } from 'gerbil-scheme/shared';
 const results = [await shout('xab')];
 // a name made at run time, which the build can't see
 if (process.argv[2] === 'eval') results.push(await gerbil.eval(\`(std/string/misc#string-trim-\${process.argv[3]} "c" "abc")\`));
+if (process.argv[2] === 'expr') results.push(await gerbil.eval(process.argv[3]));
+// two first uses at once: both wait for the same rest
+if (process.argv[2] === 'both') results.push(...await Promise.all(process.argv.slice(3).map((e) => gerbil.eval(e))));
 console.log(JSON.stringify(results));`);
 const run = async (dir, ...args) =>
   (await promisify(execFile)(process.execPath, [path.join(dir, 'std.js'), ...args])).stdout.trim();
@@ -237,6 +240,22 @@ await test('trim modules, what was left out', [true, true], () => [
   stdModules.output.some((c) => /^std-rest-.*\.js$/.test(c.fileName) && c.code.includes('string-trim-suffix')),
   std(stdModules).includes('std/string/misc#string-trim-suffix')]);
 await test('trim modules, it runs, also what was left out', '["ab!","ab"]', () => run(stdModules.dir, 'eval', 'suffix'));
+// what a scanner of Scheme would miss, each in a fresh process (review of #1732)
+for (const expr of [`(if 'yes (std/string/misc#string-trim-suffix "c" "abc") 'no)`,
+                    `(|std/string/misc#string-trim-suffix| "c" "abc")`]) {
+  await test(`trim modules, eval ${expr}`, '["ab!","ab"]', () => run(stdModules.dir, 'expr', expr));
+}
+await test('trim modules, two first uses at once', '["ab!","ab","bc"]', () =>
+  run(stdModules.dir, 'both', '(std/string/misc#string-trim-suffix "c" "abc")',
+      '(std/string/misc#string-trim-prefix "a" "abc")'));
+// std-rest.js fails after gerbil-rest.js loaded: what needs neither still runs, what needs
+// std-rest.js fails, and doesn't hang
+await test('trim modules, without std-rest.js', ['["ab!",3]', true], async () => {
+  const dir = `${stdModules.dir}-no-std-rest`;
+  fs.cpSync(stdModules.dir, dir, { recursive: true });
+  for (const file of fs.readdirSync(dir)) if (/^std-rest-/.test(file)) fs.rmSync(path.join(dir, file));
+  return [await run(dir, 'expr', '(+ 1 2)'), await run(dir, 'eval', 'suffix').then(() => false, () => true)];
+});
 await test('trim modules, it runs without what was left out', ['["ab!"]', true], async () => {
   const dir = `${stdModules.dir}-alone`;
   fs.cpSync(stdModules.dir, dir, { recursive: true });
@@ -270,6 +289,34 @@ await test('trimModules, the rest of a module', true, () => {
   return !code.get('m').includes('m#unused') && /^\{\n"m":\(\{[\w,]*\}\)=>\{/.test(rest) &&
     rest.includes('m#unused') && code.get('m').includes('R.trimmed.module("m"');
 });
+
+// trim, eval: Scheme that the build hasn't seen, each in a fresh runtime, in a process of its
+// own. Eval loads gerbil-rest.js first, as the Scheme may name what was left out, also where a
+// scanner can't see it: after a quote, between bars, or in what a macro expands to.
+write('trim/eval.mjs', `import { createGerbil } from 'gerbil-scheme/runtime';
+if (process.argv[2]) console.log(JSON.stringify(await (await createGerbil()).eval(process.argv[2])));`);
+const evalTrimmed = await bundle({ trim: true }, 'eval');
+const evalWhole = await bundle({ trim: false }, 'eval');
+const evalIn = async (dir, expr) =>
+  (await promisify(execFile)(process.execPath, [path.join(dir, 'eval.js'), expr])).stdout.trim();
+for (const expr of ['(fxabs -42)', "(if 'yes (fxabs -42) 'no)", '(|fxabs| -42)',
+                    '#| fxabs |# (fxabs -42)', '(fxabs (quote -42))', "(case 2 ((1) 'a) ((2) 'b))",
+                    '(string->symbol "fxabs")', "(let loop ((i 0)) (if (fx< i 3) (loop (fx+ i 1)) i))"]) {
+  await test(`trim, eval ${expr}`, true, async () =>
+    await evalIn(evalTrimmed.dir, expr) === await evalIn(evalWhole.dir, expr));
+}
+await test('trim, eval without gerbil-rest.js, of what is there', ['3', '1'], async () => {
+  const dir = `${evalTrimmed.dir}-alone`;
+  fs.cpSync(evalTrimmed.dir, dir, { recursive: true });
+  for (const file of fs.readdirSync(dir)) if (/-rest-/.test(file)) fs.rmSync(path.join(dir, file));
+  return [await evalIn(dir, '(+ 1 2)'), await evalIn(dir, "(car '(1 2))")];
+});
+// trim-check reads what the bundler made of RTS.trimmed, /* @__PURE__ */ and all
+const { cutNames } = await import('gerbil-scheme/trim');
+await test('trim, cutNames of the minified bundle', true, () =>
+  cutNames(evalTrimmed.output.find((c) => /trimmed=/.test(c.code ?? '')).code).has('fxabs'));
+await test('trim, cutNames past an annotation', ['a', 'b'], () =>
+  [...cutNames('RTS.trimmed={cut:/* @__PURE__ */ "a,b".split(","),checked:!0}')]);
 
 // js-sync, in a process of its own, as a call that goes wrong can break the whole Gerbil
 await test('js-sync', 'all ok', async () => {

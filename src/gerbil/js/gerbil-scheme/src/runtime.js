@@ -32,11 +32,19 @@ export async function createGerbil({ library, ...options } = {}) {
   // gerbil-rest.js. A gerbil.js that isn't trimmed has no list, and gerbil-rest.js is empty.
   // When the build checked all its compiled code (gerbil-loader's plugin does), that code
   // isn't searched again here: searching costs time on every load. What the library gives
-  // and eval still are.
+  // still is. Code for eval isn't searched: it is Scheme, which this can't read, and its
+  // macros can expand to calls of procedures that it doesn't name. So eval loads the rest.
   const cut = RTS.trimmed && new Set(RTS.trimmed.cut);
   const checked = Boolean(RTS.trimmed?.checked);
   let rest;                             // a promise, once it is loading
-  const NAME = /"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|`([^`\\$]*)`|\.([A-Za-z_$][\w$]*)|[^\s()[\]{}"'`;,.]+/g;
+  // the names in compiled JavaScript: in strings, after a dot, or by themselves. Comments
+  // and regular expressions (after an operator, a bracket or return) are skipped, as a quote
+  // in one would start a string.
+  const NAME = new RegExp(String.raw`\/\/[^\n]*|\/\*[\s\S]*?\*\/`
+    + String.raw`|(?:(?<=[(,=:[!&|?{};+\-*%<>~^]\s*)|(?<=(?<![\w$.])return\s*))`
+    + String.raw`\/(?![*/])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n[])+\/[a-z]*`
+    + String.raw`|"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|\x60([^\x60\\$]*)\x60|\.([A-Za-z_$][\w$]*)`
+    + String.raw`|[^\s()[\]{}"'\x60;,.=!&|?:<>~^*%+/]+`, 'g');
   // With { trim: { modules: true } }, the modules of :std in the bundle are trimmed too, and
   // RTS.trimmed.modules lists what they left out, in std-rest.js. That loads with the rest of
   // the runtime. A trimmed module gives its variables to RTS.trimmed.module when it runs, for
@@ -69,7 +77,7 @@ export async function createGerbil({ library, ...options } = {}) {
       ran.clear();
     }
   })().catch((exn) => { rest = undefined; throw exn; });
-  // before code runs: the source of compiled modules, or Scheme for eval
+  // before compiled code runs
   const prepare = async (...texts) => {
     if (cut && !rest && texts.some(namesCut)) await loadRest();
     else if (rest) await rest;
@@ -138,8 +146,10 @@ export async function createGerbil({ library, ...options } = {}) {
     });
   }
 
+  // Without gerbil-rest.js, as in a build that only runs its own code, eval still runs, and
+  // fails only if the code needs what was left out.
   const evalScheme = async (code) => {
-    if (cut) await prepare(String(code));
+    if (cut) await loadRest().catch(() => {});
     return evaluate(code);
   };
 

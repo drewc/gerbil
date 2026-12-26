@@ -46,10 +46,12 @@ async function trimFor(context, dist) {
 }
 
 /**
- * @param {{trim?: boolean}} [options] trim: in a build, leave out of gerbil.js what the
- *   bundle's code can't call (it goes to gerbil-rest.js, loaded only if something asks for it)
+ * @param {{trim?: boolean, loadPath?: string[]}} [options] trim: in a build, leave out of
+ *   gerbil.js what the bundle's code can't call (it goes to gerbil-rest.js, loaded only if
+ *   something asks for it). loadPath: directories of packages to import from.
  */
-export default function gerbil({ trim = false } = {}) {
+export default function gerbil(options = {}) {
+  const { trim = false } = options;
   let building = true;                  // rollup builds; vite says which
   let dist;                             // gerbil-scheme's, when trimming
   let trimmed;                          // a promise, once per build
@@ -81,7 +83,7 @@ export default function gerbil({ trim = false } = {}) {
     async transform(source, id) {
       const file = id.split('?')[0];
       if (!file.endsWith('.ss')) return null;
-      const { code, dependencies } = await compile(file);
+      const { code, dependencies } = await compile(file, options);
       for (const file of dependencies) this.addWatchFile(file);
       return { code, map: { mappings: '' } };
     },

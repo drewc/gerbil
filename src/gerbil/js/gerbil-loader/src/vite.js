@@ -85,11 +85,13 @@ async function stubModules(id, file, dist, functions) {
 }
 
 /**
- * @param {{trim?: boolean | {modules?: boolean}}} [options] trim: in a build, leave out of
- *   gerbil.js what the bundle's code can't call (it goes to gerbil-rest.js, loaded only if
- *   something asks for it); { modules: true }: also out of the modules of :std (to std-rest.js)
+ * @param {{trim?: boolean | {modules?: boolean}, loadPath?: string[]}} [options] trim: in a
+ *   build, leave out of gerbil.js what the bundle's code can't call (it goes to gerbil-rest.js,
+ *   loaded only if something asks for it); { modules: true }: also out of the modules of :std
+ *   (to std-rest.js). loadPath: directories of packages to import from.
  */
-export default function gerbil({ trim = false } = {}) {
+export default function gerbil(options = {}) {
+  const { trim = false } = options;
   let building = true;                  // rollup builds; vite says which
   let dist;                             // gerbil-scheme's, when trimming
   let trimmed;                          // a promise, once per build
@@ -130,7 +132,7 @@ export default function gerbil({ trim = false } = {}) {
     async transform(source, id) {
       const file = id.split('?')[0];
       if (!file.endsWith('.ss')) return null;
-      const { code, dependencies } = await compile(file);
+      const { code, dependencies } = await compile(file, options);
       for (const file of dependencies) this.addWatchFile(file);
       return { code, map: { mappings: '' } };
     },

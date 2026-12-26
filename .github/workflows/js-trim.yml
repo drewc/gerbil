@@ -1,0 +1,47 @@
+# The JavaScript build and its tests, for the trim branches (#1660, #1732). Only on the fork.
+name: JS trim
+on:
+  push:
+    branches: ['trim-ci*']
+  workflow_dispatch:
+jobs:
+  js:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install dependencies
+        run: |
+          sudo apt-get -y install openssl libssl-dev sqlite3 libsqlite3-dev
+          npm install -g corepack@latest && corepack enable
+          echo "GERBIL_BUILD_CORES=$(nproc)" >> "$GITHUB_ENV"
+      - name: Configure
+        run: ./configure --enable-targets=js
+      - name: Build Gerbil
+        run: make -j$(nproc)
+      - name: Build Gerbil in JavaScript
+        run: ./run.sh src/gerbil/js/build.sh "$PWD/build-js"
+      - name: Build the packages
+        working-directory: src/gerbil/js
+        run: |
+          pnpm install --frozen-lockfile
+          BUILD_DIR="$GITHUB_WORKSPACE/build-js" pnpm build
+      - name: Pack the dists
+        if: always()
+        run: tar czf js-dists.tgz src/gerbil/js/gambit/gambit-scheme/dist src/gerbil/js/gerbil-scheme/dist || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: js-dists, path: js-dists.tgz, retention-days: 7, if-no-files-found: ignore }
+      - name: Test gerbil-loader
+        if: always()
+        working-directory: src/gerbil/js/gerbil-loader
+        run: pnpm test 2>&1 | tee ../../../../loader-test.log
+      - name: Test gerbil-scheme
+        if: always()
+        working-directory: src/gerbil/js/gerbil-scheme
+        run: pnpm test 2>&1 | tee ../../../../scheme-test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-logs, path: '*-test.log', retention-days: 7, if-no-files-found: ignore }
